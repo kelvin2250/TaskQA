@@ -1,0 +1,26 @@
+# Digest E13_unimax_clean_v1/smokemin314b — 20261206T154033_E13_unimax_clean_v1_6c400990
+Giả thuyết: Wave 5 Smoke Gate #2 (RTX PRO 6000): verify Mistral Ministral-3-14B-Instruct-2512-BF16 (14.0B dense Mistral3ForConditionalGeneration, 131k Tekken, vision strip, fix_mistral_regex=True) + E13 NEFTune
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16", "MODEL_HINT": "ministral3-14b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "METHOD": "neftune", "LEARNING_RATE": 0.00016, "SEED": 1337} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 1 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 51.79** (`0.5179`) | BS-P 54.61 (`0.5461`) | BS-R 50.44 (`0.5044`) | R-1 25.74 (`0.2574`) | R-L 21.50 (`0.2150`) | METEOR 18.35 (`0.1835`) | BLEU 10.03 (`0.1003`) | Script 100.00% | Words pred/gold: 27.6/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+1 | 1.8466 | 51.79 | 54.61 | 50.44
+
+Theo Ngôn ngữ: as (n=12): F1 51.55 [P 53.2/R 50.8, scr 100.0%] | bn (n=12): F1 48.87 [P 56.8/R 43.4, scr 100.0%] | en (n=12): F1 57.52 [P 61.0/R 55.2, scr 100.0%] | hi (n=12): F1 49.20 [P 47.5/R 52.4, scr 100.0%]
+Theo Vùng (lang_region): as_in: 51.55 (w=21/29) | bn_bd: 48.87 (w=21/63) | en_bd: 57.52 (w=38/48) | hi_in: 49.20 (w=30/25)
+Theo Category (thấp -> cao): names: 40.3 | plants: 46.0 | literature: 52.4 | immigration: 52.8
+Theo độ dài Gold (từ): 1-10: 42.11 (n=6) | 11-25: 53.29 (n=8) | 26-45: 54.62 (n=17) | 46+: 51.66 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 23.3 (P 18/R 32)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: 2021 में, भारत में 43.96 प्रतिशत कार्यबल कृषि में कार्यरत थे, जबकि कृ… | Gold: चीनी उद्योग
+- [bn_bd_ec2085b75d80e8051456c1ec4ec27d71 | bn_bd | immigration | F1 29.1 (P 42/R 22)] Q: পাসপোর্ট ডেলিভারি ট্র্যাকিং? | Pred: পাসপোর্ট ডেলিভারি ট্র্যাকিং | Gold: আপনি যদি আপনার পাসপোর্টের জন্য ব্যক্তিগতভাবে বা ডাকযোগে আবেদন করেন, আ…
+- [as_in_62d357170dd24dd2bd24e9b98e3c8bd3 | as_in | names | F1 35.6 (P 40/R 32)] Q: বল শব্দৰ অৰ্থ কি? | Pred: বল শব্দৰ অৰ্থ কি? | Gold: বল হৈছে এটা ভেক্টৰ পৰিমাণ, অৰ্থাৎ ইয়াৰ মাত্ৰা আৰু দিশ দুয়োটা থাকে। …
+- [bn_bd_286d3c701158b2d994b1f104da8fb8cc | bn_bd | immigration | F1 36.1 (P 34/R 38)] Q: অন অ্যারাইভাল ভিসা কি? | Pred: আগমনের ভিসা (VOA) এবং ট্রানজিট ভিসা যুক্তরাজ্য এবং ইউরোপ, মার্কিন যুক… | Gold: অন অ্যারাভাল ভিসা হচ্ছে, এমন কিছু দেশে পৌছে ভিসা নেয়া, যে সব দেশে যে…
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 36.2 (P 35/R 37)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Only for the purpose of official duty, business, investment and touri… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 36.8 (P 28/R 52)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: 3 से 4 सप्ताह पहले आवेदन करें। हालाँकि वीज़ा की प्रक्रिया में केवल कु… | Gold: 30 दिन
+- [as_in_b5f6ba709b89bdf9a52b5a343d0c5c8e | as_in | literature | F1 36.9 (P 42/R 33)] Q: পুঁজিবাদ অৰ্থনীতি কি? | Pred: পুঁজিবাদ অৰ্থনীতি কি? | Gold: ব্যক্তিগত মালিকীস্বত্ব, উৎপাদন মাধ্যমৰ নিয়ন্ত্ৰণ আৰু লাভৰ বাবে সেইবো…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 38.9 (P 54/R 31)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [as_in_e36c42002b79b6e08f101264fe5ec6e3 | as_in | plants | F1 39.6 (P 38/R 42)] Q: বৰ্তমান অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি কি? | Pred: (২০১৫ বনাম ২০১৯, শতাংশত) ভাৰতৰ ক্ষেত্ৰত যিমানদূৰলৈকে ডেচব’ৰ্ডত প্ৰকাশ… | Gold: প্ৰাণীজগতৰ বৈচিত্ৰ্যৰ ক্ষেত্ৰত অসমত ১০ প্ৰজাতিৰ প্ৰাইমেট, ৮২০ৰো অধিক …
+- [en_bd_b0af926add85125f24af47ad83af4ee0 | en_bd | immigration | F1 39.8 (P 50/R 33)] Q: Can a tourist visa be extended in Bangladesh? | Pred: No. Tourist visas are not extendable. | Gold: According to Visa Rules-2006 If any foreigner wants to extend his/her…

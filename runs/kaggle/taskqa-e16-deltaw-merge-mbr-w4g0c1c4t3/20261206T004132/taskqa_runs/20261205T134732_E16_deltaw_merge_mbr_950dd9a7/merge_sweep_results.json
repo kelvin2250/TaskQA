@@ -1,0 +1,144 @@
+{
+  "winner_index": 0,
+  "winner_name": "c4_clean",
+  "results": [
+    {
+      "index": 0,
+      "name": "c4_clean",
+      "spec": {
+        "name": "c4_clean",
+        "adapters": [
+          "c4_s1337_neft"
+        ],
+        "method": "linear",
+        "weights": [
+          1.0
+        ],
+        "norm_preserve": false
+      },
+      "BS_F1": 57.935,
+      "BS_P": 60.8755,
+      "BS_R": 56.1604,
+      "Script": 99.97,
+      "by_lang": {
+        "as": 57.92,
+        "bn": 56.39,
+        "en": 61.16,
+        "hi": 56.27
+      },
+      "bootstrap_vs_first": null
+    },
+    {
+      "index": 1,
+      "name": "knots_c4_t3_60_40",
+      "spec": {
+        "name": "knots_c4_t3_60_40",
+        "adapters": [
+          "c4_s1337_neft",
+          "taskqa-e13-unimax-clean-v1-w3t3janus"
+        ],
+        "method": "knots_ties",
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "density": 0.7,
+        "norm_preserve": true
+      },
+      "BS_F1": 57.457,
+      "BS_P": 60.4049,
+      "BS_R": 55.7144,
+      "Script": 99.99,
+      "by_lang": {
+        "as": 56.71,
+        "bn": 56.22,
+        "en": 60.83,
+        "hi": 56.07
+      },
+      "bootstrap_vs_first": {
+        "vs": "c4_clean",
+        "ci95": [
+          -0.785,
+          -0.174
+        ],
+        "p_one_sided": 1.0
+      }
+    },
+    {
+      "index": 2,
+      "name": "knots_c1_c4_t3_15_50_35",
+      "spec": {
+        "name": "knots_c1_c4_t3_15_50_35",
+        "adapters": [
+          "c1_s42_base",
+          "c4_s1337_neft",
+          "taskqa-e13-unimax-clean-v1-w3t3janus"
+        ],
+        "method": "knots_ties",
+        "weights": [
+          0.15,
+          0.5,
+          0.35
+        ],
+        "density": 0.7,
+        "norm_preserve": true
+      },
+      "BS_F1": 57.859,
+      "BS_P": 61.1059,
+      "BS_R": 55.8668,
+      "Script": 99.97,
+      "by_lang": {
+        "as": 58.13,
+        "bn": 56.51,
+        "en": 60.99,
+        "hi": 55.81
+      },
+      "bootstrap_vs_first": {
+        "vs": "c4_clean",
+        "ci95": [
+          -0.396,
+          0.241
+        ],
+        "p_one_sided": 0.6925
+      }
+    },
+    {
+      "index": 3,
+      "name": "knots_c1_c4_t3_20_45_35_d80",
+      "spec": {
+        "name": "knots_c1_c4_t3_20_45_35_d80",
+        "adapters": [
+          "c1_s42_base",
+          "c4_s1337_neft",
+          "taskqa-e13-unimax-clean-v1-w3t3janus"
+        ],
+        "method": "knots_ties",
+        "weights": [
+          0.2,
+          0.45,
+          0.35
+        ],
+        "density": 0.8,
+        "norm_preserve": true
+      },
+      "BS_F1": 57.5079,
+      "BS_P": 60.7237,
+      "BS_R": 55.5475,
+      "Script": 99.97,
+      "by_lang": {
+        "as": 57.21,
+        "bn": 56.42,
+        "en": 60.89,
+        "hi": 55.51
+      },
+      "bootstrap_vs_first": {
+        "vs": "c4_clean",
+        "ci95": [
+          -0.83,
+          -0.034
+        ],
+        "p_one_sided": 0.982
+      }
+    }
+  ]
+}

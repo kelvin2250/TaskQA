@@ -1,0 +1,507 @@
+     4.1s [stderr] /usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+     4.1s [stderr]   _validate(nbdict, ref, version, version_minor, relax_add_props)
+     4.6s [stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+     4.6s [stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+     4.6s [stderr] 0.00s - to python to disable frozen modules.
+     4.6s [stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+     4.9s [stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+     4.9s [stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+     4.9s [stderr] 0.00s - to python to disable frozen modules.
+     4.9s [stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+EXPERIMENT: E3_lora_bm25_2s
+{
+  "RUN_MODE": "full",
+  "SUBTASK": "2B",
+  "LANGS": [
+    "bn",
+    "en",
+    "as",
+    "hi"
+  ],
+  "EVAL_DEV_TEST": true,
+  "SEAL_DEV_TEST": true,
+  "SAVE_BEST_ADAPTER": true,
+  "OUTPUT_ROOT": "/kaggle/working/taskqa_runs",
+  "SEED": 42,
+  "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+  "MODEL_PATH": "",
+  "MODEL_HINT": "qwen25-7b-instruct",
+  "TRUST_REMOTE_CODE": false,
+  "CHAT_TEMPLATE_KWARGS": {},
+  "PROMPT_MODE": "geo_persona",
+  "EXEMPLAR_K": 2,
+  "CATEGORY_BOOST": 1.25,
+  "RAG_PASSAGES_FILE": "",
+  "RAG_TOP_K": 2,
+  "RAG_MIN_SCORE": 0.6,
+  "RAG_CATEGORIES": [],
+  "MAX_PROMPT_TOKENS": 1280,
+  "MAX_NEW_TOKENS": 192,
+  "TRAIN": true,
+  "METHOD": "base",
+  "AS_UPSAMPLE": 1,
+  "LANG_TEMP_ALPHA": 1.0,
+  "NUM_EPOCHS": 2,
+  "LEARNING_RATE": 0.0002,
+  "WEIGHT_DECAY": 0.0,
+  "WARMUP_RATIO": 0.05,
+  "MAX_GRAD_NORM": 1.0,
+  "LORA_R": 16,
+  "LORA_ALPHA": 32,
+  "RSLORA": false,
+  "LORA_DROPOUT": 0.05,
+  "LORA_TARGETS": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "NEFT_ALPHA": 5.0,
+  "GRADIENT_CHECKPOINTING": true,
+  "AUTO_HARDWARE": true,
+  "TOKENS_PER_BATCH": 16384,
+  "MICRO_TOKENS": 4096,
+  "TRAIN_GPUS": 0,
+  "GEN_GPUS": 0,
+  "EVAL_MULTI_GPU": true,
+  "GEN_TOKENS_PER_BATCH": 16384,
+  "GEN_MAX_BATCH": 16,
+  "DECODE_MODE": "greedy",
+  "REPETITION_PENALTY": 1.05,
+  "SAMPLE_N": 8,
+  "SAMPLE_TEMPERATURE": 0.7,
+  "SAMPLE_TOP_P": 0.9,
+  "SAMPLE_TOKENS_PER_BATCH": 10240,
+  "LOAD_ADAPTER": "",
+  "SOUP_ADAPTERS": [],
+  "SCORER_BATCH_SIZE": 32,
+  "SMOKE_TRAIN_PER_LANG": 24,
+  "SMOKE_EVAL_PER_LANG": 12,
+  "SMOKE_MAX_STEPS": 10,
+  "EXPERIMENT": "E3_lora_bm25_2s"
+}
+Overrides: {
+  "RUN_MODE": "smoke",
+  "SUBTASK": "2B",
+  "LANGS": [
+    "bn",
+    "en",
+    "as",
+    "hi"
+  ],
+  "EVAL_DEV_TEST": true,
+  "SEAL_DEV_TEST": true,
+  "SAVE_BEST_ADAPTER": true,
+  "OUTPUT_ROOT": "/kaggle/working/taskqa_runs",
+  "SEED": 42,
+  "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+  "MODEL_PATH": "",
+  "MODEL_HINT": "qwen25-7b-instruct",
+  "TRUST_REMOTE_CODE": false,
+  "CHAT_TEMPLATE_KWARGS": {},
+  "PROMPT_MODE": "geo_persona",
+  "EXEMPLAR_K": 2,
+  "CATEGORY_BOOST": 1.25,
+  "RAG_PASSAGES_FILE": "",
+  "RAG_TOP_K": 2,
+  "RAG_MIN_SCORE": 0.6,
+  "RAG_CATEGORIES": [],
+  "MAX_PROMPT_TOKENS": 1280,
+  "MAX_NEW_TOKENS": 192,
+  "TRAIN": true,
+  "METHOD": "base",
+  "AS_UPSAMPLE": 1,
+  "LANG_TEMP_ALPHA": 1.0,
+  "NUM_EPOCHS": 2,
+  "LEARNING_RATE": 0.0002,
+  "WEIGHT_DECAY": 0.0,
+  "WARMUP_RATIO": 0.05,
+  "MAX_GRAD_NORM": 1.0,
+  "LORA_R": 16,
+  "LORA_ALPHA": 32,
+  "RSLORA": false,
+  "LORA_DROPOUT": 0.05,
+  "LORA_TARGETS": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "NEFT_ALPHA": 5.0,
+  "GRADIENT_CHECKPOINTING": true,
+  "AUTO_HARDWARE": true,
+  "TOKENS_PER_BATCH": 16384,
+  "MICRO_TOKENS": 4096,
+  "TRAIN_GPUS": 0,
+  "GEN_GPUS": 0,
+  "EVAL_MULTI_GPU": true,
+  "GEN_TOKENS_PER_BATCH": 16384,
+  "GEN_MAX_BATCH": 16,
+  "DECODE_MODE": "greedy",
+  "REPETITION_PENALTY": 1.05,
+  "SAMPLE_N": 8,
+  "SAMPLE_TEMPERATURE": 0.7,
+  "SAMPLE_TOP_P": 0.9,
+  "SAMPLE_TOKENS_PER_BATCH": 10240,
+  "LOAD_ADAPTER": "",
+  "SOUP_ADAPTERS": [],
+  "SCORER_BATCH_SIZE": 32,
+  "SMOKE_TRAIN_PER_LANG": 24,
+  "SMOKE_EVAL_PER_LANG": 12,
+  "SMOKE_MAX_STEPS": 10,
+  "EXPERIMENT": "E3_lora_bm25_2s"
+}
+GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition | CUDA devices: 1 | VRAM/GPU: 95.0 GB | dtype: torch.bfloat16
+Auto-Hardware tuned -> MICRO_TOKENS=8192, TOKENS_PER_BATCH=16384, GEN_TOKENS_PER_BATCH=32768, GEN_MAX_BATCH=48, GRAD_CKPT=True
+Loaded offline scorer bundle: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers
+TASK_ROOT: /kaggle/input/datasets/huuhien95/blp27-task2-data | train=96 | dev=48 | dev_test=48
+Bangla csebuetnlp normalizer active: True
+Found offline LLM candidates: ['/kaggle/input/notebooks/huuhien95/stage-qwen25-7b-instruct/qwen25-7b-instruct']
+Loaded base LLM on cuda:0 | base weights VRAM: 14.19 GB / 95.0 GB
+Initialized LoRA on 196 linear layers (40.37M trainable params)
+Detected turn end token: '<|im_end|>' | STOP_IDS: [151645]
+Encoded 96 SFT examples | token lengths p50=640, p95=974, max=1067
+   129.8s [stderr] /tmp/ipykernel_65/1092661361.py:204: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+   129.8s [stderr] Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+   129.8s [stderr]   step_loss += float(loss)
+   129.8s [stderr] 
+   129.8s [stderr] /tmp/ipykernel_65/1092661361.py:204: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+   129.8s [stderr] Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+   129.8s [stderr]   step_loss += float(loss)
+TRAIN_PROGRESS epoch 1 step 1/10 loss=1.0988 lr=1.95e-04 | 0.1m elapsed, ETA 0.7m
+TRAIN_PROGRESS epoch 2 step 10/10 loss=1.0091 lr=0.00e+00 | 0.5m elapsed, ETA 0.0m
+Peak GPU VRAM during training (GB): [19.16]
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 48 items (n_samples=0) across 1 GPU(s) in 0.3m
+Generated 48 items (n_samples=0) across 1 GPU(s) in 0.3m
+   195.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+   195.9s [stderr] Key                                               | Status     |  | 
+   195.9s [stderr] --------------------------------------------------+------------+--+-
+   195.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+   195.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+   195.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+   195.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+   195.9s [stderr] 
+   195.9s [stderr] Notes:
+   195.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   195.9s [stderr] 
+   195.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+   195.9s [stderr] Key                                               | Status     |  | 
+   195.9s [stderr] --------------------------------------------------+------------+--+-
+   195.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+   195.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+   195.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+   195.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+   195.9s [stderr] 
+   195.9s [stderr] Notes:
+   195.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   232.7s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   232.7s [stderr] [nltk_data]     failure in name resolution>
+   232.7s [stderr] 
+   232.7s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   232.7s [stderr] [nltk_data]     failure in name resolution>
+   264.8s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   264.8s [stderr] [nltk_data]     failure in name resolution>
+   264.8s [stderr] 
+   264.8s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   264.8s [stderr] [nltk_data]     failure in name resolution>
+   269.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+   269.5s [stderr] Key                                        | Status     |  | 
+   269.5s [stderr] -------------------------------------------+------------+--+-
+   269.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   269.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   269.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   269.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   269.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   269.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   269.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   269.5s [stderr] 
+   269.5s [stderr] Notes:
+   269.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   269.5s [stderr] 
+   269.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+   269.5s [stderr] Key                                        | Status     |  | 
+   269.5s [stderr] -------------------------------------------+------------+--+-
+   269.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   269.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   269.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   269.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   269.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   269.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   269.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   269.5s [stderr] 
+   269.5s [stderr] Notes:
+   269.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   309.4s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   309.4s [stderr] [nltk_data]     failure in name resolution>
+   309.4s [stderr] 
+   309.4s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   309.4s [stderr] [nltk_data]     failure in name resolution>
+   341.4s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   341.4s [stderr] [nltk_data]     failure in name resolution>
+   341.4s [stderr] 
+   341.4s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   341.4s [stderr] [nltk_data]     failure in name resolution>
+   346.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   346.0s [stderr] Key                                        | Status     |  | 
+   346.0s [stderr] -------------------------------------------+------------+--+-
+   346.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   346.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   346.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   346.0s [stderr] 
+   346.0s [stderr] Notes:
+   346.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   346.0s [stderr] 
+   346.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   346.0s [stderr] Key                                        | Status     |  | 
+   346.0s [stderr] -------------------------------------------+------------+--+-
+   346.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   346.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   346.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   346.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   346.0s [stderr] 
+   346.0s [stderr] Notes:
+   346.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   381.0s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   381.0s [stderr] [nltk_data]     failure in name resolution>
+   381.0s [stderr] 
+   381.0s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   381.0s [stderr] [nltk_data]     failure in name resolution>
+   413.2s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   413.2s [stderr] [nltk_data]     failure in name resolution>
+   413.2s [stderr] 
+   413.2s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   413.2s [stderr] [nltk_data]     failure in name resolution>
+   413.2s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   413.2s [stderr] Key                                        | Status     |  | 
+   413.2s [stderr] -------------------------------------------+------------+--+-
+   413.2s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   413.2s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   413.2s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   413.2s [stderr] 
+   413.2s [stderr] Notes:
+   413.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   413.2s [stderr] 
+   413.2s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   413.2s [stderr] Key                                        | Status     |  | 
+   413.2s [stderr] -------------------------------------------+------------+--+-
+   413.2s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   413.2s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   413.2s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   413.2s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   413.2s [stderr] 
+   413.2s [stderr] Notes:
+   413.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   445.9s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   445.9s [stderr] [nltk_data]     failure in name resolution>
+   445.9s [stderr] 
+   445.9s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   445.9s [stderr] [nltk_data]     failure in name resolution>
+   477.9s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   477.9s [stderr] [nltk_data]     failure in name resolution>
+   477.9s [stderr] 
+   477.9s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   477.9s [stderr] [nltk_data]     failure in name resolution>
+   477.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+   477.9s [stderr] Key                                               | Status     |  | 
+   477.9s [stderr] --------------------------------------------------+------------+--+-
+   477.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+   477.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+   477.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+   477.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+   477.9s [stderr] 
+   477.9s [stderr] Notes:
+   477.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   477.9s [stderr] 
+   477.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+   477.9s [stderr] Key                                               | Status     |  | 
+   477.9s [stderr] --------------------------------------------------+------------+--+-
+   477.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+   477.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+   477.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+   477.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+   477.9s [stderr] 
+   477.9s [stderr] Notes:
+   477.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   510.6s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   510.6s [stderr] [nltk_data]     failure in name resolution>
+   510.6s [stderr] 
+   510.6s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   510.6s [stderr] [nltk_data]     failure in name resolution>
+   542.4s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   542.4s [stderr] [nltk_data]     failure in name resolution>
+   542.4s [stderr] 
+   542.4s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   542.4s [stderr] [nltk_data]     failure in name resolution>
+   542.4s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+   542.4s [stderr] Key                                        | Status     |  | 
+   542.4s [stderr] -------------------------------------------+------------+--+-
+   542.4s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   542.4s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   542.4s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   542.4s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   542.4s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   542.4s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   542.4s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   542.4s [stderr] 
+   542.4s [stderr] Notes:
+   542.4s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   542.4s [stderr] 
+   542.4s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+   542.4s [stderr] Key                                        | Status     |  | 
+   542.4s [stderr] -------------------------------------------+------------+--+-
+   542.4s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   542.4s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   542.4s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   542.4s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   542.4s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   542.4s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   542.4s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   542.4s [stderr] 
+   542.4s [stderr] Notes:
+   542.4s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   575.0s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   575.0s [stderr] [nltk_data]     failure in name resolution>
+   575.0s [stderr] 
+   575.0s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   575.0s [stderr] [nltk_data]     failure in name resolution>
+   607.2s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   607.2s [stderr] [nltk_data]     failure in name resolution>
+   607.2s [stderr] 
+   607.2s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   607.2s [stderr] [nltk_data]     failure in name resolution>
+   607.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   607.3s [stderr] Key                                        | Status     |  | 
+   607.3s [stderr] -------------------------------------------+------------+--+-
+   607.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   607.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   607.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   607.3s [stderr] 
+   607.3s [stderr] Notes:
+   607.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   607.3s [stderr] 
+   607.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   607.3s [stderr] Key                                        | Status     |  | 
+   607.3s [stderr] -------------------------------------------+------------+--+-
+   607.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   607.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   607.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   607.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   607.3s [stderr] 
+   607.3s [stderr] Notes:
+   607.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   640.0s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   640.0s [stderr] [nltk_data]     failure in name resolution>
+   640.0s [stderr] 
+   640.0s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   640.0s [stderr] [nltk_data]     failure in name resolution>
+   672.2s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   672.2s [stderr] [nltk_data]     failure in name resolution>
+   672.2s [stderr] 
+   672.2s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   672.2s [stderr] [nltk_data]     failure in name resolution>
+   672.2s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   672.2s [stderr] Key                                        | Status     |  | 
+   672.2s [stderr] -------------------------------------------+------------+--+-
+   672.2s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   672.2s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   672.2s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   672.2s [stderr] 
+   672.2s [stderr] Notes:
+   672.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   672.2s [stderr] 
+   672.2s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/huuhien95/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   672.2s [stderr] Key                                        | Status     |  | 
+   672.2s [stderr] -------------------------------------------+------------+--+-
+   672.2s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   672.2s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   672.2s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   672.2s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   672.2s [stderr] 
+   672.2s [stderr] Notes:
+   672.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   704.9s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   704.9s [stderr] [nltk_data]     failure in name resolution>
+   704.9s [stderr] 
+   704.9s [stderr] [nltk_data] Error loading wordnet: <urlopen error [Errno -3] Temporary
+   704.9s [stderr] [nltk_data]     failure in name resolution>
+DEV_TEST đã sinh task.zip và NIÊM PHONG điểm tại /kaggle/working/taskqa_runs/20261204T122452_E3_lora_bm25_2s_0bc9e2b0/sealed_dev_test (chỉ mở bằng tools/unseal_dev_test.py khi chốt phương pháp).
+
+===== KẾT QUẢ DEV [E3_lora_bm25_2s] =====
+Macro BS-F1: 51.78 (0.5178) | BS-P: 53.60 | BS-R: 51.00 | ROUGE-L: 21.61 | Script: 100.00%
+lang  n     BS_F1      BS_P      BS_R   ROUGE_L  Script  pred_words  gold_words   ROUGE_1   ROUGE_2    METEOR      BLEU
+  as 12 55.864175 58.278858 53.921392 26.333789   100.0   21.000000   29.333333 28.896270 18.810690 23.617115 13.409068
+  bn 12 46.919025 51.654633 43.384133 16.867034   100.0   28.583333   62.916667 19.091895  8.878399 12.489235  3.418760
+  en 12 55.521992 58.045308 53.752733 25.724303   100.0   34.916667   47.833333 32.250949 15.178478 23.771856 13.190423
+  hi 12 48.822675 46.433292 52.955083 17.527947   100.0   28.750000   25.166667 21.000099  6.825202 17.740467  7.018102
+
+Theo vùng (lang_region):
+lang_region  n     BS_F1      BS_P      BS_R   ROUGE_L  Script  pred_words  gold_words
+      as_in 12 55.864175 58.278858 53.921392 26.880242   100.0   21.000000   29.333333
+      bn_bd 12 46.919025 51.654633 43.384133 15.715433   100.0   28.583333   62.916667
+      en_bd 12 55.521992 58.045308 53.752733 24.177858   100.0   34.916667   47.833333
+      hi_in 12 48.822675 46.433292 52.955083 14.958592   100.0   28.750000   25.166667
+Run directory: /kaggle/working/taskqa_runs/20261204T122452_E3_lora_bm25_2s_0bc9e2b0
+   736.8s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   736.8s [stderr] [nltk_data]     failure in name resolution>
+   736.8s [stderr] 
+   736.8s [stderr] [nltk_data] Error loading omw-1.4: <urlopen error [Errno -3] Temporary
+   736.8s [stderr] [nltk_data]     failure in name resolution>
+   741.0s [stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+   741.0s [stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+   741.1s [stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+   741.1s [stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+   741.4s [stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+   741.5s [stderr] [NbConvertApp] Writing 220706 bytes to __notebook__.ipynb
+   742.6s [stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+   743.0s [stderr] [NbConvertApp] Writing 749386 bytes to __results__.html

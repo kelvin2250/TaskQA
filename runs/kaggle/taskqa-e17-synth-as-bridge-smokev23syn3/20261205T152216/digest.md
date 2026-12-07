@@ -1,0 +1,26 @@
+# Digest E17_synth_as_bridge/smokev23syn3 — 20261205T082021_E17_synth_as_bridge_294319e5
+Giả thuyết: Wave 3A Smoke Gate (RTX PRO 6000): verify Engine v2.3 SYNTH_EXPORT_MODE (pan-Indian hi_in/bn_in -> verified Assamese as_bridge_train.jsonl + best_dev_summary.json)
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "Qwen/Qwen3-14B", "MODEL_HINT": "14b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "LOAD_ADAPTER": "c4_s1337_neft"} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 57.11** (`0.5711`) | BS-P 59.33 (`0.5933`) | BS-R 55.81 (`0.5581`) | R-1 33.82 (`0.3382`) | R-L 27.22 (`0.2722`) | METEOR 25.26 (`0.2526`) | BLEU 13.47 (`0.1347`) | Script 100.00% | Words pred/gold: 29.6/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 57.11 | 59.33 | 55.81
+
+Theo Ngôn ngữ: as (n=12): F1 65.56 [P 67.3/R 64.4, scr 100.0%] | bn (n=12): F1 51.41 [P 57.3/R 47.3, scr 100.0%] | en (n=12): F1 58.87 [P 60.6/R 57.6, scr 100.0%] | hi (n=12): F1 52.60 [P 52.2/R 53.9, scr 100.0%]
+Theo Vùng (lang_region): as_in: 65.56 (w=27/29) | bn_bd: 51.41 (w=31/63) | en_bd: 58.87 (w=37/48) | hi_in: 52.60 (w=23/25)
+Theo Category (thấp -> cao): names: 49.9 | immigration: 55.4 | plants: 58.7 | literature: 69.0
+Theo độ dài Gold (từ): 1-10: 48.19 (n=6) | 11-25: 64.53 (n=8) | 26-45: 60.25 (n=17) | 46+: 53.64 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 32.7 (P 30/R 35)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि और संबंधित क्षेत्रों में लगभग 50% भारतीय श्रमिक नियुक्त हैं। | Gold: चीनी उद्योग
+- [bn_bd_286d3c701158b2d994b1f104da8fb8cc | bn_bd | immigration | F1 36.1 (P 34/R 38)] Q: অন অ্যারাইভাল ভিসা কি? | Pred: আগমনের ভিসা (VOA) এবং ট্রানজিট ভিসা যুক্তরাজ্য এবং ইউরোপ, মার্কিন যুক… | Gold: অন অ্যারাভাল ভিসা হচ্ছে, এমন কিছু দেশে পৌছে ভিসা নেয়া, যে সব দেশে যে…
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 36.2 (P 35/R 37)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Only for the purpose of official duty, business, investment and touri… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 39.0 (P 40/R 38)] Q: What is the property inheritance law in Bangladesh? | Pred: The law of succession in Bangladesh is governed by the Muslim Persona… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 40.4 (P 46/R 36)] Q: What happens if you overstay? | Pred: Overstaying your visa can result in serious consequences, including f… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 40.5 (P 44/R 38)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: ইতালি পাসপোর্টের নাম একটি বিশেষ ধরনের পাসপোর্ট যা ইতালির নাগরিকদের দে… | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 42.6 (P 36/R 52)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने में 15 से 20 दिन लगते हैं। | Gold: 30 दिन
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 42.9 (P 60/R 33)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে পৌঁছতে সময় লাগে 14 ঘন্টা 30 মিনি… | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [bn_bd_8c29ea179b65926d62d925befdd254f8 | bn_bd | immigration | F1 42.9 (P 56/R 35)] Q: জার্মানি ভিসা লাগবে কি? | Pred: জার্মানি ভিসা প্রয়োজন হবে যদি আপনার দেশের নাগরিকদের জন্য জার্মানির প… | Gold: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জা…
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 43.8 (P 52/R 38)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: পাসপোর্ট আবেদন ফর্ম ডাউনলোড করতে এখানে ক্লিক করুন। | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…

@@ -1,0 +1,73 @@
+# Central configuration for BLP-2027 Task 2 (CULTURA-MBR)
+project:
+  name: cultura-mbr-blp27-task2
+  seed: 42
+
+paths:
+  official_repo: external/blp27_task2
+  data_dir: external/blp27_task2/data
+  train_all: external/blp27_task2/data/train/all.jsonl
+  dev_all: external/blp27_task2/data/dev/all.jsonl
+  dev_test_all: external/blp27_task2/data/dev_test/all.jsonl
+  runs_dir: runs
+  experiments_log: runs/experiments_log.jsonl
+
+languages:
+  - bn
+  - en
+  - as
+  - hi
+
+# Fixed official leaderboard scorer encoders (do NOT modify)
+scorer:
+  device: cuda
+  batch_size: 16
+  lang_model_config:
+    bn:
+      model: csebuetnlp/banglabert
+      layer: 9
+      max_length: 512
+      normalize_bangla: true
+    en:
+      model: bert-base-uncased
+      layer: 9
+      max_length: 512
+      normalize_bangla: false
+    hi:
+      model: ai4bharat/IndicBERTv2-MLM-only
+      layer: 9
+      max_length: 512
+      normalize_bangla: false
+    as:
+      model: ai4bharat/IndicBERTv2-MLM-only
+      layer: 9
+      max_length: 512
+      normalize_bangla: false
+
+subtasks:
+  2A:
+    model_names:
+      bn: cultura-2a-bn
+      en: cultura-2a-en
+      as: cultura-2a-as
+      hi: cultura-2a-hi
+  2B:
+    model_name: cultura-2b-unified
+
+retrieval:
+  exemplar_top_k: 3
+  category_boost: 1.25
+  # Strict anti-leakage blocklist for any web/external retrieval
+  anti_leakage_blocked_domains:
+    - huggingface.co
+    - github.com
+    - gitlab.com
+    - raw.githubusercontent.com
+    - aclanthology.org
+    - eval.qcri.org
+
+generation:
+  max_new_tokens: 256
+  temperature: 0.7
+  top_p: 0.9
+  num_candidates_mbr: 12

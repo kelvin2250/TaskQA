@@ -1,0 +1,130 @@
+project: BLP-2027-Subtask-2B-Multilingual-Cultural-QA
+sprint:
+  start_iso: "2026-12-04T19:05:13"
+  walltime_hours: 10.0
+  fence1_convergence_hours: 8.0
+  fence2_unseal_hours: 9.25
+  package_deadline_hours: 9.75
+  gpu_profile_lock: rtx
+  active_accounts:
+    - default
+    - acc2
+    - acc3
+    - acc4
+    - acc5
+    - acc6
+    - acc7
+  live_rtx_accounts_in_flight: 0
+  acc3_note: "Waves 0-5 100% COMPLETED across all 7 RTX PRO 6000 (96GB) accounts (63/63 registry runs, 58/58 manifests, 0 background tasks running; all 7 accounts cleanly reached 30.0h weekly GPU quota cap)."
+
+evaluation:
+  subtask: "2B"
+  track: "2B All Languages (macro)"
+  languages: ["bn", "en", "as", "hi"]
+  primary_metric: "Macro Layer-9 BERTScore F1 (0-1 / 0-100)"
+  dev_size: 5146
+  sealed_dev_test_size: 10392
+  benchmarks:
+    organizer_mt5_baseline: 0.5130
+    evalai_rank2_linguamind: 0.5355
+    evalai_top1_learners_mix_v7: 0.5634
+    campaign_target: 0.5750
+
+current_best_anchor:
+  experiment_id: "E14_cultura_mbr_fbeta/w4x8g431bmbr (W4-X8 Single Google Gemma-4-31B-IT + Soft EOS + CULTURA-MBR, 0 fallbacks, 100.0% Script)"
+  run_dir: "runs/kaggle/taskqa-e14-cultura-mbr-fbeta-w4x8g431bmbr/20261206T185629/taskqa_runs/20261206T024503_E14_cultura_mbr_fbeta_fa612c05"
+  dev_macro_bs_f1: 0.6024
+  dev_bs_p: 0.6210
+  dev_bs_r: 0.5944
+  unsealed_dev_test_macro_bs_f1: 0.5769
+  unsealed_dev_test_bs_p: 0.5943
+  unsealed_dev_test_bs_r: 0.5739
+  by_lang_bs_f1:
+    as: 0.6128
+    bn: 0.5795
+    en: 0.6205
+    hi: 0.5968
+  shippable_checkpoint_staged: "submissions/best_checkpoint/task.zip"
+  shippable_zip_sha256: "80A2B371ACC9C5C132507DC37EB647128AE1AC0541FA14CE6C88AB8040906B41"
+  gate2_bootstrap_ci_vs_w4x3: "[+0.61, +1.19] (p=0.0000, PASS Gate 2, 18/18 categories +)"
+  gate2_bootstrap_ci_vs_w4x9: "[+0.39, +0.94] (p=0.0000, PASS Gate 2)"
+
+active_waves:
+  completed_full_runs:
+    - "W4-X8-gemma4-31b-cultura-mbr (acc7, Google Gemma-4-31B-IT + Soft EOS + CULTURA-MBR) -> Dev = 60.24 (P=62.10 / R=59.44) | Unsealed Official dev_test = 57.69 (+1.35 vs Public #1 56.34; 100.0000% Script; #1 Champion in submissions/best_checkpoint/task.zip)"
+    - "W5-M2-ministral3-14b-cultura-mbr (acc7, Mistral Ministral-3-14B-Instruct-2512-BF16 + Soft EOS + CULTURA-MBR) -> Dev = 59.81 (P=61.81 / R=58.86, as=62.32 ALL-TIME RECORD; #2 Overall, +1.13 vs W5-X2 p=0.0000, 18/18 cats +)"
+    - "W4-X9-sarvam-m-24b-cultura-mbr (acc4, Sarvam-M-24B + Soft EOS + CULTURA-MBR) -> Dev = 59.58 (P=61.54 / R=58.70) | Unsealed Official dev_test = 56.73 (100.0000% Script, +0.90 vs W4-X6 p=0.0000, 18/18 cats +)"
+    - "W4-X3-gemma4-31b-neftune (acc7, Google Gemma-4-31B-IT Greedy) -> Dev = 59.34 (P=62.62 / R=57.42; +0.99 vs Qwen3-32B p=0.0000)"
+    - "W5-M1-gemma4-12b-cultura-mbr (default, Google Gemma-4-12B-IT + Soft EOS + CULTURA-MBR) -> Dev = 59.21 (P=61.16 / R=58.34; +0.79 vs W5-X1 p=0.0000, 17/18 cats +, 2.96h runtime)"
+    - "W4-G2-qwen3-14b-isoc-mbr (acc6, Qwen3-14B Iso-C + Soft EOS + CULTURA-MBR) -> Dev = 59.13 (P=60.75 / R=58.45; +0.42 vs W4-G1 p=0.0045)"
+    - "W3-M1-qwen3-14b-c4clean-mbr-dev (acc6, Qwen3-14B c4_clean + CULTURA-MBR Dev) -> Dev = 59.12 (P=61.86 / R=57.49)"
+    - "W4-M2-qwen3-14b-c4mbr-ship (acc5, Qwen3-14B c4_clean + MV-MBR Shippable) -> Dev = 59.00 (P=61.73 / R=57.37)"
+    - "W5-X3-krutrim2-12b-neftune (acc6, Ola Krutrim-2-12B-Instruct Sovereign Indic Greedy) -> Dev = 58.96 (P=61.87 / R=57.32, as=60.23; +1.03 vs Qwen3-14B p=0.0005, +0.61 vs Qwen3-32B p=0.0120)"
+    - "W4-X4-qwen35-27b-neftune (acc4, Qwen3.5-27B Hybrid GatedDeltaNet Greedy) -> Dev = 58.75 (P=61.51 / R=57.23)"
+    - "W4-G1 / W4-G3 (acc6/acc5, Qwen3-14B Rank-96 Iso-C Polar Whitening Greedy & 2x2 Ablation) -> Dev = 58.71 (P=60.62 / R=57.81; +0.79 vs W3-I1 p=0.0005)"
+    - "W4-X6-sarvam-m-24b-neftune (acc4, Sarvam-M-24B Greedy) -> Dev = 58.69 (P=61.40 / R=57.28)"
+    - "W5-X2-ministral3-14b-neftune (acc7, Mistral Ministral-3-14B-Instruct-2512-BF16 Greedy) -> Dev = 58.68 (P=61.33 / R=57.25; +0.76 vs Qwen3-14B p=0.0055)"
+    - "W3-M0-qwen3-14b-cultura-mbr (acc5, Qwen3-14B NormKnOTS + CULTURA-MBR) -> Dev = 58.59 (P=61.53 / R=56.82)"
+    - "W5-X1-gemma4-12b-neftune (default, Google Gemma-4-12B-IT Greedy) -> Dev = 58.43 (P=61.62 / R=56.52; +0.50 vs Qwen3-14B p=0.0170, 0.66h gen)"
+    - "W3-X1-qwen3-32b-v23-clean (default, Qwen3-32B Clean v2.3 Greedy) -> Dev = 58.35 (P=61.18 / R=56.71)"
+    - "W3-I1-qwen3-14b-merge-sweep (acc6, Qwen3-14B v2.3 c4_clean / merge sweep) -> Dev = 57.92 (P=60.86 / R=56.15)"
+    - "W3-T4-qwen3-14b-as-bridge (acc7, Qwen3-14B v2.3 + P0 Assamese bridge s3407) -> Dev = 57.86 (P=60.88 / R=56.03)"
+    - "W3-T3-qwen3-14b-janus-s2027 (acc4, Qwen3-14B v2.3 Janus + Adaptive Budget s2027) -> Dev = 57.84 (P=61.03 / R=55.92)"
+    - "W2-C4-qwen3-14b-neftune-s1337 (acc2, Qwen3-14B v2.1 NEFTune s1337) -> Dev = 57.60 (P=59.37 / R=56.82)"
+    - "W2-C1-qwen3-14b-unimax (acc6, Qwen3-14B v2.0 base s42) -> Dev = 57.26 (P=59.82 / R=55.79)"
+    - "W3-S1-qwen3-14b-simpo-v23 (acc2, Qwen3-14B v2.3 SimPO+BC) -> Dev = 56.87 (P=56.12 / R=58.54)"
+    - "W1-B1-qwen14b-asup4 (acc7, Qwen2.5-14B v1) -> Dev = 56.00 (en=61.10)"
+    - "W1-E4-lora-asup4-qwen7b (default, Qwen2.5-7B v1) -> Dev = 55.68"
+    - "W1-E3-lora-bm25-qwen7b (acc5, Qwen2.5-7B v1) -> Dev = 55.32"
+    - "W2-C2-qwen3-32b-unimax (acc4, Qwen3-32B v2.2 0.7x) -> Dev = 55.21"
+    - "W4-X5-sarvam-30b-neftune (default, Sarvam-30B MoE 30B/2.4B active) -> Dev = 54.75"
+    - "W1-E1-lora-minimal-qwen7b (acc2) -> Dev = 51.66"
+    - "W1-E2-lora-geo-qwen7b (acc4) -> Dev = 51.61"
+  wave3a_smoke_and_wave3b_rtx_matrix:
+    - "Wave 3A Smokes (3/3 complete, 0 fallbacks, Script=100%): W3-smoke-v23-merge-mbr (56.53), W3-smoke-v23-simpo-janus (56.52), W3-smoke-v23-synth (57.11)"
+    - "W3-I1-qwen3-14b-merge-sweep (acc6): Single-kernel MERGE_SWEEP_SPECS [c4_clean (live Dev=57.92!), linear_32_68, slerp_28_72, norm_knots_35_65]"
+    - "W3-M0-qwen3-14b-cultura-mbr (acc5): NormKnOTS([0.35, 0.65]) + <12h-safe SAMPLE_N_BY_LANG={'as':12,'hi':4,'bn':4,'en':4} + (region, med_len)-calibrated CULTURA-MBR"
+    - "W3-S1-qwen3-14b-simpo-v23 (acc2): True on-policy length-filtered SimPO+BC (PREF_PROMPTS=4800, PREF_K=5) from c4_s1337_neft"
+    - "W3-T3-qwen3-14b-janus-s2027 (acc4): TAG_EXEMPLAR_MATCH + ADAPTIVE_BUDGET SFT (s2027)"
+    - "W3-P0-synth-as-bridge -> W3-T4-qwen3-14b-as-bridge (acc7): Pan-Indian -> Assamese knowledge bridge (SYNTH_MAX_ITEMS=1650)"
+    - "W3-X1-qwen3-32b-v23-clean (default): Full 1.0x UniMax-2B Engine v2.3 on Qwen3-32B"
+    - "W3-M1-qwen3-14b-c4clean-mbr-dev (acc6): Fast Dev-Only CULTURA-MBR (K=17 on as, K=7 on hi/bn/en) on c4_clean (57.92)"
+    - "W4-G0-qwen3-14b-c1c4t3-knots-sweep (acc4): Early 3-Trajectory QR-KnOTS Sweep across C1 s42 + C4 s1337 + T3 s2027 (57.84)"
+  wave4_multi_arch_rtx_matrix:
+    - "W4-smoke-gemma4-31b (running on acc7) -> W4-X3-gemma4-31b-neftune (enabled): Google Gemma-4-31B-IT (30.7B dense, 262k SentencePiece vocab, Apache-2.0, embed_scale-aware FP32->BF16 _neft_hook + _THOUGHT_END_IDS <channel|> token-ID decode strip + Cell-8 smoke quality gate) + E13_unimax_clean_v1 + NEFTune s1337 (LR=1.2e-4)"
+    - "W4-smoke-sarvam-30b -> W4-X5-sarvam-30b-neftune (enabled): Sarvam-30B Sovereign Indic MoE (30B total / ~2.4B active, 22 Indian langs incl. as/bn/hi + en, 262k vocab, _repair_rotary_buffers + dual 1-arg/2-arg 1-sync sorted-token training patch + STOP_IDS=[1,26]) + E13_unimax_clean_v1 + NEFTune s1337 (LR=1.6e-4)"
+    - "W4-smoke-sarvam-m-24b -> W4-X6-sarvam-m-24b-neftune (enabled): Sarvam-M-24B Dense Mistral Indic Specialist (23.6B MistralForCausalLM, 18/18 staged across 6 accounts, fix_mistral_regex=True, _set_model_use_cache=True, ~4.5h pure-SDPA) + E13_unimax_clean_v1 + NEFTune s1337 (LR=1.5e-4)"
+    - "W4-smoke-qwen35-27b (enabled latency gate) -> W4-X4-qwen35-27b-neftune (gated on <10.5h extrapolated runtime without flash-linear-attention/causal_conv1d; DeltaNet prefill batch capped at 32): Qwen3.5-27B (27.8B Hybrid DeltaNet+Attention, 201 langs)"
+    - "W4-smoke-gemma3-27b-staged -> W4-X7-gemma3-27b-neftune (24/24 pre-staged standby across 6 accounts, embed_scale-aware _neft_hook): Google Gemma-3-27B-IT (27.4B dense, 262k SentencePiece vocab)"
+
+hypotheses:
+  - id: H1_rtx96gb_backbone_scaling
+    title: "Qwen3-14B (non-thinking) + UniMax-2B Clean PAA vs Qwen2.5-14B/7B"
+    status: confirmed_win_gate2
+    result: "W2-C1 (57.26) and W2-C4 (57.60) beat W1-B1 (56.00) by +1.26..+1.60 pts (95% CI [+0.81, +1.75] & [+1.10, +2.11]) and beat EvalAI Top 1 (56.34) by +0.92..+1.26 pts."
+  - id: H3_simpo_bc_v23
+    title: "True On-Policy Length-Filtered SimPO+BC (is_train=False, P25-P85 pool, pure on-policy F1>=0.50, region-aware shaping)"
+    status: completed_below_anchor
+    result: "W3-S1 finished at 56.87 (P=56.12 / R=58.54) vs c4_clean 57.92; lifted Recall (+2.39) at the cost of Precision (-4.74)."
+    kill_criterion: "Kill if pred_words_mean > 1.25 * gold_words_mean or Bootstrap 95% CI <= 0 vs c4-clean."
+  - id: H4_qr_knots_slerp_cultura_mbr_v23
+    title: "Rank-Union Polar Whitening (Iso-C) Merge Sweep + Leverage-Weighted (region, med_len)-Calibrated CULTURA-MBR"
+    status: confirmed_win_gate2
+    result: "Rank-96 Iso-C (norm_preserve=False) achieved 58.71 greedy (+0.79 vs W3-I1 p=0.0005, +0.58 pure whitening gain over Linear p=0.0025 in W4-G3); Iso-C + CULTURA-MBR reached 59.13 (p=0.0045)."
+    kill_criterion: "Merge must strictly beat c4-clean greedy (Greedy Soup rule); MBR must pass Gate 2 Bootstrap 95% CI > 0."
+  - id: H5_janus_match_and_as_bridge
+    title: "Janus Exemplar Match Tagging + Adaptive Factoid Budget (W3-T3) & Pan-Indian->Assamese Synthetic Bridge (W3-P0->W3-T4)"
+    status: completed_standalone_evaluating_merge
+    result: "W3-T3 = 57.84 (P=61.03 / R=55.92) and W3-T4 = 57.86 (P=60.88 / R=56.03); W4-G0 evaluating C1+C4+T3 merge."
+    kill_criterion: "Must beat c4-clean with positive Bootstrap CI or contribute positive merge synergy in W4-G0/W4-G1 (W3-T3 finished at 57.84, P=61.03)."
+  - id: H6_frontier_multi_arch_contenders
+    title: "Standalone Non-Qwen Multilingual/Indic Architectures (Gemma-4-31B-IT, Sarvam-30B Indic MoE, Sarvam-M-24B Dense Mistral Indic, Qwen3.5-27B) + Soft EOS + CULTURA-MBR"
+    status: confirmed_win_gate2
+    result: "W4-X3 Gemma-4-31B Greedy = 59.34 -> W4-X8 CULTURA-MBR = 60.24 dev / 57.69 dev_test (#1 Champion); W4-X6 Sarvam-M-24B Greedy = 58.69 -> W4-X9 CULTURA-MBR = 59.58 dev / 56.73 dev_test; W4-X4 Qwen3.5-27B = 58.75; W4-X5 Sarvam-30B MoE = 54.75."
+    kill_criterion: "Smoke gates must pass <15m with <=20% fallbacks, Script>=95%, BS_F1>=44; promote to best_checkpoint/ iff single-model run passes Gate 2 Stratified Paired Bootstrap 95% CI > 0 over current anchor."
+  - id: H7_wave5_midweight_12b_14b_scaling
+    title: "Midweight (~12B-14B) Cross-Architecture Generalization Law (Google Gemma-4-12B-IT, Mistral Ministral-3-14B-Instruct-2512-BF16, Ola Krutrim-2-12B-Instruct Sovereign Indic) under Best Two-Stage Recipe (E13 + NEFTune -> Soft EOS + CULTURA-MBR)"
+    status: confirmed_win_gate2
+    smoke_results: "3/3 PASSED on RTX PRO 6000: Krutrim-2-12B = 55.93, Gemma-4-12B = 54.09, Ministral-3-14B = 51.79"
+    result: "Stage A Greedy (3/3 PASS Gate 2 vs Qwen3-14B 57.92 & beat Qwen3-32B 58.35): W5-X3 Krutrim-2-12B = 58.96 (as=60.23, p=0.0005 vs 14B, p=0.0120 vs 32B), W5-X2 Ministral-3-14B = 58.68 (p=0.0055 vs 14B), W5-X1 Gemma-4-12B = 58.43 (p=0.0170 vs 14B, 0.66h gen). Stage B CULTURA-MBR (2/2 PASS Gate 2 p=0.0000): W5-M2 Ministral-3-14B = 59.81 (#2 Overall, as=62.32 campaign record, +1.13 vs W5-X2, 18/18 cats +), W5-M1 Gemma-4-12B = 59.21 (+0.79 vs W5-X1, 17/18 cats +, 2.96h runtime). W4-X8 (60.24 dev / 57.69 dev_test) remains #1 Champion in submissions/best_checkpoint/task.zip."
+    kill_criterion: "Stage A must exceed Public #1 (56.34) on dev with >=99.9% Script fidelity; Stage B CULTURA-MBR must achieve positive Paired Bootstrap 95% CI over matched Stage A greedy; promote to submissions/best_checkpoint/ ONLY if single-model candidate beats W4-X8 (60.24) with PASS Gate 2."

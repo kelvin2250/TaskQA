@@ -1,0 +1,111 @@
+{
+  "winner_index": 0,
+  "winner_name": "isoc_neg_ctrl",
+  "results": [
+    {
+      "index": 0,
+      "name": "isoc_neg_ctrl",
+      "spec": {
+        "name": "isoc_neg_ctrl",
+        "adapters": [
+          "c4_s1337_neft",
+          "w3t3_janus",
+          "w3t4_asbridge"
+        ],
+        "method": "iso_c",
+        "weights": [
+          0.46,
+          0.27,
+          0.27
+        ],
+        "norm_preserve": false
+      },
+      "BS_F1": 57.3037,
+      "BS_P": 58.2491,
+      "BS_R": 57.2118,
+      "ROUGE_L": 27.4934,
+      "pred_words_mean": 33.62,
+      "Script": 100.0,
+      "by_lang": {
+        "as": 66.13,
+        "bn": 52.63,
+        "en": 58.8,
+        "hi": 51.64
+      },
+      "bootstrap_vs_first": null
+    },
+    {
+      "index": 1,
+      "name": "hbsm_5way_ct_knots",
+      "spec": {
+        "name": "hbsm_5way_ct_knots",
+        "basin_groups": [
+          [
+            {
+              "adapter": "c1_s42_base",
+              "w": 1.0
+            }
+          ],
+          [
+            {
+              "adapter": "c4_s1337_neft",
+              "w": 0.76
+            },
+            {
+              "adapter": "w3s1_simpo",
+              "w": 0.24
+            }
+          ],
+          [
+            {
+              "adapter": "w3t3_janus",
+              "w": 1.0
+            }
+          ],
+          [
+            {
+              "adapter": "w3t4_asbridge",
+              "w": 1.0
+            }
+          ]
+        ],
+        "method": "ct_knots",
+        "weights": [
+          0.08,
+          0.46,
+          0.23,
+          0.23
+        ],
+        "svd_topk": 22,
+        "density": 0.7,
+        "norm_preserve": true,
+        "eos_min_words_by_region": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        }
+      },
+      "BS_F1": 55.9008,
+      "BS_P": 57.9323,
+      "BS_R": 54.9459,
+      "ROUGE_L": 24.6719,
+      "pred_words_mean": 29.67,
+      "Script": 100.0,
+      "by_lang": {
+        "as": 60.84,
+        "bn": 52.33,
+        "en": 59.68,
+        "hi": 50.75
+      },
+      "bootstrap_vs_first": {
+        "vs": "isoc_neg_ctrl",
+        "ci95": [
+          -3.872,
+          0.742
+        ],
+        "p_one_sided": 0.8895
+      }
+    }
+  ]
+}

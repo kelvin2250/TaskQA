@@ -1,0 +1,103 @@
+{
+  "winner_index": 2,
+  "winner_name": "norm_knots_42_58",
+  "results": [
+    {
+      "index": 0,
+      "name": "c4_clean",
+      "spec": {
+        "name": "c4_clean",
+        "adapters": [
+          "c4_s1337_neft"
+        ],
+        "method": "linear",
+        "weights": [
+          1.0
+        ],
+        "norm_preserve": false
+      },
+      "BS_F1": 56.5287,
+      "BS_P": 58.2567,
+      "BS_R": 56.0936,
+      "Script": 100.0,
+      "by_lang": {
+        "as": 63.46,
+        "bn": 51.17,
+        "en": 59.44,
+        "hi": 52.05
+      },
+      "bootstrap_vs_first": null
+    },
+    {
+      "index": 1,
+      "name": "slerp_38_62",
+      "spec": {
+        "name": "slerp_38_62",
+        "adapters": [
+          "c1_s42_base",
+          "c4_s1337_neft"
+        ],
+        "method": "slerp",
+        "weights": [
+          0.38,
+          0.62
+        ],
+        "norm_preserve": true
+      },
+      "BS_F1": 55.3619,
+      "BS_P": 58.4705,
+      "BS_R": 53.4672,
+      "Script": 100.0,
+      "by_lang": {
+        "as": 63.38,
+        "bn": 49.65,
+        "en": 57.62,
+        "hi": 50.8
+      },
+      "bootstrap_vs_first": {
+        "vs": "c4_clean",
+        "ci95": [
+          -2.328,
+          -0.084
+        ],
+        "p_one_sided": 0.984
+      }
+    },
+    {
+      "index": 2,
+      "name": "norm_knots_42_58",
+      "spec": {
+        "name": "norm_knots_42_58",
+        "adapters": [
+          "c1_s42_base",
+          "c4_s1337_neft"
+        ],
+        "method": "knots_ties",
+        "weights": [
+          0.42,
+          0.58
+        ],
+        "density": 0.65,
+        "norm_preserve": true
+      },
+      "BS_F1": 56.5298,
+      "BS_P": 58.0855,
+      "BS_R": 55.9262,
+      "Script": 100.0,
+      "by_lang": {
+        "as": 65.15,
+        "bn": 50.14,
+        "en": 58.15,
+        "hi": 52.68
+      },
+      "bootstrap_vs_first": {
+        "vs": "c4_clean",
+        "ci95": [
+          -1.615,
+          1.599
+        ],
+        "p_one_sided": 0.514
+      }
+    }
+  ]
+}

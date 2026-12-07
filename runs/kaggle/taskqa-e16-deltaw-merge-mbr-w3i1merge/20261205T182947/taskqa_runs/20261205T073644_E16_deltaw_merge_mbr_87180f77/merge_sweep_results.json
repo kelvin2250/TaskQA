@@ -1,0 +1,138 @@
+{
+  "winner_index": 0,
+  "winner_name": "c4_clean",
+  "results": [
+    {
+      "index": 0,
+      "name": "c4_clean",
+      "spec": {
+        "name": "c4_clean",
+        "adapters": [
+          "c4_s1337_neft"
+        ],
+        "method": "linear",
+        "weights": [
+          1.0
+        ],
+        "norm_preserve": false
+      },
+      "BS_F1": 57.9234,
+      "BS_P": 60.8585,
+      "BS_R": 56.1545,
+      "Script": 99.97,
+      "by_lang": {
+        "as": 57.88,
+        "bn": 56.39,
+        "en": 61.16,
+        "hi": 56.27
+      },
+      "bootstrap_vs_first": null
+    },
+    {
+      "index": 1,
+      "name": "linear_32_68",
+      "spec": {
+        "name": "linear_32_68",
+        "adapters": [
+          "c1_s42_base",
+          "c4_s1337_neft"
+        ],
+        "method": "linear",
+        "weights": [
+          0.32,
+          0.68
+        ],
+        "norm_preserve": true
+      },
+      "BS_F1": 57.3406,
+      "BS_P": 60.4844,
+      "BS_R": 55.4467,
+      "Script": 99.97,
+      "by_lang": {
+        "as": 57.09,
+        "bn": 56.1,
+        "en": 60.84,
+        "hi": 55.33
+      },
+      "bootstrap_vs_first": {
+        "vs": "c4_clean",
+        "ci95": [
+          -0.903,
+          -0.268
+        ],
+        "p_one_sided": 0.9995
+      }
+    },
+    {
+      "index": 2,
+      "name": "slerp_28_72",
+      "spec": {
+        "name": "slerp_28_72",
+        "adapters": [
+          "c1_s42_base",
+          "c4_s1337_neft"
+        ],
+        "method": "slerp",
+        "weights": [
+          0.28,
+          0.72
+        ],
+        "norm_preserve": true
+      },
+      "BS_F1": 57.3361,
+      "BS_P": 60.6594,
+      "BS_R": 55.2988,
+      "Script": 99.99,
+      "by_lang": {
+        "as": 57.11,
+        "bn": 56.12,
+        "en": 60.82,
+        "hi": 55.3
+      },
+      "bootstrap_vs_first": {
+        "vs": "c4_clean",
+        "ci95": [
+          -0.931,
+          -0.252
+        ],
+        "p_one_sided": 0.9985
+      }
+    },
+    {
+      "index": 3,
+      "name": "norm_knots_35_65",
+      "spec": {
+        "name": "norm_knots_35_65",
+        "adapters": [
+          "c1_s42_base",
+          "c4_s1337_neft"
+        ],
+        "method": "knots_ties",
+        "weights": [
+          0.35,
+          0.65
+        ],
+        "density": 0.65,
+        "norm_preserve": true
+      },
+      "BS_F1": 57.9145,
+      "BS_P": 61.0755,
+      "BS_R": 55.9864,
+      "Script": 99.99,
+      "by_lang": {
+        "as": 58.64,
+        "bn": 56.24,
+        "en": 61.06,
+        "hi": 55.71
+      },
+      "bootstrap_vs_first": {
+        "vs": "c4_clean",
+        "ci95": [
+          -0.296,
+          0.276
+        ],
+        "p_one_sided": 0.5225
+      }
+    }
+  ]
+}

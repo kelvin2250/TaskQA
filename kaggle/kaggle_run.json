@@ -1,0 +1,42 @@
+{
+  "notebook": "taskqa_llm.ipynb",
+  "kernel_prefix": "taskqa",
+  "is_private": true,
+  "weekly_gpu_hours": 30,
+  "default_profile": "rtx",
+  "profiles": {
+    "l4x4": {
+      "accelerator": "NvidiaL4",
+      "enable_internet": false,
+      "competition_sources": [
+        "gemma-4-developer-agent"
+      ],
+      "note": "4x NVIDIA L4 (4x24 GB = 96 GB tổng VRAM); bắt buộc join competition gemma-4-developer-agent và tắt internet. Chuỗi đúng là NvidiaL4 (dùng NvidiaL4X4 sẽ bị hạ xuống T4)."
+    },
+    "rtx": {
+      "accelerator": "NvidiaRtxPro6000",
+      "enable_internet": false,
+      "competition_sources": [
+        "generalist-gaming-agent"
+      ],
+      "note": "RTX PRO 6000 Blackwell (~96 GB VRAM trên 1 GPU); bắt buộc join competition generalist-gaming-agent và tắt internet."
+    },
+    "t4": {
+      "accelerator": "NvidiaTeslaT4",
+      "enable_internet": true,
+      "competition_sources": [],
+      "note": "2x Tesla T4 (2x16 GB VRAM), có internet; dùng khi test online hoặc khi tài khoản chưa join competition."
+    }
+  },
+  "datasets": {
+    "blp27-task2-data": {
+      "dir": "kaggle/_dataset_staging/blp27-task2-data",
+      "dir_mode": "tar",
+      "license": "CC-BY-NC-SA-4.0",
+      "note": "Chứa train/all.jsonl, dev/all.jsonl, dev_test/all.jsonl + scorer/ + format_checker/ của BLP-2027 Task 2 (~30 MB, tự đóng gói bằng tools/setup_accounts.py)."
+    }
+  },
+  "default_kernel_sources": [
+    "stage-blp27-scorers"
+  ]
+}

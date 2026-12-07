@@ -1,0 +1,243 @@
+{
+  "winner_index": 3,
+  "winner_name": "isoc_3way_unnorm_eos",
+  "results": [
+    {
+      "index": 0,
+      "name": "linear_3way_unnorm_eos",
+      "spec": {
+        "name": "linear_3way_unnorm_eos",
+        "adapters": [
+          "c4_s1337_neft",
+          "w3t3_janus",
+          "w3t4_asbridge"
+        ],
+        "method": "linear",
+        "weights": [
+          0.46,
+          0.27,
+          0.27
+        ],
+        "norm_preserve": false,
+        "eos_min_words_by_region": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        }
+      },
+      "BS_F1": 58.1332,
+      "BS_P": 60.6662,
+      "BS_R": 56.7276,
+      "ROUGE_L": 26.4796,
+      "pred_words_mean": 24.88,
+      "Script": 99.97,
+      "by_lang": {
+        "as": 57.9,
+        "bn": 56.54,
+        "en": 61.1,
+        "hi": 57.0
+      },
+      "bootstrap_vs_first": null
+    },
+    {
+      "index": 1,
+      "name": "linear_3way_norm_eos",
+      "spec": {
+        "name": "linear_3way_norm_eos",
+        "adapters": [
+          "c4_s1337_neft",
+          "w3t3_janus",
+          "w3t4_asbridge"
+        ],
+        "method": "linear",
+        "weights": [
+          0.46,
+          0.27,
+          0.27
+        ],
+        "norm_preserve": true,
+        "eos_min_words_by_region": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        }
+      },
+      "BS_F1": 57.2806,
+      "BS_P": 59.5505,
+      "BS_R": 56.097,
+      "ROUGE_L": 26.1183,
+      "pred_words_mean": 24.89,
+      "Script": 99.99,
+      "by_lang": {
+        "as": 57.31,
+        "bn": 55.51,
+        "en": 60.41,
+        "hi": 55.89
+      },
+      "bootstrap_vs_first": {
+        "vs": "linear_3way_unnorm_eos",
+        "ci95": [
+          -1.276,
+          -0.374
+        ],
+        "p_one_sided": 1.0
+      }
+    },
+    {
+      "index": 2,
+      "name": "isoc_3way_norm_eos",
+      "spec": {
+        "name": "isoc_3way_norm_eos",
+        "adapters": [
+          "c4_s1337_neft",
+          "w3t3_janus",
+          "w3t4_asbridge"
+        ],
+        "method": "iso_c",
+        "weights": [
+          0.46,
+          0.27,
+          0.27
+        ],
+        "norm_preserve": true,
+        "eos_min_words_by_region": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        }
+      },
+      "BS_F1": 57.6077,
+      "BS_P": 59.6363,
+      "BS_R": 56.6177,
+      "ROUGE_L": 26.213,
+      "pred_words_mean": 26.18,
+      "Script": 99.99,
+      "by_lang": {
+        "as": 56.98,
+        "bn": 56.11,
+        "en": 61.27,
+        "hi": 56.08
+      },
+      "bootstrap_vs_first": {
+        "vs": "linear_3way_unnorm_eos",
+        "ci95": [
+          -0.993,
+          -0.073
+        ],
+        "p_one_sided": 0.988
+      }
+    },
+    {
+      "index": 3,
+      "name": "isoc_3way_unnorm_eos",
+      "spec": {
+        "name": "isoc_3way_unnorm_eos",
+        "adapters": [
+          "c4_s1337_neft",
+          "w3t3_janus",
+          "w3t4_asbridge"
+        ],
+        "method": "iso_c",
+        "weights": [
+          0.46,
+          0.27,
+          0.27
+        ],
+        "norm_preserve": false,
+        "eos_min_words_by_region": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        }
+      },
+      "BS_F1": 58.7089,
+      "BS_P": 60.6151,
+      "BS_R": 57.808,
+      "ROUGE_L": 27.4178,
+      "pred_words_mean": 28.0,
+      "Script": 99.97,
+      "by_lang": {
+        "as": 59.18,
+        "bn": 56.71,
+        "en": 61.56,
+        "hi": 57.39
+      },
+      "bootstrap_vs_first": {
+        "vs": "linear_3way_unnorm_eos",
+        "ci95": [
+          0.193,
+          0.998
+        ],
+        "p_one_sided": 0.0025
+      }
+    },
+    {
+      "index": 4,
+      "name": "hbsm_isoc_4way_eos",
+      "spec": {
+        "name": "hbsm_isoc_4way_eos",
+        "basin_groups": [
+          [
+            {
+              "adapter": "c4_s1337_neft",
+              "w": 0.78
+            },
+            {
+              "adapter": "w3s1_simpo",
+              "w": 0.22
+            }
+          ],
+          [
+            {
+              "adapter": "w3t3_janus",
+              "w": 1.0
+            }
+          ],
+          [
+            {
+              "adapter": "w3t4_asbridge",
+              "w": 1.0
+            }
+          ]
+        ],
+        "method": "iso_c",
+        "weights": [
+          0.46,
+          0.27,
+          0.27
+        ],
+        "norm_preserve": false,
+        "eos_min_words_by_region": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        }
+      },
+      "BS_F1": 46.7087,
+      "BS_P": 54.5694,
+      "BS_R": 42.4027,
+      "ROUGE_L": 13.9961,
+      "pred_words_mean": 12.67,
+      "Script": 99.79,
+      "by_lang": {
+        "as": 48.98,
+        "bn": 40.12,
+        "en": 58.9,
+        "hi": 38.84
+      },
+      "bootstrap_vs_first": {
+        "vs": "linear_3way_unnorm_eos",
+        "ci95": [
+          -12.09,
+          -10.797
+        ],
+        "p_one_sided": 1.0
+      }
+    }
+  ]
+}

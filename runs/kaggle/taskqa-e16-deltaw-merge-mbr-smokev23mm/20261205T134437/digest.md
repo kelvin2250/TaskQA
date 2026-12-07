@@ -1,0 +1,26 @@
+# Digest E16_deltaw_merge_mbr/smokev23mm — 20261205T062756_E16_deltaw_merge_mbr_9d798bd7
+Giả thuyết: Wave 3A Smoke Gate (RTX PRO 6000): verify Engine v2.3 MERGE_SWEEP_SPECS (QR-KnOTS + SLERP + CPU W0 restore) + SAMPLE_N_BY_LANG + (region, med_len) CULTURA-MBR + 0 boundary skips
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "Qwen/Qwen3-14B", "MODEL_HINT": "14b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "SAMPLE_N_BY_LANG": {"as": 6, "hi": 4, "bn": 4, "en": 4}, "MERGE_SWEEP_SPECS": [{"name": "c4_clean", "adapters": ["c4_s1337_neft"], "method": "linear", "weights": [1.0], "norm_preserve": false}, {"name": "slerp_38_62", "adapters": ["c1_s42_base", "c4_s1337_neft"], "method": "slerp", "weights": [0.38, 0.62], "norm_preserve": true}, {"name": "norm_knots_42_58", "adapters": ["c1_s42_base", "c4_s1337_neft"], "method": "knots_ties", "weights": [0.42, 0.58], "density": 0.65, "norm_preserve": true}]} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 56.53** (`0.5653`) | BS-P 58.09 (`0.5809`) | BS-R 55.93 (`0.5593`) | R-1 32.66 (`0.3266`) | R-L 27.30 (`0.2730`) | METEOR 24.35 (`0.2435`) | BLEU 12.56 (`0.1256`) | Script 100.00% | Words pred/gold: 28.2/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 56.53 | 58.09 | 55.93
+
+Theo Ngôn ngữ: as (n=12): F1 65.15 [P 65.7/R 64.8, scr 100.0%] | bn (n=12): F1 50.14 [P 55.2/R 46.5, scr 100.0%] | en (n=12): F1 58.15 [P 59.8/R 57.0, scr 100.0%] | hi (n=12): F1 52.68 [P 51.6/R 55.4, scr 100.0%]
+Theo Vùng (lang_region): as_in: 65.15 (w=26/29) | bn_bd: 50.14 (w=29/63) | en_bd: 58.15 (w=34/48) | hi_in: 52.68 (w=24/25)
+Theo Category (thấp -> cao): names: 48.5 | immigration: 54.8 | plants: 55.6 | literature: 70.2
+Theo độ dài Gold (từ): 1-10: 48.79 (n=6) | 11-25: 65.10 (n=8) | 26-45: 58.56 (n=17) | 46+: 53.20 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [bn_bd_286d3c701158b2d994b1f104da8fb8cc | bn_bd | immigration | F1 36.1 (P 34/R 38)] Q: অন অ্যারাইভাল ভিসা কি? | Pred: আগমনের ভিসা (VOA) এবং ট্রানজিট ভিসা যুক্তরাজ্য এবং ইউরোপ, মার্কিন যুক… | Gold: অন অ্যারাভাল ভিসা হচ্ছে, এমন কিছু দেশে পৌছে ভিসা নেয়া, যে সব দেশে যে…
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 36.2 (P 35/R 37)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Only for the purpose of official duty, business, investment and touri… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 36.9 (P 27/R 57)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि उद्योग के माध्यम से भारत में सबसे अधिक लोगों को रोजगार प्राप्त ह… | Gold: चीनी उद्योग
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 38.1 (P 43/R 34)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: ইতালি পাসপোর্ট দিয়ে কত দেশে যাওয়া যায়? বর্তমানে ১৯০টি দেশ ভিসা ছাড… | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 39.8 (P 45/R 36)] Q: What happens if you overstay? | Pred: Overstaying your visa can lead to serious consequences, including fin… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 41.3 (P 35/R 50)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने में 15-20 दिन लग सकते हैं। | Gold: 30 दिन
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 42.8 (P 59/R 33)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে পৌঁছতে ১৩ ঘন্টা ৫০ মিনিট সময় লাগ… | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [as_in_e36c42002b79b6e08f101264fe5ec6e3 | as_in | plants | F1 43.2 (P 44/R 43)] Q: বৰ্তমান অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি কি? | Pred: অসমৰ জৈৱ বৈচিত্ৰ্যক হোৱাইট হাউচ অৱ এছিয়া আৰু কেইবাখনো প্ৰস্তাৱিত বাঘ… | Gold: প্ৰাণীজগতৰ বৈচিত্ৰ্যৰ ক্ষেত্ৰত অসমত ১০ প্ৰজাতিৰ প্ৰাইমেট, ৮২০ৰো অধিক …
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 43.3 (P 43/R 43)] Q: What is the property inheritance law in Bangladesh? | Pred: The law of succession in Bangladesh is governed by the Muslim Persona… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [bn_bd_8c29ea179b65926d62d925befdd254f8 | bn_bd | immigration | F1 43.4 (P 51/R 38)] Q: জার্মানি ভিসা লাগবে কি? | Pred: জার্মানি ভিসা পাওয়ার জন্য আপনাকে একটি বৈধ পাসপোর্ট, একটি ফিলিং অফিসে… | Gold: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জা…

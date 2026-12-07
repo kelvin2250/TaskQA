@@ -1,0 +1,52 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.benchmarks/
+
+# Secrets / environment variables (NEVER commit .env or API keys)
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Heavy model weights, binary checkpoints & local scorer caches
+cache/
+kaggle/_dataset_staging/
+runs/_hf_scorers/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.mlmodel
+
+# Heavy raw prediction/candidate/notebook artifacts & sealed holdout files inside runs/
+# (Track all lightweight .md reports, .json manifests/summaries/registry, .log, .txt, runs/eda/, and unseal_audit.jsonl)
+runs/**/sealed_dev_test/
+runs/**/*.csv
+!runs/eda/**/*.csv
+!runs/kaggle/results.csv
+runs/**/*.jsonl
+!runs/kaggle/unseal_audit.jsonl
+runs/**/*.zip
+runs/**/*.ipynb
+
+# Keep all verified submission task.zip archives + primary best_checkpoint/task.jsonl;
+# skip redundant uncompressed backup JSONLs (already embedded inside each *_backup/task.zip)
+submissions/*_backup/task.jsonl
+
+# Notebook checkpoints & OS / IDE
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

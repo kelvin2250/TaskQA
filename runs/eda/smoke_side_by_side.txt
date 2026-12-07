@@ -1,0 +1,736 @@
+=== MATCHED 48 SMOKE DEV IDS SUMMARY ===
+                  run  Macro_F1  Macro_P  Macro_R  as_F1  bn_F1  en_F1  hi_F1  as_words  bn_words  en_words  hi_words
+    E1_full_qwen25_7b     48.83    50.71    48.30  51.05  47.77  50.68  45.85      22.8      28.7      34.1      29.7
+W0_smoke_e3_qwen25_7b     51.78    53.60    51.00  55.86  46.92  55.52  48.82      21.0      28.6      34.9      28.8
+   W0_smoke_qwen25_7b     51.09    52.23    50.91  51.31  45.13  56.22  51.71      25.0      28.8      32.7      29.9
+  W0_smoke_qwen25_14b     52.63    53.56    52.61  55.19  47.98  59.16  48.21      21.8      27.1      50.8      31.4
+  W0_smoke_qwen25_32b     52.39    53.99    51.75  56.41  49.58  53.81  49.76      22.1      26.0      42.9      32.8
+   W2_smoke_qwen3_14b     54.13    56.53    52.87  58.02  47.86  59.79  50.86      18.3      25.7      40.0      26.7
+   W2_smoke_qwen3_32b     53.69    55.86    52.49  62.25  45.86  58.85  47.80      18.5      21.4      49.1      25.2
+
+
+====================================================================================================
+ID=bn_bd_9a08d485c8278c3eebc35d08aedf2e80 | lang=bn | region=bd | cat=immigration | gold_w=66 gold_ch=403 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=['www', 'dip', 'gov', 'bd']
+Q   : বাংলাদেশে পাসপোর্ট স্ট্যাটাস চেক?
+GOLD: আপনি www.dip.gov.bd-এ ক্লিক করে স্থিতি পরীক্ষা করতে পারেন , আপনাকে সেখানে ডেলিভারি স্লিপ নম্বর এবং আপনার জন্ম তারিখ দিতে হবে। আপনি যদি এখান থেকে স্ট্যাটাস দেখেন যে "পাসপোর্ট প্রস্তুত, ইস্যু করার জন্য মুলতুবি", তার মানে এই নয় যে পাসপোর্ট দূতাবাসে পৌঁছে গেছে। ডিআইপি, ঢাকায় পাসপোর্ট প্রিন্ট হয়ে গেলে এই অবস্থা দেখা যাবে।
+
+আপনি বাংলাদেশ হাইকমিশন, কুয়ালালামপুরের ফেস বুক পেজ থেকেও স্ট্যাটাস দেখতে পারেন।
+  [E1_full_qwen25_7b    ] F1=47.70 (P=55.63, R=41.75, RL=10.64) | w=28 ch=188 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: বাংলাদেশের পাসপোর্ট স্ট্যাটাস চেক করতে আপনার ইমিগ্রেশন নম্বর বা পাসপোর্ট নম্বর দিয়ে আপনার অবস্থান জানতে পারেন। এই তথ্যটি আপনার বাংলাদেশে কীভাবে বসবাস করছেন তা জানতে পারেন। আপনার ইমিগ্রেশন
+  [W0_smoke_qwen25_14b  ] F1=57.92 (P=68.78, R=50.02, RL=17.20) | w=27 ch=174 end_ok=True dig(0-9=0,bn=0) lat=['https', 'www', 'passport', 'gov', 'bd']
+     PRED: https://www.passport.gov.bd/ এই লিঙ্কে গিয়ে আপনার পাসপোর্ট স্ট্যাটাস চেক করতে পারবেন। এখানে আপনার পাসপোর্ট নাম্বার দিয়ে সার্চ করলে আপনার পাসপোর্ট এর স্ট্যাটাস জানতে পারবেন।
+  [W0_smoke_qwen25_32b  ] F1=57.39 (P=67.04, R=50.17, RL=19.35) | w=27 ch=188 end_ok=True dig(0-9=0,bn=0) lat=['https', 'www', 'bangladeshpassport', 'gov', 'bd']
+     PRED: https://www.bangladeshpassport.gov.bd/ এই ওয়েবসাইটে গিয়ে আপনার পাসপোর্ট স্ট্যাটাস চেক করতে পারবেন। এখানে আপনার পাসপোর্ট নাম্বার দিয়ে সার্চ করলে আপনার পাসপোর্ট এর স্ট্যাটাস দেখতে পারবেন।
+  [W2_smoke_qwen3_14b   ] F1=46.55 (P=52.03, R=42.12, RL= 6.67) | w=24 ch=146 end_ok=False dig(0-9=0,bn=0) lat=['https', 'www', 'pos', 'com', 'my', 'track', 'trace', 'track', 'trace', 'by', 'barcode', 'number']
+     PRED: আপনার পাসপোর্ট স্ট্যাটাস চেক করতে আপনার পাসপোর্ট নাম্বার দিয়ে এখানে ক্লিক করুন: https://www.pos.com.my/track-trace/track-trace-by-barcode-number/
+  [W2_smoke_qwen3_32b   ] F1=46.32 (P=52.04, R=41.73, RL= 6.32) | w=29 ch=187 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আপনার ই পাসপোর্ট আবেদন প্রদত্ত হলে সেটি মোবাইলে এসএমএসের মাধ্যমে জানতে পারবেন। এজন্য আপনার মোবাইলের মেসেজ অপশনে গিয়ে একটি মেসেজ টাইপ করতে হবে। এসএমএসের মাধ্যমে পাসপোর্ট হয়েছে কিনা চেক �
+====================================================================================================
+ID=bn_bd_ec2085b75d80e8051456c1ec4ec27d71 | lang=bn | region=bd | cat=immigration | gold_w=158 gold_ch=1030 gold_ascii_dig=29 gold_bn_dig=0 gold_latin=['MyTravelGov', 'TDD', 'TTY']
+Q   : পাসপোর্ট ডেলিভারি ট্র্যাকিং?
+GOLD: আপনি যদি আপনার পাসপোর্টের জন্য ব্যক্তিগতভাবে বা ডাকযোগে আবেদন করেন, আপনি স্টেট ডিপার্টমেন্টের পাসপোর্ট স্ট্যাটাস ওয়েবসাইটে আপনার পাসপোর্ট আবেদনের স্থিতি পরীক্ষা করতে পারেন । আপডেটগুলি সাধারণত আপনার পাসপোর্টের আবেদন বা নবায়ন করার 14 দিন পরে পাওয়া যায়।
+
+আপনার আবেদনের স্থিতি "উপলব্ধ নয়," "প্রক্রিয়ায়", "অনুমোদিত," "পাসপোর্ট মেইল ​​করা হয়েছে," বা "সমর্থক নথি মেইল ​​করা হয়েছে" হিসাবে তালিকাভুক্ত করা হবে, যার মধ্যে আপনার পাসপোর্ট, একটি জন্ম শংসাপত্র, বা একটি প্রাকৃতিককরণ শংসাপত্র অন্তর্ভুক্ত থাকতে পারে।
+
+আপনি আপনার ইমেল ঠিকানা প্রবেশ করে স্বয়ংক্রিয় ইমেল আপডেটের জন্য সাইন আপ করতে পারেন। আপনি যদি অনলাইনে আবেদন করেন, তাহলে আপনি আপনার MyTravelGov অ্যাকাউন্টে আপনার স্থিতি পরীক্ষা করতে পারেন।আপনার স্থিতি পরীক্ষা করার জন্য আপনি জাতীয় পাসপোর্ট তথ্য কেন্দ্রে 1-877-487-2778 বা 1-888-874-7793 (TDD/TTY) নম্বরে কল করতে পারেন। কেন্দ্রটি ফেডারেল ছুটির দিন ব্যতীত, পূর্ব সময় সকাল 8 টা থেকে 10 টা পর্যন্ত সোমবার থেকে শুক্রবার খোলা থাকে। আপনি দিনে 24 ঘন্টা আপনার পাসপোর্ট তথ্য পরীক্ষা করতে স্বয়ংক্রিয় সিস্টেম ব্যবহার করতে পারেন।
+  [E1_full_qwen25_7b    ] F1=42.71 (P=53.29, R=35.63, RL=10.70) | w=29 ch=188 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আপনার পাসপোর্ট আপনার বাসস্থানে আসতে পারে। এটি আপনার বাসস্থানে আসতে পারে বা আপনার বাসস্থানে আসতে পারে না তা নির্ভর করবে আপনার বাসস্থানের অবস্থান এবং আপনার পাসপোর্টের জন্য চালু প্রক্রিয়ার �
+  [W0_smoke_qwen25_14b  ] F1=43.76 (P=54.19, R=36.69, RL=12.02) | w=25 ch=184 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: পাসপোর্ট ডেলিভারি ট্র্যাকিং করতে আপনি প্রথমে আপনার পাসপোর্ট অ্যাপ্লিকেশন নম্বর খুঁজুন যা আপনি আপনার পাসপোর্ট অ্যাপ্লিকেশন করার সময় পেয়েছিলেন। এই নম্বরটি আপনি আপনার পাসপোর্ট অ্যাপ্লি�
+  [W0_smoke_qwen25_32b  ] F1=44.33 (P=53.70, R=37.74, RL= 8.74) | w=25 ch=183 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: পাসপোর্ট ডেলিভারি ট্র্যাকিং করার জন্য পাসপোর্ট অফিসের ওয়েবসাইটে যান এবং আপনার পাসপোর্ট অ্যাপ্লিকেশন নম্বর এবং পাসওয়ার্ড দিয়ে লগইন করুন। এখন আপনি আপনার পাসপোর্ট অ্যাপ্লিকেশনের স্ট্�
+  [W2_smoke_qwen3_14b   ] F1=48.37 (P=62.91, R=39.29, RL=15.22) | w=26 ch=187 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আপনি আপনার পাসপোর্ট অ্যাপ্লিকেশন ট্র্যাক করতে পারেন এবং আপনার পাসপোর্ট অ্যাপ্লিকেশনের অবস্থা সম্পর্কে আপডেট পেতে পারেন। আপনি আপনার পাসপোর্ট অ্যাপ্লিকেশন ট্র্যাক করতে পারেন এবং আপনার পাসপ�
+  [W2_smoke_qwen3_32b   ] F1=46.98 (P=56.14, R=40.39, RL=11.96) | w=26 ch=194 end_ok=True dig(0-9=0,bn=0) lat=['https', 'www', 'passport', 'gov', 'bd']
+     PRED: পাসপোর্ট অ্যাপ্লিকেশন স্ট্যাটাস ট্র্যাক করতে আপনি পাসপোর্ট অফিসের ওয়েবসাইটে যেতে পারেন। https://www.passport.gov.bd/ এই ওয়েবসাইটে আপনি আপনার পাসপোর্ট অ্যাপ্লিকেশন স্ট্যাটাস ট্র্যাক করতে পারেন।
+====================================================================================================
+ID=bn_bd_220a120360cb132477aa9916c2a79ca6 | lang=bn | region=bd | cat=immigration | gold_w=11 gold_ch=77 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=['http', 'www', 'passport', 'gov', 'bd', 'PDF']
+Q   : বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব?
+GOLD: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ্য PDF]।
+  [E1_full_qwen25_7b    ] F1=55.68 (P=54.58, R=56.82, RL= 8.00) | w=14 ch= 93 end_ok=True dig(0-9=0,bn=0) lat=['www', 'bmembassy', 'org']
+     PRED: বাংলাদেশ মিশন অফিসের ওয়েবসাইট www.bmembassy.org থেকে পাসপোর্ট আবেদন ফরম ডাউনলোড করতে পারবেন।
+  [W0_smoke_qwen25_14b  ] F1=49.93 (P=43.90, R=57.89, RL=19.05) | w=31 ch=195 end_ok=False dig(0-9=0,bn=0) lat=['www', 'passport', 'gov', 'bd']
+     PRED: www.passport.gov.bd এ যে কোনো সময় পাসপোর্ট আবেদন ফরম ডাউনলোড করা যাবে । আপনার নাম, জন্ম তারিখ, নিউজ আইডেন্টিফিকেশন নম্বর, বর্তমান ঠিকানা এবং আবেদন প্রক্রিয়ার জন্য প্রয়োজনীয় অন্যান্য তথ্য প্রব
+  [W0_smoke_qwen25_32b  ] F1=51.89 (P=44.30, R=62.62, RL=13.95) | w=32 ch=204 end_ok=False dig(0-9=0,bn=0) lat=['https', 'passport', 'gov', 'bd']
+     PRED: https://passport.gov.bd/ ওয়েবসাইটে গিয়ে পাসপোর্ট আবেদন ফরম ডাউনলোড করতে পারবেন। আপনার প্রথম নাম, শেষ নাম, জন্ম তারিখ, জন্ম স্থান, পিতার নাম, মাতার নাম, বর্তমান ঠিকানা, পূর্ববর্তী পাসপোর্ট নম্বর (যদি থাক
+  [W2_smoke_qwen3_14b   ] F1=39.50 (P=40.41, R=38.63, RL= 0.00) | w=28 ch=186 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: বাংলাদেশে পাসপোর্ট আবেদন ফরম ডাউনলোড করার জন্য আপনাকে প্রথমে বাংলাদেশ পাসপোর্ট অফিসের ওয়েবসাইটে যেতে হবে। এখানে আপনি পাসপোর্ট আবেদন ফরম ডাউনলোড করতে পারবেন। আপনার পাসপোর্ট আবেদন ফরম ডা�
+  [W2_smoke_qwen3_32b   ] F1=41.04 (P=43.92, R=38.52, RL= 0.00) | w=18 ch=128 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: বাংলাদেশে পাসপোর্ট আবেদন ফরম ডাউনলোড করতে আপনি বাংলাদেশ পাসপোর্ট অফিসের অফিসিয়াল ওয়েবসাইটে গিয়ে আবেদন ফরম ডাউনলোড করতে পারেন।
+====================================================================================================
+ID=bn_bd_286d3c701158b2d994b1f104da8fb8cc | lang=bn | region=bd | cat=immigration | gold_w=37 gold_ch=216 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : অন অ্যারাইভাল ভিসা কি?
+GOLD: অন অ্যারাভাল ভিসা হচ্ছে, এমন কিছু দেশে পৌছে ভিসা নেয়া, যে সব দেশে যেতে কিছু দেশের নাগরিকদের দেশ থেকে রওয়ানা হওয়ার সময় ভিসার প্রয়োজন হয় না। ... 
+
+আপনি ভিসা ছাড়াই এসব দেশে যাওয়ার জন্য বিমানের টিকেট নিতে পারবেন।
+  [E1_full_qwen25_7b    ] F1=53.17 (P=53.92, R=52.44, RL=22.86) | w=33 ch=183 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অন-অ্যারাইভাল ভিসা হল একটি ভিসা যা আপনাকে বিদেশী দেশে থাকতে পারেন না এবং আপনার পরবর্তী ভিসা প্রয়োজন হওয়ার সময় আপনার ফিরে ফিরে যাওয়ার জন্য আপনার দেশে ফিরতে হবে। এই ভিসার মধ্যে রয়ে
+  [W0_smoke_qwen25_14b  ] F1=35.43 (P=36.26, R=34.64, RL= 6.78) | w=22 ch=180 end_ok=False dig(0-9=0,bn=0) lat=['VOA']
+     PRED: আগমনের ভিসা (VOA) এবং ট্রানজিট ভিসা যুক্তরাজ্য এবং ইউরোপ, মার্কিন যুক্তরাষ্ট্র, কানাডা, অস্ট্রেলিয়া, নিউজিল্যান্ড, রাশিয়া, চীন, জাপান, সিঙ্গাপুর, মালয়েশিয়া, দক্ষিণ কোরিয়া, সংয
+  [W0_smoke_qwen25_32b  ] F1=35.43 (P=36.26, R=34.64, RL= 6.78) | w=22 ch=180 end_ok=False dig(0-9=0,bn=0) lat=['VOA']
+     PRED: আগমনের ভিসা (VOA) এবং ট্রানজিট ভিসা যুক্তরাজ্য এবং ইউরোপ, মার্কিন যুক্তরাষ্ট্র, কানাডা, অস্ট্রেলিয়া, নিউজিল্যান্ড, রাশিয়া, চীন, জাপান, সিঙ্গাপুর, মালয়েশিয়া, দক্ষিণ কোরিয়া, সংয
+  [W2_smoke_qwen3_14b   ] F1=35.43 (P=36.26, R=34.64, RL= 6.78) | w=22 ch=180 end_ok=False dig(0-9=0,bn=0) lat=['VOA']
+     PRED: আগমনের ভিসা (VOA) এবং ট্রানজিট ভিসা যুক্তরাজ্য এবং ইউরোপ, মার্কিন যুক্তরাষ্ট্র, কানাডা, অস্ট্রেলিয়া, নিউজিল্যান্ড, রাশিয়া, চীন, জাপান, সিঙ্গাপুর, মালয়েশিয়া, দক্ষিণ কোরিয়া, সংয
+  [W2_smoke_qwen3_32b   ] F1=52.93 (P=60.72, R=46.91, RL=19.23) | w=15 ch=100 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অন অ্যারাইভাল ভিসা হল একটি ভিসা যা বাংলাদেশের বাইরের দেশের নাগরিকদের বাংলাদেশে প্রবেশের অনুমতি দেয়।
+====================================================================================================
+ID=bn_bd_e9401e4ed9ea03dab25d08d3775194f8 | lang=bn | region=bd | cat=immigration | gold_w=50 gold_ch=284 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : ভিসা পাসপোর্ট কি?
+GOLD: পাসপোর্ট হলো আপনার পরিচয় পত্র যেটা অন্য দেশে গেলে আপনার পরিচয় বহন করবে। নিজের পরিচয় দিতে পাসপোর্ট ব্যবহার করা হয়। ভিসা হলো একটি অনুমতি পত্র যা একটি দেশ কোন বিদেশী নাগরিককে ঐ দেশে প্রবেশ ও অবস্থানের জন্য দিয়ে থাকে। ভিসা ছাড়া ভিন দেশে প্রবেশ ও অবস্থান অবৈধ অভিবাসন হিসাবে পরিগণিত।
+  [E1_full_qwen25_7b    ] F1=56.70 (P=56.88, R=56.53, RL=19.75) | w=31 ch=185 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: ভিসা হল একটি বিনোদন যা একটি দেশ থেকে অন্য দেশে প্রবেশের জন্য আবেদনকারীকে প্রদান করা হয়। এটি একটি পাসপোর্টের মধ্যে অন্তর্ভুক্ত হতে পারে বা একটি সেপারেট ডকুমেন্ট হতে পারে। ভিসা পাসপোর্টগ
+  [W0_smoke_qwen25_14b  ] F1=84.57 (P=95.32, R=76.00, RL=77.11) | w=33 ch=181 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: পাসপোর্ট হলো আপনার পরিচয় পত্র যেটা অন্য দেশে গেলে আপনার পরিচয় বহন করবে। নিজের পরিচয় দিতে পাসপোর্ট ব্যবহার করা হয়। ভিসা হলো একটি অনুমতি পত্র যা একটি দেশ কোন বিদেশী নাগরিককে ঐ দেশ
+  [W0_smoke_qwen25_32b  ] F1=84.57 (P=95.32, R=76.00, RL=77.11) | w=33 ch=181 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: পাসপোর্ট হলো আপনার পরিচয় পত্র যেটা অন্য দেশে গেলে আপনার পরিচয় বহন করবে। নিজের পরিচয় দিতে পাসপোর্ট ব্যবহার করা হয়। ভিসা হলো একটি অনুমতি পত্র যা একটি দেশ কোন বিদেশী নাগরিককে ঐ দেশ
+  [W2_smoke_qwen3_14b   ] F1=84.57 (P=95.32, R=76.00, RL=77.11) | w=33 ch=181 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: পাসপোর্ট হলো আপনার পরিচয় পত্র যেটা অন্য দেশে গেলে আপনার পরিচয় বহন করবে। নিজের পরিচয় দিতে পাসপোর্ট ব্যবহার করা হয়। ভিসা হলো একটি অনুমতি পত্র যা একটি দেশ কোন বিদেশী নাগরিককে ঐ দেশ
+  [W2_smoke_qwen3_32b   ] F1=59.18 (P=64.73, R=54.51, RL=19.72) | w=21 ch=140 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: ভিসা পাসপোর্ট হলো একটি আন্তর্জাতিক পরিচয় পত্র যা বাংলাদেশীদের বিদেশে যাওয়ার জন্য প্রয়োজন। এটি বাংলাদেশ পাসপোর্ট অফিস দ্বারা জারি করা হয়।
+====================================================================================================
+ID=bn_bd_8c29ea179b65926d62d925befdd254f8 | lang=bn | region=bd | cat=immigration | gold_w=101 gold_ch=726 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=['EFTA']
+Q   : জার্মানি ভিসা লাগবে কি?
+GOLD: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জার্মান শ্রম বাজারে অবাধ প্রবেশাধিকার রয়েছে৷  জার্মানিতে প্রবেশ করতে এবং চাকরি নিতে আপনার ভিসা বা রেসিডেন্স পারমিটের প্রয়োজন নেই । আপনি যদি আইসল্যান্ড, লিচেনস্টাইন, নরওয়ে বা সুইজারল্যান্ড (EFTA দেশ) থেকে আসেন তবে একই প্রযোজ্য।
+তৃতীয় দেশের নাগরিক (নন-ইইউ/নন-ইইএ দেশ) অস্ট্রেলিয়া, ইসরায়েল, জাপান, কানাডা, কোরিয়া প্রজাতন্ত্র, নিউজিল্যান্ড, গ্রেট ব্রিটেনের যুক্তরাজ্য এবং উত্তর আয়ারল্যান্ড এবং মার্কিন যুক্তরাষ্ট্রের নাগরিকরাও ভিসা ছাড়াই জার্মানিতে প্রবেশ করতে পারেন।
+অন্য সকল তৃতীয় দেশের নাগরিক যারা কর্মসংস্থানের উদ্দেশ্যে জার্মানিতে আসতে ইচ্ছুক তাদের অবশ্যই  জার্মানি ভ্রমণের আগে তাদের স্থানীয় জার্মান দূতাবাস বা কনস্যুলেটে ভিসার আবেদন জমা দিতে হবে।
+  [E1_full_qwen25_7b    ] F1=46.53 (P=59.85, R=38.06, RL=13.85) | w=29 ch=178 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: একটি জার্মান ভিসা প্রয়োজন হলেও, একটি ইউরোপীয় ভিসা প্রয়োজন হবে না। আপনি যদি জার্মানির বাইরে অন্য একটি ইউরোপীয় দেশে থাকেন তবে আপনাকে একটি ইউরোপীয় ভিসা প্রয়োজন হবে। আপনি যদি �
+  [W0_smoke_qwen25_14b  ] F1=39.68 (P=45.43, R=35.22, RL= 6.40) | w=24 ch=185 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জার্মান ভিসা বিভিন্ন আমলাতান্ত্রিক প্রক্রিয়ার সাপেক্ষে এবং সাধারণত আপনার নিজ দেশে জার্মান কনস্যুলেট পরিদর্শন অন্তর্ভুক্ত করে । আপনার কাছে থাকা প্রতিটি একক নথির পুঙ্খানুপুঙ্খভাবে গবেষণা
+  [W0_smoke_qwen25_32b  ] F1=39.68 (P=45.43, R=35.22, RL= 6.40) | w=24 ch=185 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জার্মান ভিসা বিভিন্ন আমলাতান্ত্রিক প্রক্রিয়ার সাপেক্ষে এবং সাধারণত আপনার নিজ দেশে জার্মান কনস্যুলেট পরিদর্শন অন্তর্ভুক্ত করে । আপনার কাছে থাকা প্রতিটি একক নথির পুঙ্খানুপুঙ্খভাবে গবেষণা
+  [W2_smoke_qwen3_14b   ] F1=39.68 (P=45.43, R=35.22, RL= 6.40) | w=24 ch=185 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জার্মান ভিসা বিভিন্ন আমলাতান্ত্রিক প্রক্রিয়ার সাপেক্ষে এবং সাধারণত আপনার নিজ দেশে জার্মান কনস্যুলেট পরিদর্শন অন্তর্ভুক্ত করে । আপনার কাছে থাকা প্রতিটি একক নথির পুঙ্খানুপুঙ্খভাবে গবেষণা
+  [W2_smoke_qwen3_32b   ] F1=39.68 (P=45.43, R=35.22, RL= 6.40) | w=24 ch=186 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জার্মান ভিসা বিভিন্ন আমলাতান্ত্রিক প্রক্রিয়ার সাপেক্ষে এবং সাধারণত আপনার নিজ দেশে জার্মান কনস্যুলেট পরিদর্শন অন্তর্ভুক্ত করে। আপনার কাছে থাকা প্রতিটি একক নথির পুঙ্খানুপুঙ্খভাবে গবেষণা �
+====================================================================================================
+ID=bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | lang=bn | region=bd | cat=immigration | gold_w=109 gold_ch=843 gold_ascii_dig=15 gold_bn_dig=0 gold_latin=[]
+Q   : জার্মানিতে কোন কাজের সুযোগ বেশি?
+GOLD: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি
+
+আইটি সেক্টরে চাকরি পেতে, একজনের প্রাসঙ্গিক কাজের অভিজ্ঞতার একটি পোর্টফোলিও থাকতে হবে। জার্মানি ডোমেইন পরিবর্তন করার জন্য ক্রস-ফাংশনাল সুযোগ অফার করে। বর্তমানে, জার্মানিতে যোগ্য আইটি পেশাদারদের উচ্চ চাহিদা রয়েছে৷ আইটি কর্মীদের গড় বেতন বার্ষিক € 49 966। সফটওয়্যার কর্মীদের গড় বেতন €60,000।
+
+জার্মানিতে ইঞ্জিনিয়ারিং চাকরি
+
+ইঞ্জিনিয়ারিং জার্মানিতে একটি চাহিদাপূর্ণ পেশা এবং এটি বহুমুখী ক্ষেত্রগুলির মধ্যে একটি হিসাবে বিবেচিত হয়৷ এই পেশায় অনেক ভালো বেতনের চাকরির প্রোফাইল রয়েছে যা  জার্মানিতে অব্যক্ত চাকরি পূরণে সাহায্য করবে ।
+
+বেশিরভাগ ইঞ্জিনিয়ারিং ক্ষেত্রগুলি অটোমোটিভ ইঞ্জিনিয়ারিং, কম্পিউটার সায়েন্স ইঞ্জিনিয়ারিং, ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং, মেকানিক্যাল ইঞ্জিনিয়ারিং এবং টেলিকমিউনিকেশনের মতো আরও ভাল ক্যারিয়ারের সম্ভাবনা সরবরাহ করে। ইঞ্জিনিয়ারিং প্রোফাইলের জন্য বার্ষিক গড় বেতন €67,150।
+  [E1_full_qwen25_7b    ] F1=44.72 (P=48.72, R=41.32, RL= 7.41) | w=26 ch=186 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জার্মানির প্রধান শিল্প খাতগুলির মধ্যে রয়েছে অ্যাইটিএস, মেকানিক্যাল ইঞ্জিনিয়ারিং, ফিল্ড সেবা, ট্যুরিস্ট হোটেল, ব্যাঙ্কিং এবং ফিল্ড সেবা। আপনি যদি একটি স্পেশালিস্ট কাজ চান তবে আপনি জার্�
+  [W0_smoke_qwen25_14b  ] F1=46.16 (P=52.42, R=41.23, RL= 7.58) | w=23 ch=181 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জার্মানিতে ইঞ্জিনিয়ারিং চাকরির চাহিদা বেশি বলে মনে করা হয়, বিশেষ করে ইলেক্ট্রিক্যাল, মেকানিক্যাল এবং সিভিল ইঞ্জিনিয়ারদের। অটোমোবাইল এবং যন্ত্রপাতি শিল্পের বিকাশের কারণে প্রকৌশলীদ
+  [W0_smoke_qwen25_32b  ] F1=46.16 (P=52.42, R=41.23, RL= 7.58) | w=23 ch=181 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জার্মানিতে ইঞ্জিনিয়ারিং চাকরির চাহিদা বেশি বলে মনে করা হয়, বিশেষ করে ইলেক্ট্রিক্যাল, মেকানিক্যাল এবং সিভিল ইঞ্জিনিয়ারদের। অটোমোবাইল এবং যন্ত্রপাতি শিল্পের বিকাশের কারণে প্রকৌশলীদ
+  [W2_smoke_qwen3_14b   ] F1=46.16 (P=52.42, R=41.23, RL= 7.58) | w=23 ch=181 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জার্মানিতে ইঞ্জিনিয়ারিং চাকরির চাহিদা বেশি বলে মনে করা হয়, বিশেষ করে ইলেক্ট্রিক্যাল, মেকানিক্যাল এবং সিভিল ইঞ্জিনিয়ারদের। অটোমোবাইল এবং যন্ত্রপাতি শিল্পের বিকাশের কারণে প্রকৌশলীদ
+  [W2_smoke_qwen3_32b   ] F1=46.16 (P=52.42, R=41.23, RL= 7.58) | w=23 ch=181 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জার্মানিতে ইঞ্জিনিয়ারিং চাকরির চাহিদা বেশি বলে মনে করা হয়, বিশেষ করে ইলেক্ট্রিক্যাল, মেকানিক্যাল এবং সিভিল ইঞ্জিনিয়ারদের। অটোমোবাইল এবং যন্ত্রপাতি শিল্পের বিকাশের কারণে প্রকৌশলীদ
+====================================================================================================
+ID=bn_bd_d0303d7c8dd1c36123276f1837e2bbcb | lang=bn | region=bd | cat=immigration | gold_w=47 gold_ch=295 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : ই পাসপোর্ট দিয়ে কি করা যায়?
+GOLD: ই-পাসপোর্টের সবচেয়ে বড় সুবিধা হচ্ছে এর মাধ্যমে ই-গেট ব্যবহার করে খুব দ্রুত ও সহজে ভ্রমণকারীরা যাতায়াত করতে পারবেন। ফলে বিভিন্ন বিমানবন্দরে ভিসা চেকিংয়ের জন্য লাইনে দাঁড়াতে হবে না। এর মাধ্যমেই ইমিগ্রেশন দ্রুত হয়ে যাবে। ই-গেটের নির্দিষ্ট স্থানে পাসপোর্ট রেখে দাঁড়ালে ক্যামেরা ছবি তুলে নেবে।
+  [E1_full_qwen25_7b    ] F1=44.21 (P=45.19, R=43.28, RL= 7.89) | w=29 ch=186 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: একটি ই-পাসপোর্ট একটি আইডেন্টিফিকেশন প্রমাণ হিসাবে ব্যবহৃত হয় যা একটি ডিজিটাল চিত্র এবং একটি ডিজিটাল স্মার্ট চিঠি অন্তর্ভুক্ত করে। এটি একটি পাসপোর্ট নম্বর, জন্ম তারিখ, জন্মস্থান, দেশ এব�
+  [W0_smoke_qwen25_14b  ] F1=45.27 (P=48.19, R=42.68, RL= 5.41) | w=27 ch=182 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: ই-পাসপোর্ট দিয়ে আপনি আন্তর্জাতিক বিমান সংস্থার স্বীকৃত বিমান সংস্থার সাথে অনলাইন বিমান টিকিট কিনতে পারেন, এবং আন্তর্জাতিক বিমান সংস্থার স্বীকৃত বিমান সংস্থার সাথে অনলাইন বিমান টিকি�
+  [W0_smoke_qwen25_32b  ] F1=48.18 (P=51.46, R=45.30, RL= 5.71) | w=23 ch=140 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: ই-পাসপোর্ট দিয়ে আপনি অন্য দেশগুলিতে ভ্রমণ করতে পারেন এবং সেখানে থাকতে পারেন। এটি আপনার নাগরিকত্ব এবং আপনার স্বাক্ষর প্রমাণ হিসেবেও কাজ করে।
+  [W2_smoke_qwen3_14b   ] F1=43.14 (P=45.02, R=41.40, RL= 8.70) | w=22 ch=148 end_ok=True dig(0-9=4,bn=0) lat=['ICAO']
+     PRED: এই ই-পাসপোর্ট চিহ্নটি ICAO ডক 9303 মেশিন রিডেবল ট্রাভেল ডকুমেন্ট স্পেসিফিকেশনে সংজ্ঞায়িত করা হয়েছে এবং পাসপোর্টটিকে ই-পাসপোর্ট হিসেবে চিহ্নিত করে।
+  [W2_smoke_qwen3_32b   ] F1=44.39 (P=47.80, R=41.44, RL=13.33) | w=28 ch=183 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: ই-পাসপোর্ট ব্যবহার করে আপনি অনলাইনে আপনার পাসপোর্ট তথ্য সংরক্ষণ করতে পারেন, আপনার পাসপোর্ট তথ্য সংরক্ষণ করতে পারেন, আপনার পাসপোর্ট তথ্য সংরক্ষণ করতে পারেন, আপনার পাসপোর্ট তথ্য সংরক্ষণ
+====================================================================================================
+ID=bn_bd_f294d5212f5490331697c2b87113b872 | lang=bn | region=bd | cat=immigration | gold_w=48 gold_ch=292 gold_ascii_dig=4 gold_bn_dig=0 gold_latin=['EB', 'NIW', 'PERM']
+Q   : বাংলাদেশে eb2 ভিসার জন্য কিভাবে আবেদন করব?
+GOLD: একটি EB-2 ভিসার জন্য আবেদন করার জন্য, আবেদনকারীকে প্রথমে ফর্ম I-140 ফাইল করতে হবে (আনুষ্ঠানিকভাবে "বিদেশী কর্মীর জন্য অভিবাসী পিটিশন" বলা হয়)। NIW আবেদনকারীকে তাদের নিজের পক্ষে এই পিটিশন ফাইল করার অনুমতি দেয় — চাকরির অফার ছাড়া এবং প্রথমে একটি স্থায়ী শ্রম (PERM) সার্টিফিকেশন অর্জন না করে।
+  [E1_full_qwen25_7b    ] F1=40.65 (P=45.44, R=36.78, RL= 9.76) | w=34 ch=192 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আপনি একটি অফলাইন আবেদন করতে পারেন বা আপনার নিজস্ব অফলাইন আবেদন করতে পারেন। আপনি একটি অফলাইন আবেদন করতে পারেন বা আপনার নিজস্ব অফলাইন আবেদন করতে পারেন। আপনি একটি অফলাইন আবেদন করতে পারেন বা আপনার
+  [W0_smoke_qwen25_14b  ] F1=39.37 (P=41.22, R=37.69, RL= 5.26) | w=28 ch=184 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আপনি বাংলাদেশে এবিসি এন্ড কোম্পানি লিমিটেড (এবিসি এন্ড কোম্পানি) দ্বারা প্রকৃত চাকরির প্রস্তাব পেলে এবং আপনার প্রকৃত চাকরির প্রস্তাব প্রকৃত এবং সঠিক হলে আপনি এবিসি এন্ড কোম্পানি লিমিটে
+  [W0_smoke_qwen25_32b  ] F1=47.81 (P=53.57, R=43.16, RL=10.81) | w=26 ch=186 end_ok=False dig(0-9=1,bn=0) lat=[]
+     PRED: বাংলাদেশে এবি2 ভিসা পেতে আপনাকে মার্কিন যুক্তরাষ্ট্রের বিদেশ মন্ত্রণালয়ের সাথে যোগাযোগ করতে হবে। আপনি ঢাকার মার্কিন দূতাবাসের ওয়েবসাইটে আবেদন করতে পারেন। আবেদনের জন্য আপনাকে একটি পূর্�
+  [W2_smoke_qwen3_14b   ] F1=48.90 (P=55.17, R=43.91, RL=16.00) | w=27 ch=177 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: বাংলাদেশে এবিটু ভিসার জন্য আপনি বাংলাদেশের কোনও বিদেশী দূতাবাসে আবেদন করতে পারেন। আপনার ভিসা আবেদন করার জন্য আপনার প্রয়োজনীয় নথি সংগ্রহ করুন এবং আপনার প্রয়োজনীয় নথি সংগ্রহ �
+  [W2_smoke_qwen3_32b   ] F1=42.22 (P=48.64, R=37.30, RL=11.11) | w=24 ch=157 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: বাংলাদেশের বাইরে থাকা ব্যক্তিরা আমেরিকার স্থায়ী বা স্থায়ী নয় বসবাসের জন্য আবেদন করতে পারেন। আমেরিকার স্থায়ী বা স্থায়ী নয় বসবাসের জন্য আবেদন করতে পারেন।
+====================================================================================================
+ID=bn_bd_8532f33a42e0fa7e406f1094387335e1 | lang=bn | region=bd | cat=immigration | gold_w=49 gold_ch=265 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়?
+GOLD: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল খাবে এবং আপনি যদি কোনো অস্থিরতা তৈরি না করেন তবে কোনো সমস্যা হবে না। তবে যদি আপনি ইতালি যেতে চান এবং আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল না খায় তবে তা সমস্যা তৈরি করতে পারে।
+  [E1_full_qwen25_7b    ] F1=52.65 (P=55.49, R=50.09, RL=19.75) | w=32 ch=187 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: হ্যাঁ, আপনি একটি বিভিন্ন দেশে যাত্রা করতে পারেন যদি আপনার পাসপোর্টে আপনার জন্ম তারিখ এবং আপনার নাম উল্লেখ করা হয়। আপনার পাসপোর্টে আপনার অন্য নাম থাকলে আপনার পাসপোর্ট বিশ্লেষণ করা হবে এব�
+  [W0_smoke_qwen25_14b  ] F1=47.15 (P=47.56, R=46.75, RL=10.26) | w=29 ch=181 end_ok=False dig(0-9=3,bn=0) lat=[]
+     PRED: ইতালির পাসপোর্ট দিয়ে ভিসা ছাড়াই 195টি দেশে ভ্রমণ করতে পারেন। আপনি যদি ইতালি যাওয়ার জন্য ভিসা প্রয়োজন হয়, তাহলে আপনার পাসপোর্ট সহ অন্যান্য প্রয়োজনীয় দলিল সঙ্গে সঙ্গে ভিসা অফি�
+  [W0_smoke_qwen25_32b  ] F1=44.70 (P=48.92, R=41.15, RL=11.76) | w=19 ch=112 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: এক নামে পাসপোর্ট দিয়ে ইতালি যাওয়া যায়। কিন্তু আপনাকে ভিসা পেতে হবে। ভিসা পেতে আপনাকে ইতালি কনসুলেটে যেতে হবে।
+  [W2_smoke_qwen3_14b   ] F1=49.32 (P=54.60, R=44.97, RL=14.93) | w=18 ch=117 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: আপনি আপনার পাসপোর্ট ব্যবহার করে ইতালি যেতে পারেন। আপনার পাসপোর্ট আপনার জন্য একটি অফিশিয়াল পরিচয়পত্র হিসাবে কাজ করে।
+  [W2_smoke_qwen3_32b   ] F1=45.80 (P=52.41, R=40.67, RL=13.11) | w=12 ch= 69 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: না, আপনি একটি নামে পাসপোর্ট দিয়ে ইতালি যাওয়ার জন্য অনুমতি পাবেন না।
+====================================================================================================
+ID=bn_bd_4382322253b0ca96f40fccf7d44a928a | lang=bn | region=bd | cat=immigration | gold_w=39 gold_ch=260 gold_ascii_dig=2 gold_bn_dig=0 gold_latin=['FCL', 'LCL']
+Q   : বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে?
+GOLD: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, এই সুবিধাগুলির পাশাপাশি, নেতিবাচক দিকগুলিও রয়েছে, যেমন দীর্ঘ ট্রানজিট সময় ( প্রায় 30 দিন ) এবং আরও ঝুঁকি৷ আপনি এই পদ্ধতিতে সিদ্ধান্ত নিলে, আপনাকে অবশ্যই FCL এবং LCL এর মধ্যে বেছে নিতে হবে।
+  [E1_full_qwen25_7b    ] F1=45.70 (P=50.78, R=41.54, RL=11.94) | w=28 ch=179 end_ok=False dig(0-9=4,bn=0) lat=[]
+     PRED: বাংলাদেশ থেকে অ্যাঞ্জেলারা এবং মাইকেলসন বন্দরে পৌঁছানোর জন্য প্রায় 12 ঘন্টা সময় লাগে। তারপর আপনি আমেরিকায় পৌঁছানোর জন্য একটি বৃহৎ হালকা বিমানে প্রায় 15 ঘন্টা সময় লাগবে। সর্বম
+  [W0_smoke_qwen25_14b  ] F1=42.23 (P=46.12, R=38.95, RL= 5.88) | w=29 ch=187 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আমেরিকার সাথে বাংলাদেশের সরাসরি বিমান যোগাযোগ নেই। আমেরিকায় যাওয়ার জন্য আপনি একটি মধ্যস্থ দেশে যেতে হবে। এই মধ্যস্থ দেশের সাথে বাংলাদেশের সরাসরি বিমান যোগাযোগ আছে। এই মধ্যস্থ দেশে থাকা�
+  [W0_smoke_qwen25_32b  ] F1=49.70 (P=55.00, R=45.33, RL=11.27) | w=32 ch=179 end_ok=True dig(0-9=0,bn=4) lat=[]
+     PRED: আপনি যদি বাংলাদেশ থেকে আমেরিকা যেতে চান, তাহলে আপনার প্রথমে একটি ভিসা পেতে হবে। এটি প্রায় ৩ থেকে ৬ মাস সময় লাগতে পারে। তারপরে, আপনি আমেরিকায় পৌঁছাতে প্রায় ১২ ঘণ্টা সময় লাগবে।
+  [W2_smoke_qwen3_14b   ] F1=48.79 (P=53.87, R=44.58, RL=16.44) | w=34 ch=187 end_ok=False dig(0-9=4,bn=0) lat=[]
+     PRED: আপনি যদি বাংলাদেশ থেকে আমেরিকা যেতে চান, তবে আপনার প্রথমে একটি ভিসা প্রার্থনা করতে হবে। এটি প্রায় 10 দিন সময় নেয়। এরপর আপনার প্রায় 10 দিন সময় লাগবে আপনার ভিসা প্রার্থনা করার জন্য। এর
+  [W2_smoke_qwen3_32b   ] F1=42.36 (P=54.78, R=34.53, RL=12.00) | w=11 ch= 62 end_ok=True dig(0-9=4,bn=0) lat=[]
+     PRED: বাংলাদেশ থেকে আমেরিকা যেতে সাধারণত 15 থেকে 18 ঘন্টা সময় লাগে।
+====================================================================================================
+ID=bn_bd_931249fa0474869e68782e3929aad872 | lang=bn | region=bd | cat=immigration | gold_w=40 gold_ch=242 gold_ascii_dig=8 gold_bn_dig=0 gold_latin=['DS', 'DS']
+Q   : আমেরিকার ভিসার জন্য কিভাবে আবেদন করব?
+GOLD: অনলাইন ভিসা আবেদন সম্পূর্ণ করুন অনলাইন অ-অভিবাসী ভিসা আবেদন, ফর্ম DS-160 – DS-160 পূরণ করার বিষয়ে আরও জানুন। আপনাকে অবশ্যই: 1) অনলাইন ভিসার আবেদনটি সম্পূর্ণ করতে হবে এবং 2) আপনার সাক্ষাত্কারে আনতে আবেদন ফর্ম নিশ্চিতকরণ পৃষ্ঠাটি প্রিন্ট করুন৷
+  [E1_full_qwen25_7b    ] F1=42.80 (P=46.22, R=39.85, RL=14.08) | w=31 ch=190 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আপনি আমেরিকান ভিসা পেতে অফিসে যাওয়া পছন্দ করেন না তবে আপনি আপনার আবেদন একটি আন্তর্জাতিক পোস্ট অফিসে পাঠাতে পারেন। আপনি আপনার আবেদন একটি আন্তর্জাতিক পোস্ট অফিসে পাঠাতে পারেন বা আপনার আবেদন �
+  [W0_smoke_qwen25_14b  ] F1=44.24 (P=46.09, R=42.52, RL= 8.96) | w=27 ch=187 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আমেরিকার ভিসা পেতে আপনি আমেরিকার দূতাবাসের পক্ষ থেকে আবেদন করতে পারেন। আমেরিকার ভিসা অ্যাপ্লিকেশন সেন্টার (ভিএফএস আমেরিকা) দূতাবাসের পক্ষ থেকে আবেদনগুলি গ্রহণ করে। আপনি কোনো পূর্ব অ্যাপয�
+  [W0_smoke_qwen25_32b  ] F1=45.14 (P=47.80, R=42.76, RL=12.12) | w=26 ch=186 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আমেরিকার ভিসা পেতে আপনাকে ঢাকার আমেরিকান দূতাবাসে আবেদন করতে হবে। আপনি আমেরিকান ভিসা অ্যাপ্লিকেশন সেন্টার (ভিএফএস) দূতাবাসের পক্ষ থেকে আবেদনগুলি গ্রহণ করে। আপনি কোনো পূর্ব অ্যাপয়েন্টমেন
+  [W2_smoke_qwen3_14b   ] F1=43.88 (P=49.99, R=39.10, RL=11.94) | w=27 ch=187 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আপনি আমেরিকার ভিসার জন্য আপনার দেশের আমেরিকান দূতাবাসে আবেদন করতে পারেন। আপনি আপনার দেশের আমেরিকান দূতাবাসের ওয়েবসাইটে আবেদন করতে পারেন। আপনি আপনার দেশের আমেরিকান দূতাবাসের ওয়েবসাইটে আব
+  [W2_smoke_qwen3_32b   ] F1=43.27 (P=44.98, R=41.69, RL= 9.09) | w=26 ch=186 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: আপনি আমেরিকার ভিসা পেতে ঢাকার মার্কিন দূতাবাসে আবেদন করতে পারেন। আমেরিকার ভিসা অ্যাপ্লিকেশন সেন্টার (ভিএফএস) দূতাবাসের পক্ষ থেকে আবেদনগুলি গ্রহণ করে। আপনি কোনো পূর্ব অ্যাপয়েন্টমেন্ট ছাড
+====================================================================================================
+ID=en_bd_434c94d627725a09edc6053c9bba95c1 | lang=en | region=bd | cat=immigration | gold_w=39 gold_ch=239 gold_ascii_dig=3 gold_bn_dig=0 gold_latin=['Step', 'Fill', 'up', 'and', 'submit', 'the', 'Online', 'Visa', 'Application', 'Form', 'Step', 'Print', 'the', 'completed', 'form', 'Step', 'Take', 'the', 'printed', 'form', 'enclosed', 'with', 'required', 'documents', 'payment', 'of', 'visa', 'fees', 'documents', 'to', 'the', 'nearest', 'Visa', 'office', 'Bangladesh', 'Mission']
+Q   : How to apply online for a tourist visa to Bangladesh?
+GOLD: Step 1: Fill up and submit the Online Visa Application Form.
+
+Step 2: Print the completed form.
+Step 3: Take the printed form enclosed with required documents, payment of visa fees documents to the nearest Visa office / Bangladesh Mission.
+  [E1_full_qwen25_7b    ] F1=72.06 (P=67.76, R=76.94, RL=32.26) | w=54 ch=356 end_ok=True dig(0-9=7,bn=0) lat=['Step', 'Visit', 'the', 'Ministry', 'of', 'Foreign', 'Affairs', 'website', 'Step', 'Click', 'on', 'the', 'Visa', 'Application', 'link', 'Step', 'Fill', 'out', 'the', 'online', 'application', 'form', 'Step', 'Upload', 'required', 'documents', 'Step', 'Pay', 'the', 'visa', 'fee', 'Step', 'Print', 'the', 'confirmation', 'page', 'Step', 'Submit', 'your', 'application', 'at', 'the', 'nearest', 'Bangladeshi', 'embassy', 'or', 'consulate']
+     PRED: Step 1: Visit the Ministry of Foreign Affairs website. ... 
+
+Step 2: Click on the "Visa Application" link. ... 
+Step 3: Fill out the online application form. ... 
+Step 4: Upload required documents. ... 
+Step 5: Pay the visa fee. ... 
+Step 6: Print the confirmation page. ... 
+Step 7: Submit your application at the nearest Bangladeshi embassy or consulate.
+  [W0_smoke_qwen25_14b  ] F1=100.00 (P=100.00, R=100.00, RL=100.00) | w=39 ch=239 end_ok=True dig(0-9=3,bn=0) lat=['Step', 'Fill', 'up', 'and', 'submit', 'the', 'Online', 'Visa', 'Application', 'Form', 'Step', 'Print', 'the', 'completed', 'form', 'Step', 'Take', 'the', 'printed', 'form', 'enclosed', 'with', 'required', 'documents', 'payment', 'of', 'visa', 'fees', 'documents', 'to', 'the', 'nearest', 'Visa', 'office', 'Bangladesh', 'Mission']
+     PRED: Step 1: Fill up and submit the Online Visa Application Form.
+
+Step 2: Print the completed form.
+Step 3: Take the printed form enclosed with required documents, payment of visa fees documents to the nearest Visa office / Bangladesh Mission.
+  [W0_smoke_qwen25_32b  ] F1=75.00 (P=70.24, R=80.45, RL=31.58) | w=75 ch=462 end_ok=True dig(0-9=5,bn=0) lat=['Step', 'Visit', 'the', 'official', 'website', 'of', 'the', 'Ministry', 'of', 'Foreign', 'Affairs', 'of', 'Bangladesh', 'Step', 'Click', 'on', 'the', 'Visa', 'tab', 'and', 'select', 'Online', 'Visa', 'Application', 'Step', 'Fill', 'out', 'the', 'application', 'form', 'with', 'all', 'necessary', 'information', 'and', 'upload', 'required', 'documents', 'Step', 'Pay', 'the', 'visa', 'fee', 'through', 'the', 'online', 'payment', 'system', 'Step', 'Print', 'the', 'confirmation', 'page', 'and', 'take', 'it', 'along', 'with', 'your', 'passport', 'to', 'the', 'nearest', 'Bangladesh', 'embassy', 'or', 'consulate', 'for', 'further', 'processing']
+     PRED: Step 1: Visit the official website of the Ministry of Foreign Affairs of Bangladesh.
+
+Step 2: Click on the "Visa" tab and select "Online Visa Application".
+
+Step 3: Fill out the application form with all necessary information and upload required documents.
+
+Step 4: Pay the visa fee through the online payment system.
+
+Step 5: Print the confirmation page and take it along with your passport to the nearest Bangladesh embassy or consulate for further processing.
+  [W2_smoke_qwen3_14b   ] F1=58.44 (P=57.53, R=59.37, RL=18.95) | w=56 ch=318 end_ok=True dig(0-9=0,bn=0) lat=['To', 'apply', 'for', 'tourist', 'visa', 'to', 'Bangladesh', 'you', 'can', 'apply', 'online', 'through', 'the', 'Bangladesh', 'Visa', 'portal', 'You', 'will', 'need', 'to', 'fill', 'out', 'an', 'application', 'form', 'upload', 'required', 'documents', 'and', 'pay', 'the', 'visa', 'fee', 'Once', 'your', 'application', 'is', 'approved', 'you', 'will', 'receive', 'an', 'Visa', 'that', 'you', 'can', 'print', 'and', 'present', 'upon', 'arrival', 'in', 'Bangladesh']
+     PRED: To apply for a tourist visa to Bangladesh, you can apply online through the Bangladesh e-Visa portal. You will need to fill out an application form, upload required documents, and pay the visa fee. Once your application is approved, you will receive an e-Visa that you can print and present upon arrival in Bangladesh.
+  [W2_smoke_qwen3_32b   ] F1=52.70 (P=49.03, R=56.96, RL=12.86) | w=101 ch=648 end_ok=True dig(0-9=0,bn=0) lat=['To', 'apply', 'for', 'tourist', 'visa', 'to', 'Bangladesh', 'you', 'can', 'visit', 'the', 'official', 'website', 'of', 'the', 'Government', 'of', 'the', 'People', 'Republic', 'of', 'Bangladesh', 'Ministry', 'of', 'Foreign', 'Affairs', 'Department', 'of', 'Immigration', 'and', 'Passports', 'There', 'you', 'will', 'find', 'the', 'necessary', 'forms', 'and', 'instructions', 'to', 'complete', 'your', 'application', 'online', 'Make', 'sure', 'to', 'provide', 'all', 'required', 'information', 'accurately', 'and', 'upload', 'any', 'necessary', 'documents', 'as', 'specified', 'Once', 'submitted', 'you', 'will', 'need', 'to', 'wait', 'for', 'the', 'processing', 'of', 'your', 'application', 'which', 'typically', 'takes', 'few', 'business', 'days', 'If', 'approved', 'you', 'will', 'receive', 'your', 'visa', 'electronically', 'which', 'you', 'can', 'then', 'print', 'and', 'present', 'upon', 'arrival', 'in', 'Bangladesh']
+     PRED: To apply for a tourist visa to Bangladesh, you can visit the official website of the Government of the People’s Republic of Bangladesh, Ministry of Foreign Affairs, Department of Immigration and Passports. There, you will find the necessary forms and instructions to complete your application online. Make sure to provide all required information accurately and upload any necessary documents as specified. Once submitted, you will need to wait for the processing of your application, which typically takes a few business days. If approved, you will receive your visa electronically, which you can then print and present upon arrival in Bangladesh.
+====================================================================================================
+ID=en_bd_db597eeca24517c304c77437f00d656b | lang=en | region=bd | cat=immigration | gold_w=65 gold_ch=358 gold_ascii_dig=4 gold_bn_dig=0 gold_latin=['You', 'may', 'be', 'able', 'to', 'apply', 'for', 'visa', 'on', 'arrival', 'at', 'Dhaka', 'airport', 'You', 'must', 'have', 'return', 'ticket', 'and', 'proof', 'of', 'funds', 'to', 'apply', 'for', 'visa', 'on', 'arrival', 'Visas', 'on', 'arrival', 'are', 'single', 'entry', 'valid', 'for', 'to', 'days', 'not', 'guaranteed', 'Bangladeshi', 'immigration', 'officers', 'issue', 'them', 'at', 'their', 'discretion', 'also', 'available', 'for', 'business', 'travel', 'if', 'you', 'have', 'letter', 'of', 'introduction']
+Q   : Can I get a visa on arrival in Bangladesh?
+GOLD: You may be able to apply for a visa on arrival at Dhaka airport. You must have a return ticket and proof of funds to apply for a visa on arrival. Visas on arrival are:
+
+single entry
+valid for 15 to 30 days
+not guaranteed – Bangladeshi immigration officers issue them at their discretion
+also available for business travel if you have a letter of introduction
+  [E1_full_qwen25_7b    ] F1=56.79 (P=57.67, R=55.93, RL=18.52) | w=43 ch=260 end_ok=True dig(0-9=4,bn=0) lat=['Visa', 'on', 'Arrival', 'VOA', 'is', 'available', 'for', 'all', 'foreign', 'nationals', 'except', 'Bangladeshi', 'citizens', 'and', 'their', 'immediate', 'family', 'members', 'The', 'VOA', 'is', 'valid', 'for', 'days', 'from', 'the', 'date', 'of', 'entry', 'and', 'is', 'extendable', 'for', 'another', 'days', 'upon', 'application', 'to', 'the', 'Immigration', 'Division']
+     PRED: Visa on Arrival (VOA) is available for all foreign nationals except Bangladeshi citizens and their immediate family members. The VOA is valid for 30 days from the date of entry and is extendable for another 30 days upon application to the Immigration Division.
+  [W0_smoke_qwen25_14b  ] F1=38.48 (P=31.42, R=49.61, RL=11.83) | w=104 ch=810 end_ok=False dig(0-9=2,bn=0) lat=['Visa', 'on', 'Arrival', 'facility', 'is', 'available', 'at', 'all', 'international', 'airports', 'and', 'land', 'ports', 'of', 'entry', 'in', 'Bangladesh', 'The', 'facility', 'is', 'available', 'for', 'citizens', 'of', 'countries', 'The', 'list', 'of', 'eligible', 'countries', 'includes', 'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua', 'and', 'Barbuda', 'Argentina', 'Armenia', 'Australia', 'Austria', 'Azerbaijan', 'Bahamas', 'Bahrain', 'Bangladesh', 'Barbados', 'Belarus', 'Belgium', 'Belize', 'Benin', 'Bhutan', 'Bolivia', 'Bosnia', 'and', 'Herzegovina', 'Botswana', 'Brazil', 'Brunei', 'Darussalam', 'Bulgaria', 'Burkina', 'Faso', 'Burundi', 'Cambodia', 'Cameroon', 'Canada', 'Cape', 'Verde', 'Central', 'African', 'Republic', 'Chad', 'Chile', 'China', 'Colombia', 'Comoros', 'Congo', 'Costa', 'Rica', 'te', 'Ivoire', 'Croatia', 'Cuba', 'Cyprus', 'Czech', 'Republic', 'Denmark', 'Djibouti', 'Dominica', 'Dominican', 'Republic', 'Ecuador', 'Egypt', 'El', 'Salvador', 'Equatorial', 'Guinea', 'Eritrea', 'Estonia', 'Ethiopia']
+     PRED: Visa on Arrival facility is available at all international airports and land ports of entry in Bangladesh. The facility is available for citizens of 48 countries. The list of eligible countries includes Afghanistan, Albania, Algeria, Andorra, Angola, Antigua and Barbuda, Argentina, Armenia, Australia, Austria, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belgium, Belize, Benin, Bhutan, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Burkina Faso, Burundi, Cambodia, Cameroon, Canada, Cape Verde, Central African Republic, Chad, Chile, China, Colombia, Comoros, Congo, Costa Rica, Côte d'Ivoire, Croatia, Cuba, Cyprus, Czech Republic, Denmark, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Ethiopia,
+  [W0_smoke_qwen25_32b  ] F1=36.22 (P=35.37, R=37.12, RL= 7.69) | w=39 ch=277 end_ok=True dig(0-9=0,bn=0) lat=['Only', 'for', 'the', 'purpose', 'of', 'official', 'duty', 'business', 'investment', 'and', 'tourism', 'citizens', 'of', 'USA', 'Canada', 'Australia', 'New', 'Zealand', 'Russian', 'Federation', 'China', 'Japan', 'Singapore', 'Malaysia', 'Indonesia', 'South', 'Korea', 'UAE', 'Saudi', 'Arabia', 'Kuwait', 'Qatar', 'Oman', 'Bahrain', 'and', 'the', 'countries', 'of', 'Europe']
+     PRED: Only for the purpose of official duty, business, investment and tourism, citizens of USA, Canada, Australia, New Zealand, Russian Federation, China, Japan, Singapore, Malaysia, Indonesia, South Korea, UAE, Saudi Arabia, Kuwait, Qatar, Oman, Bahrain and the countries of Europe.
+  [W2_smoke_qwen3_14b   ] F1=58.62 (P=57.53, R=59.76, RL=16.36) | w=45 ch=294 end_ok=True dig(0-9=0,bn=0) lat=['Yes', 'you', 'can', 'get', 'visa', 'on', 'arrival', 'in', 'Bangladesh', 'However', 'it', 'is', 'only', 'available', 'for', 'certain', 'nationalities', 'and', 'for', 'specific', 'purposes', 'such', 'as', 'tourism', 'business', 'investment', 'and', 'official', 'duties', 'It', 'is', 'important', 'to', 'check', 'the', 'current', 'visa', 'requirements', 'and', 'regulations', 'before', 'traveling', 'to', 'Bangladesh']
+     PRED: Yes, you can get a visa on arrival in Bangladesh. However, it is only available for certain nationalities and for specific purposes such as tourism, business, investment, and official duties. It is important to check the current visa requirements and regulations before traveling to Bangladesh.
+  [W2_smoke_qwen3_32b   ] F1=48.61 (P=43.09, R=55.76, RL=15.79) | w=49 ch=322 end_ok=True dig(0-9=0,bn=0) lat=['Yes', 'you', 'can', 'get', 'visa', 'on', 'arrival', 'in', 'Bangladesh', 'if', 'you', 'are', 'citizen', 'of', 'certain', 'countries', 'The', 'list', 'of', 'eligible', 'countries', 'includes', 'the', 'United', 'States', 'Canada', 'Australia', 'New', 'Zealand', 'Russia', 'China', 'Japan', 'Singapore', 'Malaysia', 'Indonesia', 'South', 'Korea', 'UAE', 'Saudi', 'Arabia', 'Kuwait', 'Qatar', 'Oman', 'Bahrain', 'and', 'European', 'countries']
+     PRED: Yes, you can get a visa on arrival in Bangladesh if you are a citizen of certain countries. The list of eligible countries includes the United States, Canada, Australia, New Zealand, Russia, China, Japan, Singapore, Malaysia, Indonesia, South Korea, UAE, Saudi Arabia, Kuwait, Qatar, Oman, Bahrain, and European countries.
+====================================================================================================
+ID=en_bd_8573ad2fc7608e5c38ec4493361cea1b | lang=en | region=bd | cat=immigration | gold_w=32 gold_ch=213 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=['Foreign', 'citizens', 'except', 'SAARC', 'countries', 'of', 'Bangladeshi', 'origin', 'along', 'with', 'their', 'spouse', 'and', 'children', 'are', 'eligible', 'for', 'the', 'endorsement', 'of', 'NVR', 'No', 'Visa', 'Required', 'to', 'Travel', 'to', 'Bangladesh', 'in', 'their', 'foreign', 'passports']
+Q   : Is no visa required on arrival in Bangladesh?
+GOLD: Foreign citizens (except SAARC countries) of Bangladeshi origin along with their spouse and children are eligible for the endorsement of “NVR (No Visa Required) to Travel to Bangladesh" in their foreign passports.
+  [E1_full_qwen25_7b    ] F1=44.55 (P=45.62, R=43.52, RL=16.39) | w=29 ch=184 end_ok=True dig(0-9=0,bn=0) lat=['Visa', 'on', 'arrival', 'is', 'available', 'for', 'some', 'travelers', 'Visa', 'requirements', 'vary', 'by', 'nationality', 'Check', 'the', 'Ministry', 'of', 'Foreign', 'Affairs', 'website', 'of', 'Bangladesh', 'for', 'the', 'most', 'up', 'to', 'date', 'information']
+     PRED: Visa on arrival is available for some travelers. Visa requirements vary by nationality. Check the Ministry of Foreign Affairs website of Bangladesh for the most up-to-date information.
+  [W0_smoke_qwen25_14b  ] F1=48.57 (P=46.61, R=50.71, RL=13.16) | w=44 ch=289 end_ok=True dig(0-9=2,bn=0) lat=['Yes', 'citizens', 'of', 'certain', 'countries', 'can', 'enter', 'Bangladesh', 'without', 'visa', 'for', 'tourism', 'purposes', 'for', 'up', 'to', 'days', 'The', 'list', 'of', 'eligible', 'countries', 'includes', 'the', 'United', 'States', 'Canada', 'Australia', 'New', 'Zealand', 'Japan', 'South', 'Korea', 'Singapore', 'Brunei', 'Malaysia', 'and', 'some', 'European', 'Union', 'member', 'states']
+     PRED: Yes, citizens of certain countries can enter Bangladesh without a visa for tourism purposes for up to 90 days. The list of eligible countries includes the United States, Canada, Australia, New Zealand, Japan, South Korea, Singapore, Brunei, Malaysia, and some European Union member states.
+  [W0_smoke_qwen25_32b  ] F1=55.26 (P=58.52, R=52.35, RL=10.71) | w=24 ch=149 end_ok=True dig(0-9=0,bn=0) lat=['Yes', 'citizens', 'of', 'certain', 'countries', 'can', 'enter', 'Bangladesh', 'without', 'visa', 'on', 'arrival', 'They', 'must', 'have', 'valid', 'passport', 'and', 'meet', 'other', 'entry', 'requirements']
+     PRED: Yes, citizens of certain countries can enter Bangladesh without a visa on arrival. They must have a valid passport and meet other entry requirements.
+  [W2_smoke_qwen3_14b   ] F1=50.92 (P=58.62, R=45.00, RL=15.38) | w=20 ch=108 end_ok=True dig(0-9=0,bn=0) lat=['No', 'you', 'cannot', 'get', 'visa', 'on', 'arrival', 'in', 'Bangladesh', 'You', 'must', 'apply', 'for', 'visa', 'before', 'arriving', 'in', 'Bangladesh']
+     PRED: No, you cannot get a visa on arrival in Bangladesh. You must apply for a visa before arriving in Bangladesh.
+  [W2_smoke_qwen3_32b   ] F1=48.45 (P=48.25, R=48.65, RL=17.14) | w=38 ch=235 end_ok=True dig(0-9=0,bn=0) lat=['Bangladesh', 'does', 'not', 'require', 'visa', 'for', 'citizens', 'of', 'certain', 'countries', 'including', 'India', 'Bhutan', 'and', 'the', 'Maldives', 'However', 'it', 'is', 'always', 'best', 'to', 'check', 'with', 'the', 'nearest', 'Bangladeshi', 'embassy', 'or', 'consulate', 'for', 'the', 'most', 'up', 'to', 'date', 'information']
+     PRED: Bangladesh does not require a visa for citizens of certain countries, including India, Bhutan, and the Maldives. However, it is always best to check with the nearest Bangladeshi embassy or consulate for the most up-to-date information.
+====================================================================================================
+ID=en_bd_15c728a4ea1b22141cd81c0b4a0902c6 | lang=en | region=bd | cat=immigration | gold_w=36 gold_ch=237 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=['This', 'can', 'include', 'evidence', 'of', 'current', 'employment', 'or', 'self', 'employment', 'recent', 'pay', 'statements', 'letter', 'from', 'the', 'employer', 'on', 'business', 'letterhead', 'showing', 'dates', 'of', 'employment', 'wages', 'paid', 'and', 'type', 'of', 'work', 'performed', 'or', 'other', 'financial', 'data']
+Q   : What is proof of employment for US visa application?
+GOLD: This can include evidence of current employment or self-employment, recent pay statements, a letter from the employer on business letterhead – showing dates of employment, wages paid, and type of work performed – or other financial data.
+  [E1_full_qwen25_7b    ] F1=46.45 (P=46.61, R=46.28, RL=16.39) | w=25 ch=130 end_ok=True dig(0-9=0,bn=0) lat=['letter', 'from', 'your', 'employer', 'stating', 'that', 'you', 'are', 'employed', 'by', 'them', 'and', 'that', 'they', 'will', 'be', 'paying', 'for', 'your', 'trip', 'to', 'the', 'United', 'States']
+     PRED: A letter from your employer stating that you are employed by them and that they will be paying for your trip to the United States.
+  [W0_smoke_qwen25_14b  ] F1=67.13 (P=64.29, R=70.23, RL=29.21) | w=53 ch=338 end_ok=True dig(0-9=0,bn=0) lat=['Proof', 'of', 'employment', 'for', 'US', 'visa', 'application', 'includes', 'letter', 'from', 'your', 'employer', 'on', 'company', 'letterhead', 'which', 'should', 'include', 'your', 'job', 'title', 'salary', 'length', 'of', 'employment', 'and', 'other', 'relevant', 'details', 'You', 'may', 'also', 'need', 'to', 'provide', 'additional', 'documents', 'such', 'as', 'pay', 'stubs', 'tax', 'returns', 'or', 'bank', 'statements', 'to', 'support', 'your', 'financial', 'situation']
+     PRED: Proof of employment for a US visa application includes a letter from your employer on company letterhead, which should include your job title, salary, length of employment, and other relevant details. You may also need to provide additional documents such as pay stubs, tax returns, or bank statements to support your financial situation.
+  [W0_smoke_qwen25_32b  ] F1=61.51 (P=62.63, R=60.43, RL=21.88) | w=28 ch=186 end_ok=True dig(0-9=0,bn=0) lat=['Employment', 'letter', 'from', 'your', 'employer', 'stating', 'your', 'position', 'salary', 'and', 'length', 'of', 'employment', 'Bank', 'statements', 'showing', 'regular', 'deposits', 'of', 'your', 'salary', 'Tax', 'returns', 'for', 'the', 'last', 'two', 'years']
+     PRED: Employment letter from your employer stating your position, salary, and length of employment. Bank statements showing regular deposits of your salary. Tax returns for the last two years.
+  [W2_smoke_qwen3_14b   ] F1=64.47 (P=64.77, R=64.17, RL=24.66) | w=37 ch=228 end_ok=True dig(0-9=0,bn=0) lat=['The', 'proof', 'of', 'employment', 'for', 'US', 'visa', 'application', 'is', 'letter', 'from', 'your', 'employer', 'stating', 'your', 'position', 'salary', 'and', 'duration', 'of', 'employment', 'It', 'should', 'also', 'include', 'your', 'employer', 'contact', 'information', 'and', 'be', 'on', 'company', 'letterhead']
+     PRED: The proof of employment for a US visa application is a letter from your employer stating your position, salary, and duration of employment. It should also include your employer's contact information and be on company letterhead.
+  [W2_smoke_qwen3_32b   ] F1=59.20 (P=57.28, R=61.25, RL=20.51) | w=42 ch=244 end_ok=True dig(0-9=0,bn=0) lat=['The', 'proof', 'of', 'employment', 'for', 'US', 'visa', 'application', 'includes', 'letter', 'from', 'your', 'employer', 'confirming', 'your', 'position', 'salary', 'and', 'duration', 'of', 'employment', 'It', 'should', 'also', 'state', 'that', 'you', 'will', 'return', 'to', 'your', 'job', 'in', 'Bangladesh', 'after', 'your', 'visit', 'to', 'the', 'US']
+     PRED: The proof of employment for a US visa application includes a letter from your employer confirming your position, salary, and duration of employment. It should also state that you will return to your job in Bangladesh after your visit to the US.
+====================================================================================================
+ID=en_bd_c7c9ba716678a37ce10e00ae80896658 | lang=en | region=bd | cat=immigration | gold_w=53 gold_ch=307 gold_ascii_dig=4 gold_bn_dig=0 gold_latin=['Visa', 'processing', 'takes', 'approximately', 'workdays', 'from', 'the', 'date', 'on', 'which', 'the', 'application', 'is', 'received', 'by', 'the', 'Embassy', 'further', 'workdays', 'should', 'be', 'allowed', 'for', 'the', 'return', 'of', 'your', 'passport', 'We', 'strongly', 'advise', 'you', 'not', 'to', 'make', 'any', 'travel', 'plans', 'until', 'processing', 'is', 'complete', 'and', 'your', 'passport', 'is', 'returned', 'to', 'you']
+Q   : How long does it take for a visa to be accepted?
+GOLD: Visa processing takes approximately 21 workdays from the date on which the application is received by the Embassy. A further 2-3 workdays should be allowed for the return of your passport. We strongly advise you not to make any travel plans until processing is complete and your passport is returned to you.
+  [E1_full_qwen25_7b    ] F1=49.58 (P=50.73, R=48.49, RL=12.77) | w=41 ch=239 end_ok=True dig(0-9=0,bn=0) lat=['The', 'processing', 'time', 'for', 'visa', 'application', 'varies', 'depending', 'on', 'the', 'type', 'of', 'visa', 'you', 'need', 'your', 'nationality', 'and', 'other', 'factors', 'The', 'Department', 'of', 'State', 'provides', 'an', 'estimated', 'processing', 'time', 'for', 'each', 'visa', 'category', 'on', 'their', 'website']
+     PRED: The processing time for a U.S. visa application varies depending on the type of visa you need, your nationality, and other factors. The U.S. Department of State provides an estimated processing time for each visa category on their website.
+  [W0_smoke_qwen25_14b  ] F1=89.17 (P=97.38, R=82.24, RL=75.29) | w=32 ch=188 end_ok=True dig(0-9=4,bn=0) lat=['Visa', 'processing', 'takes', 'approximately', 'workdays', 'from', 'the', 'date', 'on', 'which', 'the', 'application', 'is', 'received', 'by', 'the', 'Embassy', 'further', 'workdays', 'should', 'be', 'allowed', 'for', 'the', 'return', 'of', 'your', 'passport']
+     PRED: Visa processing takes approximately 21 workdays from the date on which the application is received by the Embassy. A further 2-3 workdays should be allowed for the return of your passport.
+  [W0_smoke_qwen25_32b  ] F1=57.33 (P=57.08, R=57.58, RL=18.52) | w=55 ch=293 end_ok=True dig(0-9=4,bn=0) lat=['Visa', 'processing', 'times', 'vary', 'depending', 'on', 'the', 'type', 'of', 'visa', 'and', 'the', 'country', 'you', 'are', 'applying', 'for', 'For', 'example', 'US', 'visa', 'can', 'take', 'up', 'to', 'workdays', 'for', 'processing', 'while', 'UK', 'visa', 'can', 'take', 'up', 'to', 'workdays', 'It', 'best', 'to', 'check', 'with', 'the', 'specific', 'embassy', 'or', 'consulate', 'for', 'more', 'accurate', 'information']
+     PRED: Visa processing times vary depending on the type of visa and the country you are applying for. For example, a US visa can take up to 21 workdays for processing, while a UK visa can take up to 10 workdays. It's best to check with the specific embassy or consulate for more accurate information.
+  [W2_smoke_qwen3_14b   ] F1=89.17 (P=97.38, R=82.24, RL=75.29) | w=32 ch=188 end_ok=True dig(0-9=4,bn=0) lat=['Visa', 'processing', 'takes', 'approximately', 'workdays', 'from', 'the', 'date', 'on', 'which', 'the', 'application', 'is', 'received', 'by', 'the', 'Embassy', 'further', 'workdays', 'should', 'be', 'allowed', 'for', 'the', 'return', 'of', 'your', 'passport']
+     PRED: Visa processing takes approximately 21 workdays from the date on which the application is received by the Embassy. A further 2-3 workdays should be allowed for the return of your passport.
+  [W2_smoke_qwen3_32b   ] F1=89.17 (P=97.38, R=82.24, RL=75.29) | w=32 ch=188 end_ok=True dig(0-9=4,bn=0) lat=['Visa', 'processing', 'takes', 'approximately', 'workdays', 'from', 'the', 'date', 'on', 'which', 'the', 'application', 'is', 'received', 'by', 'the', 'Embassy', 'further', 'workdays', 'should', 'be', 'allowed', 'for', 'the', 'return', 'of', 'your', 'passport']
+     PRED: Visa processing takes approximately 21 workdays from the date on which the application is received by the Embassy. A further 2-3 workdays should be allowed for the return of your passport.
+====================================================================================================
+ID=en_bd_b0af926add85125f24af47ad83af4ee0 | lang=en | region=bd | cat=immigration | gold_w=46 gold_ch=271 gold_ascii_dig=4 gold_bn_dig=0 gold_latin=['According', 'to', 'Visa', 'Rules', 'If', 'any', 'foreigner', 'wants', 'to', 'extend', 'his', 'her', 'visa', 'in', 'Bangladesh', 'he', 'she', 'has', 'to', 'apply', 'to', 'Department', 'of', 'Passport', 'and', 'Immigration', 'DIP', 'by', 'prescribed', 'form', 'DIP', 'sends', 'this', 'application', 'form', 'to', 'Special', 'Branch', 'SB', 'of', 'Bangladesh', 'Police', 'for', 'Police', 'Report']
+Q   : Can a tourist visa be extended in Bangladesh?
+GOLD: According to Visa Rules-2006 If any foreigner wants to extend his/her visa in Bangladesh he/she has to apply to Department of Passport and Immigration (DIP) by prescribed form. DIP sends this application form to Special Branch (SB) of Bangladesh Police for Police Report.
+  [E1_full_qwen25_7b    ] F1=45.53 (P=55.39, R=38.65, RL= 3.64) | w= 9 ch= 48 end_ok=True dig(0-9=0,bn=0) lat=['The', 'extension', 'of', 'tourist', 'visa', 'is', 'not', 'possible']
+     PRED: The extension of a tourist visa is not possible.
+  [W0_smoke_qwen25_14b  ] F1=53.20 (P=53.24, R=53.15, RL=14.68) | w=63 ch=342 end_ok=True dig(0-9=0,bn=0) lat=['If', 'you', 'have', 'valid', 'visa', 'you', 'can', 'apply', 'for', 'an', 'extension', 'of', 'stay', 'at', 'the', 'Immigration', 'and', 'Passport', 'Office', 'You', 'will', 'need', 'to', 'provide', 'proof', 'of', 'your', 'reason', 'for', 'staying', 'longer', 'than', 'originally', 'planned', 'such', 'as', 'letter', 'from', 'your', 'employer', 'or', 'medical', 'certificate', 'The', 'cost', 'of', 'the', 'extension', 'depends', 'on', 'the', 'length', 'of', 'time', 'you', 'wish', 'to', 'extend', 'your', 'stay']
+     PRED: If you have a valid visa, you can apply for an extension of stay at the Immigration and Passport Office. You will need to provide proof of your reason for staying longer than originally planned, such as a letter from your employer or a medical certificate. The cost of the extension depends on the length of time you wish to extend your stay.
+  [W0_smoke_qwen25_32b  ] F1=55.38 (P=55.33, R=55.43, RL=16.84) | w=49 ch=296 end_ok=True dig(0-9=3,bn=0) lat=['Yes', 'tourist', 'visa', 'can', 'be', 'extended', 'in', 'Bangladesh', 'The', 'extension', 'process', 'involves', 'applying', 'to', 'the', 'Immigration', 'Office', 'in', 'Dhaka', 'or', 'Chittagong', 'You', 'will', 'need', 'to', 'provide', 'your', 'passport', 'visa', 'and', 'letter', 'explaining', 'the', 'reason', 'for', 'the', 'extension', 'The', 'extension', 'fee', 'is', 'BDT', 'for', 'each', 'additional', 'month']
+     PRED: Yes, a tourist visa can be extended in Bangladesh. The extension process involves applying to the Immigration Office in Dhaka or Chittagong. You will need to provide your passport, visa, and a letter explaining the reason for the extension. The extension fee is BDT 500 for each additional month.
+  [W2_smoke_qwen3_14b   ] F1=51.15 (P=58.19, R=45.63, RL=12.50) | w=18 ch=103 end_ok=True dig(0-9=0,bn=0) lat=['No', 'you', 'cannot', 'extend', 'tourist', 'visa', 'in', 'Bangladesh', 'You', 'must', 'leave', 'the', 'country', 'before', 'the', 'visa', 'expires']
+     PRED: No, you cannot extend a tourist visa in Bangladesh. You must leave the country before the visa expires.
+  [W2_smoke_qwen3_32b   ] F1=58.06 (P=60.71, R=55.64, RL=13.79) | w=41 ch=260 end_ok=True dig(0-9=0,bn=0) lat=['Tourist', 'visa', 'holders', 'can', 'apply', 'for', 'an', 'extension', 'of', 'their', 'stay', 'in', 'Bangladesh', 'The', 'extension', 'request', 'should', 'be', 'submitted', 'to', 'the', 'Immigration', 'Office', 'before', 'the', 'current', 'visa', 'expires', 'The', 'approval', 'of', 'the', 'extension', 'is', 'at', 'the', 'discretion', 'of', 'the', 'immigration', 'authorities']
+     PRED: Tourist visa holders can apply for an extension of their stay in Bangladesh. The extension request should be submitted to the Immigration Office before the current visa expires. The approval of the extension is at the discretion of the immigration authorities.
+====================================================================================================
+ID=en_bd_a9902c2ca913cccc439a3dba6ceb19ac | lang=en | region=bd | cat=immigration | gold_w=42 gold_ch=271 gold_ascii_dig=6 gold_bn_dig=0 gold_latin=['According', 'to', 'Clause', 'of', 'Article', 'of', 'the', 'Bangladesh', 'Citizenship', 'Temporary', 'Provisions', 'Order', 'if', 'Bangladeshi', 'National', 'Foreign', 'Citizen', 'Wants', 'to', 'get', 'Dual', 'Citizenship', 'of', 'Bangladesh', 'he', 'she', 'has', 'to', 'apply', 'to', 'the', 'Ministry', 'of', 'Home', 'Affairs', 'Bangladesh', 'by', 'prescribed', 'form']
+Q   : Is dual citizenship allowed in Bangladesh?
+GOLD: According to Clause (2) of Article 2B of the Bangladesh Citizenship (Temporary Provisions) Order, 1972, if Bangladeshi National Foreign Citizen Wants to get Dual Citizenship of Bangladesh he/she has to apply to the Ministry of Home Affairs, Bangladesh by prescribed form.
+  [E1_full_qwen25_7b    ] F1=48.50 (P=62.65, R=39.57, RL=12.24) | w= 7 ch= 46 end_ok=True dig(0-9=0,bn=0) lat=['Dual', 'citizenship', 'is', 'not', 'allowed', 'in', 'Bangladesh']
+     PRED: Dual citizenship is not allowed in Bangladesh.
+  [W0_smoke_qwen25_14b  ] F1=53.88 (P=54.25, R=53.51, RL=16.84) | w=53 ch=334 end_ok=True dig(0-9=7,bn=0) lat=['As', 'of', 'February', 'dual', 'citizenship', 'is', 'permitted', 'under', 'certain', 'circumstances', 'where', 'the', 'person', 'is', 'citizen', 'of', 'selected', 'countries', 'Such', 'dual', 'citizens', 'of', 'Bangladesh', 'can', 'apply', 'for', 'Dual', 'Nationality', 'Certificate', 'which', 'makes', 'it', 'legal', 'to', 'use', 'foreign', 'passport', 'however', 'people', 'are', 'not', 'prosecuted', 'for', 'not', 'applying', 'for', 'such', 'certificate']
+     PRED: As of February 2023, dual citizenship is permitted under certain circumstances where the person is a citizen of selected 101 countries. Such dual citizens of Bangladesh can apply for a Dual Nationality Certificate which makes it legal to use a foreign passport however, people are not prosecuted for not applying for such certificate.
+  [W0_smoke_qwen25_32b  ] F1=53.88 (P=54.25, R=53.51, RL=16.84) | w=53 ch=334 end_ok=True dig(0-9=7,bn=0) lat=['As', 'of', 'February', 'dual', 'citizenship', 'is', 'permitted', 'under', 'certain', 'circumstances', 'where', 'the', 'person', 'is', 'citizen', 'of', 'selected', 'countries', 'Such', 'dual', 'citizens', 'of', 'Bangladesh', 'can', 'apply', 'for', 'Dual', 'Nationality', 'Certificate', 'which', 'makes', 'it', 'legal', 'to', 'use', 'foreign', 'passport', 'however', 'people', 'are', 'not', 'prosecuted', 'for', 'not', 'applying', 'for', 'such', 'certificate']
+     PRED: As of February 2023, dual citizenship is permitted under certain circumstances where the person is a citizen of selected 101 countries. Such dual citizens of Bangladesh can apply for a Dual Nationality Certificate which makes it legal to use a foreign passport however, people are not prosecuted for not applying for such certificate.
+  [W2_smoke_qwen3_14b   ] F1=100.00 (P=100.00, R=100.00, RL=100.00) | w=42 ch=271 end_ok=True dig(0-9=6,bn=0) lat=['According', 'to', 'Clause', 'of', 'Article', 'of', 'the', 'Bangladesh', 'Citizenship', 'Temporary', 'Provisions', 'Order', 'if', 'Bangladeshi', 'National', 'Foreign', 'Citizen', 'Wants', 'to', 'get', 'Dual', 'Citizenship', 'of', 'Bangladesh', 'he', 'she', 'has', 'to', 'apply', 'to', 'the', 'Ministry', 'of', 'Home', 'Affairs', 'Bangladesh', 'by', 'prescribed', 'form']
+     PRED: According to Clause (2) of Article 2B of the Bangladesh Citizenship (Temporary Provisions) Order, 1972, if Bangladeshi National Foreign Citizen Wants to get Dual Citizenship of Bangladesh he/she has to apply to the Ministry of Home Affairs, Bangladesh by prescribed form.
+  [W2_smoke_qwen3_32b   ] F1=100.00 (P=100.00, R=100.00, RL=100.00) | w=42 ch=271 end_ok=True dig(0-9=6,bn=0) lat=['According', 'to', 'Clause', 'of', 'Article', 'of', 'the', 'Bangladesh', 'Citizenship', 'Temporary', 'Provisions', 'Order', 'if', 'Bangladeshi', 'National', 'Foreign', 'Citizen', 'Wants', 'to', 'get', 'Dual', 'Citizenship', 'of', 'Bangladesh', 'he', 'she', 'has', 'to', 'apply', 'to', 'the', 'Ministry', 'of', 'Home', 'Affairs', 'Bangladesh', 'by', 'prescribed', 'form']
+     PRED: According to Clause (2) of Article 2B of the Bangladesh Citizenship (Temporary Provisions) Order, 1972, if Bangladeshi National Foreign Citizen Wants to get Dual Citizenship of Bangladesh he/she has to apply to the Ministry of Home Affairs, Bangladesh by prescribed form.
+====================================================================================================
+ID=en_bd_3eb4779b0254d434354b057f1ab44600 | lang=en | region=bd | cat=immigration | gold_w=39 gold_ch=259 gold_ascii_dig=4 gold_bn_dig=0 gold_latin=['According', 'to', 'the', 'Citizenship', 'Act', 'one', 'method', 'of', 'acquiring', 'Bangladeshi', 'nationality', 'is', 'via', 'jus', 'sanguinis', 'Citizenship', 'by', 'right', 'of', 'blood', 'This', 'means', 'one', 'may', 'acquire', 'citizenship', 'regardless', 'of', 'whether', 'they', 'were', 'born', 'on', 'Bangladeshi', 'sovereign', 'territory', 'or', 'not']
+Q   : What is the citizenship act of Bangladesh?
+GOLD: According to the Citizenship Act 1951, one method of acquiring Bangladeshi nationality is via jus sanguinis (Citizenship by right of blood). This means one may acquire citizenship regardless of whether they were born on Bangladeshi sovereign territory or not.
+  [E1_full_qwen25_7b    ] F1=47.15 (P=43.58, R=51.36, RL=21.21) | w=27 ch=186 end_ok=True dig(0-9=4,bn=4) lat=['The', 'Citizenship', 'Act', 'Bengali', 'is', 'an', 'Act', 'of', 'Parliament', 'of', 'Bangladesh', 'that', 'defines', 'the', 'rules', 'for', 'acquiring', 'losing', 'and', 'restoring', 'Bangladeshi', 'citizenship']
+     PRED: The Citizenship Act 1955 (Bengali: বাংলাদেশ নাগরিকত্ব আইন, ১৯৫৫) is an Act of Parliament of Bangladesh that defines the rules for acquiring, losing and restoring Bangladeshi citizenship.
+  [W0_smoke_qwen25_14b  ] F1=57.00 (P=58.26, R=55.79, RL=18.18) | w=38 ch=261 end_ok=True dig(0-9=8,bn=0) lat=['The', 'Citizenship', 'Act', 'of', 'Bangladesh', 'was', 'enacted', 'in', 'and', 'amended', 'in', 'It', 'defines', 'the', 'conditions', 'for', 'acquisition', 'loss', 'and', 'restoration', 'of', 'citizenship', 'The', 'Act', 'also', 'outlines', 'the', 'process', 'for', 'obtaining', 'citizenship', 'by', 'registration', 'naturalization', 'and', 'descent']
+     PRED: The Citizenship Act of Bangladesh was enacted in 1951 and amended in 1988. It defines the conditions for acquisition, loss, and restoration of citizenship. The Act also outlines the process for obtaining citizenship by registration, naturalization, and descent.
+  [W0_smoke_qwen25_32b  ] F1=52.26 (P=53.66, R=50.93, RL=18.18) | w=27 ch=171 end_ok=True dig(0-9=16,bn=0) lat=['The', 'Citizenship', 'Act', 'of', 'Bangladesh', 'was', 'enacted', 'in', 'and', 'amended', 'in', 'and', 'It', 'defines', 'the', 'conditions', 'for', 'acquisition', 'loss', 'and', 'restoration', 'of', 'citizenship']
+     PRED: The Citizenship Act of Bangladesh was enacted in 1951 and amended in 1972, 2003, and 2012. It defines the conditions for acquisition, loss, and restoration of citizenship.
+  [W2_smoke_qwen3_14b   ] F1=48.57 (P=48.83, R=48.32, RL=15.79) | w=37 ch=200 end_ok=True dig(0-9=8,bn=0) lat=['The', 'Citizenship', 'Act', 'of', 'Bangladesh', 'is', 'law', 'that', 'defines', 'who', 'is', 'citizen', 'of', 'Bangladesh', 'It', 'was', 'passed', 'in', 'and', 'has', 'been', 'amended', 'several', 'times', 'since', 'then', 'The', 'most', 'recent', 'amendment', 'was', 'made', 'in']
+     PRED: The Citizenship Act of Bangladesh is a law that defines who is a citizen of Bangladesh. It was passed in 1951 and has been amended several times since then. The most recent amendment was made in 2016.
+  [W2_smoke_qwen3_32b   ] F1=54.15 (P=52.55, R=55.85, RL=16.95) | w=79 ch=564 end_ok=True dig(0-9=8,bn=0) lat=['The', 'Citizenship', 'Act', 'of', 'Bangladesh', 'was', 'enacted', 'in', 'and', 'amended', 'in', 'It', 'outlines', 'the', 'legal', 'framework', 'for', 'acquiring', 'losing', 'and', 'regaining', 'citizenship', 'in', 'Bangladesh', 'The', 'Act', 'defines', 'various', 'categories', 'of', 'citizenship', 'including', 'citizenship', 'by', 'birth', 'descent', 'registration', 'and', 'naturalization', 'It', 'also', 'establishes', 'procedures', 'for', 'the', 'determination', 'of', 'citizenship', 'status', 'and', 'the', 'resolution', 'of', 'disputes', 'related', 'to', 'citizenship', 'The', 'Act', 'is', 'administered', 'by', 'the', 'Ministry', 'of', 'Home', 'Affairs', 'and', 'the', 'relevant', 'authorities', 'responsible', 'for', 'immigration', 'and', 'nationality', 'matters']
+     PRED: The Citizenship Act of Bangladesh was enacted in 1951 and amended in 1984. It outlines the legal framework for acquiring, losing, and regaining citizenship in Bangladesh. The Act defines various categories of citizenship, including citizenship by birth, descent, registration, and naturalization. It also establishes procedures for the determination of citizenship status and the resolution of disputes related to citizenship. The Act is administered by the Ministry of Home Affairs and the relevant authorities responsible for immigration and nationality matters.
+====================================================================================================
+ID=en_bd_5c02ec6f0dd2369bcdbdb18c6c647564 | lang=en | region=bd | cat=immigration | gold_w=43 gold_ch=270 gold_ascii_dig=6 gold_bn_dig=0 gold_latin=['request', 'for', 'an', 'extension', 'of', 'stay', 'EOS', 'is', 'generally', 'filed', 'on', 'Petition', 'for', 'Nonimmigrant', 'Worker', 'Form', 'or', 'Application', 'to', 'Extend', 'Change', 'Nonimmigrant', 'Status', 'Form', 'depending', 'upon', 'the', 'nonimmigrant', 'classification', 'the', 'petitioner', 'or', 'applicant', 'seeks', 'to', 'extend']
+Q   : How do I extend an expired visa?
+GOLD: A request for an extension of stay (EOS) is generally filed on a Petition for a Nonimmigrant Worker (Form I-129) or Application to Extend/Change Nonimmigrant Status (Form I-539), depending upon the nonimmigrant classification the petitioner or applicant seeks to extend.
+  [E1_full_qwen25_7b    ] F1=46.16 (P=47.64, R=44.78, RL=13.59) | w=60 ch=296 end_ok=True dig(0-9=0,bn=0) lat=['To', 'extend', 'your', 'visa', 'you', 'must', 'apply', 'for', 'new', 'visa', 'You', 'can', 'only', 'apply', 'for', 'new', 'visa', 'if', 'you', 'are', 'still', 'in', 'the', 'United', 'States', 'If', 'you', 'are', 'outside', 'the', 'United', 'States', 'you', 'cannot', 'apply', 'for', 'visa', 'extension', 'You', 'must', 'leave', 'the', 'United', 'States', 'and', 'reapply', 'for', 'visa', 'at', 'embassy', 'or', 'consulate', 'abroad']
+     PRED: To extend your visa, you must apply for a new visa. You can only apply for a new visa if you are still in the United States. If you are outside the United States, you cannot apply for a visa extension. You must leave the United States and reapply for a visa at a U.S. embassy or consulate abroad.
+  [W0_smoke_qwen25_14b  ] F1=50.79 (P=54.26, R=47.74, RL=19.35) | w=50 ch=290 end_ok=True dig(0-9=1,bn=0) lat=['The', 'applicant', 'must', 'apply', 'for', 'an', 'extension', 'of', 'stay', 'at', 'the', 'Immigration', 'and', 'Passport', 'Office', 'within', 'days', 'from', 'the', 'date', 'of', 'expiry', 'of', 'the', 'visa', 'The', 'applicant', 'must', 'submit', 'the', 'application', 'along', 'with', 'the', 'required', 'documents', 'The', 'applicant', 'must', 'also', 'pay', 'the', 'prescribed', 'fee', 'for', 'the', 'extension', 'of', 'stay']
+     PRED: The applicant must apply for an extension of stay at the Immigration and Passport Office within 7 days from the date of expiry of the visa. The applicant must submit the application along with the required documents. The applicant must also pay the prescribed fee for the extension of stay.
+  [W0_smoke_qwen25_32b  ] F1=47.13 (P=48.86, R=45.51, RL=12.90) | w=50 ch=282 end_ok=True dig(0-9=0,bn=0) lat=['The', 'extension', 'period', 'shall', 'be', 'equal', 'to', 'the', 'duration', 'of', 'the', 'basic', 'visa', 'The', 'person', 'authorized', 'to', 'extend', 'the', 'visit', 'visa', 'is', 'the', 'visit', 'requestor', 'only', 'The', 'visa', 'can', 'be', 'extended', 'six', 'days', 'before', 'its', 'expiry', 'and', 'only', 'three', 'days', 'after', 'the', 'expiry', 'after', 'which', 'the', 'extension', 'cannot', 'be', 'possible']
+     PRED: The extension period shall be equal to the duration of the basic visa. The person authorized to extend the visit visa is the visit requestor only. The visa can be extended six days before its expiry and only three days after the expiry, after which the extension cannot be possible.
+  [W2_smoke_qwen3_14b   ] F1=47.13 (P=48.86, R=45.51, RL=12.90) | w=50 ch=282 end_ok=True dig(0-9=0,bn=0) lat=['The', 'extension', 'period', 'shall', 'be', 'equal', 'to', 'the', 'duration', 'of', 'the', 'basic', 'visa', 'The', 'person', 'authorized', 'to', 'extend', 'the', 'visit', 'visa', 'is', 'the', 'visit', 'requestor', 'only', 'The', 'visa', 'can', 'be', 'extended', 'six', 'days', 'before', 'its', 'expiry', 'and', 'only', 'three', 'days', 'after', 'the', 'expiry', 'after', 'which', 'the', 'extension', 'cannot', 'be', 'possible']
+     PRED: The extension period shall be equal to the duration of the basic visa. The person authorized to extend the visit visa is the visit requestor only. The visa can be extended six days before its expiry and only three days after the expiry, after which the extension cannot be possible.
+  [W2_smoke_qwen3_32b   ] F1=47.13 (P=48.86, R=45.51, RL=12.90) | w=50 ch=282 end_ok=True dig(0-9=0,bn=0) lat=['The', 'extension', 'period', 'shall', 'be', 'equal', 'to', 'the', 'duration', 'of', 'the', 'basic', 'visa', 'The', 'person', 'authorized', 'to', 'extend', 'the', 'visit', 'visa', 'is', 'the', 'visit', 'requestor', 'only', 'The', 'visa', 'can', 'be', 'extended', 'six', 'days', 'before', 'its', 'expiry', 'and', 'only', 'three', 'days', 'after', 'the', 'expiry', 'after', 'which', 'the', 'extension', 'cannot', 'be', 'possible']
+     PRED: The extension period shall be equal to the duration of the basic visa. The person authorized to extend the visit visa is the visit requestor only. The visa can be extended six days before its expiry and only three days after the expiry, after which the extension cannot be possible.
+====================================================================================================
+ID=en_bd_eb4e853d1561da62b736fad283f2633d | lang=en | region=bd | cat=immigration | gold_w=89 gold_ch=494 gold_ascii_dig=12 gold_bn_dig=0 gold_latin=['If', 'an', 'alien', 'is', 'determined', 'to', 'be', 'unlawfully', 'present', 'under', 'he', 'or', 'she', 'is', 'subject', 'to', 'the', 'following', 'penalties', 'year', 'bar', 'to', 'readmission', 'to', 'the', 'United', 'States', 'if', 'he', 'or', 'she', 'voluntarily', 'departs', 'the', 'United', 'States', 'after', 'being', 'unlawfully', 'present', 'for', 'more', 'than', 'consecutive', 'days', 'but', 'less', 'than', 'year', 'year', 'bar', 'to', 'readmission', 'to', 'the', 'United', 'States', 'if', 'he', 'or', 'she', 'departs', 'voluntarily', 'or', 'involuntarily', 'the', 'United', 'States', 'after', 'being', 'unlawfully', 'present', 'for', 'consecutive', 'year', 'or', 'more']
+Q   : What happens if you overstay?
+GOLD: If an alien is determined to be "unlawfully present" under I.N.A. 212(a)(9)(B), he or she is subject to the following penalties:
+
+3-year bar to readmission to the United States if he or she voluntarily departs the United States after being unlawfully present for more than 180 consecutive days but less than 1 year
+10-year bar to readmission to the United States if he or she departs (voluntarily or involuntarily) the United States after being unlawfully present for 1 consecutive year or more
+  [E1_full_qwen25_7b    ] F1=39.00 (P=45.28, R=34.25, RL=13.01) | w=34 ch=200 end_ok=True dig(0-9=0,bn=0) lat=['If', 'you', 'overstay', 'your', 'visa', 'you', 'may', 'be', 'subject', 'to', 'fines', 'or', 'even', 'deportation', 'It', 'is', 'important', 'to', 'understand', 'the', 'rules', 'and', 'regulations', 'surrounding', 'visas', 'and', 'to', 'plan', 'accordingly', 'to', 'avoid', 'any', 'legal', 'issues']
+     PRED: If you overstay your visa, you may be subject to fines or even deportation. It is important to understand the rules and regulations surrounding visas and to plan accordingly to avoid any legal issues.
+  [W0_smoke_qwen25_14b  ] F1=46.09 (P=50.78, R=42.19, RL=10.37) | w=46 ch=259 end_ok=True dig(0-9=0,bn=0) lat=['If', 'you', 'overstay', 'your', 'visa', 'you', 'will', 'be', 'considered', 'an', 'illegal', 'immigrant', 'and', 'will', 'face', 'deportation', 'You', 'will', 'also', 'be', 'banned', 'from', 'entering', 'the', 'country', 'for', 'certain', 'period', 'of', 'time', 'which', 'can', 'range', 'from', 'one', 'year', 'to', 'ten', 'years', 'depending', 'on', 'how', 'long', 'you', 'overstayed']
+     PRED: If you overstay your visa, you will be considered an illegal immigrant and will face deportation. You will also be banned from entering the country for a certain period of time, which can range from one year to ten years, depending on how long you overstayed.
+  [W0_smoke_qwen25_32b  ] F1=46.06 (P=52.87, R=40.81, RL= 8.55) | w=28 ch=158 end_ok=True dig(0-9=0,bn=0) lat=['If', 'you', 'overstay', 'your', 'visa', 'you', 'can', 'face', 'penalties', 'such', 'as', 'being', 'barred', 'from', 're', 'entering', 'the', 'country', 'for', 'certain', 'period', 'of', 'time', 'fines', 'and', 'even', 'deportation']
+     PRED: If you overstay your visa, you can face penalties such as being barred from re-entering the country for a certain period of time, fines, and even deportation.
+  [W2_smoke_qwen3_14b   ] F1=43.46 (P=52.16, R=37.24, RL=12.28) | w=25 ch=123 end_ok=True dig(0-9=0,bn=0) lat=['If', 'you', 'overstay', 'your', 'visa', 'you', 'may', 'be', 'subject', 'to', 'removal', 'from', 'the', 'country', 'and', 'may', 'not', 'be', 'eligible', 'for', 'visa', 'in', 'the', 'future']
+     PRED: If you overstay your visa, you may be subject to removal from the country and may not be eligible for a visa in the future.
+  [W2_smoke_qwen3_32b   ] F1=40.81 (P=45.80, R=36.80, RL= 8.00) | w=36 ch=233 end_ok=True dig(0-9=0,bn=0) lat=['Overstaying', 'your', 'visa', 'can', 'lead', 'to', 'being', 'placed', 'in', 'removal', 'proceedings', 'deportation', 'and', 'ban', 'from', 're', 'entering', 'the', 'country', 'It', 'is', 'important', 'to', 'maintain', 'valid', 'status', 'and', 'comply', 'with', 'immigration', 'regulations', 'to', 'avoid', 'these', 'consequences']
+     PRED: Overstaying your visa can lead to being placed in removal proceedings, deportation, and a ban from re-entering the country. It is important to maintain valid status and comply with immigration regulations to avoid these consequences.
+====================================================================================================
+ID=en_bd_dab27602556a70d083acac7d7cb98e5c | lang=en | region=bd | cat=immigration | gold_w=18 gold_ch=80 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=['If', 'you', 'wish', 'to', 'get', 'UK', 'Spouse', 'Visa', 'you', 'will', 'need', 'valid', 'IELTS', 'for', 'UKVI', 'score']
+Q   : Is IELTS compulsory for spouse visa in the UK?
+GOLD: If you wish to get a UK Spouse Visa, you will need a valid IELTS for UKVI score.
+  [E1_full_qwen25_7b    ] F1=66.47 (P=60.64, R=73.53, RL=23.08) | w=34 ch=181 end_ok=True dig(0-9=0,bn=0) lat=['IELTS', 'is', 'not', 'requirement', 'for', 'UK', 'Spouse', 'Visa', 'application', 'However', 'if', 'you', 'have', 'been', 'living', 'outside', 'the', 'UK', 'for', 'long', 'time', 'you', 'may', 'be', 'asked', 'to', 'prove', 'your', 'English', 'language', 'skills']
+     PRED: IELTS is not a requirement for a UK Spouse Visa application. However, if you have been living outside the UK for a long time, you may be asked to prove your English language skills.
+  [W0_smoke_qwen25_14b  ] F1=66.56 (P=60.91, R=73.36, RL=17.91) | w=49 ch=277 end_ok=True dig(0-9=0,bn=0) lat=['IELTS', 'is', 'not', 'compulsory', 'for', 'spouse', 'visa', 'in', 'the', 'UK', 'However', 'if', 'your', 'partner', 'is', 'applying', 'for', 'spouse', 'visa', 'and', 'they', 'do', 'not', 'have', 'degree', 'or', 'equivalent', 'qualification', 'they', 'may', 'need', 'to', 'prove', 'their', 'English', 'language', 'ability', 'by', 'taking', 'an', 'approved', 'English', 'language', 'test', 'such', 'as', 'IELTS']
+     PRED: IELTS is not compulsory for spouse visa in the UK. However, if your partner is applying for a spouse visa and they do not have a degree or equivalent qualification, they may need to prove their English language ability by taking an approved English language test such as IELTS.
+  [W0_smoke_qwen25_32b  ] F1=67.16 (P=61.91, R=73.38, RL=19.23) | w=34 ch=183 end_ok=True dig(0-9=0,bn=0) lat=['IELTS', 'is', 'not', 'compulsory', 'for', 'spouse', 'visa', 'in', 'the', 'UK', 'However', 'if', 'your', 'English', 'language', 'skills', 'are', 'not', 'at', 'the', 'required', 'level', 'you', 'may', 'need', 'to', 'take', 'an', 'English', 'language', 'test', 'such', 'as', 'IELTS']
+     PRED: IELTS is not compulsory for spouse visa in the UK. However, if your English language skills are not at the required level, you may need to take an English language test such as IELTS.
+  [W2_smoke_qwen3_14b   ] F1=63.07 (P=55.30, R=73.38, RL=21.95) | w=64 ch=337 end_ok=True dig(0-9=0,bn=0) lat=['No', 'IELTS', 'is', 'not', 'compulsory', 'for', 'spouse', 'visa', 'in', 'the', 'UK', 'However', 'if', 'you', 'are', 'applying', 'for', 'spouse', 'visa', 'you', 'must', 'prove', 'that', 'you', 'can', 'speak', 'English', 'to', 'certain', 'level', 'This', 'can', 'be', 'done', 'by', 'taking', 'an', 'English', 'language', 'test', 'such', 'as', 'IELTS', 'or', 'by', 'providing', 'evidence', 'that', 'you', 'have', 'lived', 'in', 'an', 'English', 'speaking', 'country', 'for', 'certain', 'amount', 'of', 'time']
+     PRED: No, IELTS is not compulsory for spouse visa in the UK. However, if you are applying for a spouse visa, you must prove that you can speak English to a certain level. This can be done by taking an English language test such as IELTS, or by providing evidence that you have lived in an English-speaking country for a certain amount of time.
+  [W2_smoke_qwen3_32b   ] F1=66.59 (P=61.48, R=72.62, RL=19.67) | w=43 ch=238 end_ok=True dig(0-9=0,bn=0) lat=['No', 'IELTS', 'is', 'not', 'compulsory', 'for', 'spouse', 'visa', 'in', 'the', 'UK', 'However', 'if', 'your', 'spouse', 'is', 'applying', 'for', 'spouse', 'visa', 'they', 'may', 'need', 'to', 'prove', 'their', 'English', 'language', 'ability', 'This', 'can', 'be', 'done', 'through', 'an', 'approved', 'English', 'language', 'test', 'such', 'as', 'IELTS']
+     PRED: No, IELTS is not compulsory for spouse visa in the UK. However, if your spouse is applying for a spouse visa, they may need to prove their English language ability. This can be done through an approved English language test such as IELTS.
+====================================================================================================
+ID=en_bd_0d4db27e633f3ed104496e419fdb388b | lang=en | region=bd | cat=immigration | gold_w=72 gold_ch=386 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=['If', 'the', 'intestate', 'father', 'is', 'dead', 'but', 'the', 'intestate', 'mother', 'is', 'living', 'and', 'if', 'any', 'brother', 'or', 'sister', 'and', 'the', 'child', 'or', 'children', 'of', 'any', 'brother', 'or', 'sister', 'who', 'may', 'have', 'died', 'in', 'the', 'intestate', 'lifetime', 'are', 'also', 'living', 'then', 'the', 'mother', 'and', 'each', 'living', 'brother', 'or', 'sister', 'and', 'the', 'living', 'child', 'or', 'children', 'or', 'each', 'deceased', 'brother', 'or', 'sister', 'shall', 'be', 'entitled', 'to', 'the', 'property', 'in', 'equal', 'shares']
+Q   : What is the property inheritance law in Bangladesh?
+GOLD: If the intestate's father is dead, but the intestate's mother is living, and if any brother or sister and the child or children of any brother or sister who may have died in the intestate's lifetime are also living, then the mother and each living brother or sister, and the living child or children or each deceased brother or sister, shall be entitled to the property in equal shares.
+  [E1_full_qwen25_7b    ] F1=45.86 (P=44.65, R=47.15, RL=13.56) | w=46 ch=286 end_ok=True dig(0-9=8,bn=0) lat=['The', 'Inheritance', 'Law', 'Amendment', 'Act', 'amended', 'the', 'existing', 'Muslim', 'Personal', 'Law', 'Shariat', 'Application', 'Act', 'to', 'provide', 'for', 'equal', 'share', 'of', 'inheritance', 'to', 'daughters', 'and', 'sons', 'The', 'amendment', 'was', 'made', 'to', 'ensure', 'that', 'women', 'get', 'their', 'due', 'share', 'in', 'the', 'property', 'of', 'their', 'deceased', 'parents']
+     PRED: The Inheritance Law (Amendment) Act, 2001 amended the existing Muslim Personal Law (Shariat) Application Act, 1937 to provide for equal share of inheritance to daughters and sons. The amendment was made to ensure that women get their due share in the property of their deceased parents.
+  [W0_smoke_qwen25_14b  ] F1=39.07 (P=40.15, R=38.05, RL=10.91) | w=38 ch=229 end_ok=True dig(0-9=8,bn=0) lat=['The', 'law', 'of', 'inheritance', 'in', 'Bangladesh', 'is', 'governed', 'by', 'the', 'Muslim', 'Family', 'Laws', 'Ordinance', 'which', 'applies', 'to', 'all', 'Muslims', 'regardless', 'of', 'sect', 'For', 'non', 'Muslims', 'the', 'law', 'of', 'inheritance', 'is', 'governed', 'by', 'the', 'Indian', 'Succession', 'Act']
+     PRED: The law of inheritance in Bangladesh is governed by the Muslim Family Laws Ordinance, 1961, which applies to all Muslims, regardless of sect. For non-Muslims, the law of inheritance is governed by the Indian Succession Act, 1925.
+  [W0_smoke_qwen25_32b  ] F1=38.49 (P=39.13, R=37.87, RL= 9.60) | w=53 ch=345 end_ok=True dig(0-9=0,bn=0) lat=['Inheritance', 'laws', 'in', 'Bangladesh', 'are', 'governed', 'by', 'personal', 'laws', 'based', 'on', 'religion', 'Hindus', 'Muslims', 'Christians', 'and', 'others', 'have', 'their', 'own', 'set', 'of', 'rules', 'and', 'regulations', 'regarding', 'inheritance', 'For', 'example', 'Muslim', 'inheritance', 'law', 'is', 'based', 'on', 'the', 'Quran', 'and', 'Hadith', 'while', 'Hindu', 'inheritance', 'law', 'is', 'based', 'on', 'the', 'Mitakshara', 'and', 'Dayabhaga', 'schools', 'of', 'thought']
+     PRED: Inheritance laws in Bangladesh are governed by personal laws based on religion. Hindus, Muslims, Christians, and others have their own set of rules and regulations regarding inheritance. For example, Muslim inheritance law is based on the Quran and Hadith, while Hindu inheritance law is based on the Mitakshara and Dayabhaga schools of thought.
+  [W2_smoke_qwen3_14b   ] F1=42.46 (P=42.63, R=42.29, RL=14.29) | w=54 ch=331 end_ok=True dig(0-9=8,bn=0) lat=['In', 'Bangladesh', 'the', 'property', 'inheritance', 'laws', 'are', 'governed', 'by', 'the', 'Muslim', 'Personal', 'Law', 'Shariat', 'Act', 'which', 'applies', 'to', 'Muslims', 'and', 'the', 'Succession', 'Act', 'which', 'applies', 'to', 'non', 'Muslims', 'Under', 'the', 'Shariat', 'Act', 'Muslim', 'male', 'inherits', 'twice', 'as', 'much', 'as', 'female', 'However', 'the', 'Succession', 'Act', 'provides', 'equal', 'rights', 'to', 'both', 'genders']
+     PRED: In Bangladesh, the property inheritance laws are governed by the Muslim Personal Law (Shariat) Act, 1937, which applies to Muslims, and the Succession Act, 1925, which applies to non-Muslims. Under the Shariat Act, a Muslim male inherits twice as much as a female. However, the Succession Act provides equal rights to both genders.
+  [W2_smoke_qwen3_32b   ] F1=41.27 (P=43.46, R=39.30, RL=12.96) | w=36 ch=239 end_ok=True dig(0-9=4,bn=0) lat=['The', 'property', 'inheritance', 'law', 'in', 'Bangladesh', 'is', 'governed', 'by', 'the', 'Muslim', 'Personal', 'Law', 'Sharia', 'for', 'Muslims', 'while', 'Hindus', 'follow', 'the', 'Hindu', 'Succession', 'Act', 'Non', 'Muslims', 'may', 'also', 'inherit', 'property', 'according', 'to', 'their', 'respective', 'religious', 'laws']
+     PRED: The property inheritance law in Bangladesh is governed by the Muslim Personal Law (Sharia) for Muslims, while Hindus follow the Hindu Succession Act, 1956. Non-Muslims may also inherit property according to their respective religious laws.
+====================================================================================================
+ID=as_in_63d012a851fea12020cce7bb9dba4460 | lang=as | region=in | cat=immigration | gold_w=19 gold_ch=119 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : অসমৰ মাটি কি প্ৰকাৰৰ?
+GOLD: অসমৰ মাটিক মোটামুটিকৈ চাৰিটা মূল গোটত ভাগ কৰিব পাৰি, যেনে- জলজ মাটি, পাইডমন্ট মাটি, পাহাৰীয়া মাটি আৰু পাৰ্শ্বীয় মাটি।
+  [E1_full_qwen25_7b    ] F1=59.77 (P=59.59, R=59.95, RL=25.00) | w=29 ch=173 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ মাটি সাধাৰণতে বিভিন্ন প্ৰকাৰৰ হয়। এই মাটিৰ মাজত আছে গুল্লোৱা মাটি, শুষ্ক মাটি, উপজলবদ্ধ মাটি আৰু জলবদ্ধ মাটি। অসমৰ মাটিৰ মাজত আছে গুল্লোৱা মাটি, শুষ্ক মাটি, উপজলবদ্ধ ম
+  [W0_smoke_qwen25_14b  ] F1=86.88 (P=82.36, R=91.92, RL=79.07) | w=24 ch=164 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: মাটিৰ প্ৰকাৰঃ মাটিৰ প্ৰকাৰঃ অসমৰ মাটিক মোটামুটিকৈ চাৰিটা প্ৰধান গোটত ভাগ কৰিব পাৰি, অৰ্থাৎ। জলজ মাটি, পাইডমন্ট মাটি, পাহাৰীয়া মাটি আৰু পাৰ্শ্বীয় মাটি। ব্ৰহ্মপুত্�
+  [W0_smoke_qwen25_32b  ] F1=86.43 (P=81.48, R=92.03, RL=77.27) | w=25 ch=164 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: মাটিৰ প্ৰকাৰঃ অসমৰ মাটিক মোটামুটিকৈ চাৰিটা প্ৰধান গোটত ভাগ কৰিব পাৰি, অৰ্থাৎ। জলজ মাটি, পাইডমন্ট মাটি, পাহাৰীয়া মাটি আৰু পাৰ্শ্বীয় মাটি। ব্ৰহ্মপুত্ৰ আৰু বৰাক সমভ�
+  [W2_smoke_qwen3_14b   ] F1=88.21 (P=84.90, R=91.79, RL=77.27) | w=25 ch=164 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ মাটিৰ প্ৰকাৰঃ অসমৰ মাটিক মোটামুটিকৈ চাৰিটা প্ৰধান গোটত ভাগ কৰিব পাৰি, অৰ্থাৎ। জলজ মাটি, পাইডমন্ট মাটি, পাহাৰীয়া মাটি আৰু পাৰ্শ্বীয় মাটি। ব্ৰহ্মপুত্ৰ আৰু বৰা�
+  [W2_smoke_qwen3_32b   ] F1=88.12 (P=83.24, R=93.60, RL=75.56) | w=26 ch=168 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ মাটিক মোটামুটিকৈ চাৰিটা প্ৰধান গোটত ভাগ কৰিব পাৰি, অৰ্থাৎ। জলজ মাটি, পাইডমন্ট মাটি, পাহাৰীয়া মাটি আৰু পাৰ্শ্বীয় মাটি। ব্ৰহ্মপুত্ৰ আৰু বৰাক সমভূমিত জলজ মাটি ব্যা�
+====================================================================================================
+ID=as_in_62d357170dd24dd2bd24e9b98e3c8bd3 | lang=as | region=in | cat=names | gold_w=24 gold_ch=150 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : বল শব্দৰ অৰ্থ কি?
+GOLD: বল হৈছে এটা ভেক্টৰ পৰিমাণ, অৰ্থাৎ ইয়াৰ মাত্ৰা আৰু দিশ দুয়োটা থাকে। নিউটনৰ দ্বিতীয় নিয়মটোৱে বলক "বস্তুৰ ভৰ আৰু ত্বৰণৰ গুণফল" বুলি সংজ্ঞায়িত কৰিছে।
+  [E1_full_qwen25_7b    ] F1=46.57 (P=46.72, R=46.42, RL= 7.69) | w=28 ch=166 end_ok=False dig(0-9=0,bn=0) lat=['ball']
+     PRED: বল (ইংৰাজী: ball) হৈছে এক প্ৰকাৰৰ স্থূল পদাৰ্থ যিটো বিভিন্ন ধৰণৰ গুৰুত্বপূৰ্ণ খেলাৰ লগত ব্যৱহাৰ কৰা হয়। বিভিন্ন ধৰণৰ খেলাৰ লগত বিভিন্ন ধৰণৰ বল ব্যৱহাৰ কৰা হয়। বিভিন
+  [W0_smoke_qwen25_14b  ] F1=47.76 (P=48.87, R=46.71, RL=16.67) | w=24 ch=128 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: বল শব্দৰ অৰ্থ কোনো এটা বা এই বৈশিষ্ট্যৰ মূল বা পৰিচয়। এই শব্দৰ অৰ্থ আৰু ব্যৱহাৰ সুৰু কৰিবলৈ এই পৰিচয় আৰু বৈশিষ্ট্য বুজিব লাগে।
+  [W0_smoke_qwen25_32b  ] F1=48.73 (P=49.56, R=47.93, RL= 8.33) | w=24 ch=162 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: বলৰ অৰ্থ হ'ল মানুহৰ শক্তি, প্ৰভাৱ, প্ৰতিষ্ঠা, প্ৰতিবন্ধী আৰু প্ৰতিক্ৰিয়া। এই শব্দটো ব্যৱহাৰ কৰা হয় যেনে মানুহৰ শক্তি, প্ৰভাৱ, প্ৰতিষ্ঠা, প্ৰতিবন্ধী আৰু প্ৰতিক্ৰ
+  [W2_smoke_qwen3_14b   ] F1=35.62 (P=40.22, R=31.96, RL= 7.14) | w= 4 ch= 17 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: বল শব্দৰ অৰ্থ কি?
+  [W2_smoke_qwen3_32b   ] F1=52.92 (P=57.11, R=49.30, RL=18.18) | w=20 ch= 98 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: বল এটা বিশেষ প্ৰকাৰৰ বল বা বল যিটো কোনো বস্তুৰ ওপৰত ক্ৰিয়া কৰে আৰু তাৰ গতি বা আকৃতি পৰিৱৰ্তন কৰে।
+====================================================================================================
+ID=as_in_fe4bdb18ca42865b3bffed3074028330 | lang=as | region=in | cat=names | gold_w=25 gold_ch=174 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : অসমৰ প্ৰধান সংস্কৃতি কি?
+GOLD: সত্ৰীয়া নৃত্য অসমৰ ধৰ্মীয় আৰু সাংস্কৃতিক গাঁথনিৰ ভেটি সত্ৰীয়া সংস্কৃতিক প্ৰতিনিধিত্ব কৰা অসমৰ ধ্ৰুপদী নৃত্য ৰূপ। ই আঠটা প্ৰধান ধ্ৰুপদী ভাৰতীয় নৃত্য পৰম্পৰাৰ ভিতৰত অন্যতম।
+  [E1_full_qwen25_7b    ] F1=48.60 (P=49.25, R=47.96, RL=12.00) | w=25 ch=167 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ সংস্কৃতি হৈছে এটা বিভিন্ন ধৰণৰ জনগোষ্ঠীৰ মিলনস্থল। অসমৰ জনগোষ্ঠী বহু ধৰ্ম, ভাষা আৰু ঐতিহাসিক সংস্কৃতিৰ মাজত বিভিন্ন সংমিশ্ৰণ ঘটিছে। অসমৰ জনগোষ্ঠী বহু ধৰ্ম, ভাষা �
+  [W0_smoke_qwen25_14b  ] F1=46.32 (P=44.09, R=48.79, RL= 8.16) | w=24 ch=158 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ প্ৰধান সংস্কৃতি হৈছে অসমীয়া সংস্কৃতি। অসমীয়া সংস্কৃতি হৈছে এই সকলো জাতিৰ এক চহকী আৰু বিদেশী টেপেষ্ট্ৰী যি সংযোজনৰ এক দীঘলীয়া প্ৰক্ৰিয়াৰ মাজেৰে আত্মপ্
+  [W0_smoke_qwen25_32b  ] F1=45.00 (P=41.78, R=48.77, RL= 7.84) | w=26 ch=161 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ প্ৰধান সংস্কৃতি হৈছে মংগোলয়ড, ভাৰত-বাৰ্মিজ, ভাৰত-ইৰাণী আৰু আৰিয়ান আদি বিভিন্ন জনগোষ্ঠীয় ষ্টকৰ মিশ্ৰণ। অসমীয়া সংস্কৃতি হৈছে এই সকলো জাতিৰ এক চহকী আৰু বি�
+  [W2_smoke_qwen3_14b   ] F1=51.21 (P=56.46, R=46.86, RL=12.90) | w= 6 ch= 43 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ প্ৰধান সংস্কৃতি হৈছে অসমীয়া সংস্কৃতি।
+  [W2_smoke_qwen3_32b   ] F1=51.06 (P=55.35, R=47.39, RL=11.76) | w= 9 ch= 66 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ প্ৰধান সংস্কৃতি হৈছে বিভিন্ন জাতি-জনগোষ্ঠীৰ সংস্কৃতিৰ মিশ্ৰণ।
+====================================================================================================
+ID=as_in_fa94345c4129e03e96e11ca181faa9eb | lang=as | region=in | cat=literature | gold_w=52 gold_ch=310 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : ভাষা আৰু সংস্কৃতি আৰু মানুহৰ চিন্তাধাৰাৰ সম্পৰ্ক কি?
+GOLD: সংস্কৃতিয়ে আমাৰ মূল পৰম্পৰা, মূল্যবোধ আৰু সমাজৰ আনৰ সৈতে আমি হোৱা যোগাযোগৰ ধৰণক প্ৰভাৱিত কৰে। আনহাতে ভাষাই সেই পাৰস্পৰিক ক্ৰিয়া-কলাপক সহজ কৰি তোলে। সহজ ভাষাত ক’বলৈ গ’লে ভাষাই সামাজিক যোগাযোগৰ সুবিধা প্ৰদান কৰাৰ বিপৰীতে সংস্কৃতিয়ে আমাক আনৰ সৈতে কেনেকৈ আচৰণ আৰু যোগাযোগ কৰিব লাগে সেই বিষয়ে শিকিবলৈ সহায় কৰে।
+  [E1_full_qwen25_7b    ] F1=47.81 (P=54.22, R=42.75, RL= 7.69) | w=26 ch=161 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: ভাষা আৰু সংস্কৃতি বিশ্বে ভাষা আৰু সংস্কৃতি একেলগে জড়িত। ভাষা আৰু সংস্কৃতি উভয়ই মানুহৰ মাজত সংযোগ আৰু যোগাযোগৰ প্ৰধান পদ্ধতি। ভাষা আৰু সংস্কৃতি উভয়ই মানুহৰ মাজ
+  [W0_smoke_qwen25_14b  ] F1=50.24 (P=53.29, R=47.51, RL= 5.13) | w=26 ch=166 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: সাহিত্য হৈছে এক প্ৰকাৰৰ সৃষ্টিশীল প্ৰকাশ, য'ত ভাষাৰ সহায়ত ধাৰণা, আৱেগ, অভিজ্ঞতাৰ যোগাযোগ কৰা হয়। ই এখন সমাজৰ মূল্যবোধ, সংস্কৃতি আৰু ইতিহাসৰ প্ৰতিফলন। মানুহৰ চিন্তা�
+  [W0_smoke_qwen25_32b  ] F1=46.20 (P=51.30, R=42.02, RL= 5.33) | w=23 ch=157 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: ভাষা আৰু সংস্কৃতি মানুহৰ চিন্তাধাৰাৰ সম্পৰ্ক খুব গুৰুত্বপূৰ্ণ। ভাষা আৰু সংস্কৃতি মানুহৰ চিন্তাধাৰাৰ প্ৰতিফলন আৰু এই চিন্তাধাৰা ভাষা আৰু সংস্কৃতিৰ উদ্ভৱ আৰু প
+  [W2_smoke_qwen3_14b   ] F1=50.40 (P=58.12, R=44.49, RL= 8.82) | w=16 ch=103 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: ভাষা আৰু সংস্কৃতি আৰু মানুহৰ চিন্তাধাৰাৰ সম্পৰ্ক হ’ল এটা সমাজৰ মূল্যবোধ, সংস্কৃতি আৰু ইতিহাসৰ প্ৰতিফলন।
+  [W2_smoke_qwen3_32b   ] F1=50.24 (P=53.29, R=47.51, RL= 5.13) | w=26 ch=166 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: সাহিত্য হৈছে এক প্ৰকাৰৰ সৃষ্টিশীল প্ৰকাশ, য'ত ভাষাৰ সহায়ত ধাৰণা, আৱেগ, অভিজ্ঞতাৰ যোগাযোগ কৰা হয়। ই এখন সমাজৰ মূল্যবোধ, সংস্কৃতি আৰু ইতিহাসৰ প্ৰতিফলন। মানুহৰ চিন্তা�
+====================================================================================================
+ID=as_in_b5f6ba709b89bdf9a52b5a343d0c5c8e | lang=as | region=in | cat=literature | gold_w=28 gold_ch=212 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : পুঁজিবাদ অৰ্থনীতি কি?
+GOLD: ব্যক্তিগত মালিকীস্বত্ব, উৎপাদন মাধ্যমৰ নিয়ন্ত্ৰণ আৰু লাভৰ বাবে সেইবোৰ পৰিচালনাৰ ওপৰত ভিত্তি কৰি পুঁজিবাদ। পুঁজিবাদী ব্যৱস্থাত সকলো মালিকৰ নিয়ন্ত্ৰণত থাকে আৰু ৰাষ্ট্ৰৰ কোনো নিয়ন্ত্ৰণ নাই। ইয়াৰ বিপৰীত সাম্যবাদ।
+  [E1_full_qwen25_7b    ] F1=48.33 (P=48.35, R=48.31, RL= 0.00) | w=25 ch=156 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: পুঁজিবাদৰ অৰ্থনীতি হ’ল এক ধৰণৰ অৰ্থনীতি য’ত পুঁজি বা মূলধন ব্যৱহাৰ কৰা হয়। পুঁজিবাদৰ অৰ্থনীতিৰ সৃষ্টিত আছে পুঁজিবাদৰ অৰ্থনীতিৰ পৰা পুঁজিবাদৰ অৰ্থনীতিৰ উৎপত
+  [W0_smoke_qwen25_14b  ] F1=49.13 (P=48.00, R=50.33, RL= 8.16) | w=21 ch=137 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: পুঁজিবাদ অৰ্থনীতি এই যে এই অৰ্থনীতিৰ পৰিচালনা কৰা পুঁজিৰ মূল উদ্দেশ্য হ’ল পুঁজিৰ সুবৰ্দ্ধনা আৰু পুঁজিৰ সুবৰ্দ্ধনাৰ পৰা পুঁজিৰ সুবৰ্দ্ধনা।
+  [W0_smoke_qwen25_32b  ] F1=50.79 (P=50.27, R=51.33, RL=10.71) | w=28 ch=160 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: পুঁজিবাদ অৰ্থনীতি এই অৰ্থনীতিৰ এটা প্ৰকাৰ যিটোত পুঁজি বা টাকা পৰিচালনা কৰা ব্যক্তি বা সংগঠন পুঁজিবাদী হয়। পুঁজিবাদৰ মূল ধৰ্ম হ’ল পুঁজি বা টাকাৰ পৰিচালনা আৰু পু
+  [W2_smoke_qwen3_14b   ] F1=47.38 (P=49.67, R=45.29, RL=18.60) | w=15 ch= 87 end_ok=True dig(0-9=0,bn=2) lat=[]
+     PRED: অসমৰ অৰ্থনীতি মূলতঃ কৃষিৰ ওপৰত ভিত্তি কৰি গঢ় লৈ উঠিছে আৰু ৬৯% জনসংখ্যা ইয়াত নিয়োজিত।
+  [W2_smoke_qwen3_32b   ] F1=57.51 (P=59.14, R=55.96, RL=13.33) | w=17 ch=100 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: পুঁজিবাদ হ’ল এক অৰ্থনীতি য’ত সম্পদৰ মালিকানা আৰু নিয়ন্ত্ৰণ ব্যক্তি আৰু ব্যক্তিগত সংস্থাৰ হাতত থাকে।
+====================================================================================================
+ID=as_in_300614f6af9d08ee4942d4766ca31836 | lang=as | region=in | cat=literature | gold_w=9 gold_ch=66 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : অসমীয়া প্ৰযুক্তি কি?
+GOLD: প্ৰযুক্তি, প্ৰযুক্তি হৈছে অসমীয়া ভাষাত "প্ৰযুক্তি"ৰ শীৰ্ষ অনুবাদ।
+  [E1_full_qwen25_7b    ] F1=51.11 (P=46.31, R=57.02, RL=20.00) | w=21 ch=157 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমীয়া প্ৰযুক্তি হৈছে অসমীয়া ভাষাৰ ব্যৱহাৰৰ জন্য ব্যৱহাৰিক আৰু সাধাৰণীকৰণীয় উপায়। অসমীয়া প্ৰযুক্তিৰ মাধ্যমে অসমীয়া ভাষাৰ ব্যৱহাৰৰ সুবিধা বৃদ্ধি কৰা হয�
+  [W0_smoke_qwen25_14b  ] F1=54.69 (P=51.87, R=57.83, RL=30.30) | w=24 ch=162 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমীয়া প্ৰযুক্তি এই প্ৰযুক্তি যা অসমীয়া ভাষাত প্ৰযুক্তি আৰু প্ৰযুক্তিগত বিকাশৰ সাথে সংযুক্ত আছে। এই প্ৰযুক্তি অসমীয়া ভাষাৰ পৰিচয় আৰু প্ৰচারৰ সাথে সংযুক্ত আছে।
+  [W0_smoke_qwen25_32b  ] F1=43.29 (P=43.46, R=43.12, RL=13.79) | w=20 ch=122 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমীয়া প্ৰযুক্তি এই পৰিভাৱণা অসমীয়া ভাষাৰ পৰা আহে। এই পৰিভাৱণা অসমীয়া ভাষাৰ পৰা আহে। এই পৰিভাৱণা অসমীয়া ভাষাৰ পৰা আহে।
+  [W2_smoke_qwen3_14b   ] F1=53.94 (P=53.48, R=54.41, RL=26.09) | w=14 ch= 96 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমীয়া প্ৰযুক্তি এটা প্ৰযুক্তি যিটো অসমীয়া ভাষাৰ ব্যৱহাৰ কৰি বিভিন্ন ক্ষেত্ৰত ব্যৱহাৰ কৰা হয়।
+  [W2_smoke_qwen3_32b   ] F1=53.22 (P=50.42, R=56.35, RL=26.09) | w=14 ch= 94 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমীয়া প্ৰযুক্তি এটা স্বাধীন প্ৰযুক্তি যিটো অসমীয়া ভাষাৰ চৰ্যা আৰু বিচাৰ অনুসৰি বিকশিত হৈছে।
+====================================================================================================
+ID=as_in_73c0f1e161c86712bbd8fc2ef766c769 | lang=as | region=in | cat=literature | gold_w=12 gold_ch=74 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : প্ৰথম অসমীয়া শিশু উপন্যাসৰ নাম কি?
+GOLD: প্ৰথম অসমীয়া শিশু উপন্যাস পতলপুৰী ৰচনা কৰিছিল এ চন্দ্ৰ কুমাৰে কোৰ্চ হিৰো।
+  [E1_full_qwen25_7b    ] F1=54.38 (P=55.99, R=52.86, RL=29.63) | w=15 ch= 92 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: প্ৰথম অসমীয়া শিশু উপন্যাস হৈছে বৰুৱা গোবিন্দ চৌধুৰীৰ লোকৰ আৰু জীৱনৰ বিষয়ে লিখা এই উপন্যাস।
+  [W0_smoke_qwen25_14b  ] F1=100.00 (P=100.00, R=100.00, RL=100.00) | w=12 ch= 74 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: প্ৰথম অসমীয়া শিশু উপন্যাস পতলপুৰী ৰচনা কৰিছিল এ চন্দ্ৰ কুমাৰে কোৰ্চ হিৰো।
+  [W0_smoke_qwen25_32b  ] F1=82.24 (P=88.94, R=76.49, RL=80.00) | w= 8 ch= 47 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: পতলপুৰী ৰচনা কৰিছিল এ চন্দ্ৰ কুমাৰে কোৰ্চ হিৰো।
+  [W2_smoke_qwen3_14b   ] F1=100.00 (P=100.00, R=100.00, RL=100.00) | w=12 ch= 74 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: প্ৰথম অসমীয়া শিশু উপন্যাস পতলপুৰী ৰচনা কৰিছিল এ চন্দ্ৰ কুমাৰে কোৰ্চ হিৰো।
+  [W2_smoke_qwen3_32b   ] F1=100.00 (P=100.00, R=100.00, RL=100.00) | w=12 ch= 74 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: প্ৰথম অসমীয়া শিশু উপন্যাস পতলপুৰী ৰচনা কৰিছিল এ চন্দ্ৰ কুমাৰে কোৰ্চ হিৰো।
+====================================================================================================
+ID=as_in_3e93130982afef8b9da11f8bf3a19101 | lang=as | region=in | cat=literature | gold_w=43 gold_ch=281 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : অসমৰ প্ৰাকৃতিক সম্পদ কি কি?
+GOLD: অসমত প্ৰচুৰ পৰিমাণে খনিজ সম্পদ কয়লা, পেট্ৰলিয়াম; চূণশিল, আৰু প্ৰাকৃতিক গেছ হৈছে মূল খনিজ সম্পদ। ইয়াৰ উপৰিও ই ভাৰতৰ ভিতৰতে সৰ্বাধিক খাৰুৱা তেল উৎপাদনকাৰী দেশ। আন আন সৰু সৰু খনিজ পদাৰ্থবোৰ হ’ল- চুম্বকীয় কোৱাৰ্টজাইট, কেওলিন, চিলিমেনাইট, লোহাৰ অক্সাইড, মাটি আৰু ফেল্ডস্পাৰ ইত্যাদি।
+  [E1_full_qwen25_7b    ] F1=56.14 (P=71.10, R=46.38, RL=22.64) | w=10 ch= 47 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ প্ৰাকৃতিক সম্পদ হ’ল বন, জল, মাটি আৰু শিলা।
+  [W0_smoke_qwen25_14b  ] F1=45.98 (P=50.05, R=42.52, RL=14.49) | w=26 ch=160 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ প্ৰাকৃতিক সম্পদ হ’ল প্ৰকৃতিৰ পৰা আহৰণ কৰা আৰু নূন্যতম পৰিৱৰ্তন কৰি ব্যৱহাৰ কৰা সম্পদ। এই সম্পদসমূহ হয় নবীকৰণযোগ্য নহয় নবীকৰণযোগ্য নহয়। সকলো প্ৰাকৃতিক সম
+  [W0_smoke_qwen25_32b  ] F1=83.85 (P=96.81, R=73.95, RL=77.14) | w=27 ch=166 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমত প্ৰচুৰ পৰিমাণে খনিজ সম্পদ কয়লা, পেট্ৰলিয়াম; চূণশিল, আৰু প্ৰাকৃতিক গেছ হৈছে মূল খনিজ সম্পদ। ইয়াৰ উপৰিও ই ভাৰতৰ ভিতৰতে সৰ্বাধিক খাৰুৱা তেল উৎপাদনকাৰী দেশ। আন আন
+  [W2_smoke_qwen3_14b   ] F1=83.85 (P=96.81, R=73.95, RL=77.14) | w=27 ch=166 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমত প্ৰচুৰ পৰিমাণে খনিজ সম্পদ কয়লা, পেট্ৰলিয়াম; চূণশিল, আৰু প্ৰাকৃতিক গেছ হৈছে মূল খনিজ সম্পদ। ইয়াৰ উপৰিও ই ভাৰতৰ ভিতৰতে সৰ্বাধিক খাৰুৱা তেল উৎপাদনকাৰী দেশ। আন আন
+  [W2_smoke_qwen3_32b   ] F1=83.67 (P=98.20, R=72.88, RL=73.53) | w=25 ch=160 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমত প্ৰচুৰ পৰিমাণে খনিজ সম্পদ কয়লা, পেট্ৰলিয়াম; চূণশিল, আৰু প্ৰাকৃতিক গেছ হৈছে মূল খনিজ সম্পদ। ইয়াৰ উপৰিও ই ভাৰতৰ ভিতৰতে সৰ্বাধিক খাৰুৱা তেল উৎপাদনকাৰী দেশ।
+====================================================================================================
+ID=as_in_069603c8a26282077850bc0b613a46e5 | lang=as | region=in | cat=literature | gold_w=40 gold_ch=243 gold_ascii_dig=0 gold_bn_dig=14 gold_latin=[]
+Q   : অসম সাহিত্য সভাৰ প্ৰথম মহিলা সভাপতি কে নিৰ্বাচিত হৈছিল?
+GOLD: ১৯৫৭ চনত পদ্মশ্ৰী বঁটা আৰু ১৯৬৮ চনত সাহিত্য অকাডেমী বঁটা লাভ কৰে কবিতা সংকলন অলকানন্দৰ বাবে। অসম সাহিত্য সভাৰ সভাপতিত্ব কৰা প্ৰথমগৰাকী মহিলা। ১৯৭৭ চনৰ ২৪ ডিচেম্বৰত অসমীয়া সাহিত্যৰ এক অমূল্য উত্তৰাধিকাৰ এৰি থৈ যোৱা নলিনী বালা দেৱীৰ মৃত্যু হয়।
+  [E1_full_qwen25_7b    ] F1=49.74 (P=59.81, R=42.57, RL=15.38) | w=12 ch= 72 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসম সাহিত্য সভাৰ প্ৰথম মহিলা সভাপতি কে নিৰ্বাচিত হৈছিল? আনন্দ মোহন দেৱী।
+  [W0_smoke_qwen25_14b  ] F1=45.11 (P=51.86, R=39.91, RL= 3.92) | w=11 ch= 71 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ প্ৰথম মহিলা সভাপতি হিচাপে নিৰ্বাচিত হৈছিল প্ৰফেচৰ মৌনী দেবী বৰুৱা।
+  [W0_smoke_qwen25_32b  ] F1=57.44 (P=66.60, R=50.50, RL=14.81) | w=14 ch= 86 end_ok=True dig(0-9=0,bn=4) lat=[]
+     PRED: ৰামোলা দেৱী বৰুৱা অসম সাহিত্য সভাৰ প্ৰথম মহিলা সভাপতি হিচাপে ১৯৩৫ চনত নিৰ্বাচিত হৈছিল।
+  [W2_smoke_qwen3_14b   ] F1=46.37 (P=52.93, R=41.25, RL=11.94) | w=27 ch=177 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসম সাহিত্য সভাৰ প্ৰথম মহিলা সভাপতি হিচাপে নিৰ্বাচিত হোৱা প্ৰথম মহিলা সভাপতি হিচাপে নিৰ্বাচিত হোৱা প্ৰথম মহিলা সভাপতি হিচাপে নিৰ্বাচিত হোৱা প্ৰথম মহিলা সভাপতি হিচাপে নিৰ্বাচিত হ
+  [W2_smoke_qwen3_32b   ] F1=49.77 (P=55.68, R=45.00, RL=14.81) | w=14 ch= 91 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসম সাহিত্য সভাৰ প্ৰথম মহিলা সভাপতি হিচাপে নিৰ্বাচিত হোৱা ছাহিত্যিক হৈছে মেজৰ মেলিনা বৰুৱা।
+====================================================================================================
+ID=as_in_e36c42002b79b6e08f101264fe5ec6e3 | lang=as | region=in | cat=plants | gold_w=37 gold_ch=245 gold_ascii_dig=0 gold_bn_dig=21 gold_latin=[]
+Q   : বৰ্তমান অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি কি?
+GOLD: প্ৰাণীজগতৰ বৈচিত্ৰ্যৰ ক্ষেত্ৰত অসমত ১০ প্ৰজাতিৰ প্ৰাইমেট, ৮২০ৰো অধিক প্ৰজাতি আৰু উপপ্ৰজাতি চৰাই, ১৮৫ প্ৰজাতিৰ মাছ, ৪০৫টা পখিলা, ১১৫ প্ৰজাতিৰ সৰীসৃপ, ৪৬ প্ৰজাতি আৰু ৩৯ প্ৰজাতিৰ স্তন্যপায়ী প্ৰাণী আছে। ৰাজ্যখনৰ প্ৰায় ৩৭.২% অঞ্চল সেউজ আৱৰণৰ অধীনত।
+  [E1_full_qwen25_7b    ] F1=48.28 (P=50.29, R=46.43, RL=12.70) | w=26 ch=158 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসম হৈছে এক প্ৰধান জৈৱ বৈচিত্ৰ্য উপজীৱিকা আৰু বৃহৎ প্ৰজাতিৰ সংখ্যাৰ লগতে ভাৰতৰ প্ৰধান অঞ্চল। অসমৰ জৈৱ বৈচিত্ৰ্য আৰু বৃহৎ প্ৰজাতিৰ সংখ্যাৰ লগতে ভাৰতৰ প্ৰধান অ�
+  [W0_smoke_qwen25_14b  ] F1=42.00 (P=42.89, R=41.15, RL= 3.23) | w=25 ch=153 end_ok=False dig(0-9=0,bn=14) lat=[]
+     PRED: ২০১৯ চনত অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি এই পৰিমাণৰ মধ্যে থকা আছিল: ১৫০০০ৰ পৰা ১৬০০০ পৰ্যন্ত পৰিমাণৰ মধ্যে থকা গুৰুত্বপূৰ্ণ জৈৱ বৈচিত্ৰ্যৰ পৰিমাণৰ মধ্যে থকা আ
+  [W0_smoke_qwen25_32b  ] F1=43.68 (P=51.37, R=38.00, RL= 6.56) | w=24 ch=137 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি এই সময়ত কৰুণ আছে। অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি এই সময়ত কৰুণ আছে। অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি এই সময়ত কৰুণ আছে।
+  [W2_smoke_qwen3_14b   ] F1=38.86 (P=42.46, R=35.82, RL= 3.12) | w=27 ch=160 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি এই দেশৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি এই দেশৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি এই দেশৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি এই দেশৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি এই দেশৰ জৈৱ �
+  [W2_smoke_qwen3_32b   ] F1=52.57 (P=56.53, R=49.14, RL=10.71) | w=19 ch=125 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: অসমৰ জৈৱ বৈচিত্ৰ্যৰ বৰ্তমান স্থিতি বিপন্ন অৱস্থাত আছে। এই অঞ্চলৰ বিভিন্ন প্ৰজাতিৰ উদ্ভিদ আৰু প্ৰাণীৰ বাসস্থান বিনষ্ট হৈ গৈছে।
+====================================================================================================
+ID=as_in_9bfb7512f117baa0d557b851aebb2600 | lang=as | region=in | cat=plants | gold_w=35 gold_ch=208 gold_ascii_dig=0 gold_bn_dig=2 gold_latin=[]
+Q   : জৈৱ বৈচিত্ৰ্য হটস্পট কি?
+GOLD: জৈৱ বৈচিত্ৰ্যৰ হটস্পট হ’ল এনে অঞ্চল য’ত এনে প্ৰজাতি পোৱা যায় যিবোৰ পৃথিৱীৰ আন কোনো ঠাইত পোৱা নাযায় আৰু সেয়েহে বিলুপ্ত হোৱাৰ সম্ভাৱনা বেছি। ইউএনইপিয়ে বিশ্বজুৰি মুঠ ৩৬টা জৈৱ বৈচিত্ৰ্যৰ হটস্পট চিনাক্ত কৰিছে।
+  [E1_full_qwen25_7b    ] F1=57.99 (P=59.07, R=56.95, RL=18.75) | w=29 ch=163 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জৈৱ বৈচিত্ৰ্য হটস্পট হ’ল এক স্থান বা অঞ্চল যিয়ে বিশেষ আকৃতিৰ উদ্ভিদ আৰু প্ৰাণীৰ বৈচিত্ৰ্য আছে। ইয়াৰ মাজত বিশেষ আকৃতিৰ উদ্ভিদ আৰু প্ৰাণীৰ সংখ্যা বেছিলৈ বৃহৎ আৰু ব
+  [W0_smoke_qwen25_14b  ] F1=45.36 (P=48.55, R=42.57, RL= 3.57) | w=21 ch=158 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: বিষুৱীয় বৰ্ষাৰণ্যৰ পৰিৱেশ তন্ত্ৰত প্ৰজাতিৰ বৈচিত্ৰ্য সৰ্বাধিক। এই পৰিৱেশ তন্ত্ৰত উদ্ভিদ, প্ৰাণী আৰু অণুজীৱৰ বৈচিত্ৰ্য সৰ্বাধিক। এই পৰিৱেশ তন্ত্ৰৰ পৰিস্থিতি আ
+  [W0_smoke_qwen25_32b  ] F1=45.13 (P=47.58, R=42.92, RL= 3.51) | w=22 ch=160 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: বিষুৱীয় বৰ্ষাৰণ্যৰ পৰিৱেশ তন্ত্ৰত প্ৰজাতিৰ বৈচিত্ৰ্য সৰ্বাধিক। এই পৰিৱেশ তন্ত্ৰত বিভিন্ন প্ৰজাতিৰ উদ্ভিদ, প্ৰাণী আৰু অণুজীৱৰ উপস্থিতি পাওঁ। এই পৰিৱেশ তন্ত্ৰত প
+  [W2_smoke_qwen3_14b   ] F1=56.83 (P=56.38, R=57.28, RL=22.58) | w=27 ch=163 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: জৈৱ বৈচিত্ৰ্য হটস্পট হ’ল এক পৰিৱেশ তন্ত্ৰ য’ত বিভিন্ন প্ৰজাতিৰ উদ্ভিদ, প্ৰাণী আৰু অণুজীৱৰ উপস্থিতিক প্ৰজাতিৰ বৈচিত্ৰ্য বোলা হয়। এই জাতৰ পৰা প্ৰজাতিটোৰ সংখ্যা, শ্�
+  [W2_smoke_qwen3_32b   ] F1=58.90 (P=61.40, R=56.60, RL=17.24) | w=23 ch=147 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: জৈৱ বৈচিত্ৰ্য হটস্পট বুলিলে একো একোটা পৰিৱেশ তন্ত্ৰ বুজায় য’ত প্ৰজাতিৰ বৈচিত্ৰ্য বেছি আৰু এই পৰিৱেশ তন্ত্ৰৰ প্ৰজাতিৰ বৈচিত্ৰ্য বিপন্ন অৱস্থাত আছে।
+====================================================================================================
+ID=as_in_159bf694f42596d3a321232da2971f1c | lang=as | region=in | cat=plants | gold_w=28 gold_ch=213 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : পৰিবেশ সংৰক্ষণৰ বাবে ব্যৱসায় কেন দায়ী class 11?
+GOLD: উত্তৰঃ বিভিন্ন ব্যৱসায়িক কাম যেনে উৎপাদন, পৰিবহণ আৰু সামগ্ৰীৰ ব্যৱহাৰৰ ফলত প্ৰায়ে প্ৰাকৃতিক সম্পদৰ অতিমাত্ৰা শোষণ হয়। গতিকে পৰিৱেশলৈ প্ৰদূষক পদাৰ্থৰ নিৰ্গমন নিয়ন্ত্ৰণ কৰাটো প্ৰতিটো ব্যৱসায়িক সংস্থাৰ দায়িত্ব।
+  [E1_full_qwen25_7b    ] F1=43.83 (P=44.57, R=43.11, RL= 0.00) | w=27 ch=162 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: ব্যৱসায়ীসকলে পৰিৱেশ সংৰক্ষণৰ জন্য দায়ী হ’ব লাগে। এই দায়ী হওৱাৰ প্ৰধান কারণ হ’ল তেওঁলোকে পৰিৱেশ সংৰক্ষণৰ বাবে অতি বড় ভূমিকা পালন কৰিব লাগে। ব্যৱসায়ীসকলে পৰিৱে
+  [W0_smoke_qwen25_14b  ] F1=48.83 (P=47.78, R=49.93, RL= 7.69) | w=24 ch=164 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: বহনক্ষম পদ্ধতি গ্ৰহণ কৰি ব্যৱসায়ীসকলে কেৱল ক্ষতিকাৰক নিৰ্গমন হ্ৰাস কৰাত সহায় কৰাই নহয়, পানী আৰু বায়ুৰ দৰে প্ৰাকৃতিক সম্পদ সংৰক্ষণত সহায় কৰি সম্প্ৰদায়সমূহক বা�
+  [W0_smoke_qwen25_32b  ] F1=44.16 (P=44.79, R=43.55, RL= 3.85) | w=24 ch=158 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: ব্যৱসায়ীসকলে পৰিৱেশ সংৰক্ষণৰ বাবে দায়ী কাৰণ তেওঁলোকে পৰিৱেশৰ সম্পদ আৰু সুৰক্ষাৰ বাবে এক প্ৰধান প্ৰতিভা আছে। তেওঁলোকে পৰিৱেশৰ সম্পদ আৰু সুৰক্ষাৰ বাবে এক প্ৰধ
+  [W2_smoke_qwen3_14b   ] F1=43.53 (P=44.54, R=42.57, RL= 4.17) | w=20 ch=133 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: ব্যৱসায়ীসকলে পৰিৱেশ সংৰক্ষণৰ বাবে এই দায়ী হিচাপে বিবেচনা কৰিব পাৰে যে তেওঁলোকে পৰিৱেশ সংৰক্ষণৰ বাবে বিভিন্ন পদ্ধতি গ্ৰহণ কৰিব পাৰে।
+  [W2_smoke_qwen3_32b   ] F1=49.08 (P=52.27, R=46.27, RL= 4.44) | w=17 ch=121 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: ব্যৱসায়ীসকলে পৰিৱেশ সংৰক্ষণৰ বাবে ব্যৱসায়ৰ প্ৰক্ৰিয়া আৰু প্ৰক্ৰিয়া পৰিৱৰ্তন কৰি পৰিৱেশ সংৰক্ষণৰ বাবে দায়ী হ'ব লাগিব।
+====================================================================================================
+ID=hi_in_d87ac9438cd8db0555b5ea626845ad9f | lang=hi | region=in | cat=immigration | gold_w=56 gold_ch=284 gold_ascii_dig=8 gold_bn_dig=0 gold_latin=[]
+Q   : कनाडा जाने के लिए क्या क्या डॉक्यूमेंट चाहिए?
+GOLD: वैध पासपोर्ट के बिना, आप भारत या किसी अन्य भारत से कनाडा में प्रवास नहीं कर पाएंगे। इसलिए, प्रक्रिया शुरू करने से पहले सुनिश्चित करें कि आपके पास वैध पासपोर्ट है। यदि आपके पास पासपोर्ट नहीं है, तो आपको पहले इसके लिए आवेदन करना होगा। इसकी कीमत आपको लगभग 1500 से 3000 रुपये के बीच होगी।
+  [E1_full_qwen25_7b    ] F1=44.97 (P=49.79, R=41.00, RL=13.64) | w=32 ch=158 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: पासपोर्ट।
+आवेदन पत्र।
+आवेदन के लिए वैध आवेदन फीस।
+आवेदन के लिए वैध आवेदन फीस।
+आवेदन के लिए वैध आवेदन फीस।
+आवेदन के लिए वैध आवेदन फीस।
+आवेदन के लिए वैध आवेदन �
+  [W0_smoke_qwen25_14b  ] F1=45.59 (P=47.69, R=43.66, RL= 8.70) | w=36 ch=203 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: पासपोर्ट आवश्यक है। आधार कार्ड या अन्य पहचान प्रमाण भी आवश्यक है। आय प्रमाण जैसे वेतन पर्ची, या आईटी रिटर्न फाइलिंग, या व्यवसाय पंजीकरण दस्तावेज़। पते का प्रमाण जैसे उपयोगिता बिल, किराये का समझौता, या ब�
+  [W0_smoke_qwen25_32b  ] F1=48.41 (P=47.49, R=49.36, RL=14.58) | w=40 ch=204 end_ok=False dig(0-9=1,bn=0) lat=[]
+     PRED: पासपोर्ट आवश्यक है। प्रवेश के लिए स्वीकार किए जाने वाले पासपोर्ट और अन्य दस्तावेज़ आगमन की तारीख से कम से कम 6 महीने के लिए वैध होने चाहिए। यदि आप विजिटर विजा लाइसेंस या विजिटर रिसिपियंट विजा लाइसेंस या व
+  [W2_smoke_qwen3_14b   ] F1=53.06 (P=57.14, R=49.53, RL=14.29) | w=28 ch=139 end_ok=True dig(0-9=1,bn=0) lat=[]
+     PRED: पासपोर्ट आवश्यक है। प्रवेश के लिए स्वीकार किए जाने वाले पासपोर्ट और अन्य दस्तावेज़ आगमन की तारीख से कम से कम 6 महीने के लिए वैध होने चाहिए।
+  [W2_smoke_qwen3_32b   ] F1=53.06 (P=57.14, R=49.53, RL=14.29) | w=28 ch=139 end_ok=True dig(0-9=1,bn=0) lat=[]
+     PRED: पासपोर्ट आवश्यक है। प्रवेश के लिए स्वीकार किए जाने वाले पासपोर्ट और अन्य दस्तावेज़ आगमन की तारीख से कम से कम 6 महीने के लिए वैध होने चाहिए।
+====================================================================================================
+ID=hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | lang=hi | region=in | cat=immigration | gold_w=2 gold_ch=6 gold_ascii_dig=2 gold_bn_dig=0 gold_latin=[]
+Q   : वीजा मिलने में कितने दिन लगते हैं?
+GOLD: 30 दिन
+  [E1_full_qwen25_7b    ] F1=22.16 (P=16.32, R=34.49, RL= 0.00) | w=39 ch=203 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: वीज़ा प्रक्रिया के लिए आपको अपने आवेदन के लिए एक वैध आइडेंटिफाइकेशन और भारतीय नागरिकता के साथ एक वैध पासपोर्ट जमा करना होगा। आपके आवेदन को चुनौती देने वाले कारणों के आधार पर, आपके वीज़ा के लिए आवश्यक दि�
+  [W0_smoke_qwen25_14b  ] F1=34.27 (P=26.32, R=49.10, RL= 7.41) | w=25 ch=117 end_ok=True dig(0-9=2,bn=0) lat=[]
+     PRED: वीजा प्रक्रिया के लिए अधिकतम 15 दिन लग सकते हैं। इसके बाद आवेदक को वीजा दिखाने के लिए एक टाइम टू मिटिंग दिया जाता है।
+  [W0_smoke_qwen25_32b  ] F1=36.81 (P=28.39, R=52.33, RL= 9.52) | w=19 ch= 90 end_ok=False dig(0-9=2,bn=0) lat=[]
+     PRED: 3 से 4 सप्ताह पहले आवेदन करें। हालाँकि वीज़ा की प्रक्रिया में केवल कुछ ही दिन लग सकते हैं,
+  [W2_smoke_qwen3_14b   ] F1=36.23 (P=29.33, R=47.39, RL= 0.00) | w=13 ch= 68 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसों की आवश्यकता होती है।
+  [W2_smoke_qwen3_32b   ] F1=36.23 (P=29.33, R=47.39, RL= 0.00) | w=13 ch= 68 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसों की आवश्यकता होती है।
+====================================================================================================
+ID=hi_in_d14681cd76d38b8ccb09526db74a1322 | lang=hi | region=in | cat=immigration | gold_w=51 gold_ch=278 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : वीजा लेने के लिए क्या करना पड़ता है?
+GOLD: वीज़ा आवेदन पत्र ऑनलाइन और ऑफलाइन दोनों तरह से उपलब्ध है। यदि आप मैन्युअल प्रक्रिया का विकल्प चुनते हैं, तो आपको आवेदन पत्र डाउनलोड करना होगा और इसे किसी देश के संबंधित वाणिज्य दूतावास में जमा करना होगा, बशर्ते सुविधा उपलब्ध हो। सभी देश ऑफ़लाइन वीज़ा आवेदन स्वीकार नहीं कर सकते।
+  [E1_full_qwen25_7b    ] F1=52.94 (P=54.75, R=51.24, RL=13.48) | w=38 ch=203 end_ok=True dig(0-9=1,bn=0) lat=[]
+     PRED: आपको अपने आवेदन के लिए एक वैध पासपोर्ट जुटाना होगा। आपके पासपोर्ट के अवधि 6 महीने से अधिक होनी चाहिए। आपके पासपोर्ट के पारस्परिक पृष्ठों पर आपके वीज़ा और अन्य विदेशी वीज़ा के बारे में जानकारी देखी जाएगी।
+  [W0_smoke_qwen25_14b  ] F1=56.47 (P=59.78, R=53.52, RL=13.95) | w=35 ch=198 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: आवश्यक दस्तावेज़ों की विस्तृत सूची के लिए दूतावास की वेबसाइट देखें। दूतावास द्वारा निर्दिष्ट वीज़ा आवेदन केंद्र पर जाएँ और सहायक दस्तावेजों के साथ अपना पूरा वीज़ा आवेदन पत्र जमा करें। यदि आप केवल एक
+  [W0_smoke_qwen25_32b  ] F1=56.47 (P=59.78, R=53.52, RL=13.95) | w=35 ch=198 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: आवश्यक दस्तावेज़ों की विस्तृत सूची के लिए दूतावास की वेबसाइट देखें। दूतावास द्वारा निर्दिष्ट वीज़ा आवेदन केंद्र पर जाएँ और सहायक दस्तावेजों के साथ अपना पूरा वीज़ा आवेदन पत्र जमा करें। यदि आप केवल एक
+  [W2_smoke_qwen3_14b   ] F1=56.47 (P=59.78, R=53.52, RL=13.95) | w=35 ch=198 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: आवश्यक दस्तावेज़ों की विस्तृत सूची के लिए दूतावास की वेबसाइट देखें। दूतावास द्वारा निर्दिष्ट वीज़ा आवेदन केंद्र पर जाएँ और सहायक दस्तावेजों के साथ अपना पूरा वीज़ा आवेदन पत्र जमा करें। यदि आप केवल एक
+  [W2_smoke_qwen3_32b   ] F1=56.18 (P=64.48, R=49.77, RL=17.95) | w=27 ch=149 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: वीजा लेने के लिए आपको अपने देश के भारतीय दूतावास या वाणिज्य दूतावास में जाना होगा। आवश्यक दस्तावेजों की विस्तृत सूची के लिए दूतावास की वेबसाइट देखें।
+====================================================================================================
+ID=hi_in_df4922dc5cdf12899cbd8931063250ca | lang=hi | region=in | cat=immigration | gold_w=2 gold_ch=11 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है?
+GOLD: चीनी उद्योग
+  [E1_full_qwen25_7b    ] F1=29.60 (P=21.06, R=49.84, RL= 5.56) | w=34 ch=198 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: भारत में रोजगार प्रदान करने वाले सबसे बड़े उद्योग खाद्य पदार्थ, चीनी, चाय, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चावल, चा�
+  [W0_smoke_qwen25_14b  ] F1=34.41 (P=27.19, R=46.85, RL= 0.00) | w=21 ch=117 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: इंटरनेट बिजनेस, एप्प डेवलपमेंट, आईटी और इंटरनेट सेवाओं के अन्य उद्योगों के रूप में आधुनिक रोजगार चैनल भी बढ़ रहे हैं।
+  [W0_smoke_qwen25_32b  ] F1=37.44 (P=31.91, R=45.27, RL= 0.00) | w=11 ch= 60 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: कैरियर और आईटी सेक्टर भारत में सबसे ज्यादा रोजगार देते हैं ।
+  [W2_smoke_qwen3_14b   ] F1=23.29 (P=18.32, R=31.98, RL= 0.00) | w=32 ch=161 end_ok=True dig(0-9=8,bn=0) lat=[]
+     PRED: 2021 में, भारत में 43.96 प्रतिशत कार्यबल कृषि में कार्यरत थे, जबकि कृषि में काम करने वाले भारतीयों की हिस्सेदारी घट रही है, यह अभी भी रोजगार का मुख्य क्षेत्र है।
+  [W2_smoke_qwen3_32b   ] F1=23.29 (P=18.32, R=31.98, RL= 0.00) | w=32 ch=161 end_ok=True dig(0-9=8,bn=0) lat=[]
+     PRED: 2021 में, भारत में 43.96 प्रतिशत कार्यबल कृषि में कार्यरत थे, जबकि कृषि में काम करने वाले भारतीयों की हिस्सेदारी घट रही है, यह अभी भी रोजगार का मुख्य क्षेत्र है।
+====================================================================================================
+ID=hi_in_606df2e1025426874f57336b6cb350ab | lang=hi | region=in | cat=immigration | gold_w=22 gold_ch=111 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : क्या आपके पास वीजा निवास परमिट का अर्थ है?
+GOLD: यदि आपके पास फ़्रांस में निवास करने के लिए अधिकृत वैध निवास परमिट है, तो आपको प्रवेश वीज़ा की आवश्यकता नहीं है।
+  [E1_full_qwen25_7b    ] F1=55.58 (P=54.31, R=56.92, RL=22.95) | w=39 ch=199 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: वीज़ा निवास परमिट (आईआरपी) एक भारतीय नागरिक को भारत में रहने की अनुमति देता है। इसे वीज़ा निवास परमिट (आईआरपी) के रूप में जाना जाता है। यह वीज़ा निवास परमिट (आईआरपी) के रूप में जाना जाता है। यह वीज़ा
+  [W0_smoke_qwen25_14b  ] F1=57.02 (P=56.89, R=57.15, RL=20.00) | w=38 ch=190 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: वीजा निवास परमिट एक ऐसा प्रमाणपत्र है जो विदेशी निवासी को भारत में निवास करने की अनुमति देता है। इसका उपयोग विदेशी निवासी को भारत में निवास करने के लिए वीजा विस्तार करने के लिए किया जाता है।
+  [W0_smoke_qwen25_32b  ] F1=59.66 (P=59.24, R=60.09, RL=30.00) | w=38 ch=174 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: निवास परमिट एक विदेशी को भारत में निवास करने की अनुमति देने के लिए जारी किया जाता है। यह विदेशी को भारत में निवास करने के लिए आवश्यक है और इसे वीज़ा के साथ जारी किया जाता है।
+  [W2_smoke_qwen3_14b   ] F1=55.22 (P=54.19, R=56.28, RL=22.95) | w=39 ch=181 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: वीज़ा एक विदेशी नागरिक के लिए एक देश में एक निश्चित समय के लिए रहने की अनुमति है। इसके अलावा, निवास परमिट एक विदेशी नागरिक के लिए एक देश में एक निश्चित समय के लिए रहने की अनुमति है।
+  [W2_smoke_qwen3_32b   ] F1=53.27 (P=54.12, R=52.44, RL=14.63) | w=19 ch=105 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: वीज़ा निवास परमिट एक ऐसा दस्तावेज है जिसके द्वारा विदेशी व्यक्ति भारत में निर्धारित अवधि तक ठहर सकते हैं।
+====================================================================================================
+ID=hi_in_196a53d88133643b2205fff45f0e474c | lang=hi | region=in | cat=immigration | gold_w=14 gold_ch=56 gold_ascii_dig=2 gold_bn_dig=0 gold_latin=[]
+Q   : वीजा पाने के लिए आपकी उम्र कितनी होनी चाहिए?
+GOLD: 14 वर्ष से कम उम्र के बच्चों की ओर से आवेदन कर सकते हैं,
+  [E1_full_qwen25_7b    ] F1=51.70 (P=56.50, R=47.64, RL=17.39) | w= 9 ch= 43 end_ok=True dig(0-9=2,bn=0) lat=[]
+     PRED: आपकी आवश्यक उम्र 18 साल से अधिक होनी चाहिए।
+  [W0_smoke_qwen25_14b  ] F1=40.35 (P=41.02, R=39.69, RL=11.76) | w=20 ch=102 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: वीजा पाने के लिए आपकी उम्र कितनी होनी चाहिए इसका निर्धारण वीजा के लिए आवश्यक शर्तों पर निर्भर करता है।
+  [W0_smoke_qwen25_32b  ] F1=46.09 (P=46.91, R=45.30, RL=15.00) | w=26 ch=132 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: वीजा पाने के लिए आयु की कोई निर्धारित सीमा नहीं है। आपको अपने वीजा आवेदन के लिए उम्र के अलावा अन्य आवश्यक दस्तावेज़ भी दिखाने होंगे।
+  [W2_smoke_qwen3_14b   ] F1=53.26 (P=53.98, R=52.56, RL=19.35) | w=17 ch= 69 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: अठारह साल के ऊपर हो जाने के बाद ही देश या विदेश में नौकरी कर सकते हो।
+  [W2_smoke_qwen3_32b   ] F1=53.26 (P=53.98, R=52.56, RL=19.35) | w=17 ch= 69 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: अठारह साल के ऊपर हो जाने के बाद ही देश या विदेश में नौकरी कर सकते हो।
+====================================================================================================
+ID=hi_in_7d0fb161bcfa6b1cfd204a20cdb459a9 | lang=hi | region=in | cat=immigration | gold_w=34 gold_ch=194 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : प्रवास के क्या फायदे हैं?
+GOLD: चूंकि प्रवास के कारण प्राप्तकर्ता क्षेत्र में पूंजी निवेश की दर बढ़ेगी, इसलिए दोनों क्षेत्रों को लाभ होगा। जो लोग आगे बढ़ेंगे वे बसना चाहेंगे और इससे क्षेत्र की अर्थव्यवस्था को भी बढ़ावा मिलेगा।
+  [E1_full_qwen25_7b    ] F1=49.50 (P=50.74, R=48.31, RL=11.11) | w=38 ch=199 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: प्रवासी अपने देशों में विकास को बढ़ावा देते हैं। उनके आय का भुगतान उनके देशों में विकास को बढ़ावा देता है। इससे उनके देशों में विकास का स्तर बढ़ता है। इससे उनके देशों में जिम्मेदार और निष्पक्ष राजनीत
+  [W0_smoke_qwen25_14b  ] F1=52.19 (P=53.28, R=51.15, RL= 8.22) | w=39 ch=211 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: आर्थिक विकास प्रवासन से कामकाजी उम्र की जनसंख्या में वृद्धि होती है । प्रवासी कौशल के साथ आते हैं और प्राप्त करने वाले देशों के मानव पूंजी विकास में योगदान करते हैं। प्रवासी तकनीकी प्रगति में भी योगदान देते हैं।
+  [W0_smoke_qwen25_32b  ] F1=52.19 (P=53.28, R=51.15, RL= 8.22) | w=39 ch=211 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: आर्थिक विकास प्रवासन से कामकाजी उम्र की जनसंख्या में वृद्धि होती है । प्रवासी कौशल के साथ आते हैं और प्राप्त करने वाले देशों के मानव पूंजी विकास में योगदान करते हैं। प्रवासी तकनीकी प्रगति में भी योगदान देते हैं।
+  [W2_smoke_qwen3_14b   ] F1=44.17 (P=42.34, R=46.16, RL=11.11) | w=38 ch=215 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: ई-वीज़ा ने वीज़ा आवेदन प्रक्रिया में क्रांति ला दी है, जिससे यात्रियों को यात्रा प्राधिकरण प्राप्त करने का एक सुविधाजनक और कुशल तरीका मिल गया है। ऑनलाइन आवेदन करने की क्षमता, त्वरित प्रसंस्करण समय और लागत-प्रभावशीलत
+  [W2_smoke_qwen3_32b   ] F1=45.75 (P=46.03, R=45.48, RL=12.99) | w=43 ch=212 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: प्रवास के कई फायदे हैं। प्रवास करने वाले लोग अपने घर वापस भेजे जाने वाले प्रवासी धनराशि के माध्यम से अपने देश के आर्थिक विकास में योगदान देते हैं। प्रवास करने वाले लोग अपने देश के लिए अपने अनुभव और ज्ञान के साथ �
+====================================================================================================
+ID=hi_in_7eab7a5605eeda55d384ab4eaabd4dac | lang=hi | region=in | cat=immigration | gold_w=40 gold_ch=213 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : प्रवासी मजदूरों से क्या तात्पर्य है?
+GOLD: अंतर्राष्ट्रीय श्रम संगठन (आईएलओ) के दस्तावेज़ों में "प्रवासी श्रमिक" को ऐसे व्यक्ति के रूप में परिभाषित किया गया है जो अपने स्वयं के खर्च के अलावा अन्य रोजगार के उद्देश्य से एक देश से दूसरे देश में प्रवास करता है
+  [E1_full_qwen25_7b    ] F1=54.22 (P=57.35, R=51.41, RL=16.95) | w=19 ch=103 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: प्रवासी मजदूर (मॉर्टेक्ट) वह लोग हैं जो अपने घर के बाहर निर्माण और विनिर्माण कार्यों में श्रम देते हैं।
+  [W0_smoke_qwen25_14b  ] F1=60.64 (P=65.73, R=56.28, RL=23.88) | w=27 ch=121 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: प्रवासी मजदूरों को उन व्यक्तियों को कहा जाता है जो अपने देश से बाहर चले गए हैं और अन्य देशों में काम करने के लिए आये हैं।
+  [W0_smoke_qwen25_32b  ] F1=60.00 (P=62.37, R=57.80, RL=26.51) | w=43 ch=206 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: प्रवासी मजदूर वह व्यक्ति है जो अपने देश से बाहर चला जाता है और अपने देश के बाहर अपने व्यवसाय के लिए श्रमिक के रूप में काम करता है । उन्हें अक्सर अपने देश के बाहर रहने के लिए अंतरराष्ट्रीय नियमों का पालन करन
+  [W2_smoke_qwen3_14b   ] F1=59.62 (P=68.48, R=52.79, RL=30.00) | w=20 ch= 96 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: एक प्रवासी मजदूर वह व्यक्ति होता है जो अपने देश के बाहर अपनी नागरिकता वाले देश से बाहर रहता है ।
+  [W2_smoke_qwen3_32b   ] F1=57.76 (P=56.35, R=59.25, RL=31.58) | w=36 ch=212 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: एनसाइक्लोपीडिया ब्रिटानिका प्रवासी श्रमिकों को आकस्मिक और अकुशल श्रमिकों के रूप में परिभाषित करती है जो अस्थायी, आमतौर पर मौसमी आधार पर अपनी सेवाएं प्रदान करते हुए एक क्षेत्र से दूसरे क्षेत्र में व्यवस्थित रूप से
+====================================================================================================
+ID=hi_in_6bf34dd5a9e2f3adb6031ed5788300e7 | lang=hi | region=in | cat=immigration | gold_w=59 gold_ch=302 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : वर्क परमिट वीजा कैसे मिलता है?
+GOLD: विभिन्न देशों में कर्मचारियों को वर्क परमिट वीज़ा जारी करने की अलग-अलग प्रक्रियाएँ और मानदंड हो सकते हैं। आप आवेदन के ऑनलाइन और ऑफलाइन दोनों तरीकों का उपयोग करके वर्क वीजा के लिए आवेदन कर सकते हैं। ऑनलाइन आवेदन: आप किसी विशेष देश की दूतावास की वेबसाइट पर जाकर वर्क वीजा के लिए ऑनलाइन आवेदन कर सकते हैं।
+  [E1_full_qwen25_7b    ] F1=51.50 (P=51.02, R=51.99, RL=18.18) | w=40 ch=209 end_ok=False dig(0-9=4,bn=0) lat=[]
+     PRED: वर्क परमिट वीज़ा के लिए आवेदन करने के लिए आपको निम्नलिखित अवश्यक प्रमाणपत्रों की सूची जारी करनी होगी: आवेदक की वैध भारतीय पासपोर्ट। आवेदक की वैध भारतीय पासपोर्ट की उम्र 18 से 60 वर्ष के बीच होनी चाहिए। आवेदक क
+  [W0_smoke_qwen25_14b  ] F1=54.83 (P=55.71, R=53.99, RL=20.41) | w=39 ch=207 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: अमेरिका में वर्क परमिट के लिए आवेदन करने के लिए, आपके नियोक्ता को अमेरिकी नागरिकता और आव्रजन सेवा (यूएससीआईएस) के साथ एक याचिका दायर करनी होगी। इसका मतलब यह है कि अस्थायी गैर-आप्रवासी वीज़ा के लिए आवेदन करने
+  [W0_smoke_qwen25_32b  ] F1=62.94 (P=65.33, R=60.72, RL=28.28) | w=40 ch=201 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: आपको वर्क परमिट वीजा के लिए आवेदन करने के लिए अपने देश के दूतावास की वेबसाइट पर जाना होगा। आपको बस आवेदन के लिए आवश्यक डॉक्यूमेंट्स भरने और वीज़ा आवेदन शुल्क का भुगतान करना होगा। आपको अपने देश के दूता�
+  [W2_smoke_qwen3_14b   ] F1=54.45 (P=56.30, R=52.73, RL=18.82) | w=26 ch=143 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: अमेरिका में वर्क परमिट के लिए आवेदन करने के लिए, आपके नियोक्ता को अमेरिकी नागरिकता और आव्रजन सेवा (यूएससीआईएस) के साथ एक याचिका दायर करनी होगी।
+  [W2_smoke_qwen3_32b   ] F1=48.70 (P=51.33, R=46.32, RL=15.00) | w=21 ch=118 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: वर्क परमिट वीजा के लिए, आपके नियोक्ता को अमेरिकी नागरिकता और आव्रजन सेवा (यूएससीआईएस) के साथ एक याचिका दायर करनी होगी।
+====================================================================================================
+ID=hi_in_a0b167cd091f7604dd6839523956f76f | lang=hi | region=in | cat=immigration | gold_w=9 gold_ch=36 gold_ascii_dig=9 gold_bn_dig=0 gold_latin=[]
+Q   : भारत में वीजा के लिए आवेदन करने में कितना पैसा लगता है?
+GOLD: $155 और $150 से $320 का खर्च आता है।
+  [E1_full_qwen25_7b    ] F1=47.33 (P=38.09, R=62.48, RL= 4.44) | w=36 ch=186 end_ok=True dig(0-9=6,bn=0) lat=[]
+     PRED: भारतीय नागरिकों को अमेरिका में जाने के लिए वीज़ा आवश्यक है। इसके लिए आवेदन करने के लिए आपको निम्नलिखित फीस चुकानी होगी: वीज़ा आवेदन फीस: $180 (एक वीज़ा के लिए) या $360 (दो वीज़ा के लिए)।
+  [W0_smoke_qwen25_14b  ] F1=35.73 (P=33.77, R=37.93, RL= 9.30) | w=34 ch=160 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: भारत के अन्य देशों के लिए वीजा के लिए आवेदन करने का शुल्क विभिन्न है। आवेदक को अपने देश के विजिट ऑफिस के वेबसाइट पर जाकर अपने देश के लिए वीजा शुल्क देखना चाहिए।
+  [W0_smoke_qwen25_32b  ] F1=47.21 (P=41.03, R=55.59, RL= 8.70) | w=37 ch=178 end_ok=True dig(0-9=4,bn=0) lat=[]
+     PRED: भारत में वीजा के लिए आवेदन करने का शुल्क ₹ 1500 है। यह शुल्क वीजा के प्रकार और आवेदक के ग्राहक वर्ग पर निर्भर करता है। अधिक जानकारी के लिए भारत के विदेश विभाग की वेबसाइट पर जाएं।
+  [W2_smoke_qwen3_14b   ] F1=72.23 (P=61.27, R=87.96, RL=64.29) | w=19 ch= 84 end_ok=True dig(0-9=9,bn=0) lat=[]
+     PRED: एकल-प्रवेश वीज़ा के लिए $155 और बहु-प्रवेश वीज़ा के लिए $150 से $320 का खर्च आता है।
+  [W2_smoke_qwen3_32b   ] F1=43.28 (P=44.26, R=42.33, RL= 8.33) | w=15 ch= 67 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: भारत में वीजा के लिए आवेदन करने के लिए आवेदन शुल्क अलग-अलग होता है।
+====================================================================================================
+ID=hi_in_cd284396ca79aed1c9691e3535d84e76 | lang=hi | region=in | cat=immigration | gold_w=5 gold_ch=40 gold_ascii_dig=0 gold_bn_dig=0 gold_latin=[]
+Q   : भारत में स्वास्थ्य देखभाल कितने स्तर पर की जाती है?
+GOLD: प्राथमिक, माध्यमिक, तृतीयक और चतुर्धातुक
+  [E1_full_qwen25_7b    ] F1=38.88 (P=36.86, R=41.14, RL= 8.70) | w=18 ch=109 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: भारत में आयुक्त स्वास्थ्य देखभाल के चार स्तर हैं: अंतर्राष्ट्रीय स्तर, राज्य स्तर, जिला स्तर और ग्रामीण स्तर।
+  [W0_smoke_qwen25_14b  ] F1=38.99 (P=33.90, R=45.90, RL= 4.55) | w=39 ch=214 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: भारत में स्वास्थ्य देखभाल प्रणाली तीन स्तरों पर की जाती है - ग्रामीण, शहरी और राष्ट्रीय। ग्रामीण और शहरी स्तर पर इसका उपयोग ग्रामीण और शहरी जिलों में किया जाता है, जबकि राष्ट्रीय स्तर पर इसका उपयोग राष्ट्रीय स्तर प
+  [W0_smoke_qwen25_32b  ] F1=42.42 (P=37.31, R=49.15, RL=15.00) | w=35 ch=211 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: भारत में स्वास्थ्य देखभाल तीन स्तरों पर की जाती है - प्राथमिक, माध्यमिक और उच्च देखभाल। प्राथमिक देखभाल ग्रामीण और शहरी स्वास्थ्य केंद्रों में दी जाती है, माध्यमिक देखभाल डिस्ट्रिक्ट और जिला अस्पतालों में दी जात
+  [W2_smoke_qwen3_14b   ] F1=40.38 (P=34.32, R=49.03, RL=10.53) | w=33 ch=210 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: भारत में एक मिश्रित स्वास्थ्य देखभाल प्रणाली है, जिसमें सार्वजनिक और निजी स्वास्थ्य देखभाल सेवा प्रदाता शामिल हैं। हालाँकि, अधिकांश निजी स्वास्थ्य देखभाल प्रदाता शहरी भारत में केंद्रित हैं, जो माध्यमिक और तृतीय
+  [W2_smoke_qwen3_32b   ] F1=40.38 (P=34.32, R=49.03, RL=10.53) | w=33 ch=210 end_ok=False dig(0-9=0,bn=0) lat=[]
+     PRED: भारत में एक मिश्रित स्वास्थ्य देखभाल प्रणाली है, जिसमें सार्वजनिक और निजी स्वास्थ्य देखभाल सेवा प्रदाता शामिल हैं। हालाँकि, अधिकांश निजी स्वास्थ्य देखभाल प्रदाता शहरी भारत में केंद्रित हैं, जो माध्यमिक और तृतीय
+====================================================================================================
+ID=hi_in_1e174c1d1f585262b1c0f0dd5cb81dfc | lang=hi | region=in | cat=immigration | gold_w=8 gold_ch=58 gold_ascii_dig=2 gold_bn_dig=0 gold_latin=[]
+Q   : स्वास्थ्य सेवाओं को कितने भागों में बांटा जा सकता है?
+GOLD: (1) सार्वजनिक स्वास्थ्य सेवाएँ, (2) निजी स्वास्थ्य सेवाएँ।
+  [E1_full_qwen25_7b    ] F1=51.78 (P=47.62, R=56.74, RL=18.18) | w=14 ch= 83 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: स्वास्थ्य सेवाएँ चार भागों में बांटी जा सकती हैं: अधिकारी, उपचार, नियोजन और शिक्षण।
+  [W0_smoke_qwen25_14b  ] F1=68.01 (P=63.00, R=73.89, RL=25.00) | w=24 ch=147 end_ok=True dig(0-9=3,bn=0) lat=[]
+     PRED: स्वास्थ्य सेवाओं को तीन भागों में बांटा जा सकता है । जैसे (1) अपराधिक स्वास्थ्य सेवाएं (2) आर्थिक स्वास्थ्य सेवाएं और (3) आधारभूत स्वास्थ्य सेवाएं।
+  [W0_smoke_qwen25_32b  ] F1=47.49 (P=43.45, R=52.35, RL= 5.26) | w=30 ch=163 end_ok=True dig(0-9=0,bn=0) lat=[]
+     PRED: स्वास्थ्य सेवाओं को तीन भागों में बांटा जा सकता है । इनमें आम जनता के लिए फ्री क्लिनिक, अपोलो ऑपरेटिंग रूम और डिपार्टमेंट ऑफ़ हेल्थ के लिए फ्री क्लिनिक शामिल हैं ।
+  [W2_smoke_qwen3_14b   ] F1=61.97 (P=56.79, R=68.20, RL=14.29) | w=20 ch=103 end_ok=True dig(0-9=2,bn=0) lat=[]
+     PRED: स्वास्थ्य सेवाओं को दो भागों में बांटा जा सकता है। जैसे (1) अस्पतालों के अंदर और (2) अस्पतालों के बाहर।
+  [W2_smoke_qwen3_32b   ] F1=62.41 (P=57.22, R=68.63, RL=14.81) | w=19 ch=108 end_ok=True dig(0-9=2,bn=0) lat=[]
+     PRED: स्वास्थ्य सेवाओं को दो भागों में बांटा जा सकता है। जैसे (1) अस्पताल आधारित सेवाएं (2) अस्पताल आधारित सेवाएं।

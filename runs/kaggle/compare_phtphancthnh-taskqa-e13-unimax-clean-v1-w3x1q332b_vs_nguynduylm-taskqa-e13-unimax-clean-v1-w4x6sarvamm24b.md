@@ -1,0 +1,26 @@
+# Compare A=phtphancthnh/taskqa-e13-unimax-clean-v1-w3x1q332b vs B=nguynduylm/taskqa-e13-unimax-clean-v1-w4x6sarvamm24b (Δ = B − A, thang 0-100 & [0-1], CHỈ TRÊN DEV)
+Macro BS-F1 (2B-All): 58.35 (`0.5835`) → 58.69 (`0.5869`) | **Δ = +0.34 (`+0.0034`)**
+Macro BS-P / BS-R:   P 61.54→61.27 (-0.27) | R 56.42→57.33 (+0.91)
+Stratified Paired Bootstrap 95% CI (B=2000, 4 langs, n=5146): **[-0.22, +0.91]** (`[-0.0022, +0.0091]`) | p=0.1175 → **NOT SIGNIFICANT (95% CI cắt 0 hoặc âm)**
+Theo Ngôn ngữ (mỗi lang = 25% Macro): as: F1 58.47→59.41 (+0.94, ΔP -0.3/ΔR +2.1) | bn: F1 57.02→56.70 (-0.32, ΔP -0.8/ΔR +0.2) | en: F1 61.43→61.29 (-0.14, ΔP -0.7/ΔR +0.3) | hi: F1 56.47→57.34 (+0.87, ΔP +0.7/ΔR +1.0)
+Theo Vùng: as_in 58.47→59.41 (+0.94) | bn_bd 58.03→57.21 (-0.82) | bn_in 55.99→56.18 (+0.19) | en_bd 61.37→61.10 (-0.27) | en_qa 61.47→61.40 (-0.07) | hi_in 56.47→57.34 (+0.87)
+Theo Category (Δ giảm dần): business +1.40 | names +0.88 | sports +0.79 | language +0.60 | general +0.51 | literature +0.47 | weather +0.18 | animals +0.12 | education +0.08 | food_drinks -0.01 | cloths -0.20 | immigration -0.29 | religion -0.41 | plants -0.45 | travel -0.60 | events -0.63 | tradition -0.69 | geography -1.13
+Config khác nhau: EOS_MIN_NEW_TOKENS_BY_REGION: None→{}, EOS_MIN_WORDS_BY_REGION: None→{}, EOS_PENALTY: None→1.0, EOS_SOFT_PENALTY: None→1.07, EXEMPLAR_HYBRID_RRF: None→False, EXEMPLAR_SWAP: None→False, GEN_MAX_BATCH: 48→64, GEN_TOKENS_PER_BATCH: 49152→65536, LEARNING_RATE: 0.00014→0.00015, MBR_CENTROID_BONUS: None→0.0, MBR_LEX_WEIGHT: None→0.12, MBR_MULTIVIEW_AS: None→False, MBR_MULTIVIEW_K_VIEWS: None→[], MBR_MULTIVIEW_LANGS: None→[], MBR_MULTIVIEW_LOW_BM25: None→0.0, MBR_UTILITY_MODE: None→'raw', MERGE_BASIN_GROUPS: None→[], MERGE_SVD_TOPK: None→0, METHOD: 'base'→'neftune', MICRO_TOKENS: 6144→8192, MODEL_HINT: '32b'→'sarvam-m', SAMPLE_TOKENS_PER_BATCH: 24576→40960, SEED: 42→1337, SOUP_NORM_PRESERVE: None→False, STRICT_BANGLA_BANS: None→True
+
+So từng câu (|ΔBS-F1| ≥ 15): B tăng 262 câu, B giảm 255 câu / 5146 câu chung
+
+B tốt hơn (top 6):
+- [as_in_50411d03fcc38f6fe71edf7c008261f3 animals Δ+60.4] Q: অসমৰ প্ৰধান উৎসৱ কি কি? | A: বিহু অসমৰ আটাইতকৈ গুৰুত্বপূৰ্ণ উৎসৱ। | B: অসমত উদযাপিত প্ৰধান উৎসৱসমূহ হ’ল- বিহু, বৈশাগু, আ… | Gold: অসমত উদযাপিত প্ৰধান উৎসৱসমূহ হ’ল- বিহু, বৈশাগু, আ…
+- [hi_in_d5f04f15875603877d3b6b44539d867f names Δ+56.9] Q: भारत में प्रथम महिला पुलिस अधिकारी कौन है? | A: कमला पत्तनायक | B: किरण बेदी | Gold: किरण बेदी
+- [bn_bd_dcb024a277590f9071187d5d7d441a37 names Δ+54.7] Q: মুজিব নগর সরকারের প্রধানমন্ত্রী কে ছিলেন? | A: তাজউদ্দীন আহমদ | B: বাংলাদেশ সরকারের প্রথম প্রধানমন্ত্রী তাজউদ্দীন আহ… | Gold: বাংলাদেশ সরকারের প্রথম প্রধানমন্ত্রী তাজউদ্দীন আহ…
+- [bn_in_fc590dcd875bcc6f87d28542fbf6e409 names Δ+54.0] Q: পশ্চিমবঙ্গে কোন দল? | A: পশ্চিমবঙ্গের বর্তমান সরকারটি একটি কংগ্রেস-লিডার্স… | B: পশ্চিমবঙ্গের রাজনীতিতে নিম্নলিখিত প্রধান রাজনৈতিক… | Gold: পশ্চিমবঙ্গের রাজনীতিতে নিম্নলিখিত প্রধান রাজনৈতিক…
+- [en_qa_e270f6dcd694ade49acce7cd57f91663 sports Δ+53.1] Q: Does UAE have a FIFA team? | A: The UAE national team has played in every Asian C… | B: The United Arab Emirates national football team (… | Gold: The United Arab Emirates national football team (…
+- [bn_in_d862da1ef51219c0260860bac6f15619 food_drinks Δ+52.7] Q: স্পঞ্জ রসগোল্লার জনক কে? | A: রসগোল্লা বাংলার একটি প্রধান মিষ্টি। এই মিষ্টির জন… | B: নবীন চন্দ্র দাস | Gold: নবীন চন্দ্র দাস
+
+B tệ hơn (top 6):
+- [en_qa_5daf7b16a16571d380095ba69ea9e9e5 food_drinks Δ-67.1] Q: Which city has the best cafés in the world? | A: Melbourne, Australia No list of best coffee citie… | B: Melbourne, Australia. ... Copenhagen, Denmark. ..… | Gold: Melbourne, Australia No list of best coffee citie…
+- [as_in_3b9554c4a7aa8715087d2caee270233e events Δ-62.9] Q: অসমৰ ৰাষ্ট্ৰীয় সংগীত কোনখন? | A: "অ মুৰ অপুনাৰ দেখ" অসমৰ ৰাজ্যিক গীত। | B: অসমীয়া সংগীতপ্ৰেমীসকলৰ মাজত বিহুগীত আটাইতকৈ বিখ্… | Gold: "অ মুৰ অপুনাৰ দেখ" অসমৰ ৰাজ্যিক গীত।
+- [bn_bd_41aa247b3a7d8cf3b368de233729b1be language Δ-61.3] Q: বাংলাদেশে ভাষা কয়টি ও কি কি? | A: বাংলাদেশে বাংলা বাদে আরো ৩৯ টি ভাষা আছে যেগুলোর ম… | B: বাংলাদেশের সংবিধানের তৃতীয় অনুচ্ছেদ অনুযায়ী, বা… | Gold: বাংলাদেশে বাংলা বাদে আরো ৩৯ টি ভাষা আছে যেগুলোর ম…
+- [bn_bd_35fa63b430a7450104997231e9f6d8f0 business Δ-58.7] Q: বাংলাদেশে একজন গার্মেন্টস শ্রমিকের বেতন কত? | A: বাংলাদেশ সরকার মঙ্গলবার গার্মেন্টস শ্রমিকদের জন্য… | B: গ্রেড-৩ এ ৭ হাজার ৪০০ মূল মজুরিতে মোট বেতন ১৩ হাজ… | Gold: বাংলাদেশ সরকার মঙ্গলবার গার্মেন্টস শ্রমিকদের জন্য…
+- [en_bd_f7ad06d0bdd64d7f989672f055f9d92f names Δ-56.6] Q: Who died in the Language Movement of Bangladesh? | A: When a group of students sought to storm into the… | B: The Language Movement was a political movement in… | Gold: When a group of students sought to storm into the…
+- [hi_in_45dd651b2ad4ab823d30161fbe32b2d4 names Δ-55.8] Q: बॉक्सिंग का किंग कौन है? | A: मुहम्मद अली | B: विश्व के नंबर वन मुक्केबाज वियेटनाम के ले थान तों… | Gold: Muhammad Ali

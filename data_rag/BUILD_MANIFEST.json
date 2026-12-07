@@ -1,0 +1,140 @@
+{
+  "corpus_name": "wiki_cultural_4lang",
+  "output_file": "d:\\TaskQA\\data_rag\\wiki_cultural_4lang.jsonl",
+  "output_sha256": "41a2ef548df472f726a2b5f6a7e8e61326c6114d91387d0bde030e6e7e2bbc23",
+  "file_size_bytes": 42517168,
+  "file_size_mb": 40.548,
+  "total_passages": 77333,
+  "row_counts_per_lang": {
+    "as": 11333,
+    "bn": 22000,
+    "hi": 22000,
+    "en": 22000
+  },
+  "language_details": {
+    "as": {
+      "hf_urls": [
+        "https://huggingface.co/api/datasets/wikimedia/wikipedia/parquet/20231101.as/train/0.parquet"
+      ],
+      "raw_articles_scanned": 12338,
+      "clean_unique_candidates": 11333,
+      "kept_passages": 11333,
+      "word_bounds": [
+        10,
+        68
+      ],
+      "avg_words": 29.62,
+      "avg_chars": 195.0,
+      "max_chars": 295
+    },
+    "bn": {
+      "hf_urls": [
+        "https://huggingface.co/api/datasets/wikimedia/wikipedia/parquet/20231101.bn/train/0.parquet",
+        "https://huggingface.co/api/datasets/wikimedia/wikipedia/parquet/20231101.bn/train/1.parquet"
+      ],
+      "raw_articles_scanned": 143069,
+      "clean_unique_candidates": 126603,
+      "kept_passages": 22000,
+      "word_bounds": [
+        12,
+        62
+      ],
+      "avg_words": 29.58,
+      "avg_chars": 207.06,
+      "max_chars": 295
+    },
+    "hi": {
+      "hf_urls": [
+        "https://huggingface.co/api/datasets/wikimedia/wikipedia/parquet/20231101.hi/train/0.parquet",
+        "https://huggingface.co/api/datasets/wikimedia/wikipedia/parquet/20231101.hi/train/1.parquet"
+      ],
+      "raw_articles_scanned": 163093,
+      "clean_unique_candidates": 139396,
+      "kept_passages": 22000,
+      "word_bounds": [
+        12,
+        62
+      ],
+      "avg_words": 36.15,
+      "avg_chars": 199.59,
+      "max_chars": 295
+    },
+    "en": {
+      "hf_urls": [
+        "https://huggingface.co/api/datasets/wikimedia/wikipedia/parquet/20231101.simple/train/0.parquet",
+        "https://huggingface.co/api/datasets/wikimedia/wikipedia/parquet/20231101.en/train/0.parquet",
+        "https://huggingface.co/api/datasets/wikimedia/wikipedia/parquet/20231101.en/train/1.parquet",
+        "https://huggingface.co/api/datasets/wikimedia/wikipedia/parquet/20231101.en/train/2.parquet"
+      ],
+      "raw_articles_scanned": 710654,
+      "clean_unique_candidates": 583251,
+      "kept_passages": 22000,
+      "word_bounds": [
+        15,
+        62
+      ],
+      "avg_words": 35.7,
+      "avg_chars": 217.44,
+      "max_chars": 295
+    }
+  },
+  "schema": {
+    "id": "wiki_<lang>_<6digit_index>",
+    "lang": "as | bn | hi | en",
+    "title": "Clean NFC Wikipedia article title",
+    "text": "'{title}: {lead_2_3_sentences}' or '{lead_2_3_sentences}' if title starts lead (<= 295 chars)"
+  },
+  "script_and_orthography_guarantees": {
+    "as": "100% exact_script_ok('as'), dominant BENGALI/Assamese script, all \\u09b0 normalized to Assamese \\u09f0, NFC normalized",
+    "bn": "100% exact_script_ok('bn'), dominant BENGALI script, ZERO Assamese \\u09f0 or \\u09f1 characters in title or text, NFC normalized",
+    "hi": "100% exact_script_ok('hi'), dominant DEVANAGARI script (>=80% Devanagari alpha ratio), NFC normalized",
+    "en": "100% exact_script_ok('en'), dominant LATIN script (>=90% Latin alpha ratio), NFC normalized"
+  },
+  "pure_bm25_benchmark": {
+    "bm25_index_only_seconds": 3.0485,
+    "load_and_tokenize_seconds": 1.8821,
+    "end_to_end_load_tokenize_index_seconds": 4.9306,
+    "four_query_retrieval_ms": 8.962,
+    "steady_ram_mb_tracemalloc": 386.0,
+    "peak_ram_mb_tracemalloc": 428.49,
+    "sample_top1_hits": {
+      "as": {
+        "query": "অসমৰ প্ৰধান উৎসৱ বিহু",
+        "top1_id": "wiki_as_001843",
+        "top1_score": 20.628,
+        "top1_text": "সাত বিহু: বিহু অসমৰ জাতীয় উৎসৱ। আমাৰ তিনিটা বিহুৰ ভিতৰত ব’হাগ বিহু বা ৰঙালী বিহুৱেই প্ৰধান। চ’ত মাহৰ শেষ দিনা বা সংক্ৰান্তিৰ পৰা ব’হাগ বিহু আৰম্ভ হয়।"
+      },
+      "bn": {
+        "query": "বাংলাদেশের জাতীয় মাছ ইলিশ ও পহেলা বৈশাখ",
+        "top1_id": "wiki_bn_000831",
+        "top1_score": 25.929,
+        "top1_text": "ইলিশ মাছের পাতুরি একটি জনপ্রিয় বাঙালি খাবার যা বাংলাদেশ ও ভারতের পশ্চিমবঙ্গে জনপ্রিয়। পাতুরির প্রধান উপাদান বাংলাদেশের জাতীয় মাছ ইলিশ।"
+      },
+      "hi": {
+        "query": "भारत में दीपावली त्योहार और संविधान",
+        "top1_id": "wiki_hi_007862",
+        "top1_score": 19.416,
+        "top1_text": "बन्दी छोड़ दिवस सिख त्योहार है जो कि दीपावली के दिन पड़ता है। दीपावली त्यौहार सिख समुदाय द्वारा ऐतिहासिक रूप से मनाया जाता है।"
+      },
+      "en": {
+        "query": "Qatar traditional dish machboos in Doha",
+        "top1_id": "wiki_en_000107",
+        "top1_score": 18.335,
+        "top1_text": "Doha Tower previously named as Burj Qatar and Doha High Rise Office Building, is a skyscraper in Doha, Qatar. It is 238 meters (780.8 feet) tall and has 46 floors."
+      }
+    }
+  },
+  "zero_leakage_attestation": {
+    "strict_zero_dev_and_dev_test_leakage": true,
+    "vocabulary_filter_source": "d:\\TaskQA\\external\\blp27_task2\\data\\train\\all.jsonl",
+    "vocabulary_filter_source_rows": 37301,
+    "vocabulary_filter_source_sha256": "5b7de8415e1042355f0ca954657b5bd391cf730cfea6f0ff2dff0d853af3b369",
+    "files_never_accessed": [
+      "d:\\TaskQA\\external\\blp27_task2\\data\\dev\\all.jsonl",
+      "d:\\TaskQA\\external\\blp27_task2\\data\\dev_test\\all.jsonl",
+      "d:\\TaskQA\\sealed_dev_test\\"
+    ],
+    "wikipedia_dump_snapshot": "wikimedia/wikipedia (20231101.as, 20231101.bn, 20231101.hi, 20231101.simple, 20231101.en shards 0-2)"
+  },
+  "build_wall_time_seconds": 850.02
+}

@@ -1,0 +1,26 @@
+# Digest E15_simpo_bc_align/smokev23sj — 20261205T062403_E15_simpo_bc_align_4f3c4351
+Giả thuyết: Wave 3A Smoke Gate (RTX PRO 6000): verify Engine v2.3 temporary LoRA fold/restore + true on-policy length-filtered SimPO+BC + TAG_EXEMPLAR_MATCH + ADAPTIVE_BUDGET
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "Qwen/Qwen3-14B", "MODEL_HINT": "14b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "INIT_ADAPTER": "c4_s1337_neft", "TAG_EXEMPLAR_MATCH": true, "ADAPTIVE_BUDGET": true} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 1 | 0.05h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 56.52** (`0.5652`) | BS-P 58.75 (`0.5875`) | BS-R 55.22 (`0.5522`) | R-1 32.71 (`0.3271`) | R-L 26.97 (`0.2697`) | METEOR 24.93 (`0.2493`) | BLEU 13.34 (`0.1334`) | Script 100.00% | Words pred/gold: 30.1/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+1 | 5.8115 | 56.52 | 58.75 | 55.22
+
+Theo Ngôn ngữ: as (n=12): F1 63.82 [P 65.2/R 63.0, scr 100.0%] | bn (n=12): F1 51.59 [P 57.1/R 47.7, scr 100.0%] | en (n=12): F1 58.77 [P 60.9/R 57.2, scr 100.0%] | hi (n=12): F1 51.90 [P 51.8/R 53.0, scr 100.0%]
+Theo Vùng (lang_region): as_in: 63.82 (w=28/29) | bn_bd: 51.59 (w=32/63) | en_bd: 58.77 (w=36/48) | hi_in: 51.90 (w=25/25)
+Theo Category (thấp -> cao): names: 49.7 | plants: 53.4 | immigration: 55.2 | literature: 68.2
+Theo độ dài Gold (từ): 1-10: 48.07 (n=6) | 11-25: 63.89 (n=8) | 26-45: 58.61 (n=17) | 46+: 53.95 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 32.7 (P 30/R 35)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि और संबंधित क्षेत्रों में लगभग 50% भारतीय श्रमिक नियुक्त हैं। | Gold: चीनी उद्योग
+- [bn_bd_286d3c701158b2d994b1f104da8fb8cc | bn_bd | immigration | F1 36.1 (P 34/R 38)] Q: অন অ্যারাইভাল ভিসা কি? | Pred: আগমনের ভিসা (VOA) এবং ট্রানজিট ভিসা যুক্তরাজ্য এবং ইউরোপ, মার্কিন যুক… | Gold: অন অ্যারাভাল ভিসা হচ্ছে, এমন কিছু দেশে পৌছে ভিসা নেয়া, যে সব দেশে যে…
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 36.2 (P 35/R 37)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Only for the purpose of official duty, business, investment and touri… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 38.6 (P 40/R 38)] Q: What is the property inheritance law in Bangladesh? | Pred: The law of succession in Bangladesh is governed by the Muslim Persona… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 40.4 (P 46/R 36)] Q: What happens if you overstay? | Pred: Overstaying your visa can result in serious consequences, including f… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 40.5 (P 44/R 38)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: ইতালি পাসপোর্টের নাম একটি বিশেষ ধরনের পাসপোর্ট যা ইতালির নাগরিকদের দে… | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 42.6 (P 36/R 52)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने में 15 से 20 दिन लगते हैं। | Gold: 30 दिन
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 43.8 (P 52/R 38)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: পাসপোর্ট আবেদন ফর্ম ডাউনলোড করতে এখানে ক্লিক করুন। | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [bn_bd_8c29ea179b65926d62d925befdd254f8 | bn_bd | immigration | F1 44.1 (P 50/R 39)] Q: জার্মানি ভিসা লাগবে কি? | Pred: জার্মানি ভিসা পাওয়ার জন্য আপনাকে একটি বৈধ পাসপোর্ট থাকতে হবে, যা আপন… | Gold: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জা…
+- [as_in_e36c42002b79b6e08f101264fe5ec6e3 | as_in | plants | F1 45.5 (P 46/R 45)] Q: বৰ্তমান অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি কি? | Pred: অসমৰ জৈৱ বৈচিত্ৰ্য আৰু পৰিৱেশ তন্ত্ৰই ইয়াৰ ভূগোল, অৰণ্যভূমি আৰু জলবা… | Gold: প্ৰাণীজগতৰ বৈচিত্ৰ্যৰ ক্ষেত্ৰত অসমত ১০ প্ৰজাতিৰ প্ৰাইমেট, ৮২০ৰো অধিক …

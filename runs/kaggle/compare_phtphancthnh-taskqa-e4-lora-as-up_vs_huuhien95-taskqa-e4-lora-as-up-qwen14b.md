@@ -1,0 +1,26 @@
+# Compare A=phtphancthnh/taskqa-e4-lora-as-up vs B=huuhien95/taskqa-e4-lora-as-up-qwen14b (Δ = B − A, thang 0-100 & [0-1], CHỈ TRÊN DEV)
+Macro BS-F1 (2B-All): 55.68 (`0.5568`) → 56.00 (`0.5600`) | **Δ = +0.32 (`+0.0032`)**
+Macro BS-P / BS-R:   P 58.49→58.86 (+0.37) | R 54.11→54.43 (+0.31)
+Stratified Paired Bootstrap 95% CI (B=2000, 4 langs, n=5146): **[-0.13, +0.76]** (`[-0.0013, +0.0076]`) | p=0.0820 → **NOT SIGNIFICANT (95% CI cắt 0 hoặc âm)**
+Theo Ngôn ngữ (mỗi lang = 25% Macro): as: F1 55.94→55.88 (-0.06, ΔP +0.1/ΔR -0.2) | bn: F1 54.23→54.70 (+0.47, ΔP +0.4/ΔR +0.6) | en: F1 60.56→61.10 (+0.54, ΔP +0.3/ΔR +0.7) | hi: F1 52.00→52.31 (+0.31, ΔP +0.7/ΔR +0.1)
+Theo Vùng: as_in 55.94→55.88 (-0.06) | bn_bd 54.71→55.39 (+0.68) | bn_in 53.74→53.99 (+0.26) | en_bd 61.10→61.67 (+0.58) | en_qa 60.26→60.78 (+0.52) | hi_in 52.00→52.31 (+0.31)
+Theo Category (Δ giảm dần): travel +1.33 | animals +1.26 | language +1.03 | literature +0.85 | education +0.76 | events +0.55 | business +0.53 | food_drinks +0.50 | cloths +0.47 | plants +0.47 | weather +0.46 | immigration +0.43 | religion +0.34 | general +0.33 | tradition +0.31 | names +0.11 | geography -0.18 | sports -1.17
+Config khác nhau: LEARNING_RATE: 0.0002→0.00015, MODEL_HINT: 'qwen25-7b-instruct'→'14b-instruct'
+
+So từng câu (|ΔBS-F1| ≥ 15): B tăng 269 câu, B giảm 229 câu / 5146 câu chung
+
+B tốt hơn (top 6):
+- [hi_in_252fb4b931da10cd19a5d4b098160fb7 sports Δ+54.9] Q: विश्व का नंबर वन टेनिस खिलाड़ी कौन था? | A: विश्व का नंबर एक टेनिस खिलाड़ी थे रोजर फ़ेडरर | B: रोजर फ़ेडरर | Gold: रोजर फ़ेडरर
+- [as_in_762363a8f9ce09076130bf8581751113 general Δ+54.5] Q: অসমৰ ১৫ তম মুখ্যমন্ত্ৰী কে? | A: আনোৱাৰা টাইমুৰ আছিল মুখ্যমন্ত্ৰী হিচাপে কাৰ্যনিৰ্… | B: ড° হিমন্ত বিশ্ব শৰ্মা । | Gold: হিমন্ত বিশ্ব শৰ্মা ।
+- [bn_bd_bdd3ae8ee49f21a6c5b3e6e470a64869 geography Δ+52.8] Q: বাংলাদেশ ও ভারতের মধ্যে ছিটমহল বিনিময় কার্যকর হয় কবে? | A: চুক্তিটির মূল বিষয়বস্তু ছিল দুই দেশের সীমান্তে ক… | B: অফিসিয়ালভাবে ছিটমহল বিনিময় ২০১৫ সালে ৩১ জুলাই ম… | Gold: অফিসিয়ালভাবে ছিটমহল বিনিময় ২০১৫ সালে ৩১ জুলাই ম…
+- [bn_in_047238a8a0333254478e911df9df8649 names Δ+52.6] Q: পশ্চিমবঙ্গে কে ক্ষমতায়? | A: পশ্চিমবঙ্গের রাজ্যপাল হলেন পশ্চিমবঙ্গ সরকারের প্র… | B: মমতা বন্দ্যোপাধ্যায় | Gold: মমতা ব্যানার্জি
+- [hi_in_19f3632091e4b1306875366bbc2d98e7 travel Δ+51.1] Q: हिमाचल प्रदेश का सबसे छोटा जिला कौन सा है? | A: कुल्लू | B: हिमाचल प्रदेश का सबसे छोटा जिला बिन्द्रा जिला है। | Gold: हिमाचल प्रदेश का सबसे छोटा जिला हमीरपुर है। ...
+- [bn_in_91f1ae6066bb85846f457a26266d85ca food_drinks Δ+50.5] Q: সরিষার জাত কত প্রকার? | A: বিশ্বে সরিষার প্রজাতির সংখ্যা ২৫০ টি। বাংলাদেশে স… | B: বাংলাদেশে ৩ প্রকার সরিষার চাষ করা হয় যথা মাঘী সর… | Gold: বাংলাদেশে ৩ প্রকার সরিষার চাষ করা হয় যথা মাঘী সর…
+
+B tệ hơn (top 6):
+- [hi_in_edaed0da2d1183d453fd68361ca471b8 names Δ-68.8] Q: किशोर कुमार की पत्नी कितनी है? | A: किशोर कुमार ने एक-दो नहीं बल्कि चार शादियां की थी। | B: चार | Gold: Kishore Kumar ने एक-दो नहीं बल्कि चार शादियां की …
+- [hi_in_ce64721432b681fa27c625afe464787b religion Δ-60.3] Q: स्वर्ण मंदिर का दूसरा नाम क्या है? | A: अमृतसर के सबसे बड़ो आकर्षणों में से एक है श्री हर… | B: श्री हरिमन्दिर साहिब | Gold: अमृतसर के सबसे बड़ो आकर्षणों में से एक है श्री हर…
+- [bn_bd_23608cadd0620e398e00b99dce67ade2 tradition Δ-58.5] Q: কত তম বই মেলা ২০২৪? | A: ৪৭ তম কলকাতা বইমেলার এবারের থিম কান্ট্রি ব্রিটেন। | B: অমর একুশে বইমেলা ২০২৪ শুরু হয়েছে। এটি বাংলাদেশের… | Gold: ৪৭ তম কলকাতা বইমেলার এবারের থিম কান্ট্রি ব্রিটেন।
+- [en_bd_f7ad06d0bdd64d7f989672f055f9d92f names Δ-57.7] Q: Who died in the Language Movement of Bangladesh? | A: When a group of students sought to storm into the… | B: The Language Movement was born out of the Bengali… | Gold: When a group of students sought to storm into the…
+- [hi_in_b298c86766c7e271b8562cac604abaad weather Δ-57.6] Q: भारत में सबसे पहले किस राज्य में सूरज डूबता है? | A: भारत में सूर्य सबसे पहले अरुणाचल प्रदेश के अंजॉ ज… | B: अरुणाचल प्रदेश | Gold: भारत में सूर्य सबसे पहले अरुणाचल प्रदेश के अंजॉ ज…
+- [en_bd_7e671495e44610c15b7976dd95ddee30 geography Δ-56.9] Q: Which is the mountain region in Bangladesh? | A: The Chittagong Hills, which are the only signific… | B: The Chittagong Hill Tracts (Bengali: চট্টগ্রাম পা… | Gold: The Chittagong Hills, which are the only signific…

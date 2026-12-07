@@ -1,0 +1,26 @@
+# Digest E13_unimax_clean_v1/smokeq314brag — 20261204T160757_E13_unimax_clean_v1_c4081d53
+Giả thuyết: Smoke Gate RTX PRO 6000: kiểm chứng Engine v2.2 + 3x Title-BM25 Gated Cultural Wiki RAG (77,333 đoạn văn 4 ngôn ngữ không rò rỉ)
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "Qwen/Qwen3-14B", "MODEL_HINT": "14b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl", "RAG_TOP_K": 1, "RAG_MIN_SCORE": 21.0, "RAG_CATEGORIES": ["cloths", "names", "literature", "geography", "education", "events", "travel"]} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 1 | 0.01h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 40.32** (`0.4032`) | BS-P 46.03 (`0.4603`) | BS-R 36.38 (`0.3638`) | R-1 12.72 (`0.1272`) | R-L 11.38 (`0.1138`) | METEOR 7.74 (`0.0774`) | BLEU 2.96 (`0.0296`) | Script 100.00% | Words pred/gold: 11.2/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+1 | 0.8711 | 40.32 | 46.03 | 36.38
+
+Theo Ngôn ngữ: as (n=12): F1 34.31 [P 37.1/R 32.0, scr 100.0%] | bn (n=12): F1 32.12 [P 41.7/R 26.2, scr 100.0%] | en (n=12): F1 58.11 [P 63.6/R 54.1, scr 100.0%] | hi (n=12): F1 36.74 [P 41.8/R 33.1, scr 100.0%]
+Theo Vùng (lang_region): as_in: 34.31 (w=6/29) | bn_bd: 32.12 (w=6/63) | en_bd: 58.11 (w=25/48) | hi_in: 36.74 (w=8/25)
+Theo Category (thấp -> cao): literature: 33.9 | names: 34.6 | plants: 34.6 | immigration: 42.1
+Theo độ dài Gold (từ): 1-10: 34.80 (n=6) | 11-25: 38.86 (n=8) | 26-45: 43.44 (n=17) | 46+: 39.84 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 28.4 (P 28/R 28)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: इस विषय पर सटीक जानकारी उपलब्ध नहीं है। | Gold: चीनी उद्योग
+- [bn_bd_8c29ea179b65926d62d925befdd254f8 | bn_bd | immigration | F1 28.7 (P 41/R 22)] Q: জার্মানি ভিসা লাগবে কি? | Pred: এই বিষয়ে নির্দিষ্ট তথ্য পাওয়া যায়নি। | Gold: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জা…
+- [bn_bd_ec2085b75d80e8051456c1ec4ec27d71 | bn_bd | immigration | F1 29.3 (P 43/R 22)] Q: পাসপোর্ট ডেলিভারি ট্র্যাকিং? | Pred: এই বিষয়ে নির্দিষ্ট তথ্য পাওয়া যায়নি। | Gold: আপনি যদি আপনার পাসপোর্টের জন্য ব্যক্তিগতভাবে বা ডাকযোগে আবেদন করেন, আ…
+- [as_in_73c0f1e161c86712bbd8fc2ef766c769 | as_in | literature | F1 30.3 (P 30/R 30)] Q: প্ৰথম অসমীয়া শিশু উপন্যাসৰ নাম কি? | Pred: এই বিষয়ত নিৰ্দিষ্ট তথ্য উপলব্ধ নহয়। | Gold: প্ৰথম অসমীয়া শিশু উপন্যাস পতলপুৰী ৰচনা কৰিছিল এ চন্দ্ৰ কুমাৰে কোৰ্চ …
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 30.3 (P 41/R 24)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: এই বিষয়ে নির্দিষ্ট তথ্য পাওয়া যায়নি। | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [hi_in_cd284396ca79aed1c9691e3535d84e76 | hi_in | immigration | F1 30.4 (P 35/R 27)] Q: भारत में स्वास्थ्य देखभाल कितने स्तर पर की जाती है? | Pred: इस विषय पर सटीक जानकारी उपलब्ध नहीं है। | Gold: प्राथमिक, माध्यमिक, तृतीयक और चतुर्धातुक
+- [as_in_069603c8a26282077850bc0b613a46e5 | as_in | literature | F1 31.4 (P 35/R 28)] Q: অসম সাহিত্য সভাৰ প্ৰথম মহিলা সভাপতি কে নিৰ্বাচিত হৈছিল? | Pred: এই বিষয়ত নিৰ্দিষ্ট তথ্য উপলব্ধ নহয়। | Gold: ১৯৫৭ চনত পদ্মশ্ৰী বঁটা আৰু ১৯৬৮ চনত সাহিত্য অকাডেমী বঁটা লাভ কৰে কবিত…
+- [as_in_3e93130982afef8b9da11f8bf3a19101 | as_in | literature | F1 31.5 (P 36/R 28)] Q: অসমৰ প্ৰাকৃতিক সম্পদ কি কি? | Pred: এই বিষয়ত নিৰ্দিষ্ট তথ্য উপলব্ধ নহয়। | Gold: অসমত প্ৰচুৰ পৰিমাণে খনিজ সম্পদ কয়লা, পেট্ৰলিয়াম; চূণশিল, আৰু প্ৰাকৃ…
+- [bn_bd_e9401e4ed9ea03dab25d08d3775194f8 | bn_bd | immigration | F1 31.7 (P 39/R 27)] Q: ভিসা পাসপোর্ট কি? | Pred: এই বিষয়ে নির্দিষ্ট তথ্য পাওয়া যায়নি। | Gold: পাসপোর্ট হলো আপনার পরিচয় পত্র যেটা অন্য দেশে গেলে আপনার পরিচয় বহন ক…
+- [as_in_e36c42002b79b6e08f101264fe5ec6e3 | as_in | plants | F1 32.1 (P 36/R 29)] Q: বৰ্তমান অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি কি? | Pred: এই বিষয়ত নিৰ্দিষ্ট তথ্য উপলব্ধ নহয়। | Gold: প্ৰাণীজগতৰ বৈচিত্ৰ্যৰ ক্ষেত্ৰত অসমত ১০ প্ৰজাতিৰ প্ৰাইমেট, ৮২০ৰো অধিক …

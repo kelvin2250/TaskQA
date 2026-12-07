@@ -1,0 +1,26 @@
+# Digest E16_deltaw_merge_mbr/smokev24hm — 20261205T173820_E16_deltaw_merge_mbr_ea3b58e1
+Giả thuyết: Wave 4 Engine v2.4 Smoke Gate (RTX PRO 6000): verify 5-adapter blp27-qwen3-14b-adapters v2 + HBSM basin_groups + svd_topk=22 CT-KnOTS + Iso-C + EOSMinLengthLogitsProcessor + RankAvg+Centroid CULTURA-MBR + 3-view as MV-MBR + EXEMPLAR_HYBRID_RRF
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "Qwen/Qwen3-14B", "MODEL_HINT": "14b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "DECODE_MODE": "mbr_bertscore", "SAMPLE_MODE": "three_tier_minp", "SAMPLE_N_BY_LANG": {"as": 6, "hi": 4, "bn": 4, "en": 4}, "MBR_UTILITY_MODE": "rank_centroid", "MBR_LEX_WEIGHT": 0.12, "MBR_MULTIVIEW_LANGS": ["as"], "EXEMPLAR_HYBRID_RRF": true, "EOS_MIN_WORDS_BY_REGION": {"as_in": 24, "hi_in": 25, "bn_bd": 22, "bn_in": 0}, "EOS_SOFT_PENALTY": 1.07, "MERGE_SWEEP_SPECS": [{"name": "isoc_neg_ctrl", "adapters": ["c4_s1337_neft", "w3t3_janus", "w3t4_asbridge"], "method": "iso_c", "weights": [0.46, 0.27, 0.27], "norm_preserve": false}, {"name": "hbsm_5way_ct_knots", "basin_groups": [[{"adapter": "c1_s42_base", "w": 1.0}], [{"adapter": "c4_s1337_neft", "w": 0.76}, {"adapter": "w3s1_simpo", "w": 0.24}], [{"adapter": "w3t3_janus", "w": 1.0}], [{"adapter": "w3t4_asbridge", "w": 1.0}]], "method": "ct_knots", "weights": [0.08, 0.46, 0.23, 0.23], "svd_topk": 22, "density": 0.7, "norm_preserve": true, "eos_min_words_by_region": {"as_in": 24, "hi_in": 25, "bn_bd": 22, "bn_in": 0}}]} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 57.30** (`0.5730`) | BS-P 58.25 (`0.5825`) | BS-R 57.21 (`0.5721`) | R-1 33.26 (`0.3326`) | R-L 27.49 (`0.2749`) | METEOR 25.72 (`0.2572`) | BLEU 14.16 (`0.1416`) | Script 100.00% | Words pred/gold: 33.6/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 57.30 | 58.25 | 57.21
+
+Theo Ngôn ngữ: as (n=12): F1 66.13 [P 67.4/R 65.9, scr 100.0%] | bn (n=12): F1 52.63 [P 55.8/R 50.1, scr 100.0%] | en (n=12): F1 58.80 [P 59.9/R 58.3, scr 100.0%] | hi (n=12): F1 51.64 [P 50.0/R 54.5, scr 100.0%]
+Theo Vùng (lang_region): as_in: 66.13 (w=29/29) | bn_bd: 52.63 (w=35/63) | en_bd: 58.80 (w=40/48) | hi_in: 51.64 (w=30/25)
+Theo Category (thấp -> cao): names: 50.4 | immigration: 55.3 | plants: 58.1 | literature: 71.7
+Theo độ dài Gold (từ): 1-10: 47.43 (n=6) | 11-25: 61.92 (n=8) | 26-45: 60.37 (n=17) | 46+: 55.55 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 36.2 (P 35/R 37)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Only for the purpose of official duty, business, investment and touri… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 36.2 (P 29/R 47)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसों की आवश्यकता होती है। | Gold: 30 दिन
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 37.6 (P 31/R 47)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि भारत में सबसे प्रमुख रोजगार प्रदान करने वाला उद्योग है। | Gold: चीनी उद्योग
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 38.4 (P 38/R 39)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: পাসপোর্ট আবেদন ফর্ম ডাউনলোড করতে পাসপোর্ট অফিসের ওয়েবসাইটে যান। এখান… | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 39.5 (P 44/R 36)] Q: What happens if you overstay? | Pred: Overstaying a visa can result in serious consequences, including fine… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 44.1 (P 51/R 39)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকা যেতে সাধারণত ২৪-৪৮ ঘন্টা সময় লাগে। এটি বিমান চ… | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [hi_in_a0b167cd091f7604dd6839523956f76f | hi_in | immigration | F1 45.4 (P 38/R 57)] Q: भारत में वीजा के लिए आवेदन करने में कितना पैसा लगता है? | Pred: भारतीय वीज़ा के लिए आवेदन शुल्क 160 अमेरिकी डॉलर है। यह एकल-प्रवेश और… | Gold: $155 और $150 से $320 का खर्च आता है।
+- [bn_bd_ec2085b75d80e8051456c1ec4ec27d71 | bn_bd | immigration | F1 45.5 (P 52/R 40)] Q: পাসপোর্ট ডেলিভারি ট্র্যাকিং? | Pred: পাসপোর্ট ডেলিভারি ট্র্যাকিং তথ্য নিজে পাসপোর্ট অফিসে যাওয়া ছাড়াও অন… | Gold: আপনি যদি আপনার পাসপোর্টের জন্য ব্যক্তিগতভাবে বা ডাকযোগে আবেদন করেন, আ…
+- [bn_bd_8c29ea179b65926d62d925befdd254f8 | bn_bd | immigration | F1 46.8 (P 54/R 42)] Q: জার্মানি ভিসা লাগবে কি? | Pred: বাংলাদেশ নাগরিকদের জন্য জার্মানি ভিসা প্রয়োজন। আপনি ভিসা বিনিময় কার… | Gold: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জা…
+- [as_in_fe4bdb18ca42865b3bffed3074028330 | as_in | names | F1 47.3 (P 45/R 49)] Q: অসমৰ প্ৰধান সংস্কৃতি কি? | Pred: অসমৰ সংস্কৃতি হৈছে এক বিশাল আৰু জটিল বিষয় যিয়ে দেশৰ বিভিন্ন অঞ্চলৰ … | Gold: সত্ৰীয়া নৃত্য অসমৰ ধৰ্মীয় আৰু সাংস্কৃতিক গাঁথনিৰ ভেটি সত্ৰীয়া সংস্…

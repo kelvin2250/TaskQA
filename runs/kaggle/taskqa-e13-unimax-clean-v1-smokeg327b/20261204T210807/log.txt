@@ -1,0 +1,410 @@
+     3.9s [stderr] /usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+     3.9s [stderr]   _validate(nbdict, ref, version, version_minor, relax_add_props)
+     4.5s [stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+     4.5s [stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+     4.5s [stderr] 0.00s - to python to disable frozen modules.
+     4.5s [stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+     4.8s [stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+     4.8s [stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+     4.8s [stderr] 0.00s - to python to disable frozen modules.
+     4.8s [stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+EXPERIMENT: E13_unimax_clean_v1
+{
+  "RUN_MODE": "full",
+  "SUBTASK": "2B",
+  "LANGS": [
+    "bn",
+    "en",
+    "as",
+    "hi"
+  ],
+  "EVAL_DEV_TEST": true,
+  "SEAL_DEV_TEST": true,
+  "SAVE_BEST_ADAPTER": true,
+  "OUTPUT_ROOT": "/kaggle/working/taskqa_runs",
+  "SEED": 42,
+  "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+  "MODEL_PATH": "",
+  "MODEL_HINT": "qwen25-7b-instruct",
+  "TRUST_REMOTE_CODE": false,
+  "CHAT_TEMPLATE_KWARGS": {},
+  "PROMPT_MODE": "slice_calibrated",
+  "EXEMPLAR_K": 2,
+  "EXEMPLAR_DROPOUT": 0.35,
+  "FILTER_EXEMPLARS": true,
+  "EXEMPLAR_MIN_BM25": 5.0,
+  "CATEGORY_BOOST": 1.3,
+  "AS_ORTHO_FIX": true,
+  "SCRIPT_GUARD": true,
+  "RAG_PASSAGES_FILE": "",
+  "RAG_TOP_K": 2,
+  "RAG_MIN_SCORE": 0.6,
+  "RAG_CATEGORIES": [],
+  "MAX_PROMPT_TOKENS": 1280,
+  "MAX_NEW_TOKENS": 192,
+  "TRAIN": true,
+  "TRAIN_STAGE": "sft",
+  "INIT_ADAPTER": "",
+  "CLEAN_TRAIN": true,
+  "UNIMAX_MIX": true,
+  "SLICE_WEIGHTS": {},
+  "SYNTH_TRAIN_FILE": "",
+  "METHOD": "base",
+  "AS_UPSAMPLE": 1,
+  "LANG_TEMP_ALPHA": 1.0,
+  "NUM_EPOCHS": 1,
+  "LEARNING_RATE": 0.0002,
+  "WEIGHT_DECAY": 0.0,
+  "WARMUP_RATIO": 0.05,
+  "MAX_GRAD_NORM": 1.0,
+  "LORA_R": 32,
+  "LORA_ALPHA": 64,
+  "RSLORA": true,
+  "LORA_DROPOUT": 0.05,
+  "LORA_TARGETS": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "NEFT_ALPHA": 5.0,
+  "GRADIENT_CHECKPOINTING": true,
+  "PREF_PROMPTS": 9600,
+  "PREF_K": 6,
+  "SIMPO_BETA": 2.5,
+  "SIMPO_GAMMA_RATIO": 0.5,
+  "SIMPO_BC_WEIGHT": 0.15,
+  "AUTO_HARDWARE": true,
+  "TOKENS_PER_BATCH": 32768,
+  "MICRO_TOKENS": 4096,
+  "TRAIN_GPUS": 0,
+  "GEN_GPUS": 0,
+  "EVAL_MULTI_GPU": true,
+  "GEN_TOKENS_PER_BATCH": 16384,
+  "GEN_MAX_BATCH": 16,
+  "DECODE_MODE": "greedy",
+  "REPETITION_PENALTY": 1.05,
+  "SAMPLE_MODE": "single",
+  "SAMPLE_N": 8,
+  "SAMPLE_TEMPERATURE": 0.7,
+  "SAMPLE_TOP_P": 0.9,
+  "SAMPLE_MIN_P": 0.0,
+  "MBR_BETA": 1.0,
+  "MBR_BETA_BY_LANG": {},
+  "MBR_POWER": 1.0,
+  "MBR_GREEDY_WEIGHT": 1.0,
+  "SAMPLE_TOKENS_PER_BATCH": 10240,
+  "LOAD_ADAPTER": "",
+  "SOUP_ADAPTERS": [],
+  "MERGE_ADAPTERS": [],
+  "MERGE_METHOD": "knots_ties",
+  "MERGE_WEIGHTS": [],
+  "MERGE_ALPHAS": [],
+  "MERGE_RSLORA": [],
+  "MERGE_DENSITY": 0.5,
+  "MERGE_LAMBDA": 1.0,
+  "SCORER_BATCH_SIZE": 32,
+  "SMOKE_TRAIN_PER_LANG": 24,
+  "SMOKE_EVAL_PER_LANG": 12,
+  "SMOKE_MAX_STEPS": 10,
+  "EXPERIMENT": "E13_unimax_clean_v1"
+}
+Overrides: {
+  "RUN_MODE": "smoke",
+  "SUBTASK": "2B",
+  "LANGS": [
+    "bn",
+    "en",
+    "as",
+    "hi"
+  ],
+  "EVAL_DEV_TEST": true,
+  "SEAL_DEV_TEST": true,
+  "SAVE_BEST_ADAPTER": true,
+  "OUTPUT_ROOT": "/kaggle/working/taskqa_runs",
+  "SEED": 42,
+  "MODEL_NAME": "google/gemma-3-27b-it",
+  "MODEL_PATH": "",
+  "MODEL_HINT": "gemma-3-27b-it",
+  "TRUST_REMOTE_CODE": false,
+  "CHAT_TEMPLATE_KWARGS": {},
+  "PROMPT_MODE": "slice_calibrated",
+  "EXEMPLAR_K": 2,
+  "EXEMPLAR_DROPOUT": 0.35,
+  "FILTER_EXEMPLARS": true,
+  "EXEMPLAR_MIN_BM25": 5.0,
+  "CATEGORY_BOOST": 1.3,
+  "AS_ORTHO_FIX": true,
+  "SCRIPT_GUARD": true,
+  "RAG_PASSAGES_FILE": "",
+  "RAG_TOP_K": 2,
+  "RAG_MIN_SCORE": 0.6,
+  "RAG_CATEGORIES": [],
+  "MAX_PROMPT_TOKENS": 1280,
+  "MAX_NEW_TOKENS": 192,
+  "TRAIN": true,
+  "TRAIN_STAGE": "sft",
+  "INIT_ADAPTER": "",
+  "CLEAN_TRAIN": true,
+  "UNIMAX_MIX": true,
+  "SLICE_WEIGHTS": {},
+  "SYNTH_TRAIN_FILE": "",
+  "METHOD": "base",
+  "AS_UPSAMPLE": 1,
+  "LANG_TEMP_ALPHA": 1.0,
+  "NUM_EPOCHS": 1,
+  "LEARNING_RATE": 8e-05,
+  "WEIGHT_DECAY": 0.0,
+  "WARMUP_RATIO": 0.05,
+  "MAX_GRAD_NORM": 1.0,
+  "LORA_R": 32,
+  "LORA_ALPHA": 64,
+  "RSLORA": true,
+  "LORA_DROPOUT": 0.05,
+  "LORA_TARGETS": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "NEFT_ALPHA": 5.0,
+  "GRADIENT_CHECKPOINTING": true,
+  "PREF_PROMPTS": 9600,
+  "PREF_K": 6,
+  "SIMPO_BETA": 2.5,
+  "SIMPO_GAMMA_RATIO": 0.5,
+  "SIMPO_BC_WEIGHT": 0.15,
+  "AUTO_HARDWARE": true,
+  "TOKENS_PER_BATCH": 32768,
+  "MICRO_TOKENS": 4096,
+  "TRAIN_GPUS": 0,
+  "GEN_GPUS": 0,
+  "EVAL_MULTI_GPU": true,
+  "GEN_TOKENS_PER_BATCH": 16384,
+  "GEN_MAX_BATCH": 16,
+  "DECODE_MODE": "greedy",
+  "REPETITION_PENALTY": 1.05,
+  "SAMPLE_MODE": "single",
+  "SAMPLE_N": 8,
+  "SAMPLE_TEMPERATURE": 0.7,
+  "SAMPLE_TOP_P": 0.9,
+  "SAMPLE_MIN_P": 0.0,
+  "MBR_BETA": 1.0,
+  "MBR_BETA_BY_LANG": {},
+  "MBR_POWER": 1.0,
+  "MBR_GREEDY_WEIGHT": 1.0,
+  "SAMPLE_TOKENS_PER_BATCH": 10240,
+  "LOAD_ADAPTER": "",
+  "SOUP_ADAPTERS": [],
+  "MERGE_ADAPTERS": [],
+  "MERGE_METHOD": "knots_ties",
+  "MERGE_WEIGHTS": [],
+  "MERGE_ALPHAS": [],
+  "MERGE_RSLORA": [],
+  "MERGE_DENSITY": 0.5,
+  "MERGE_LAMBDA": 1.0,
+  "SCORER_BATCH_SIZE": 32,
+  "SMOKE_TRAIN_PER_LANG": 24,
+  "SMOKE_EVAL_PER_LANG": 12,
+  "SMOKE_MAX_STEPS": 10,
+  "EXPERIMENT": "E13_unimax_clean_v1"
+}
+GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition | CUDA devices: 1 | VRAM/GPU: 95.0 GB | dtype: torch.bfloat16
+Auto-Hardware tuned -> MICRO_TOKENS=8192, TOKENS_PER_BATCH=32768, GEN_TOKENS_PER_BATCH=32768, GEN_MAX_BATCH=48, GRAD_CKPT=True
+Loaded offline scorer bundle: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers
+CLEAN_TRAIN active: kept 34716/37301 train rows (dropped 2585 noisy/fragment/wrong-script rows)
+TASK_ROOT: /kaggle/input/datasets/huyenco/blp27-task2-data | train=96 | dev=48 | dev_test=48
+FILTER_EXEMPLARS active: kept 29538/37301 clean middle-length exemplars
+Bangla csebuetnlp normalizer active: True
+Không thấy 'gemma-3-27b-it' trong /kaggle/input -> nạp trực tiếp từ 'google/gemma-3-27b-it'
+   233.0s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   233.0s [stderr] 
+   233.0s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   233.0s [stderr] Retrying in 1s [Retry 1/5].
+   233.0s [stderr] 
+   233.0s [stderr] Retrying in 1s [Retry 1/5].
+   266.0s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   266.0s [stderr] 
+   266.0s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   266.0s [stderr] Retrying in 2s [Retry 2/5].
+   266.0s [stderr] 
+   266.0s [stderr] Retrying in 2s [Retry 2/5].
+   300.0s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   300.0s [stderr] 
+   300.0s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   300.0s [stderr] Retrying in 4s [Retry 3/5].
+   300.0s [stderr] 
+   300.0s [stderr] Retrying in 4s [Retry 3/5].
+   336.0s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   336.0s [stderr] 
+   336.0s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   336.0s [stderr] Retrying in 8s [Retry 4/5].
+   336.0s [stderr] 
+   336.0s [stderr] Retrying in 8s [Retry 4/5].
+   376.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   376.1s [stderr] 
+   376.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   376.1s [stderr] Retrying in 8s [Retry 5/5].
+   376.1s [stderr] 
+   376.1s [stderr] Retrying in 8s [Retry 5/5].
+   416.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   416.1s [stderr] 
+   416.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   512.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   512.1s [stderr] 
+   512.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   512.1s [stderr] Retrying in 1s [Retry 1/5].
+   512.1s [stderr] 
+   512.1s [stderr] Retrying in 1s [Retry 1/5].
+   545.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   545.1s [stderr] 
+   545.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   545.1s [stderr] Retrying in 2s [Retry 2/5].
+   545.1s [stderr] 
+   545.1s [stderr] Retrying in 2s [Retry 2/5].
+   579.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   579.1s [stderr] 
+   579.1s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   579.1s [stderr] Retrying in 4s [Retry 3/5].
+   579.1s [stderr] 
+   579.1s [stderr] Retrying in 4s [Retry 3/5].
+   615.2s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   615.2s [stderr] 
+   615.2s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   615.2s [stderr] Retrying in 8s [Retry 4/5].
+   615.2s [stderr] 
+   615.2s [stderr] Retrying in 8s [Retry 4/5].
+   655.2s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   655.2s [stderr] 
+   655.2s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   655.2s [stderr] Retrying in 8s [Retry 5/5].
+   655.2s [stderr] 
+   655.2s [stderr] Retrying in 8s [Retry 5/5].
+   695.2s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   695.2s [stderr] 
+   695.2s [stderr] '[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/google/gemma-3-27b-it/resolve/main/config.json
+   698.8s [stderr] Traceback (most recent call last):
+   698.8s [stderr]   File "<string>", line 1, in <module>
+   698.8s [stderr]     import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+   698.8s [stderr]                                       ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   698.8s [stderr]   File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+   698.8s [stderr]     raise_for_execution_errors(nb, output_path)
+   698.8s [stderr]     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+   698.8s [stderr]   File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+   698.8s [stderr]     raise error
+   698.8s [stderr] papermill.exceptions.PapermillExecutionError: 
+   698.8s [stderr] ---------------------------------------------------------------------------
+   698.8s [stderr] Exception encountered at "In [7]":
+   698.8s [stderr] ---------------------------------------------------------------------------
+   698.8s [stderr] ConnectError                              Traceback (most recent call last)
+   698.8s [stderr] ConnectError: [Errno -3] Temporary failure in name resolution
+   698.8s [stderr] 
+   698.8s [stderr] The above exception was the direct cause of the following exception:
+   698.8s [stderr] 
+   698.8s [stderr] ConnectError                              Traceback (most recent call last)
+   698.8s [stderr] ConnectError: [Errno -3] Temporary failure in name resolution
+   698.8s [stderr] 
+   698.8s [stderr] The above exception was the direct cause of the following exception:
+   698.8s [stderr] 
+   698.8s [stderr] LocalEntryNotFoundError                   Traceback (most recent call last)
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/transformers/utils/hub.py in cached_files(path_or_repo_id, filenames, cache_dir, force_download, proxies, token, revision, local_files_only, subfolder, repo_type, user_agent, _raise_exceptions_for_gated_repo, _raise_exceptions_for_missing_entries, _raise_exceptions_for_connection_errors, tqdm_class, **deprecated_kwargs)
+   698.8s [stderr]     536             # This is slightly better for only 1 file
+   698.8s [stderr] --> 537             hf_hub_download(
+   698.8s [stderr]     538                 path_or_repo_id,
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py in _inner_fn(*args, **kwargs)
+   698.8s [stderr]      88 
+   698.8s [stderr] ---> 89         return fn(*args, **kwargs)
+   698.8s [stderr]      90 
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_http.py in _inner(*args, **kwargs)
+   698.8s [stderr]     265         try:
+   698.8s [stderr] --> 266             return fn(*args, **kwargs)
+   698.8s [stderr]     267         finally:
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py in hf_hub_download(repo_id, filename, subfolder, repo_type, revision, library_name, library_version, cache_dir, local_dir, user_agent, force_download, etag_timeout, token, local_files_only, headers, endpoint, tqdm_class, dry_run)
+   698.8s [stderr]    1046     else:
+   698.8s [stderr] -> 1047         return _hf_hub_download_to_cache_dir(
+   698.8s [stderr]    1048             # Destination
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py in _hf_hub_download_to_cache_dir(cache_dir, repo_id, filename, repo_type, revision, endpoint, etag_timeout, headers, token, local_files_only, force_download, tqdm_class, dry_run)
+   698.8s [stderr]    1193         if head_call_error is not None:
+   698.8s [stderr] -> 1194             _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+   698.8s [stderr]    1195 
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py in _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+   698.8s [stderr]    1960         # Otherwise: most likely a connection issue or Hub downtime => let's warn the user
+   698.8s [stderr] -> 1961         raise LocalEntryNotFoundError(
+   698.8s [stderr]    1962             "An error happened while trying to locate the file on the Hub and we cannot find the requested files"
+   698.8s [stderr] 
+   698.8s [stderr] LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+   698.8s [stderr] 
+   698.8s [stderr] The above exception was the direct cause of the following exception:
+   698.8s [stderr] 
+   698.8s [stderr] OSError                                   Traceback (most recent call last)
+   698.8s [stderr] /tmp/ipykernel_65/341219734.py in <cell line: 0>()
+   698.8s [stderr]      27 MODEL_PATH = resolve_llm_path(CFG)
+   698.8s [stderr]      28 DEVICE = torch.device("cuda:0")
+   698.8s [stderr] ---> 29 tok = AutoTokenizer.from_pretrained(MODEL_PATH, trust_remote_code=CFG["TRUST_REMOTE_CODE"])
+   698.8s [stderr]      30 if tok.pad_token_id is None:
+   698.8s [stderr]      31     tok.pad_token = tok.eos_token
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/transformers/models/auto/tokenization_auto.py in from_pretrained(cls, pretrained_model_name_or_path, *inputs, **kwargs)
+   698.8s [stderr]     803                 )
+   698.8s [stderr]     804             except (ValueError, OSError):
+   698.8s [stderr] --> 805                 config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+   698.8s [stderr]     806 
+   698.8s [stderr]     807         config_model_type = config.model_type
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py in from_pretrained(cls, pretrained_model_name_or_path, cache_dir, force_download, local_files_only, token, revision, **kwargs)
+   698.8s [stderr]     867         kwargs["revision"] = revision
+   698.8s [stderr]     868 
+   698.8s [stderr] --> 869         config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+   698.8s [stderr]     870         if cls.base_config_key and cls.base_config_key in config_dict:
+   698.8s [stderr]     871             config_dict = config_dict[cls.base_config_key]
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py in get_config_dict(cls, pretrained_model_name_or_path, **kwargs)
+   698.8s [stderr]     917         original_kwargs = copy.deepcopy(kwargs)
+   698.8s [stderr]     918         # Get config dict associated with the base config file
+   698.8s [stderr] --> 919         config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+   698.8s [stderr]     920         if config_dict is None:
+   698.8s [stderr]     921             return {}, kwargs
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py in _get_config_dict(cls, pretrained_model_name_or_path, **kwargs)
+   698.8s [stderr]     969             try:
+   698.8s [stderr]     970                 # Load from local folder or from cache or download from model Hub and cache
+   698.8s [stderr] --> 971                 resolved_config_file = cached_file(
+   698.8s [stderr]     972                     pretrained_model_name_or_path,
+   698.8s [stderr]     973                     configuration_file,
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/transformers/utils/hub.py in cached_file(path_or_repo_id, filename, **kwargs)
+   698.8s [stderr]     368     ```
+   698.8s [stderr]     369     """
+   698.8s [stderr] --> 370     file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+   698.8s [stderr]     371     file = file[0] if file is not None else file
+   698.8s [stderr]     372     return file
+   698.8s [stderr] 
+   698.8s [stderr] /usr/local/lib/python3.13/dist-packages/transformers/utils/hub.py in cached_files(path_or_repo_id, filenames, cache_dir, force_download, proxies, token, revision, local_files_only, subfolder, repo_type, user_agent, _raise_exceptions_for_gated_repo, _raise_exceptions_for_missing_entries, _raise_exceptions_for_connection_errors, tqdm_class, **deprecated_kwargs)
+   698.8s [stderr]     618             # even when `local_files_only` is True, in which case raising for connections errors only would not make sense)
+   698.8s [stderr]     619             elif _raise_exceptions_for_missing_entries:
+   698.8s [stderr] --> 620                 raise OSError(
+   698.8s [stderr]     621                     f"We couldn't connect to '{constants.ENDPOINT}' to load the files, and couldn't find them in the"
+   698.8s [stderr]     622                     f" cached files.\nCheck your internet connection or see how to run the library in offline mode at"
+   698.8s [stderr] 
+   698.8s [stderr] OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+   698.8s [stderr] Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+   698.8s [stderr] 
+   700.0s [stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+   700.0s [stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+   700.0s [stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+   700.0s [stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+   700.4s [stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+   700.5s [stderr] [NbConvertApp] Writing 161314 bytes to __notebook__.ipynb
+   701.6s [stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+   702.1s [stderr] [NbConvertApp] Writing 858286 bytes to __results__.html

@@ -1,0 +1,676 @@
+[{"stream_name":"stderr","time":8.778179389,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.778204369000001,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":10.11251506,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.11253444,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.11253643,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.11253788,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.620789361,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.620806941,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.620808771,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.620809871,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":26.264829807,"data":"EXPERIMENT: E15_simpo_bc_align\n"}
+,{"stream_name":"stdout","time":26.264846717,"data":"{\n"}
+,{"stream_name":"stdout","time":26.264848347,"data":"  \"RUN_MODE\": \"full\",\n"}
+,{"stream_name":"stdout","time":26.264849567,"data":"  \"SUBTASK\": \"2B\",\n"}
+,{"stream_name":"stdout","time":26.264850477,"data":"  \"LANGS\": [\n"}
+,{"stream_name":"stdout","time":26.264851447,"data":"    \"bn\",\n"}
+,{"stream_name":"stdout","time":26.264852327,"data":"    \"en\",\n"}
+,{"stream_name":"stdout","time":26.264853077,"data":"    \"as\",\n"}
+,{"stream_name":"stdout","time":26.264853897,"data":"    \"hi\"\n"}
+,{"stream_name":"stdout","time":26.264854637,"data":"  ],\n"}
+,{"stream_name":"stdout","time":26.264855357,"data":"  \"EVAL_DEV_TEST\": true,\n"}
+,{"stream_name":"stdout","time":26.264856217,"data":"  \"SEAL_DEV_TEST\": true,\n"}
+,{"stream_name":"stdout","time":26.264856937,"data":"  \"SAVE_BEST_ADAPTER\": true,\n"}
+,{"stream_name":"stdout","time":26.264857747,"data":"  \"OUTPUT_ROOT\": \"/kaggle/working/taskqa_runs\",\n"}
+,{"stream_name":"stdout","time":26.264858647,"data":"  \"SEED\": 42,\n"}
+,{"stream_name":"stdout","time":26.264859437,"data":"  \"MODEL_NAME\": \"Qwen/Qwen2.5-7B-Instruct\",\n"}
+,{"stream_name":"stdout","time":26.264860227,"data":"  \"MODEL_PATH\": \"\",\n"}
+,{"stream_name":"stdout","time":26.264861047,"data":"  \"MODEL_HINT\": \"qwen25-7b-instruct\",\n"}
+,{"stream_name":"stdout","time":26.264861847,"data":"  \"TRUST_REMOTE_CODE\": false,\n"}
+,{"stream_name":"stdout","time":26.264862657,"data":"  \"CHAT_TEMPLATE_KWARGS\": {},\n"}
+,{"stream_name":"stdout","time":26.264863437,"data":"  \"PROMPT_MODE\": \"slice_calibrated\",\n"}
+,{"stream_name":"stdout","time":26.264864247,"data":"  \"EXEMPLAR_K\": 2,\n"}
+,{"stream_name":"stdout","time":26.264865027,"data":"  \"EXEMPLAR_DROPOUT\": 0.0,\n"}
+,{"stream_name":"stdout","time":26.264865777,"data":"  \"FILTER_EXEMPLARS\": true,\n"}
+,{"stream_name":"stdout","time":26.264866537,"data":"  \"EXEMPLAR_MIN_BM25\": 5.0,\n"}
+,{"stream_name":"stdout","time":26.264870877,"data":"  \"CATEGORY_BOOST\": 1.3,\n"}
+,{"stream_name":"stdout","time":26.264871787,"data":"  \"ADAPTIVE_BUDGET\": false,\n"}
+,{"stream_name":"stdout","time":26.264872627,"data":"  \"TAG_EXEMPLAR_MATCH\": false,\n"}
+,{"stream_name":"stdout","time":26.264873417,"data":"  \"AS_ORTHO_FIX\": true,\n"}
+,{"stream_name":"stdout","time":26.264874407,"data":"  \"SCRIPT_GUARD\": true,\n"}
+,{"stream_name":"stdout","time":26.264875147,"data":"  \"SYNTH_EXPORT_MODE\": false,\n"}
+,{"stream_name":"stdout","time":26.264875907,"data":"  \"SYNTH_MAX_ITEMS\": 1650,\n"}
+,{"stream_name":"stdout","time":26.264876667,"data":"  \"RAG_PASSAGES_FILE\": \"\",\n"}
+,{"stream_name":"stdout","time":26.264877437,"data":"  \"RAG_TOP_K\": 2,\n"}
+,{"stream_name":"stdout","time":26.264878187,"data":"  \"RAG_MIN_SCORE\": 0.6,\n"}
+,{"stream_name":"stdout","time":26.264878937,"data":"  \"RAG_CATEGORIES\": [],\n"}
+,{"stream_name":"stdout","time":26.264879697,"data":"  \"MAX_PROMPT_TOKENS\": 1408,\n"}
+,{"stream_name":"stdout","time":26.264880447,"data":"  \"MAX_TARGET_TOKENS\": 512,\n"}
+,{"stream_name":"stdout","time":26.264881177,"data":"  \"MAX_NEW_TOKENS\": 352,\n"}
+,{"stream_name":"stdout","time":26.264881927,"data":"  \"MAX_NEW_TOKENS_BY_LANG\": {\n"}
+,{"stream_name":"stdout","time":26.264882727,"data":"    \"en\": 144,\n"}
+,{"stream_name":"stdout","time":26.264883477,"data":"    \"hi\": 296,\n"}
+,{"stream_name":"stdout","time":26.264884197,"data":"    \"bn\": 352,\n"}
+,{"stream_name":"stdout","time":26.264884927,"data":"    \"as\": 352\n"}
+,{"stream_name":"stdout","time":26.264885677,"data":"  },\n"}
+,{"stream_name":"stdout","time":26.264886377,"data":"  \"TRAIN\": true,\n"}
+,{"stream_name":"stdout","time":26.264887137,"data":"  \"TRAIN_STAGE\": \"simpo_bc\",\n"}
+,{"stream_name":"stdout","time":26.264887947,"data":"  \"INIT_ADAPTER\": \"\",\n"}
+,{"stream_name":"stdout","time":26.264888717,"data":"  \"CLEAN_TRAIN\": true,\n"}
+,{"stream_name":"stdout","time":26.264889447,"data":"  \"UNIMAX_MIX\": false,\n"}
+,{"stream_name":"stdout","time":26.264890217,"data":"  \"SLICE_WEIGHTS\": {},\n"}
+,{"stream_name":"stdout","time":26.264890967,"data":"  \"SYNTH_TRAIN_FILE\": \"\",\n"}
+,{"stream_name":"stdout","time":26.264892477,"data":"  \"METHOD\": \"base\",\n"}
+,{"stream_name":"stdout","time":26.264893627,"data":"  \"AS_UPSAMPLE\": 1,\n"}
+,{"stream_name":"stdout","time":26.264894387,"data":"  \"LANG_TEMP_ALPHA\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.264895107,"data":"  \"NUM_EPOCHS\": 1,\n"}
+,{"stream_name":"stdout","time":26.264895847,"data":"  \"LEARNING_RATE\": 1.2e-05,\n"}
+,{"stream_name":"stdout","time":26.264896657,"data":"  \"WEIGHT_DECAY\": 0.0,\n"}
+,{"stream_name":"stdout","time":26.264897427,"data":"  \"WARMUP_RATIO\": 0.05,\n"}
+,{"stream_name":"stdout","time":26.264898177,"data":"  \"MAX_GRAD_NORM\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.264898937,"data":"  \"LORA_R\": 32,\n"}
+,{"stream_name":"stdout","time":26.264899697,"data":"  \"LORA_ALPHA\": 64,\n"}
+,{"stream_name":"stdout","time":26.264900457,"data":"  \"RSLORA\": true,\n"}
+,{"stream_name":"stdout","time":26.264901177,"data":"  \"LORA_DROPOUT\": 0.05,\n"}
+,{"stream_name":"stdout","time":26.264901917,"data":"  \"LORA_TARGETS\": [\n"}
+,{"stream_name":"stdout","time":26.264902687,"data":"    \"q_proj\",\n"}
+,{"stream_name":"stdout","time":26.264903437,"data":"    \"k_proj\",\n"}
+,{"stream_name":"stdout","time":26.264904177,"data":"    \"v_proj\",\n"}
+,{"stream_name":"stdout","time":26.264904917,"data":"    \"o_proj\",\n"}
+,{"stream_name":"stdout","time":26.264906647,"data":"    \"gate_proj\",\n"}
+,{"stream_name":"stdout","time":26.264907437,"data":"    \"up_proj\",\n"}
+,{"stream_name":"stdout","time":26.264908187,"data":"    \"down_proj\"\n"}
+,{"stream_name":"stdout","time":26.264908917,"data":"  ],\n"}
+,{"stream_name":"stdout","time":26.264909627,"data":"  \"NEFT_ALPHA\": 5.0,\n"}
+,{"stream_name":"stdout","time":26.264910387,"data":"  \"GRADIENT_CHECKPOINTING\": true,\n"}
+,{"stream_name":"stdout","time":26.264911167,"data":"  \"PREF_PROMPTS\": 9600,\n"}
+,{"stream_name":"stdout","time":26.264911927,"data":"  \"PREF_K\": 6,\n"}
+,{"stream_name":"stdout","time":26.264912677,"data":"  \"SIMPO_BETA\": 2.5,\n"}
+,{"stream_name":"stdout","time":26.264913457,"data":"  \"SIMPO_GAMMA_RATIO\": 0.5,\n"}
+,{"stream_name":"stdout","time":26.264914197,"data":"  \"SIMPO_BC_WEIGHT\": 0.15,\n"}
+,{"stream_name":"stdout","time":26.264914947,"data":"  \"AUTO_HARDWARE\": true,\n"}
+,{"stream_name":"stdout","time":26.264915707,"data":"  \"TOKENS_PER_BATCH\": 16384,\n"}
+,{"stream_name":"stdout","time":26.264916456999998,"data":"  \"MICRO_TOKENS\": 4096,\n"}
+,{"stream_name":"stdout","time":26.264917197,"data":"  \"TRAIN_GPUS\": 0,\n"}
+,{"stream_name":"stdout","time":26.264917957,"data":"  \"GEN_GPUS\": 0,\n"}
+,{"stream_name":"stdout","time":26.264918697,"data":"  \"EVAL_MULTI_GPU\": true,\n"}
+,{"stream_name":"stdout","time":26.264919467,"data":"  \"GEN_TOKENS_PER_BATCH\": 16384,\n"}
+,{"stream_name":"stdout","time":26.264920227,"data":"  \"GEN_MAX_BATCH\": 16,\n"}
+,{"stream_name":"stdout","time":26.264920987,"data":"  \"DECODE_MODE\": \"greedy\",\n"}
+,{"stream_name":"stdout","time":26.264921767,"data":"  \"REPETITION_PENALTY\": 1.06,\n"}
+,{"stream_name":"stdout","time":26.264922557,"data":"  \"PROMPT_SAFE_REP_PENALTY\": true,\n"}
+,{"stream_name":"stdout","time":26.264924077,"data":"  \"LOOP_STOPPER_MAX_PERIOD\": 36,\n"}
+,{"stream_name":"stdout","time":26.264924827,"data":"  \"SAMPLE_MODE\": \"single\",\n"}
+,{"stream_name":"stdout","time":26.264925667,"data":"  \"SAMPLE_N\": 8,\n"}
+,{"stream_name":"stdout","time":26.264926407,"data":"  \"SAMPLE_N_BY_LANG\": {},\n"}
+,{"stream_name":"stdout","time":26.264927127,"data":"  \"SAMPLE_TEMPERATURE\": 0.7,\n"}
+,{"stream_name":"stdout","time":26.264927877,"data":"  \"SAMPLE_TOP_P\": 0.9,\n"}
+,{"stream_name":"stdout","time":26.264928607,"data":"  \"SAMPLE_MIN_P\": 0.0,\n"}
+,{"stream_name":"stdout","time":26.264929357,"data":"  \"MBR_BETA\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.264930107,"data":"  \"MBR_BETA_BY_LANG\": {},\n"}
+,{"stream_name":"stdout","time":26.264930827,"data":"  \"MBR_BETA_BY_REGION\": {},\n"}
+,{"stream_name":"stdout","time":26.264931587,"data":"  \"MBR_SHORT_FACTOID_BETA\": 0.95,\n"}
+,{"stream_name":"stdout","time":26.264932347,"data":"  \"MBR_POWER\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.264933107,"data":"  \"MBR_GREEDY_WEIGHT\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.264933827,"data":"  \"SAVE_DEV_MBR_CANDS\": true,\n"}
+,{"stream_name":"stdout","time":26.264934597,"data":"  \"SAMPLE_TOKENS_PER_BATCH\": 10240,\n"}
+,{"stream_name":"stdout","time":26.264935327,"data":"  \"LOAD_ADAPTER\": \"\",\n"}
+,{"stream_name":"stdout","time":26.264936067,"data":"  \"SOUP_ADAPTERS\": [],\n"}
+,{"stream_name":"stdout","time":26.264936807,"data":"  \"MERGE_ADAPTERS\": [],\n"}
+,{"stream_name":"stdout","time":26.264937567,"data":"  \"MERGE_METHOD\": \"knots_ties\",\n"}
+,{"stream_name":"stdout","time":26.264938367,"data":"  \"MERGE_WEIGHTS\": [],\n"}
+,{"stream_name":"stdout","time":26.264940097,"data":"  \"MERGE_ALPHAS\": [],\n"}
+,{"stream_name":"stdout","time":26.264940877,"data":"  \"MERGE_RSLORA\": [],\n"}
+,{"stream_name":"stdout","time":26.264941617,"data":"  \"MERGE_DENSITY\": 0.5,\n"}
+,{"stream_name":"stdout","time":26.264942377,"data":"  \"MERGE_LAMBDA\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.264943147,"data":"  \"NORM_PRESERVE\": true,\n"}
+,{"stream_name":"stdout","time":26.264943887,"data":"  \"MERGE_SWEEP_SPECS\": [],\n"}
+,{"stream_name":"stdout","time":26.264944647,"data":"  \"SCORER_BATCH_SIZE\": 32,\n"}
+,{"stream_name":"stdout","time":26.264945387,"data":"  \"SMOKE_TRAIN_PER_LANG\": 24,\n"}
+,{"stream_name":"stdout","time":26.264946137,"data":"  \"SMOKE_EVAL_PER_LANG\": 12,\n"}
+,{"stream_name":"stdout","time":26.264946917,"data":"  \"SMOKE_MAX_STEPS\": 10,\n"}
+,{"stream_name":"stdout","time":26.264947717,"data":"  \"EXPERIMENT\": \"E15_simpo_bc_align\"\n"}
+,{"stream_name":"stdout","time":26.264948547,"data":"}\n"}
+,{"stream_name":"stdout","time":26.271174845,"data":"Overrides: {\n"}
+,{"stream_name":"stdout","time":26.271178315,"data":"  \"RUN_MODE\": \"full\",\n"}
+,{"stream_name":"stdout","time":26.271179355,"data":"  \"SUBTASK\": \"2B\",\n"}
+,{"stream_name":"stdout","time":26.271180165,"data":"  \"LANGS\": [\n"}
+,{"stream_name":"stdout","time":26.271180975,"data":"    \"bn\",\n"}
+,{"stream_name":"stdout","time":26.271181785,"data":"    \"en\",\n"}
+,{"stream_name":"stdout","time":26.271182505,"data":"    \"as\",\n"}
+,{"stream_name":"stdout","time":26.271183235,"data":"    \"hi\"\n"}
+,{"stream_name":"stdout","time":26.271183985,"data":"  ],\n"}
+,{"stream_name":"stdout","time":26.271184725,"data":"  \"EVAL_DEV_TEST\": true,\n"}
+,{"stream_name":"stdout","time":26.271185615,"data":"  \"SEAL_DEV_TEST\": true,\n"}
+,{"stream_name":"stdout","time":26.271186875,"data":"  \"SAVE_BEST_ADAPTER\": true,\n"}
+,{"stream_name":"stdout","time":26.271187675,"data":"  \"OUTPUT_ROOT\": \"/kaggle/working/taskqa_runs\",\n"}
+,{"stream_name":"stdout","time":26.271188565,"data":"  \"SEED\": 1337,\n"}
+,{"stream_name":"stdout","time":26.271189325,"data":"  \"MODEL_NAME\": \"Qwen/Qwen3-14B\",\n"}
+,{"stream_name":"stdout","time":26.271190115,"data":"  \"MODEL_PATH\": \"\",\n"}
+,{"stream_name":"stdout","time":26.271190885,"data":"  \"MODEL_HINT\": \"14b\",\n"}
+,{"stream_name":"stdout","time":26.271191665,"data":"  \"TRUST_REMOTE_CODE\": false,\n"}
+,{"stream_name":"stdout","time":26.271192445,"data":"  \"CHAT_TEMPLATE_KWARGS\": {\n"}
+,{"stream_name":"stdout","time":26.271193185,"data":"    \"enable_thinking\": false\n"}
+,{"stream_name":"stdout","time":26.271193995,"data":"  },\n"}
+,{"stream_name":"stdout","time":26.271194695,"data":"  \"PROMPT_MODE\": \"slice_calibrated\",\n"}
+,{"stream_name":"stdout","time":26.271195505,"data":"  \"EXEMPLAR_K\": 2,\n"}
+,{"stream_name":"stdout","time":26.271196265,"data":"  \"EXEMPLAR_DROPOUT\": 0.0,\n"}
+,{"stream_name":"stdout","time":26.271197025,"data":"  \"FILTER_EXEMPLARS\": true,\n"}
+,{"stream_name":"stdout","time":26.271197765,"data":"  \"EXEMPLAR_MIN_BM25\": 5.0,\n"}
+,{"stream_name":"stdout","time":26.271198495,"data":"  \"CATEGORY_BOOST\": 1.3,\n"}
+,{"stream_name":"stdout","time":26.271199265,"data":"  \"ADAPTIVE_BUDGET\": false,\n"}
+,{"stream_name":"stdout","time":26.271200055,"data":"  \"TAG_EXEMPLAR_MATCH\": false,\n"}
+,{"stream_name":"stdout","time":26.271200825,"data":"  \"AS_ORTHO_FIX\": true,\n"}
+,{"stream_name":"stdout","time":26.271201565,"data":"  \"SCRIPT_GUARD\": true,\n"}
+,{"stream_name":"stdout","time":26.271206015,"data":"  \"SYNTH_EXPORT_MODE\": false,\n"}
+,{"stream_name":"stdout","time":26.271207275,"data":"  \"SYNTH_MAX_ITEMS\": 1650,\n"}
+,{"stream_name":"stdout","time":26.271208105,"data":"  \"RAG_PASSAGES_FILE\": \"\",\n"}
+,{"stream_name":"stdout","time":26.271208845,"data":"  \"RAG_TOP_K\": 2,\n"}
+,{"stream_name":"stdout","time":26.271209675,"data":"  \"RAG_MIN_SCORE\": 0.6,\n"}
+,{"stream_name":"stdout","time":26.271210425,"data":"  \"RAG_CATEGORIES\": [],\n"}
+,{"stream_name":"stdout","time":26.271211185,"data":"  \"MAX_PROMPT_TOKENS\": 1408,\n"}
+,{"stream_name":"stdout","time":26.271211955,"data":"  \"MAX_TARGET_TOKENS\": 512,\n"}
+,{"stream_name":"stdout","time":26.271212715,"data":"  \"MAX_NEW_TOKENS\": 352,\n"}
+,{"stream_name":"stdout","time":26.271213475,"data":"  \"MAX_NEW_TOKENS_BY_LANG\": {\n"}
+,{"stream_name":"stdout","time":26.271214265,"data":"    \"en\": 144,\n"}
+,{"stream_name":"stdout","time":26.271215015,"data":"    \"hi\": 296,\n"}
+,{"stream_name":"stdout","time":26.271215725,"data":"    \"bn\": 352,\n"}
+,{"stream_name":"stdout","time":26.271216435,"data":"    \"as\": 352\n"}
+,{"stream_name":"stdout","time":26.271217165,"data":"  },\n"}
+,{"stream_name":"stdout","time":26.271217835,"data":"  \"TRAIN\": true,\n"}
+,{"stream_name":"stdout","time":26.271218585,"data":"  \"TRAIN_STAGE\": \"simpo_bc\",\n"}
+,{"stream_name":"stdout","time":26.271219365,"data":"  \"INIT_ADAPTER\": \"c4_s1337_neft\",\n"}
+,{"stream_name":"stdout","time":26.271220155,"data":"  \"CLEAN_TRAIN\": true,\n"}
+,{"stream_name":"stdout","time":26.271220905,"data":"  \"UNIMAX_MIX\": false,\n"}
+,{"stream_name":"stdout","time":26.271221675,"data":"  \"SLICE_WEIGHTS\": {},\n"}
+,{"stream_name":"stdout","time":26.271222415,"data":"  \"SYNTH_TRAIN_FILE\": \"\",\n"}
+,{"stream_name":"stdout","time":26.271223195,"data":"  \"METHOD\": \"base\",\n"}
+,{"stream_name":"stdout","time":26.271223985,"data":"  \"AS_UPSAMPLE\": 1,\n"}
+,{"stream_name":"stdout","time":26.271224715,"data":"  \"LANG_TEMP_ALPHA\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.271225465,"data":"  \"NUM_EPOCHS\": 1,\n"}
+,{"stream_name":"stdout","time":26.271226205,"data":"  \"LEARNING_RATE\": 1.2e-05,\n"}
+,{"stream_name":"stdout","time":26.271226965,"data":"  \"WEIGHT_DECAY\": 0.0,\n"}
+,{"stream_name":"stdout","time":26.271227705,"data":"  \"WARMUP_RATIO\": 0.05,\n"}
+,{"stream_name":"stdout","time":26.271228425,"data":"  \"MAX_GRAD_NORM\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.271241295,"data":"  \"LORA_R\": 32,\n"}
+,{"stream_name":"stdout","time":26.271242705,"data":"  \"LORA_ALPHA\": 64,\n"}
+,{"stream_name":"stdout","time":26.271243495,"data":"  \"RSLORA\": true,\n"}
+,{"stream_name":"stdout","time":26.271244255,"data":"  \"LORA_DROPOUT\": 0.05,\n"}
+,{"stream_name":"stdout","time":26.271244995,"data":"  \"LORA_TARGETS\": [\n"}
+,{"stream_name":"stdout","time":26.271245755,"data":"    \"q_proj\",\n"}
+,{"stream_name":"stdout","time":26.271246475,"data":"    \"k_proj\",\n"}
+,{"stream_name":"stdout","time":26.271247205,"data":"    \"v_proj\",\n"}
+,{"stream_name":"stdout","time":26.271247935,"data":"    \"o_proj\",\n"}
+,{"stream_name":"stdout","time":26.271248655,"data":"    \"gate_proj\",\n"}
+,{"stream_name":"stdout","time":26.271249405,"data":"    \"up_proj\",\n"}
+,{"stream_name":"stdout","time":26.271250145,"data":"    \"down_proj\"\n"}
+,{"stream_name":"stdout","time":26.271250905,"data":"  ],\n"}
+,{"stream_name":"stdout","time":26.271251605,"data":"  \"NEFT_ALPHA\": 5.0,\n"}
+,{"stream_name":"stdout","time":26.271253455,"data":"  \"GRADIENT_CHECKPOINTING\": true,\n"}
+,{"stream_name":"stdout","time":26.271254255,"data":"  \"PREF_PROMPTS\": 4800,\n"}
+,{"stream_name":"stdout","time":26.271255005,"data":"  \"PREF_K\": 5,\n"}
+,{"stream_name":"stdout","time":26.271255775,"data":"  \"SIMPO_BETA\": 2.5,\n"}
+,{"stream_name":"stdout","time":26.271256495,"data":"  \"SIMPO_GAMMA_RATIO\": 0.5,\n"}
+,{"stream_name":"stdout","time":26.271257255,"data":"  \"SIMPO_BC_WEIGHT\": 0.15,\n"}
+,{"stream_name":"stdout","time":26.271257995,"data":"  \"AUTO_HARDWARE\": true,\n"}
+,{"stream_name":"stdout","time":26.271258715,"data":"  \"TOKENS_PER_BATCH\": 16384,\n"}
+,{"stream_name":"stdout","time":26.271259485,"data":"  \"MICRO_TOKENS\": 4096,\n"}
+,{"stream_name":"stdout","time":26.271260255,"data":"  \"TRAIN_GPUS\": 0,\n"}
+,{"stream_name":"stdout","time":26.271261005,"data":"  \"GEN_GPUS\": 0,\n"}
+,{"stream_name":"stdout","time":26.271261785,"data":"  \"EVAL_MULTI_GPU\": true,\n"}
+,{"stream_name":"stdout","time":26.271262565,"data":"  \"GEN_TOKENS_PER_BATCH\": 16384,\n"}
+,{"stream_name":"stdout","time":26.271263335,"data":"  \"GEN_MAX_BATCH\": 16,\n"}
+,{"stream_name":"stdout","time":26.271264085,"data":"  \"DECODE_MODE\": \"greedy\",\n"}
+,{"stream_name":"stdout","time":26.271264835,"data":"  \"REPETITION_PENALTY\": 1.06,\n"}
+,{"stream_name":"stdout","time":26.271265615,"data":"  \"PROMPT_SAFE_REP_PENALTY\": true,\n"}
+,{"stream_name":"stdout","time":26.271266615,"data":"  \"LOOP_STOPPER_MAX_PERIOD\": 36,\n"}
+,{"stream_name":"stdout","time":26.271267415,"data":"  \"SAMPLE_MODE\": \"single\",\n"}
+,{"stream_name":"stdout","time":26.271268205,"data":"  \"SAMPLE_N\": 8,\n"}
+,{"stream_name":"stdout","time":26.271268925,"data":"  \"SAMPLE_N_BY_LANG\": {},\n"}
+,{"stream_name":"stdout","time":26.271269665,"data":"  \"SAMPLE_TEMPERATURE\": 0.7,\n"}
+,{"stream_name":"stdout","time":26.271270415,"data":"  \"SAMPLE_TOP_P\": 0.9,\n"}
+,{"stream_name":"stdout","time":26.271271165,"data":"  \"SAMPLE_MIN_P\": 0.0,\n"}
+,{"stream_name":"stdout","time":26.271271915,"data":"  \"MBR_BETA\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.271272635,"data":"  \"MBR_BETA_BY_LANG\": {},\n"}
+,{"stream_name":"stdout","time":26.271273375,"data":"  \"MBR_BETA_BY_REGION\": {},\n"}
+,{"stream_name":"stdout","time":26.271274185,"data":"  \"MBR_SHORT_FACTOID_BETA\": 0.95,\n"}
+,{"stream_name":"stdout","time":26.271274915,"data":"  \"MBR_POWER\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.271275675,"data":"  \"MBR_GREEDY_WEIGHT\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.271276395,"data":"  \"SAVE_DEV_MBR_CANDS\": true,\n"}
+,{"stream_name":"stdout","time":26.271277155,"data":"  \"SAMPLE_TOKENS_PER_BATCH\": 10240,\n"}
+,{"stream_name":"stdout","time":26.271277895,"data":"  \"LOAD_ADAPTER\": \"\",\n"}
+,{"stream_name":"stdout","time":26.271278655,"data":"  \"SOUP_ADAPTERS\": [],\n"}
+,{"stream_name":"stdout","time":26.271279405,"data":"  \"MERGE_ADAPTERS\": [],\n"}
+,{"stream_name":"stdout","time":26.271280145,"data":"  \"MERGE_METHOD\": \"knots_ties\",\n"}
+,{"stream_name":"stdout","time":26.271280955,"data":"  \"MERGE_WEIGHTS\": [],\n"}
+,{"stream_name":"stdout","time":26.271281715,"data":"  \"MERGE_ALPHAS\": [],\n"}
+,{"stream_name":"stdout","time":26.271282435,"data":"  \"MERGE_RSLORA\": [],\n"}
+,{"stream_name":"stdout","time":26.271283175,"data":"  \"MERGE_DENSITY\": 0.5,\n"}
+,{"stream_name":"stdout","time":26.271283935,"data":"  \"MERGE_LAMBDA\": 1.0,\n"}
+,{"stream_name":"stdout","time":26.271284695,"data":"  \"NORM_PRESERVE\": true,\n"}
+,{"stream_name":"stdout","time":26.271286315,"data":"  \"MERGE_SWEEP_SPECS\": [],\n"}
+,{"stream_name":"stdout","time":26.271287085,"data":"  \"SCORER_BATCH_SIZE\": 32,\n"}
+,{"stream_name":"stdout","time":26.271287815,"data":"  \"SMOKE_TRAIN_PER_LANG\": 24,\n"}
+,{"stream_name":"stdout","time":26.271288565,"data":"  \"SMOKE_EVAL_PER_LANG\": 12,\n"}
+,{"stream_name":"stdout","time":26.271289325,"data":"  \"SMOKE_MAX_STEPS\": 10,\n"}
+,{"stream_name":"stdout","time":26.271290085,"data":"  \"EXPERIMENT\": \"E15_simpo_bc_align\"\n"}
+,{"stream_name":"stdout","time":26.271290915,"data":"}\n"}
+,{"stream_name":"stdout","time":26.465542822,"data":"GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition | CUDA devices: 1 | VRAM/GPU: 95.0 GB | dtype: torch.bfloat16\n"}
+,{"stream_name":"stdout","time":26.465555932,"data":"Auto-Hardware tuned -\u003e MICRO_TOKENS=8192, TOKENS_PER_BATCH=16384, GEN_TOKENS_PER_BATCH=32768, GEN_MAX_BATCH=48, GRAD_CKPT=True\n"}
+,{"stream_name":"stdout","time":37.149529293,"data":"Loaded offline scorer bundle: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers\n"}
+,{"stream_name":"stdout","time":43.452591164,"data":"CLEAN_TRAIN active: kept 34716/37301 train rows (dropped 2585 noisy/fragment/wrong-script rows)\n"}
+,{"stream_name":"stdout","time":43.452619444,"data":"TASK_ROOT: /kaggle/input/datasets/huyenco/blp27-task2-data | train=34716 | dev=5146 | dev_test=10392\n"}
+,{"stream_name":"stdout","time":45.794396932,"data":"FILTER_EXEMPLARS active: kept 29538/37301 clean middle-length exemplars\n"}
+,{"stream_name":"stdout","time":50.079151837,"data":"Bangla csebuetnlp normalizer active: True\n"}
+,{"stream_name":"stdout","time":86.870825435,"data":"Found offline LLM candidates: ['/kaggle/input/models/qwen-lm/qwen-3/transformers/14b/1']\n"}
+,{"stream_name":"stdout","time":641.968938192,"data":"Loaded base LLM on cuda:0 | base weights VRAM: 27.51 GB / 95.0 GB\n"}
+,{"stream_name":"stdout","time":641.968957742,"data":"RTX 96GB Midweight (12B-14B) tuned -\u003e MICRO_TOKENS=12288, GEN_MAX_BATCH=96, GRAD_CKPT=True\n"}
+,{"stream_name":"stdout","time":811.425315819,"data":"Initialized trainable LoRA from INIT_ADAPTER: /kaggle/input/datasets/huyenco/blp27-qwen3-14b-adapters/c4_s1337_neft.safetensors\n"}
+,{"stream_name":"stdout","time":811.425338949,"data":"Initialized LoRA on 280 linear layers (128.45M trainable params)\n"}
+,{"stream_name":"stdout","time":811.468572389,"data":"Detected turn end token: '\u003c|im_end|\u003e' | STOP_IDS: [151645]\n"}
+,{"stream_name":"stdout","time":814.342351246,"data":"[SimPO+BC] Sampling on-policy candidates (K=5, K_as=6) for 4800 P25-P85 length-filtered unique prompts...\n"}
+,{"stream_name":"stdout","time":822.748804458,"data":"Temporarily folded 280 LoRALinear layers into native nn.Linear for fast on-policy sampling\n"}
+,{"stream_name":"stdout","time":823.300258039,"data":"Inference active on 1 GPU(s): ['cuda:0']\n"}
+,{"stream_name":"stdout","time":4468.207278621,"data":"Generated 811 items (n_samples=6, T=0.8) across 1 GPU(s) in 60.8m\n"}
+,{"stream_name":"stdout","time":14081.731769107,"data":"Generated 3989 items (n_samples=5, T=0.8) across 1 GPU(s) in 160.1m\n"}
+,{"stream_name":"stdout","time":14083.778468352,"data":"Restored bit-exact W0 \u0026 trainable LoRALinear wrappers\n"}
+,{"stream_name":"stderr","time":14094.848103077,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":14094.848135527,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":14094.848137497,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":14094.848146687,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848147667,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848148467,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848149177,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848149907,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848150617,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848151417,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848152137,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848152957,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848153697,"data":"\n"}
+,{"stream_name":"stderr","time":14094.848154517,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":14094.848155287,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":14094.848156287,"data":"\n"}
+,{"stream_name":"stderr","time":14094.848156997,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":14094.848157907,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":14094.848158667,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":14094.848159387,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848160117,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848160837,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848161557,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848162287,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848162997,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848163707,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848164557,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848165287,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14094.848166017,"data":"\n"}
+,{"stream_name":"stderr","time":14094.848166717,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":14094.848167427,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":14118.874250614,"data":"[transformers] \u001b[1mElectraModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert\n"}
+,{"stream_name":"stderr","time":14118.874273774,"data":"Key                                               | Status     |  | \n"}
+,{"stream_name":"stderr","time":14118.874275884,"data":"--------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":14118.874281784,"data":"discriminator_predictions.dense.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14118.874282764,"data":"discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14118.874283524,"data":"discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14118.874284334,"data":"discriminator_predictions.dense.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14118.874285084,"data":"\n"}
+,{"stream_name":"stderr","time":14118.874285864,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":14118.874286614,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":14118.874287644,"data":"\n"}
+,{"stream_name":"stderr","time":14118.874288344,"data":"[transformers] \u001b[1mElectraModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert\n"}
+,{"stream_name":"stderr","time":14118.874289354,"data":"Key                                               | Status     |  | \n"}
+,{"stream_name":"stderr","time":14118.874290134,"data":"--------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":14118.874290944,"data":"discriminator_predictions.dense.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14118.874291674,"data":"discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14118.874292394,"data":"discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14118.874293134,"data":"discriminator_predictions.dense.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14118.874293894,"data":"\n"}
+,{"stream_name":"stderr","time":14118.874294594,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":14118.874295334,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":14147.368397375,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":14147.368428975,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":14147.368430705,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":14147.368431705,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368432555,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368433355,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368434345,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368435065,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368435865,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368436575,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368437425,"data":"\n"}
+,{"stream_name":"stderr","time":14147.368438235,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":14147.368438965,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":14147.368453365,"data":"\n"}
+,{"stream_name":"stderr","time":14147.368454325,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":14147.368455985,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":14147.368456785,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":14147.368457595,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368458315,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368459045,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368459765,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368460475,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368461205,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368461915,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14147.368462645,"data":"\n"}
+,{"stream_name":"stderr","time":14147.368463345,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":14147.368464155,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":14174.786524892,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":14174.786550892,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":14174.786552952,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":14174.786554222,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786555282,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786556342,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786557392,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786558342,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786559532,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786560482,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786561502,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786562452,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786563492,"data":"\n"}
+,{"stream_name":"stderr","time":14174.786564452,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":14174.786565392,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":14174.786566612,"data":"\n"}
+,{"stream_name":"stderr","time":14174.786568212,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":14174.786574562,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":14174.786575572,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":14174.786576292,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786577022,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786577732,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786578452,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786579172,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786579912,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786580652,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786581432,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786582162,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":14174.786582882,"data":"\n"}
+,{"stream_name":"stderr","time":14174.786583562,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":14174.786584262,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":14183.918262877,"data":"[SimPO+BC] Built 4988 clean on-policy preference pairs across 4800 prompts\n"}
+,{"stream_name":"stdout","time":14212.64978373,"data":"SIMPO_PROGRESS step 1/156 loss=4.9769 lr=1.60e-06\n"}
+,{"stream_name":"stdout","time":14948.353082387,"data":"SIMPO_PROGRESS step 25/156 loss=5.6560 lr=1.13e-05\n"}
+,{"stream_name":"stdout","time":15737.187003071,"data":"SIMPO_PROGRESS step 50/156 loss=5.6154 lr=9.21e-06\n"}
+,{"stream_name":"stdout","time":16513.346437222,"data":"SIMPO_PROGRESS step 75/156 loss=5.4487 lr=6.36e-06\n"}
+,{"stream_name":"stdout","time":17290.44449471,"data":"SIMPO_PROGRESS step 100/156 loss=5.3514 lr=3.43e-06\n"}
+,{"stream_name":"stdout","time":18066.501928573,"data":"SIMPO_PROGRESS step 125/156 loss=5.3051 lr=1.13e-06\n"}
+,{"stream_name":"stdout","time":18851.026523785,"data":"SIMPO_PROGRESS step 150/156 loss=5.2648 lr=4.37e-08\n"}
+,{"stream_name":"stdout","time":19037.434407059,"data":"SIMPO_PROGRESS step 156/156 loss=5.2531 lr=0.00e+00\n"}
+,{"stream_name":"stdout","time":19037.727797536,"data":"Saved SimPO+BC LoRA adapter at /kaggle/working/taskqa_runs/_trained_adapter/lora.safetensors\n"}
+,{"stream_name":"stdout","time":19037.881190259,"data":"Unwrapped \u0026 folded 280 LoRALinear modules into native nn.Linear!\n"}
+,{"stream_name":"stdout","time":19046.169613434,"data":"Inference active on 1 GPU(s): ['cuda:0']\n"}
+,{"stream_name":"stdout","time":21416.908129673,"data":"Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 39.5m\n"}
+,{"stream_name":"stdout","time":26250.19894995,"data":"Generated 10392 items (n_samples=0, T=0.7) across 1 GPU(s) in 80.3m\n"}
+,{"stream_name":"stderr","time":26260.884038599,"data":"[transformers] \u001b[1mElectraModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert\n"}
+,{"stream_name":"stderr","time":26260.884064069,"data":"Key                                               | Status     |  | \n"}
+,{"stream_name":"stderr","time":26260.884075599,"data":"--------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26260.884076769,"data":"discriminator_predictions.dense.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26260.884077549,"data":"discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26260.884078399,"data":"discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26260.884079119,"data":"discriminator_predictions.dense.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26260.884079869,"data":"\n"}
+,{"stream_name":"stderr","time":26260.884080679,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26260.884081489,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26260.884082459,"data":"\n"}
+,{"stream_name":"stderr","time":26260.884083189,"data":"[transformers] \u001b[1mElectraModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert\n"}
+,{"stream_name":"stderr","time":26260.884084129,"data":"Key                                               | Status     |  | \n"}
+,{"stream_name":"stderr","time":26260.884084979,"data":"--------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26260.884085799,"data":"discriminator_predictions.dense.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26260.884086549,"data":"discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26260.884087259,"data":"discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26260.884087989,"data":"discriminator_predictions.dense.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26260.884088719,"data":"\n"}
+,{"stream_name":"stderr","time":26260.884089869,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26260.884090609,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26265.972959727,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":26265.972987097,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26265.972988597,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26265.972989587,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.972990437,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.972991187,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.972991917,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.972992627,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.972993337,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.972994067,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.972994807,"data":"\n"}
+,{"stream_name":"stderr","time":26265.972995517,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26265.972996247,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26265.973007507,"data":"\n"}
+,{"stream_name":"stderr","time":26265.973008427,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":26265.973009357,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26265.973010167,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26265.973010887,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.973011617,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.973012337,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.973013057,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.973013787,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.973014487,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.973015207,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26265.973015937,"data":"\n"}
+,{"stream_name":"stderr","time":26265.973016657,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26265.973017407,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26270.797138609,"data":"WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')\n"}
+,{"stream_name":"stderr","time":26270.797163709,"data":"\n"}
+,{"stream_name":"stderr","time":26270.797165319,"data":"WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')\n"}
+,{"stream_name":"stderr","time":26270.797429919,"data":"WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.\n"}
+,{"stream_name":"stderr","time":26270.797432509,"data":"\n"}
+,{"stream_name":"stderr","time":26270.797433339,"data":"WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.\n"}
+,{"stream_name":"stderr","time":26270.797693259,"data":"WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.\n"}
+,{"stream_name":"stderr","time":26270.797695849,"data":"\n"}
+,{"stream_name":"stderr","time":26270.797696569,"data":"WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.\n"}
+,{"stream_name":"stderr","time":26271.276171351,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":26271.276190321,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26271.276191481,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26271.276192311,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276193051,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276193901,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276204751,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276205741,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276206481,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276207361,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276208101,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276208811,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276209581,"data":"\n"}
+,{"stream_name":"stderr","time":26271.276210301,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26271.276211031,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26271.276212031,"data":"\n"}
+,{"stream_name":"stderr","time":26271.276212741,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":26271.276213691,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26271.276214461,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26271.276215201,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276215941,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276216661,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276217411,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276218161,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276219331,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276220091,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276220831,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276221551,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26271.276222291,"data":"\n"}
+,{"stream_name":"stderr","time":26271.276223001,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26271.276223741,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26272.672406867,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":26272.672430947,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26272.672432717,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26272.672433717,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672434487,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672435307,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672445567,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672446527,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672447257,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672448067,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672448797,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672449527,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672450287,"data":"\n"}
+,{"stream_name":"stderr","time":26272.672451097,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26272.672451837,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26272.672452807,"data":"\n"}
+,{"stream_name":"stderr","time":26272.672453517,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":26272.672454627,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26272.672455387,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26272.672456107,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672456827,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672457567,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672458287,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672458997,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672459727,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672460437,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672461167,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672461887,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26272.672462627,"data":"\n"}
+,{"stream_name":"stderr","time":26272.672463327,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26272.672464027,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26276.983098036,"data":"[transformers] \u001b[1mElectraModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert\n"}
+,{"stream_name":"stderr","time":26276.983123006,"data":"Key                                               | Status     |  | \n"}
+,{"stream_name":"stderr","time":26276.983124556,"data":"--------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26276.983125476,"data":"discriminator_predictions.dense.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26276.983126286,"data":"discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26276.983126996,"data":"discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26276.983137226,"data":"discriminator_predictions.dense.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26276.983138176,"data":"\n"}
+,{"stream_name":"stderr","time":26276.983138866,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26276.983139736,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26276.983140686,"data":"\n"}
+,{"stream_name":"stderr","time":26276.983141396,"data":"[transformers] \u001b[1mElectraModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert\n"}
+,{"stream_name":"stderr","time":26276.983142336,"data":"Key                                               | Status     |  | \n"}
+,{"stream_name":"stderr","time":26276.983143166,"data":"--------------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26276.983143876,"data":"discriminator_predictions.dense.weight            | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26276.983144696,"data":"discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26276.983145406,"data":"discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26276.983146116,"data":"discriminator_predictions.dense.bias              | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26276.983146856,"data":"\n"}
+,{"stream_name":"stderr","time":26276.983147546,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26276.983148256,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26283.229855949,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":26283.229878979,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26283.229880839,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26283.229882169,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229883299,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229884249,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229885259,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229886279,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229887229,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229888169,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229889149,"data":"\n"}
+,{"stream_name":"stderr","time":26283.229890109,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26283.229891049,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26283.229892229,"data":"\n"}
+,{"stream_name":"stderr","time":26283.229893649,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":26283.229894839,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26283.229900389,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26283.229901329,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229902109,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229902839,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229903649,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229904469,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229905179,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229905919,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26283.229906639,"data":"\n"}
+,{"stream_name":"stderr","time":26283.229907369,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26283.229908059,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26289.893820308,"data":"WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')\n"}
+,{"stream_name":"stderr","time":26289.893852558,"data":"\n"}
+,{"stream_name":"stderr","time":26289.893854238,"data":"WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')\n"}
+,{"stream_name":"stderr","time":26289.894343638,"data":"WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.\n"}
+,{"stream_name":"stderr","time":26289.894347128,"data":"\n"}
+,{"stream_name":"stderr","time":26289.894348048,"data":"WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.\n"}
+,{"stream_name":"stderr","time":26289.894600968,"data":"WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.\n"}
+,{"stream_name":"stderr","time":26289.894603688,"data":"\n"}
+,{"stream_name":"stderr","time":26289.894604448,"data":"WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.\n"}
+,{"stream_name":"stderr","time":26290.376690679,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":26290.376707799,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26290.376708849,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26290.376709699,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376710529,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376711279,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376712119,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376712939,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376713679,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376714429,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376727919,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376728819,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376729589,"data":"\n"}
+,{"stream_name":"stderr","time":26290.376730289,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26290.376731129,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26290.376732219,"data":"\n"}
+,{"stream_name":"stderr","time":26290.376732949,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":26290.376733939,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26290.376734789,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26290.376735609,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376736439,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376737179,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376737929,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376738679,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376739419,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376740179,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376740919,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376741669,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26290.376742409,"data":"\n"}
+,{"stream_name":"stderr","time":26290.376743119,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26290.376743869,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26292.197176411,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":26292.197206581,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26292.197208291,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26292.197209351,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197210171,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197210971,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197211701,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197212501,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197213301,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197214101,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197228051,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197245101,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197246641,"data":"\n"}
+,{"stream_name":"stderr","time":26292.197247431,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26292.197248201,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26292.197249231,"data":"\n"}
+,{"stream_name":"stderr","time":26292.197249971,"data":"[transformers] \u001b[1mBertModel LOAD REPORT\u001b[0m from: /kaggle/input/notebooks/huyenco/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only\n"}
+,{"stream_name":"stderr","time":26292.197250971,"data":"Key                                        | Status     |  | \n"}
+,{"stream_name":"stderr","time":26292.197251841,"data":"-------------------------------------------+------------+--+-\n"}
+,{"stream_name":"stderr","time":26292.197252641,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197253421,"data":"cls.seq_relationship.weight                | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197254241,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197254981,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197255801,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197256541,"data":"cls.seq_relationship.bias                  | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197257251,"data":"cls.predictions.decoder.bias               | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197257961,"data":"cls.predictions.decoder.weight             | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197258701,"data":"cls.predictions.bias                       | UNEXPECTED |  | \n"}
+,{"stream_name":"stderr","time":26292.197259451,"data":"\n"}
+,{"stream_name":"stderr","time":26292.197260161,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":26292.197260881,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":26296.173193552,"data":"WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')\n"}
+,{"stream_name":"stderr","time":26296.173225972,"data":"\n"}
+,{"stream_name":"stderr","time":26296.173227792,"data":"WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')\n"}
+,{"stream_name":"stderr","time":26296.173448992,"data":"WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.\n"}
+,{"stream_name":"stderr","time":26296.173454822,"data":"\n"}
+,{"stream_name":"stderr","time":26296.173455992,"data":"WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.\n"}
+,{"stream_name":"stderr","time":26296.173693792,"data":"WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.\n"}
+,{"stream_name":"stderr","time":26296.173697842,"data":"\n"}
+,{"stream_name":"stderr","time":26296.173698722,"data":"WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.\n"}
+,{"stream_name":"stdout","time":26298.160637103,"data":"DEV_TEST đã sinh task.zip và NIÊM PHONG điểm tại /kaggle/working/taskqa_runs/20261205T124152_E15_simpo_bc_align_efcc49e3/sealed_dev_test (chỉ mở bằng tools/unseal_dev_test.py khi chốt phương pháp).\n"}
+,{"stream_name":"stdout","time":26298.160672233,"data":"\n"}
+,{"stream_name":"stdout","time":26298.160673453,"data":"===== KẾT QUẢ DEV [E15_simpo_bc_align] =====\n"}
+,{"stream_name":"stdout","time":26298.160674483,"data":"Macro BS-F1: 56.87 (0.5687) | BS-P: 56.12 | BS-R: 58.54 | ROUGE-L: 23.78 | Script: 99.96%\n"}
+,{"stream_name":"stdout","time":26298.160675343,"data":"lang    n     BS_F1      BS_P      BS_R   ROUGE_L     Script  pred_words  gold_words   ROUGE_1   ROUGE_2    METEOR      BLEU\n"}
+,{"stream_name":"stdout","time":26298.160676263,"data":"  as  157 56.132552 55.436206 57.601741 23.982094 100.000000   30.898089   28.490446 28.636671 11.853037 23.668653 12.151521\n"}
+,{"stream_name":"stdout","time":26298.160677083,"data":"  bn 1883 53.972475 51.903559 57.721338 20.235543  99.946893   32.149230   26.527350 24.438552  8.902010 20.937897  8.076840\n"}
+,{"stream_name":"stdout","time":26298.160677893,"data":"  en 1820 60.865820 60.956436 61.295648 28.476876  99.890110   40.176923   39.550549 37.764285 15.447686 29.593423 15.326241\n"}
+,{"stream_name":"stdout","time":26298.160678693,"data":"  hi 1286 56.491142 56.194368 57.554051 22.432715 100.000000   39.464230   34.966563 30.024036  9.951666 22.977936  7.504341\n"}
+,{"stream_name":"stdout","time":26298.160679613,"data":"\n"}
+,{"stream_name":"stdout","time":26298.160680333,"data":"Theo vùng (lang_region):\n"}
+,{"stream_name":"stdout","time":26298.160681193,"data":"lang_region    n     BS_F1      BS_P      BS_R   ROUGE_L     Script  pred_words  gold_words\n"}
+,{"stream_name":"stdout","time":26298.160682003,"data":"      as_in  157 56.132552 55.436206 57.601741 20.208212 100.000000   30.898089   28.490446\n"}
+,{"stream_name":"stdout","time":26298.160682803,"data":"      bn_bd  953 55.284439 54.022039 57.874318 18.813763 100.000000   32.923400   31.623295\n"}
+,{"stream_name":"stdout","time":26298.160683573,"data":"      bn_in  930 52.628063 49.732687 57.564574 15.794664  99.892473   31.355914   21.305376\n"}
+,{"stream_name":"stdout","time":26298.160684433,"data":"      en_bd  656 61.143647 61.296421 61.556836 25.878827 100.000000   40.057927   41.265244\n"}
+,{"stream_name":"stdout","time":26298.160685203,"data":"      en_qa 1164 60.709244 60.764829 61.148450 26.038302  99.828179   40.243986   38.584192\n"}
+,{"stream_name":"stdout","time":26298.160685983,"data":"      hi_in 1286 56.491142 56.194368 57.554051 20.399081 100.000000   39.464230   34.966563\n"}
+,{"stream_name":"stdout","time":26298.160686773,"data":"Moved adapter to /kaggle/working/taskqa_runs/20261205T124152_E15_simpo_bc_align_efcc49e3/best_model/lora.safetensors\n"}
+,{"stream_name":"stdout","time":26298.160687603,"data":"Run directory: /kaggle/working/taskqa_runs/20261205T124152_E15_simpo_bc_align_efcc49e3\n"}
+,{"stream_name":"stderr","time":26302.430752462,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":26302.430771322,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":26302.566226689,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":26302.566251439,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":26303.078254763,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":26303.126092981,"data":"[NbConvertApp] Writing 367870 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":26304.378687453,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26304.954661451,"data":"[NbConvertApp] Writing 1192111 bytes to __results__.html\n"}
+]

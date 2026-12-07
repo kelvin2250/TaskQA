@@ -1,0 +1,2724 @@
+{
+  "accounts": [
+    "default",
+    "acc7"
+  ],
+  "default_profile": "rtx",
+  "max_per_account": 1,
+  "budget_hours": 140.0,
+  "halt_if_bs_f1_below": 25.0,
+  "halt_after_failures": 12,
+  "keep_alive": true,
+  "jobs": [
+    {
+      "id": "W0-smoke-qwen7b",
+      "wave": "W0",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "default",
+      "experiment": "E4_lora_as_up",
+      "name": "smoke",
+      "allow_low": true,
+      "kernels": [
+        "stage-qwen25-7b-instruct"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct"
+      },
+      "why": "Smoke Gate trên RTX PRO 6000 (96GB): xác nhận Qwen2.5-7B offline + bộ chấm Layer-9 BERTScore & csebuetnlp normalizer"
+    },
+    {
+      "id": "W0-smoke-qwen14b",
+      "wave": "W0",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc5",
+      "experiment": "E4_lora_as_up",
+      "name": "smoke14b",
+      "allow_low": true,
+      "models": [
+        "qwen-lm/qwen2.5/transformers/14b-instruct/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen2.5-14B-Instruct",
+        "MODEL_HINT": "14b-instruct"
+      },
+      "why": "Smoke Gate trên RTX PRO 6000 (96GB): xác nhận mount Kaggle Model Qwen2.5-14B-Instruct BF16 + LoRA VRAM guard"
+    },
+    {
+      "id": "W0-smoke-qwen32b",
+      "wave": "W0",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc7",
+      "experiment": "E4_lora_as_up",
+      "name": "smoke32b",
+      "allow_low": true,
+      "models": [
+        "qwen-lm/qwen2.5/transformers/32b-instruct/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen2.5-32B-Instruct",
+        "MODEL_HINT": "32b-instruct"
+      },
+      "why": "Smoke Gate trên RTX PRO 6000 (96GB): xác nhận mount Kaggle Model Qwen2.5-32B-Instruct BF16 (~65GB) + grad_ckpt không OOM"
+    },
+    {
+      "id": "W0-smoke-aya32b",
+      "wave": "W0",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc6",
+      "experiment": "E4_lora_as_up",
+      "name": "smokeaya32b",
+      "allow_low": true,
+      "models": [
+        "cohereforai/aya-expanse/transformers/32b/3"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "CohereForAI/aya-expanse-32b",
+        "MODEL_HINT": "aya-expanse"
+      },
+      "why": "Smoke Gate trên RTX PRO 6000 (96GB): xác nhận mount Kaggle Model Cohere Aya-Expanse-32B BF16 (~64GB) + multilingual chat template"
+    },
+    {
+      "id": "W1-E1-lora-minimal-qwen7b",
+      "wave": "W1",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc2",
+      "after": [
+        "W0-smoke-qwen7b"
+      ],
+      "experiment": "E1_lora_minimal",
+      "kernels": [
+        "stage-qwen25-7b-instruct"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct"
+      },
+      "why": "H0a Matched Control: SFT LoRA cơ bản theo đúng prompt mẫu của BTC trên Qwen2.5-7B (RTX PRO 6000)"
+    },
+    {
+      "id": "W1-E2-lora-geo-qwen7b",
+      "wave": "W1",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc4",
+      "after": [
+        "W0-smoke-qwen7b"
+      ],
+      "experiment": "E2_lora_geo",
+      "kernels": [
+        "stage-qwen25-7b-instruct"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct"
+      },
+      "why": "H0b Matched Control vs E1: tách rõ Geo-Persona vùng (Dhaka/Kolkata/Assam/Delhi/Doha) lúc SFT"
+    },
+    {
+      "id": "W1-E3-lora-bm25-qwen7b",
+      "wave": "W1",
+      "enabled": true,
+      "profile": "rtx",
+      "after": [
+        "W0-smoke-qwen7b"
+      ],
+      "experiment": "E3_lora_bm25_2s",
+      "kernels": [
+        "stage-qwen25-7b-instruct"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct"
+      },
+      "why": "H0c Matched Control vs E2: bổ sung 2-shot In-Domain Regional Unicode-BM25 Exemplars"
+    },
+    {
+      "id": "W1-E4-lora-asup4-qwen7b",
+      "wave": "W1",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "default",
+      "after": [
+        "W0-smoke-qwen7b"
+      ],
+      "experiment": "E4_lora_as_up",
+      "kernels": [
+        "stage-qwen25-7b-instruct"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct"
+      },
+      "why": "H0d Matched Control vs E3: Upsample Assamese x4 (25% trọng số Macro 2B-All) trên Qwen2.5-7B"
+    },
+    {
+      "id": "W1-B1-qwen14b-asup4",
+      "wave": "W1",
+      "enabled": true,
+      "profile": "rtx",
+      "after": [
+        "W0-smoke-qwen14b"
+      ],
+      "experiment": "E4_lora_as_up",
+      "name": "qwen14b",
+      "models": [
+        "qwen-lm/qwen2.5/transformers/14b-instruct/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-14B-Instruct",
+        "MODEL_HINT": "14b-instruct",
+        "LEARNING_RATE": 0.00015
+      },
+      "why": "H1a Backbone Scaling vs W1-E4 (7B): nâng single multilingual model lên Qwen2.5-14B-Instruct BF16 trên 96GB RTX PRO 6000"
+    },
+    {
+      "id": "W1-B2-qwen32b-asup4",
+      "wave": "W1",
+      "enabled": false,
+      "profile": "rtx",
+      "after": [
+        "W1-B3-aya32b-asup4"
+      ],
+      "experiment": "E4_lora_as_up",
+      "name": "qwen32b",
+      "models": [
+        "qwen-lm/qwen2.5/transformers/32b-instruct/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-32B-Instruct",
+        "MODEL_HINT": "32b-instruct",
+        "LEARNING_RATE": 0.0001
+      },
+      "why": "H1b Backbone Scaling vs W1-E4 (7B) & B1 (14B): nâng single multilingual model lên Qwen2.5-32B-Instruct BF16 trên 96GB RTX PRO 6000"
+    },
+    {
+      "id": "W1-B3-aya32b-asup4",
+      "wave": "W1",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc6",
+      "after": [
+        "W0-smoke-aya32b"
+      ],
+      "experiment": "E4_lora_as_up",
+      "name": "aya32b",
+      "models": [
+        "cohereforai/aya-expanse/transformers/32b/3"
+      ],
+      "set": {
+        "MODEL_NAME": "CohereForAI/aya-expanse-32b",
+        "MODEL_HINT": "aya-expanse",
+        "LEARNING_RATE": 0.0001
+      },
+      "why": "H1c Multilingual Specialist 32B vs Qwen2.5-32B: kiểm định Cohere Aya-Expanse-32B BF16 trên 96GB RTX PRO 6000"
+    },
+    {
+      "id": "W2-smoke-qwen3-14b",
+      "wave": "W2_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokeq314b",
+      "allow_low": true,
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00015
+      },
+      "why": "Smoke Gate RTX PRO 6000: xác nhận Qwen3-14B (enable_thinking=False) + Engine v2 (CLEAN_TRAIN, UniMax-2B, AS_ORTHO_FIX)"
+    },
+    {
+      "id": "W2-smoke-qwen3-32b",
+      "wave": "W2_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokeq332b",
+      "allow_low": true,
+      "models": [
+        "qwen-lm/qwen-3/transformers/32b/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3-32B",
+        "MODEL_HINT": "32b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.0001
+      },
+      "why": "Smoke Gate RTX PRO 6000: xác nhận Qwen3-32B 61GB BF16 (enable_thinking=False) + Engine v2 không OOM"
+    },
+    {
+      "id": "W2-smoke-gemma3-27b",
+      "wave": "W2_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokeg327b",
+      "allow_low": true,
+      "models": [
+        "google/gemma-3/transformers/gemma-3-27b-it/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "google/gemma-3-27b-it",
+        "MODEL_HINT": "gemma-3-27b-it",
+        "LEARNING_RATE": 8e-05
+      },
+      "why": "Smoke Gate RTX PRO 6000: xác nhận Gemma-3-27B-IT (unwrap language_model, 262k vocab) trên 96GB BF16"
+    },
+    {
+      "id": "W2-C2-qwen3-32b-unimax",
+      "wave": "W2",
+      "enabled": true,
+      "profile": "rtx",
+      "accounts": [
+        "default",
+        "acc4",
+        "acc5",
+        "acc6",
+        "acc7"
+      ],
+      "after": [
+        "W2-smoke-qwen3-32b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "q332b",
+      "models": [
+        "qwen-lm/qwen-3/transformers/32b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-32B",
+        "MODEL_HINT": "32b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00014,
+        "EXEMPLAR_DROPOUT": 0.5,
+        "SLICE_WEIGHTS": {
+          "as_in": 3.0,
+          "hi_in": 1.0,
+          "bn_in": 0.8,
+          "bn_bd": 0.7,
+          "en_bd": 0.85,
+          "en_qa": 0.7
+        }
+      },
+      "why": "H1e Heavyweight Flagship Qwen3-32B BF16 (61GB trên 96GB RTX PRO 6000, non-thinking) + UniMax-32B Fast Clean PAA (~2.5h)"
+    },
+    {
+      "id": "W2-C1-qwen3-14b-unimax",
+      "wave": "W2",
+      "enabled": true,
+      "profile": "rtx",
+      "after": [
+        "W2-smoke-qwen3-14b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "q314b",
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.0002
+      },
+      "why": "H1d Backbone Upgrade Qwen2.5-14B -> Qwen3-14B (119 ngôn ngữ, 36T tokens, non-thinking) + UniMax-2B Clean PAA"
+    },
+    {
+      "id": "W2-C3-gemma3-27b-unimax",
+      "wave": "W2",
+      "enabled": false,
+      "profile": "rtx",
+      "accounts": [
+        "default",
+        "acc4",
+        "acc5",
+        "acc6",
+        "acc7"
+      ],
+      "after": [
+        "W2-smoke-gemma3-27b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "g327b",
+      "models": [
+        "google/gemma-3/transformers/gemma-3-27b-it/1"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-3-27b-it",
+        "MODEL_HINT": "gemma-3-27b-it",
+        "LEARNING_RATE": 0.00012,
+        "EXEMPLAR_DROPOUT": 0.5,
+        "SLICE_WEIGHTS": {
+          "as_in": 3.0,
+          "hi_in": 1.0,
+          "bn_in": 0.8,
+          "bn_bd": 0.7,
+          "en_bd": 0.85,
+          "en_qa": 0.7
+        }
+      },
+      "why": "H1f Gemma-3-27B-IT (262k SentencePiece vocab mạnh Indic/Bangla/Assamese) + UniMax-27B Fast Clean PAA (~2.4h) trên 96GB RTX PRO 6000"
+    },
+    {
+      "id": "W2-C4-qwen3-14b-neftune-s1337",
+      "wave": "W2",
+      "enabled": true,
+      "profile": "rtx",
+      "after": [
+        "W2-smoke-qwen3-14b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "q314bneft",
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.0002,
+        "METHOD": "neftune",
+        "SEED": 1337
+      },
+      "why": "H2c NEFTune + Seed 1337 trên Qwen3-14B: kiểm định chống overfit và tạo checkpoint đa dạng cho KnOTS-TIES DeltaW Merge"
+    },
+    {
+      "id": "W3-smoke-qwen3-14b-rag",
+      "wave": "W3_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokeq314brag",
+      "allow_low": true,
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 21.0,
+        "RAG_CATEGORIES": [
+          "cloths",
+          "names",
+          "literature",
+          "geography",
+          "education",
+          "events",
+          "travel"
+        ]
+      },
+      "why": "Smoke Gate RTX PRO 6000: kiểm chứng Engine v2.2 + 3x Title-BM25 Gated Cultural Wiki RAG (77,333 đoạn văn 4 ngôn ngữ không rò rỉ)"
+    },
+    {
+      "id": "W3-smoke-simpo-mbr",
+      "wave": "W3_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "experiment": "E15_simpo_bc_align",
+      "name": "smokesimpombr",
+      "allow_low": true,
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DECODE_MODE": "mbr_bertscore",
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N": 6
+      },
+      "why": "Superseded by W3-smoke-v23-merge-mbr and W3-smoke-v23-simpo-janus (Engine v2.3)"
+    },
+    {
+      "id": "W2-A1-qwen25-7b-unimax",
+      "wave": "W2",
+      "enabled": false,
+      "profile": "rtx",
+      "after": [
+        "W0-smoke-qwen7b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "q257b",
+      "kernels": [
+        "stage-qwen25-7b-instruct"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct",
+        "LEARNING_RATE": 0.00022
+      },
+      "why": "Disabled: Qwen3-14B (57.60) strictly dominates 7B family"
+    },
+    {
+      "id": "W2-C5-qwen3-32b-neftune-s1337",
+      "wave": "W2",
+      "enabled": false,
+      "profile": "rtx",
+      "accounts": [
+        "default",
+        "acc4",
+        "acc5",
+        "acc6",
+        "acc7"
+      ],
+      "after": [
+        "W2-smoke-qwen3-32b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "q332bneft",
+      "models": [
+        "qwen-lm/qwen-3/transformers/32b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-32B",
+        "MODEL_HINT": "32b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00014,
+        "METHOD": "neftune",
+        "SEED": 1337,
+        "EXEMPLAR_DROPOUT": 0.55,
+        "SLICE_WEIGHTS": {
+          "as_in": 3.0,
+          "hi_in": 1.0,
+          "bn_in": 0.8,
+          "bn_bd": 0.7,
+          "en_bd": 0.85,
+          "en_qa": 0.7
+        }
+      },
+      "why": "Disabled obsolete v2.2 0.7x job; replaced by W3-X1-qwen3-32b-v23-clean"
+    },
+    {
+      "id": "W3-C1-qwen3-14b-v22-rag",
+      "wave": "W3",
+      "enabled": false,
+      "profile": "rtx",
+      "after": [
+        "W3-smoke-qwen3-14b-rag"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "q314bv22rag",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.0002,
+        "SEED": 2027,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 21.0,
+        "RAG_CATEGORIES": [
+          "cloths",
+          "names",
+          "literature",
+          "geography",
+          "education",
+          "events",
+          "travel"
+        ]
+      },
+      "why": "Disabled obsolete Engine v2.2 RAG job"
+    },
+    {
+      "id": "W3-C2-qwen3-32b-v22-rag",
+      "wave": "W3",
+      "enabled": false,
+      "profile": "rtx",
+      "accounts": [
+        "default",
+        "acc4",
+        "acc5",
+        "acc6",
+        "acc7"
+      ],
+      "after": [
+        "W3-smoke-qwen3-14b-rag",
+        "W2-smoke-qwen3-32b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "q332bv22rag",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/32b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-32B",
+        "MODEL_HINT": "32b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00014,
+        "SEED": 2027,
+        "EXEMPLAR_DROPOUT": 0.55,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 21.0,
+        "RAG_CATEGORIES": [
+          "cloths",
+          "names",
+          "literature",
+          "geography",
+          "education",
+          "events",
+          "travel"
+        ],
+        "SLICE_WEIGHTS": {
+          "as_in": 3.0,
+          "hi_in": 1.0,
+          "bn_in": 0.8,
+          "bn_bd": 0.7,
+          "en_bd": 0.85,
+          "en_qa": 0.7
+        }
+      },
+      "why": "Disabled obsolete Engine v2.2 RAG job"
+    },
+    {
+      "id": "W3-S1-qwen3-14b-simpo-bc",
+      "wave": "W3",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc2",
+      "after": [
+        "W2-C4-qwen3-14b-neftune-s1337",
+        "W3-smoke-simpo-mbr"
+      ],
+      "experiment": "E15_simpo_bc_align",
+      "name": "q314bsimpo",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-q314bneft"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_ADAPTER": "taskqa-e13-unimax-clean-v1-q314bneft",
+        "PREF_PROMPTS": 4800,
+        "PREF_K": 4,
+        "LEARNING_RATE": 1.2e-05
+      },
+      "why": "Disabled v2.2 SimPO job; superseded by W3-S1-qwen3-14b-simpo-v23"
+    },
+    {
+      "id": "W2-A2-qwen25-14b-unimax",
+      "wave": "W2",
+      "enabled": false,
+      "profile": "rtx",
+      "after": [
+        "W0-smoke-qwen14b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "q2514b",
+      "models": [
+        "qwen-lm/qwen2.5/transformers/14b-instruct/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-14B-Instruct",
+        "MODEL_HINT": "14b-instruct",
+        "LEARNING_RATE": 0.0002
+      },
+      "why": "H2b Matched Control vs W1-B1 (cùng Qwen2.5-14B): đo hiệu quả Engine v2 UniMax-2B trên quy mô 14B BF16"
+    },
+    {
+      "id": "W3-smoke-v23-merge-mbr",
+      "wave": "W3A_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc6",
+      "experiment": "E16_deltaw_merge_mbr",
+      "name": "smokev23mm",
+      "allow_low": true,
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "SAMPLE_N_BY_LANG": {
+          "as": 6,
+          "hi": 4,
+          "bn": 4,
+          "en": 4
+        },
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "c4_clean",
+            "adapters": [
+              "c4_s1337_neft"
+            ],
+            "method": "linear",
+            "weights": [
+              1.0
+            ],
+            "norm_preserve": false
+          },
+          {
+            "name": "slerp_38_62",
+            "adapters": [
+              "c1_s42_base",
+              "c4_s1337_neft"
+            ],
+            "method": "slerp",
+            "weights": [
+              0.38,
+              0.62
+            ],
+            "norm_preserve": true
+          },
+          {
+            "name": "norm_knots_42_58",
+            "adapters": [
+              "c1_s42_base",
+              "c4_s1337_neft"
+            ],
+            "method": "knots_ties",
+            "weights": [
+              0.42,
+              0.58
+            ],
+            "density": 0.65,
+            "norm_preserve": true
+          }
+        ]
+      },
+      "why": "Wave 3A Smoke Gate (RTX PRO 6000): verify Engine v2.3 MERGE_SWEEP_SPECS (QR-KnOTS + SLERP + CPU W0 restore) + SAMPLE_N_BY_LANG + (region, med_len) CULTURA-MBR + 0 boundary skips"
+    },
+    {
+      "id": "W3-smoke-v23-simpo-janus",
+      "wave": "W3A_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc2",
+      "experiment": "E15_simpo_bc_align",
+      "name": "smokev23sj",
+      "allow_low": true,
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_ADAPTER": "c4_s1337_neft",
+        "TAG_EXEMPLAR_MATCH": true,
+        "ADAPTIVE_BUDGET": true
+      },
+      "why": "Wave 3A Smoke Gate (RTX PRO 6000): verify Engine v2.3 temporary LoRA fold/restore + true on-policy length-filtered SimPO+BC + TAG_EXEMPLAR_MATCH + ADAPTIVE_BUDGET"
+    },
+    {
+      "id": "W3-smoke-v23-synth",
+      "wave": "W3A_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc7",
+      "experiment": "E17_synth_as_bridge",
+      "name": "smokev23syn3",
+      "allow_low": true,
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "c4_s1337_neft"
+      },
+      "why": "Wave 3A Smoke Gate (RTX PRO 6000): verify Engine v2.3 SYNTH_EXPORT_MODE (pan-Indian hi_in/bn_in -> verified Assamese as_bridge_train.jsonl + best_dev_summary.json)"
+    },
+    {
+      "id": "W3-I1-qwen3-14b-merge-sweep",
+      "wave": "W3B",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc6",
+      "after": [
+        "W3-smoke-v23-merge-mbr"
+      ],
+      "experiment": "E16_deltaw_merge_mbr",
+      "name": "w3i1merge",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DECODE_MODE": "greedy",
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "c4_clean",
+            "adapters": [
+              "c4_s1337_neft"
+            ],
+            "method": "linear",
+            "weights": [
+              1.0
+            ],
+            "norm_preserve": false
+          },
+          {
+            "name": "linear_32_68",
+            "adapters": [
+              "c1_s42_base",
+              "c4_s1337_neft"
+            ],
+            "method": "linear",
+            "weights": [
+              0.32,
+              0.68
+            ],
+            "norm_preserve": true
+          },
+          {
+            "name": "slerp_28_72",
+            "adapters": [
+              "c1_s42_base",
+              "c4_s1337_neft"
+            ],
+            "method": "slerp",
+            "weights": [
+              0.28,
+              0.72
+            ],
+            "norm_preserve": true
+          },
+          {
+            "name": "norm_knots_35_65",
+            "adapters": [
+              "c1_s42_base",
+              "c4_s1337_neft"
+            ],
+            "method": "knots_ties",
+            "weights": [
+              0.35,
+              0.65
+            ],
+            "density": 0.65,
+            "norm_preserve": true
+          }
+        ]
+      },
+      "why": "S1+S2 Single-Kernel Merge Sweep on Qwen3-14B (acc6): evaluates skip-free c4_clean, Linear([0.32,0.68]), SLERP([0.28,0.72]), and NormKnOTS([0.35,0.65]) on Dev and packages dev_test for winner"
+    },
+    {
+      "id": "W3-M0-qwen3-14b-cultura-mbr",
+      "wave": "W3B",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc5",
+      "after": [
+        "W3-smoke-v23-merge-mbr"
+      ],
+      "experiment": "E16_deltaw_merge_mbr",
+      "name": "w3m0mbr",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "MERGE_ADAPTERS": [
+          "c1_s42_base",
+          "c4_s1337_neft"
+        ],
+        "MERGE_METHOD": "knots_ties",
+        "MERGE_WEIGHTS": [
+          0.35,
+          0.65
+        ],
+        "MERGE_DENSITY": 0.65,
+        "NORM_PRESERVE": true,
+        "DECODE_MODE": "mbr_bertscore",
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 4,
+          "bn": 4,
+          "en": 4
+        },
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.5,
+        "MBR_GREEDY_WEIGHT": 1.25
+      },
+      "why": "S3 Leverage-Weighted (region, med_len)-Calibrated CULTURA-MBR on NormKnOTS([0.35, 0.65], C1+C4) Qwen3-14B (acc5, <12h safe) + exports dev_mbr_cands.jsonl"
+    },
+    {
+      "id": "W3-S1-qwen3-14b-simpo-v23",
+      "wave": "W3B",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc2",
+      "after": [
+        "W3-smoke-v23-simpo-janus",
+        "W3-smoke-v23-merge-mbr"
+      ],
+      "experiment": "E15_simpo_bc_align",
+      "name": "w3s1simpo",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_ADAPTER": "c4_s1337_neft",
+        "PREF_PROMPTS": 4800,
+        "PREF_K": 5,
+        "LEARNING_RATE": 1.2e-05,
+        "SEED": 1337
+      },
+      "why": "S4 True On-Policy Length-Filtered SimPO+BC on Qwen3-14B from c4_s1337_neft (acc2): is_train=False prompt match, pure on-policy F1>=0.50, 2 disjoint as pairs, region-aware shaping"
+    },
+    {
+      "id": "W3-T3-qwen3-14b-janus-s2027",
+      "wave": "W3B",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc4",
+      "after": [
+        "W3-smoke-v23-simpo-janus",
+        "W3-smoke-v23-merge-mbr"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w3t3janus",
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.0002,
+        "SEED": 2027,
+        "TAG_EXEMPLAR_MATCH": true,
+        "ADAPTIVE_BUDGET": true
+      },
+      "why": "S5 Janus Match-Tagged Exemplars ([HIGH MATCH] vs [STYLE-ONLY]) + Adaptive Factoid Budget SFT on Qwen3-14B s2027 (acc4)"
+    },
+    {
+      "id": "W3-P0-synth-as-bridge",
+      "wave": "W3B",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc7",
+      "after": [
+        "W3-smoke-v23-synth",
+        "W3-smoke-v23-merge-mbr"
+      ],
+      "experiment": "E17_synth_as_bridge",
+      "name": "p0",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "c4_s1337_neft",
+        "SYNTH_MAX_ITEMS": 1650,
+        "EVAL_DEV_TEST": false
+      },
+      "why": "S6a Zero-Leakage Pan-Indian (hi_in/bn_in train) -> Verified Assamese Knowledge Bridge (~1,400 pairs in /kaggle/working/as_bridge_train.jsonl) on acc7"
+    },
+    {
+      "id": "W3-T4-qwen3-14b-as-bridge",
+      "wave": "W3B",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc7",
+      "after": [
+        "W3-P0-synth-as-bridge"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w3t4asbridge",
+      "kernels": [
+        "taskqa-e17-synth-as-bridge-p0"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.0002,
+        "SEED": 3407,
+        "SYNTH_TRAIN_FILE": "as_bridge_train.jsonl",
+        "SLICE_WEIGHTS": {
+          "as_in": 3.0
+        }
+      },
+      "why": "S6b Qwen3-14B SFT s3407 mounting as_bridge_train.jsonl from W3-P0 (3.0x authentic as_in + ~1,400 unique Assamese bridge QA pairs) on acc7"
+    },
+    {
+      "id": "W3-X1-qwen3-32b-v23-clean",
+      "wave": "W3B",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "default",
+      "after": [
+        "W3-smoke-v23-merge-mbr",
+        "W2-smoke-qwen3-32b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w3x1q332b",
+      "models": [
+        "qwen-lm/qwen-3/transformers/32b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-32B",
+        "MODEL_HINT": "32b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00014,
+        "SEED": 42
+      },
+      "why": "S7 Clean Engine v2.3 Scaling Check on Qwen3-32B (default, 30h quota): full 1.0x UniMax-2B + restored v2.1 prompt/BM25 + folded native nn.Linear"
+    },
+    {
+      "id": "W3-M1-qwen3-14b-c4clean-mbr-dev",
+      "wave": "W3B",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc6",
+      "after": [
+        "W3-I1-qwen3-14b-merge-sweep"
+      ],
+      "experiment": "E14_cultura_mbr_fbeta",
+      "name": "w3m1c4mbrdev",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "c4_s1337_neft",
+        "EVAL_DEV_TEST": false,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 6
+        }
+      },
+      "why": "S3b Fast Dev-Only CULTURA-MBR (K=17 on as, K=7 on hi/bn/en, ~2.2h) on W3-I1 winner c4_clean (57.92) + exports dev_mbr_cands.jsonl before W4-G1"
+    },
+    {
+      "id": "W4-G0-qwen3-14b-c1c4t3-knots-sweep",
+      "wave": "W4",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc4",
+      "after": [
+        "W3-T3-qwen3-14b-janus-s2027",
+        "W3-I1-qwen3-14b-merge-sweep"
+      ],
+      "experiment": "E16_deltaw_merge_mbr",
+      "name": "w4g0c1c4t3",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w3t3janus"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DECODE_MODE": "greedy",
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "c4_clean",
+            "adapters": [
+              "c4_s1337_neft"
+            ],
+            "method": "linear",
+            "weights": [
+              1.0
+            ],
+            "norm_preserve": false
+          },
+          {
+            "name": "knots_c4_t3_60_40",
+            "adapters": [
+              "c4_s1337_neft",
+              "taskqa-e13-unimax-clean-v1-w3t3janus"
+            ],
+            "method": "knots_ties",
+            "weights": [
+              0.6,
+              0.4
+            ],
+            "density": 0.7,
+            "norm_preserve": true
+          },
+          {
+            "name": "knots_c1_c4_t3_15_50_35",
+            "adapters": [
+              "c1_s42_base",
+              "c4_s1337_neft",
+              "taskqa-e13-unimax-clean-v1-w3t3janus"
+            ],
+            "method": "knots_ties",
+            "weights": [
+              0.15,
+              0.5,
+              0.35
+            ],
+            "density": 0.7,
+            "norm_preserve": true
+          },
+          {
+            "name": "knots_c1_c4_t3_20_45_35_d80",
+            "adapters": [
+              "c1_s42_base",
+              "c4_s1337_neft",
+              "taskqa-e13-unimax-clean-v1-w3t3janus"
+            ],
+            "method": "knots_ties",
+            "weights": [
+              0.2,
+              0.45,
+              0.35
+            ],
+            "density": 0.8,
+            "norm_preserve": true
+          }
+        ]
+      },
+      "why": "Wave 4 Early 3-Trajectory QR-KnOTS Sweep (Oracle=61.52 across C1 s42 + C4 s1337 + T3 s2027) on acc4 mounting w3t3janus kernel directly + packages dev_test for winner"
+    },
+    {
+      "id": "W4-smoke-v24-hbsm-mbr",
+      "wave": "W4_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "experiment": "E16_deltaw_merge_mbr",
+      "name": "smokev24hm",
+      "allow_low": true,
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DECODE_MODE": "mbr_bertscore",
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 6,
+          "hi": 4,
+          "bn": 4,
+          "en": 4
+        },
+        "MBR_UTILITY_MODE": "rank_centroid",
+        "MBR_LEX_WEIGHT": 0.12,
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "EXEMPLAR_HYBRID_RRF": true,
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        },
+        "EOS_SOFT_PENALTY": 1.07,
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "isoc_neg_ctrl",
+            "adapters": [
+              "c4_s1337_neft",
+              "w3t3_janus",
+              "w3t4_asbridge"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.46,
+              0.27,
+              0.27
+            ],
+            "norm_preserve": false
+          },
+          {
+            "name": "hbsm_5way_ct_knots",
+            "basin_groups": [
+              [
+                {
+                  "adapter": "c1_s42_base",
+                  "w": 1.0
+                }
+              ],
+              [
+                {
+                  "adapter": "c4_s1337_neft",
+                  "w": 0.76
+                },
+                {
+                  "adapter": "w3s1_simpo",
+                  "w": 0.24
+                }
+              ],
+              [
+                {
+                  "adapter": "w3t3_janus",
+                  "w": 1.0
+                }
+              ],
+              [
+                {
+                  "adapter": "w3t4_asbridge",
+                  "w": 1.0
+                }
+              ]
+            ],
+            "method": "ct_knots",
+            "weights": [
+              0.08,
+              0.46,
+              0.23,
+              0.23
+            ],
+            "svd_topk": 22,
+            "density": 0.7,
+            "norm_preserve": true,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          }
+        ]
+      },
+      "why": "Wave 4 Engine v2.4 Smoke Gate (RTX PRO 6000): verify 5-adapter blp27-qwen3-14b-adapters v2 + HBSM basin_groups + svd_topk=22 CT-KnOTS + Iso-C + EOSMinLengthLogitsProcessor + RankAvg+Centroid CULTURA-MBR + 3-view as MV-MBR + EXEMPLAR_HYBRID_RRF"
+    },
+    {
+      "id": "W4-G1-qwen3-14b-grand-merge-sweep",
+      "wave": "W4",
+      "enabled": true,
+      "profile": "rtx",
+      "accounts": [
+        "acc6",
+        "acc5",
+        "acc4"
+      ],
+      "after": [
+        "W4-smoke-v24-hbsm-mbr",
+        "W3-S1-qwen3-14b-simpo-v23",
+        "W3-T4-qwen3-14b-as-bridge"
+      ],
+      "experiment": "E16_deltaw_merge_mbr",
+      "name": "w4g1grandmerge",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DECODE_MODE": "greedy",
+        "EOS_SOFT_PENALTY": 1.07,
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "c4_clean_ctrl",
+            "adapters": [
+              "c4_s1337_neft"
+            ],
+            "method": "linear",
+            "weights": [
+              1.0
+            ],
+            "norm_preserve": false,
+            "eos_min_words_by_region": {}
+          },
+          {
+            "name": "c4_v24_eos",
+            "adapters": [
+              "c4_s1337_neft"
+            ],
+            "method": "linear",
+            "weights": [
+              1.0
+            ],
+            "norm_preserve": false,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          },
+          {
+            "name": "basin_c4_s1_76_24_eos",
+            "adapters": [
+              "c4_s1337_neft",
+              "w3s1_simpo"
+            ],
+            "method": "linear",
+            "weights": [
+              0.76,
+              0.24
+            ],
+            "norm_preserve": true,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          },
+          {
+            "name": "isoc_neg_ablation",
+            "adapters": [
+              "c4_s1337_neft",
+              "w3t3_janus",
+              "w3t4_asbridge"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.46,
+              0.27,
+              0.27
+            ],
+            "norm_preserve": false,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          },
+          {
+            "name": "ct_knots_c4_t3_t4_eos",
+            "adapters": [
+              "c4_s1337_neft",
+              "w3t3_janus",
+              "w3t4_asbridge"
+            ],
+            "method": "ct_knots",
+            "weights": [
+              0.46,
+              0.27,
+              0.27
+            ],
+            "svd_topk": 22,
+            "density": 0.7,
+            "norm_preserve": true,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          },
+          {
+            "name": "hbsm_5way_ct_knots_eos",
+            "basin_groups": [
+              [
+                {
+                  "adapter": "c1_s42_base",
+                  "w": 1.0
+                }
+              ],
+              [
+                {
+                  "adapter": "c4_s1337_neft",
+                  "w": 0.76
+                },
+                {
+                  "adapter": "w3s1_simpo",
+                  "w": 0.24
+                }
+              ],
+              [
+                {
+                  "adapter": "w3t3_janus",
+                  "w": 1.0
+                }
+              ],
+              [
+                {
+                  "adapter": "w3t4_asbridge",
+                  "w": 1.0
+                }
+              ]
+            ],
+            "method": "ct_knots",
+            "weights": [
+              0.08,
+              0.46,
+              0.23,
+              0.23
+            ],
+            "svd_topk": 22,
+            "density": 0.7,
+            "norm_preserve": true,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          }
+        ]
+      },
+      "why": "Wave 4 Grand 6-Spec Paper Consolidation Sweep on Qwen3-14B (Oracle=63.16): controlled ablation of Soft EOS, Intra-Basin C4+S1, Iso-C negative ablation, Cross-Basin SVD-Denoised CT-KnOTS, and 5-Way HBSM + packages dev_test for winner"
+    },
+    {
+      "id": "W4-M2-qwen3-14b-c4clean-mbr-ship",
+      "wave": "W4",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc5",
+      "after": [
+        "W3-M1-qwen3-14b-c4clean-mbr-dev",
+        "W3-M0-qwen3-14b-cultura-mbr"
+      ],
+      "experiment": "E14_cultura_mbr_fbeta",
+      "name": "w4m2c4mbrship",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "c4_s1337_neft",
+        "EVAL_DEV_TEST": true,
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 4,
+          "bn": 4,
+          "en": 3
+        },
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.65,
+        "MBR_GREEDY_WEIGHT": 1.15
+      },
+      "why": "Wave 4 Guaranteed Shippable Packaging of W3-M1 Winner (59.12 Dev, PASS Gate 2 vs W3-X1 58.35 p=0.0000) on idle acc5 (13.8h quota, exact 10.3h runtime <12h safe): c4_s1337_neft + Cardinal Layer-9 F_beta^1.65 CULTURA-MBR + 3-view Assamese MV-MBR + full dev_test task.zip"
+    },
+    {
+      "id": "W4-G2-qwen3-14b-grand-cultura-mbr",
+      "wave": "W4",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc6",
+      "after": [
+        "W4-G1-qwen3-14b-grand-merge-sweep"
+      ],
+      "experiment": "E16_deltaw_merge_mbr",
+      "name": "w4g2grandmbr",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "MERGE_ADAPTERS": [
+          "c4_s1337_neft",
+          "w3t3_janus",
+          "w3t4_asbridge"
+        ],
+        "MERGE_METHOD": "iso_c",
+        "MERGE_WEIGHTS": [
+          0.46,
+          0.27,
+          0.27
+        ],
+        "NORM_PRESERVE": false,
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        },
+        "EOS_SOFT_PENALTY": 1.07,
+        "DECODE_MODE": "mbr_bertscore",
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 4,
+          "bn": 3,
+          "en": 2
+        },
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.65,
+        "MBR_GREEDY_WEIGHT": 1.15
+      },
+      "why": "Wave 4 Qwen3-14B Finalist (~8.9h exact runtime inside acc6 11.7h quota): Exact W4-G1 Winner Iso-C([0.46 C4, 0.27 T3, 0.27 T4], 58.71 greedy, p=0.0005) + Soft EOS Horizon + Cardinal F_beta^1.65 CULTURA-MBR + 3-view Assamese MV-MBR"
+    },
+    {
+      "id": "W4-X8-gemma4-31b-cultura-mbr",
+      "wave": "W4",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc7",
+      "after": [
+        "W4-X3-gemma4-31b-neftune"
+      ],
+      "experiment": "E14_cultura_mbr_fbeta",
+      "name": "w4x8g431bmbr",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w4x3g431b"
+      ],
+      "models": [
+        "google/gemma-4/transformers/gemma-4-31b-it/1"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-31B-it",
+        "MODEL_HINT": "gemma-4-31b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w4x3g431b",
+        "GEN_MAX_BATCH": 64,
+        "GEN_TOKENS_PER_BATCH": 65536,
+        "SAMPLE_TOKENS_PER_BATCH": 40960,
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        },
+        "EOS_SOFT_PENALTY": 1.07,
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 5,
+          "bn": 4,
+          "en": 3
+        },
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.65,
+        "MBR_GREEDY_WEIGHT": 1.15
+      },
+      "why": "Wave 4 Flagship Championship Finalist (~8.97h exact runtime inside acc7 12.1h quota): Single Google Gemma-4-31B-IT (59.34 greedy, PASS Gate 2 p=0.0000) + Soft EOS Horizon + Cardinal F_beta^1.65 CULTURA-MBR + 3-view Assamese MV-MBR -> targets 60.20-60.55+"
+    },
+    {
+      "id": "W4-X2-qwen3-32b-cultura-mbr",
+      "wave": "W4",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "default",
+      "after": [
+        "W3-X1-qwen3-32b-v23-clean",
+        "W4-X5-sarvam-30b-neftune"
+      ],
+      "experiment": "E14_cultura_mbr_fbeta",
+      "name": "w4x2q332bmbr",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w3x1q332b"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/32b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-32B",
+        "MODEL_HINT": "32b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w3x1q332b",
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_TOKENS_PER_BATCH": 65536,
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        },
+        "EOS_SOFT_PENALTY": 1.07,
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 14,
+          "hi": 2,
+          "bn": 1,
+          "en": 0
+        },
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.65,
+        "MBR_GREEDY_WEIGHT": 1.15
+      },
+      "why": "Wave 4 Heavyweight Finalist (<9.5h exact runtime <12h safe on default after W4-X5): Cardinal Layer-9 F_beta^1.65 CULTURA-MBR (K=15 on 25%-weight Assamese, K=3 on Hindi, K=2 on Bangla, greedy on 61.43 English) + Soft EOS Horizon + 3-view Assamese MV-MBR on W3-X1 Qwen3-32B (58.35 greedy -> targets 59.4-59.7+)"
+    },
+    {
+      "id": "W4-smoke-gemma4-31b",
+      "wave": "W4_arch_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokeg431b",
+      "allow_low": true,
+      "models": [
+        "google/gemma-4/transformers/gemma-4-31b-it/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "google/gemma-4-31B-it",
+        "MODEL_HINT": "gemma-4-31b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00012,
+        "SEED": 1337
+      },
+      "why": "Wave 4 Multi-Architecture Smoke Gate #1 (RTX PRO 6000 96GB): verify ungated Apache-2.0 Gemma-4-31B-IT (262k SentencePiece vocab, vision/audio tower strip, softcap=30.0) + Engine v2.3 E13 NEFTune"
+    },
+    {
+      "id": "W4-smoke-sarvam-30b",
+      "wave": "W4_arch_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokesarvam30b",
+      "allow_low": true,
+      "models": [
+        "lopure/sarvam-30b/transformers/fp16-native/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "sarvamai/sarvam-30b",
+        "MODEL_HINT": "sarvam-30b",
+        "TRUST_REMOTE_CODE": true,
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LORA_TARGETS": [
+          "query_key_value",
+          "dense",
+          "mlp.gate_proj",
+          "mlp.up_proj",
+          "mlp.down_proj",
+          "shared_experts.gate_proj",
+          "shared_experts.up_proj",
+          "shared_experts.down_proj"
+        ],
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 1337
+      },
+      "why": "Wave 4 Multi-Architecture Smoke Gate #2 (RTX PRO 6000 96GB): verify Sarvam-30B Sovereign Indic MoE (22 Indian langs incl. as/bn/hi + en, 262k vocab, 1-sync sorted-token training dispatch, prefill VRAM guard) + Engine v2.3 E13 NEFTune"
+    },
+    {
+      "id": "W4-smoke-sarvam-m-24b",
+      "wave": "W4_arch_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokesarvamm24b",
+      "allow_low": true,
+      "kernels": [
+        "stage-sarvam-m-p1",
+        "stage-sarvam-m-p2",
+        "stage-sarvam-m-p3"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "sarvamai/sarvam-m",
+        "MODEL_HINT": "sarvam-m",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00015,
+        "SEED": 1337
+      },
+      "why": "Wave 4 Multi-Architecture Smoke Gate #3 (RTX PRO 6000 96GB): verify Sarvam-M-24B Dense Mistral Indic Specialist (MistralForCausalLM 23.6B, 3-part symlink assembly, fix_mistral_regex=True, 100% native SDPA) + Engine v2.3 E13 NEFTune"
+    },
+    {
+      "id": "W4-smoke-qwen35-27b",
+      "wave": "W4_arch_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokeq3527b",
+      "allow_low": true,
+      "models": [
+        "qwen-lm/qwen-3-5/transformers/qwen3.5-27b/1"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3.5-27B",
+        "MODEL_HINT": "qwen3.5-27b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LORA_TARGETS": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "in_proj_qkv",
+          "in_proj_z",
+          "out_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00014,
+        "SEED": 1337
+      },
+      "why": "Wave 4 Multi-Architecture Smoke & Latency Gate #4 (RTX PRO 6000 96GB): benchmark Qwen3.5-27B (201 langs, Hybrid DeltaNet+Attention) step time on Kaggle offline container without flash-linear-attention/causal_conv1d before enabling W4-X4"
+    },
+    {
+      "id": "W4-smoke-gemma3-27b-staged",
+      "wave": "W4_arch_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokeg327bstg",
+      "allow_low": true,
+      "kernels": [
+        "stage-gemma3-27b-p1",
+        "stage-gemma3-27b-p2",
+        "stage-gemma3-27b-p3",
+        "stage-gemma3-27b-p4"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "google/gemma-3-27b-it",
+        "MODEL_HINT": "gemma3-27b",
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00012,
+        "SEED": 1337
+      },
+      "why": "Staged Standby Smoke Gate: ungated Gemma-3-27B-IT (4-part staged 24/24 across all 6 accounts, 262k SentencePiece vocab)"
+    },
+    {
+      "id": "W4-X3-gemma4-31b-neftune",
+      "wave": "W4_arch",
+      "enabled": true,
+      "profile": "rtx",
+      "accounts": [
+        "acc7",
+        "default",
+        "acc4"
+      ],
+      "after": [
+        "W4-smoke-gemma4-31b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w4x3g431b",
+      "models": [
+        "google/gemma-4/transformers/gemma-4-31b-it/1"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-31B-it",
+        "MODEL_HINT": "gemma-4-31b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00012,
+        "SEED": 1337
+      },
+      "why": "S8a Standalone Non-Qwen Contender #1: Google Gemma-4-31B-IT (30.7B dense, 140+ langs, 262k SentencePiece vocab) + winning E13_unimax_clean_v1 + NEFTune s1337 under Engine v2.3"
+    },
+    {
+      "id": "W4-X5-sarvam-30b-neftune",
+      "wave": "W4_arch",
+      "enabled": true,
+      "profile": "rtx",
+      "accounts": [
+        "acc7",
+        "default",
+        "acc4"
+      ],
+      "after": [
+        "W4-smoke-sarvam-30b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w4x5sarvam30b",
+      "models": [
+        "lopure/sarvam-30b/transformers/fp16-native/1"
+      ],
+      "set": {
+        "MODEL_NAME": "sarvamai/sarvam-30b",
+        "MODEL_HINT": "sarvam-30b",
+        "TRUST_REMOTE_CODE": true,
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LORA_TARGETS": [
+          "query_key_value",
+          "dense",
+          "mlp.gate_proj",
+          "mlp.up_proj",
+          "mlp.down_proj",
+          "shared_experts.gate_proj",
+          "shared_experts.up_proj",
+          "shared_experts.down_proj"
+        ],
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 1337
+      },
+      "why": "S8b Standalone Non-Qwen Contender #2: Sarvam-30B Sovereign Indic MoE (30B total / ~2.4B active, trained on as/bn/hi/en, 262k vocab, 1-sync sorted-token training patch) + winning E13_unimax_clean_v1 + NEFTune s1337 under Engine v2.3"
+    },
+    {
+      "id": "W4-X6-sarvam-m-24b-neftune",
+      "wave": "W4_arch",
+      "enabled": true,
+      "profile": "rtx",
+      "accounts": [
+        "acc7",
+        "default",
+        "acc4"
+      ],
+      "after": [
+        "W4-smoke-sarvam-m-24b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w4x6sarvamm24b",
+      "kernels": [
+        "stage-sarvam-m-p1",
+        "stage-sarvam-m-p2",
+        "stage-sarvam-m-p3"
+      ],
+      "set": {
+        "MODEL_NAME": "sarvamai/sarvam-m",
+        "MODEL_HINT": "sarvam-m",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00015,
+        "SEED": 1337
+      },
+      "why": "S8c Standalone Non-Qwen Contender #3: Sarvam-M-24B Dense Mistral Indic Specialist (23.6B MistralForCausalLM post-trained on hi/bn/as/en, fix_mistral_regex=True, 100% native CUDA SDPA, ~4.5h) + winning E13_unimax_clean_v1 + NEFTune s1337 under Engine v2.3"
+    },
+    {
+      "id": "W4-X4-qwen35-27b-neftune",
+      "wave": "W4_arch",
+      "enabled": true,
+      "profile": "rtx",
+      "accounts": [
+        "acc4",
+        "acc7"
+      ],
+      "after": [
+        "W4-smoke-qwen35-27b",
+        "W4-X6-sarvam-m-24b-neftune"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w4x4q3527b",
+      "models": [
+        "qwen-lm/qwen-3-5/transformers/qwen3.5-27b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3.5-27B",
+        "MODEL_HINT": "qwen3.5-27b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LORA_TARGETS": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "in_proj_qkv",
+          "in_proj_z",
+          "out_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "GEN_MAX_BATCH": 48,
+        "GEN_TOKENS_PER_BATCH": 49152,
+        "SLICE_WEIGHTS": {
+          "as_in": 3.5,
+          "hi_in": 1.2,
+          "bn_in": 0.95,
+          "bn_bd": 0.85,
+          "en_bd": 1.0,
+          "en_qa": 0.85
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00014,
+        "SEED": 1337
+      },
+      "why": "S8d Standalone Contender #4 (<9.2h verified from 55.17 smoke on acc4, 62.1GB peak VRAM): Qwen3.5-27B (201 langs, 248k vocab, Hybrid GatedDeltaNet+Attention) + E13_unimax_clean_v1 + NEFTune s1337"
+    },
+    {
+      "id": "W4-X9-sarvamm-24b-cultura-mbr",
+      "wave": "W4",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc4",
+      "after": [
+        "W4-X6-sarvam-m-24b-neftune",
+        "W4-X4-qwen35-27b-neftune"
+      ],
+      "experiment": "E14_cultura_mbr_fbeta",
+      "name": "w4x9sarvammmbr",
+      "kernels": [
+        "stage-sarvam-m-p1",
+        "stage-sarvam-m-p2",
+        "stage-sarvam-m-p3",
+        "taskqa-e13-unimax-clean-v1-w4x6sarvamm24b"
+      ],
+      "set": {
+        "MODEL_NAME": "sarvamai/sarvam-m",
+        "MODEL_HINT": "sarvam-m",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w4x6sarvamm24b",
+        "GEN_MAX_BATCH": 80,
+        "GEN_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_TOKENS_PER_BATCH": 57344,
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        },
+        "EOS_SOFT_PENALTY": 1.07,
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 5,
+          "bn": 4,
+          "en": 3
+        },
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.65,
+        "MBR_GREEDY_WEIGHT": 1.15
+      },
+      "why": "Wave 4 Cross-Family MBR Generalization (~5.8h fast runtime on refreshed acc4 28.3h quota): Sovereign Indic Mistral Sarvam-M-24B (58.69 greedy) + Soft EOS Horizon + Cardinal F_beta^1.65 CULTURA-MBR + 3-view Assamese MV-MBR -> proves MBR across 3 model families (Qwen3, Gemma-4, Mistral/Sarvam-M)"
+    },
+    {
+      "id": "W4-G3-qwen3-14b-isoc-mechanism-ablation",
+      "wave": "W4",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc5",
+      "after": [
+        "W4-G1-qwen3-14b-grand-merge-sweep",
+        "W4-M2-qwen3-14b-c4clean-mbr-ship"
+      ],
+      "experiment": "E16_deltaw_merge_mbr",
+      "name": "w4g3isocabl",
+      "datasets": [
+        "blp27-qwen3-14b-adapters"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DECODE_MODE": "greedy",
+        "EOS_SOFT_PENALTY": 1.07,
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "linear_3way_unnorm_eos",
+            "adapters": [
+              "c4_s1337_neft",
+              "w3t3_janus",
+              "w3t4_asbridge"
+            ],
+            "method": "linear",
+            "weights": [
+              0.46,
+              0.27,
+              0.27
+            ],
+            "norm_preserve": false,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          },
+          {
+            "name": "linear_3way_norm_eos",
+            "adapters": [
+              "c4_s1337_neft",
+              "w3t3_janus",
+              "w3t4_asbridge"
+            ],
+            "method": "linear",
+            "weights": [
+              0.46,
+              0.27,
+              0.27
+            ],
+            "norm_preserve": true,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          },
+          {
+            "name": "isoc_3way_norm_eos",
+            "adapters": [
+              "c4_s1337_neft",
+              "w3t3_janus",
+              "w3t4_asbridge"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.46,
+              0.27,
+              0.27
+            ],
+            "norm_preserve": true,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          },
+          {
+            "name": "isoc_3way_unnorm_eos",
+            "adapters": [
+              "c4_s1337_neft",
+              "w3t3_janus",
+              "w3t4_asbridge"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.46,
+              0.27,
+              0.27
+            ],
+            "norm_preserve": false,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          },
+          {
+            "name": "hbsm_isoc_4way_eos",
+            "basin_groups": [
+              [
+                {
+                  "adapter": "c4_s1337_neft",
+                  "w": 0.78
+                },
+                {
+                  "adapter": "w3s1_simpo",
+                  "w": 0.22
+                }
+              ],
+              [
+                {
+                  "adapter": "w3t3_janus",
+                  "w": 1.0
+                }
+              ],
+              [
+                {
+                  "adapter": "w3t4_asbridge",
+                  "w": 1.0
+                }
+              ]
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.46,
+              0.27,
+              0.27
+            ],
+            "norm_preserve": false,
+            "eos_min_words_by_region": {
+              "as_in": 24,
+              "hi_in": 25,
+              "bn_bd": 22,
+              "bn_in": 0
+            }
+          }
+        ]
+      },
+      "why": "Paper 2 Complete 2x2 Factorial Ablation (~2.1h on idle acc5 26.5h quota): isolates Spectral Whitening (Iso-C vs Linear) x Frobenius Scaling (norm_preserve False vs True) on [C4, T3, T4], plus unifies Intra-Basin SimPO Interpolation + Cross-Basin Iso-C (hbsm_isoc_4way_eos)"
+    },
+    {
+      "id": "W4-X7-gemma3-27b-neftune",
+      "wave": "W4_arch",
+      "enabled": false,
+      "profile": "rtx",
+      "after": [
+        "W4-smoke-gemma3-27b-staged"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w4x7g327b",
+      "kernels": [
+        "stage-gemma3-27b-p1",
+        "stage-gemma3-27b-p2",
+        "stage-gemma3-27b-p3",
+        "stage-gemma3-27b-p4"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-3-27b-it",
+        "MODEL_HINT": "gemma3-27b",
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00012,
+        "SEED": 1337
+      },
+      "why": "S8e Staged Standby Contender #5 (24/24 staged across all 6 accounts): Google Gemma-3-27B-IT (27.4B dense, 262k SentencePiece vocab) + winning E13_unimax_clean_v1 + NEFTune s1337"
+    },
+    {
+      "id": "W5-smoke-gemma4-12b",
+      "wave": "W5_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "default",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokeg412b",
+      "allow_low": true,
+      "models": [
+        "google/gemma-4/transformers/gemma-4-12b-it/2"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "google/gemma-4-12B-it",
+        "MODEL_HINT": "gemma-4-12b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00014,
+        "SEED": 1337
+      },
+      "why": "Wave 5 Smoke Gate #1 (RTX PRO 6000): verify Google Gemma-4-12B-IT (Gemma4UnifiedForConditionalGeneration, 262k SentencePiece vocab, vision/audio embedder strip, softcap=30) + E13 NEFTune"
+    },
+    {
+      "id": "W5-X1-gemma4-12b-neftune",
+      "wave": "W5_sft",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "default",
+      "after": [
+        "W5-smoke-gemma4-12b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w5x1g412b",
+      "models": [
+        "google/gemma-4/transformers/gemma-4-12b-it/2"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-12B-it",
+        "MODEL_HINT": "gemma-4-12b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00014,
+        "SEED": 1337
+      },
+      "why": "Wave 5 Midweight Contender #1 Stage A (~2.0h on default): Google Gemma-4-12B-IT (12.0B dense, 262k SentencePiece, 2.93 tok/w on Assamese) + E13_unimax_clean_v1 + NEFTune s1337"
+    },
+    {
+      "id": "W5-M1-gemma4-12b-cultura-mbr",
+      "wave": "W5_mbr",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "default",
+      "after": [
+        "W5-X1-gemma4-12b-neftune"
+      ],
+      "experiment": "E14_cultura_mbr_fbeta",
+      "name": "w5m1g412bmbr",
+      "models": [
+        "google/gemma-4/transformers/gemma-4-12b-it/2"
+      ],
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w5x1g412b"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-12B-it",
+        "MODEL_HINT": "gemma-4-12b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w5x1g412b",
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        },
+        "EOS_SOFT_PENALTY": 1.07,
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 5,
+          "bn": 4,
+          "en": 3
+        },
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.65,
+        "MBR_GREEDY_WEIGHT": 1.15
+      },
+      "why": "Wave 5 Midweight Contender #1 Stage B (~3.8h on default): Google Gemma-4-12B-IT + Soft EOS Horizon + Cardinal Layer-9 F_beta^1.65 CULTURA-MBR + 3-view Assamese MV-MBR"
+    },
+    {
+      "id": "W5-smoke-ministral3-14b",
+      "wave": "W5_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc7",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokemin314b",
+      "allow_low": true,
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 1337
+      },
+      "why": "Wave 5 Smoke Gate #2 (RTX PRO 6000): verify Mistral Ministral-3-14B-Instruct-2512-BF16 (14.0B dense Mistral3ForConditionalGeneration, 131k Tekken, vision strip, fix_mistral_regex=True) + E13 NEFTune"
+    },
+    {
+      "id": "W5-X2-ministral3-14b-neftune",
+      "wave": "W5_sft",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc7",
+      "after": [
+        "W5-smoke-ministral3-14b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w5x2min314b",
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 1337
+      },
+      "why": "Wave 5 14B Contender #2 Stage A (~2.3h on acc7): Mistral Ministral-3-14B-Instruct-2512-BF16 (exact 14.0B dense flagship, 131k Tekken) + E13_unimax_clean_v1 + NEFTune s1337"
+    },
+    {
+      "id": "W5-M2-ministral3-14b-cultura-mbr",
+      "wave": "W5_mbr",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc7",
+      "after": [
+        "W5-X2-ministral3-14b-neftune"
+      ],
+      "experiment": "E14_cultura_mbr_fbeta",
+      "name": "w5m2min314bmbr",
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2",
+        "taskqa-e13-unimax-clean-v1-w5x2min314b"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w5x2min314b",
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        },
+        "EOS_SOFT_PENALTY": 1.07,
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 5,
+          "bn": 4,
+          "en": 3
+        },
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.65,
+        "MBR_GREEDY_WEIGHT": 1.15
+      },
+      "why": "Wave 5 14B Contender #2 Stage B (~4.4h on acc7): Ministral-3-14B-Instruct-2512-BF16 + Soft EOS Horizon + Cardinal Layer-9 F_beta^1.65 CULTURA-MBR + 3-view Assamese MV-MBR"
+    },
+    {
+      "id": "W5-smoke-krutrim2-12b",
+      "wave": "W5_smoke",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc6",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokekru212b",
+      "allow_low": true,
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 1337
+      },
+      "why": "Wave 5 Smoke Gate #3 (RTX PRO 6000): verify Ola Krutrim-2-12B-Instruct (12.2B Sovereign Indic Mistral post-trained on en/hi/bn/as, BF16 safetensors conversion, add_bos_token=True) + E13 NEFTune"
+    },
+    {
+      "id": "W5-X3-krutrim2-12b-neftune",
+      "wave": "W5_sft",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc6",
+      "after": [
+        "W5-smoke-krutrim2-12b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w5x3kru212b",
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 1337
+      },
+      "why": "Wave 5 Sovereign Indic Contender #3 Stage A (~2.1h on acc6): Ola Krutrim-2-12B-Instruct (12.2B Indic specialist trained on as/bn/hi/en) + E13_unimax_clean_v1 + NEFTune s1337"
+    },
+    {
+      "id": "W5-M3-krutrim2-12b-cultura-mbr",
+      "wave": "W5_mbr",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "default",
+      "after": [
+        "W5-X3-krutrim2-12b-neftune",
+        "W5-M1-gemma4-12b-cultura-mbr"
+      ],
+      "experiment": "E14_cultura_mbr_fbeta",
+      "name": "w5m3kru212bmbr",
+      "datasets": [
+        "blp27-w5-adapters"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        },
+        "EOS_SOFT_PENALTY": 1.07,
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 5,
+          "bn": 4,
+          "en": 3
+        },
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.65,
+        "MBR_GREEDY_WEIGHT": 1.15
+      },
+      "why": "Wave 5 Sovereign Indic Contender #3 Stage B (~4.1h on acc6): Krutrim-2-12B-Instruct + Soft EOS Horizon + Cardinal Layer-9 F_beta^1.65 CULTURA-MBR + 3-view Assamese MV-MBR"
+    },
+    {
+      "id": "W5-smoke-gemma3-12b",
+      "wave": "W5_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc4",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokeg312b",
+      "allow_low": true,
+      "kernels": [
+        "stage-gemma3-12b-p1",
+        "stage-gemma3-12b-p2"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "google/gemma-3-12b-it",
+        "MODEL_HINT": "gemma3-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00014,
+        "SEED": 1337
+      },
+      "why": "Wave 5 Smoke Gate #4 (RTX PRO 6000): verify Google Gemma-3-12B-IT (12.2B dense Gemma3ForConditionalGeneration, 262k SentencePiece, DynamicCache override) + E13 NEFTune"
+    },
+    {
+      "id": "W5-X4-gemma3-12b-neftune",
+      "wave": "W5_sft",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc4",
+      "after": [
+        "W5-smoke-gemma3-12b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w5x4g312b",
+      "kernels": [
+        "stage-gemma3-12b-p1",
+        "stage-gemma3-12b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-3-12b-it",
+        "MODEL_HINT": "gemma3-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00014,
+        "SEED": 1337
+      },
+      "why": "Wave 5 Midweight Contender #4 Stage A (~2.0h on acc5): Google Gemma-3-12B-IT (12.2B dense, 262k SentencePiece, generational counterpart to Gemma-4-12B) + E13_unimax_clean_v1 + NEFTune s1337"
+    },
+    {
+      "id": "W5-M4-gemma3-12b-cultura-mbr",
+      "wave": "W5_mbr",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc4",
+      "after": [
+        "W5-X4-gemma3-12b-neftune"
+      ],
+      "experiment": "E14_cultura_mbr_fbeta",
+      "name": "w5m4g312bmbr",
+      "kernels": [
+        "stage-gemma3-12b-p1",
+        "stage-gemma3-12b-p2",
+        "taskqa-e13-unimax-clean-v1-w5x4g312b"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-3-12b-it",
+        "MODEL_HINT": "gemma3-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w5x4g312b",
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 25,
+          "bn_bd": 22,
+          "bn_in": 0
+        },
+        "EOS_SOFT_PENALTY": 1.07,
+        "SAMPLE_MODE": "three_tier_minp",
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 5,
+          "bn": 4,
+          "en": 3
+        },
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_MULTIVIEW_LANGS": [
+          "as"
+        ],
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.26,
+          "bn_bd": 1.16,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "MBR_SHORT_FACTOID_BETA": 0.95,
+        "MBR_POWER": 1.65,
+        "MBR_GREEDY_WEIGHT": 1.15
+      },
+      "why": "Wave 5 Midweight Contender #4 Stage B (~3.8h on acc5): Google Gemma-3-12B-IT + Soft EOS Horizon + Cardinal Layer-9 F_beta^1.65 CULTURA-MBR + 3-view Assamese MV-MBR"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Compare A=E4_lora_as_up/qwen14b vs B=E13_unimax_clean_v1/q314b (Δ = B − A, thang 0-100 & [0-1], CHỈ TRÊN DEV)
+Macro BS-F1 (2B-All): 56.00 (`0.5600`) → 57.26 (`0.5726`) | **Δ = +1.27 (`+0.0127`)**
+Macro BS-P / BS-R:   P 58.86→59.82 (+0.96) | R 54.43→55.79 (+1.37)
+Stratified Paired Bootstrap 95% CI (B=2000, 4 langs, n=5146): **[+0.81, +1.75]** (`[+0.0081, +0.0175]`) | p=0.0000 → **PASS Gate 2 (95% CI > 0)**
+Theo Ngôn ngữ (mỗi lang = 25% Macro): as: F1 55.88→57.08 (+1.20, ΔP +0.7/ΔR +1.6) | bn: F1 54.70→55.40 (+0.70, ΔP +0.6/ΔR +0.8) | en: F1 61.10→60.72 (-0.38, ΔP -0.2/ΔR -0.6) | hi: F1 52.31→55.85 (+3.54, ΔP +2.8/ΔR +3.7)
+Theo Vùng: as_in 55.88→57.08 (+1.20) | bn_bd 55.39→56.29 (+0.90) | bn_in 53.99→54.49 (+0.50) | en_bd 61.67→61.15 (-0.53) | en_qa 60.78→60.49 (-0.30) | hi_in 52.31→55.85 (+3.54)
+Theo Category (Δ giảm dần): weather +2.60 | geography +2.20 | sports +2.03 | animals +1.62 | literature +1.57 | events +1.51 | travel +1.49 | language +1.37 | business +0.97 | cloths +0.95 | religion +0.91 | plants +0.79 | food_drinks +0.77 | education +0.64 | tradition +0.52 | names +0.44 | immigration +0.31 | general +0.21
+Config khác nhau: AS_ORTHO_FIX: None→True, AS_UPSAMPLE: 4→1, CATEGORY_BOOST: 1.25→1.3, CHAT_TEMPLATE_KWARGS: {}→{'enable_thinking': False}, CLEAN_TRAIN: None→True, EXEMPLAR_DROPOUT: None→0.35, EXEMPLAR_MIN_BM25: None→5.0, EXPERIMENT: 'E4_lora_as_up'→'E13_unimax_clean_v1', FILTER_EXEMPLARS: None→True, GEN_MAX_BATCH: 48→56, GEN_TOKENS_PER_BATCH: 32768→57344, INIT_ADAPTER: None→'', LEARNING_RATE: 0.00015→0.0002, LORA_ALPHA: 32→64, LORA_R: 16→32, MBR_BETA: None→1.0, MBR_BETA_BY_LANG: None→{}, MBR_GREEDY_WEIGHT: None→1.0, MBR_POWER: None→1.0, MERGE_ADAPTERS: None→[], MERGE_ALPHAS: None→[], MERGE_DENSITY: None→0.5, MERGE_LAMBDA: None→1.0, MERGE_METHOD: None→'knots_ties', MERGE_RSLORA: None→[], MERGE_WEIGHTS: None→[], MICRO_TOKENS: 8192→12288, MODEL_HINT: '14b-instruct'→'14b', NUM_EPOCHS: 2→1, PREF_K: None→6, PREF_PROMPTS: None→9600, PROMPT_MODE: 'geo_persona'→'slice_calibrated', RSLORA: False→True, SAMPLE_MIN_P: None→0.0, SAMPLE_MODE: None→'single', SAMPLE_TOKENS_PER_BATCH: 24576→28672, SCRIPT_GUARD: None→True, SIMPO_BC_WEIGHT: None→0.15, SIMPO_BETA: None→2.5, SIMPO_GAMMA_RATIO: None→0.5, SLICE_WEIGHTS: None→{}, SYNTH_TRAIN_FILE: None→'', TOKENS_PER_BATCH: 16384→32768, TRAIN_STAGE: None→'sft', UNIMAX_MIX: None→True
+
+So từng câu (|ΔBS-F1| ≥ 15): B tăng 377 câu, B giảm 251 câu / 5146 câu chung
+
+B tốt hơn (top 6):
+- [hi_in_edaed0da2d1183d453fd68361ca471b8 names Δ+68.8] Q: किशोर कुमार की पत्नी कितनी है? | A: चार | B: किशोर कुमार ने एक-दो नहीं बल्कि चार शादियां की थी। | Gold: Kishore Kumar ने एक-दो नहीं बल्कि चार शादियां की …
+- [hi_in_3206eca212c7aa9c89b2eb68a971ba8c sports Δ+60.0] Q: भारत में सबसे अधिक खेले जाने वाला खेल कौन सा है? | A: क्रिकेट | B: क्रिकेट भारत में सबसे लोकप्रिय खेल है। | Gold: क्रिकेट भारत में सबसे लोकप्रिय खेल है और भारत में…
+- [hi_in_bfbce630e5df9014b3ab09f4c1ba9756 names Δ+58.9] Q: शाहरुख खान का धर्म क्या है? | A: इस्लामी | B: शाहरुख खान एक मुस्लिम हैं। | Gold: शाहरुख खान मुस्लिम हैं
+- [as_in_50411d03fcc38f6fe71edf7c008261f3 animals Δ+58.2] Q: অসমৰ প্ৰধান উৎসৱ কি কি? | A: বিহু অসমৰ আটাইতকৈ গুৰুত্বপূৰ্ণ উৎসৱ। জাতি, ধৰ্ম, … | B: অসমত উদযাপিত প্ৰধান উৎসৱসমূহ হ’ল- বিহু, বৈশাগু, আ… | Gold: অসমত উদযাপিত প্ৰধান উৎসৱসমূহ হ’ল- বিহু, বৈশাগু, আ…
+- [en_bd_f7ad06d0bdd64d7f989672f055f9d92f names Δ+57.7] Q: Who died in the Language Movement of Bangladesh? | A: The Language Movement was born out of the Bengali… | B: When a group of students sought to storm into the… | Gold: When a group of students sought to storm into the…
+- [hi_in_b298c86766c7e271b8562cac604abaad weather Δ+57.6] Q: भारत में सबसे पहले किस राज्य में सूरज डूबता है? | A: अरुणाचल प्रदेश | B: भारत में सूर्य सबसे पहले अरुणाचल प्रदेश के अंजॉ ज… | Gold: भारत में सूर्य सबसे पहले अरुणाचल प्रदेश के अंजॉ ज…
+
+B tệ hơn (top 6):
+- [en_bd_df508d2224b7ac9a09ac905887ed2d56 general Δ-69.9] Q: Who is the architect of Cox's Bazar railway station? | A: Mohammad Foyez Ullah | B: The station building was designed by British arch… | Gold: Mohammad Foyez Ullah
+- [hi_in_252fb4b931da10cd19a5d4b098160fb7 sports Δ-69.4] Q: विश्व का नंबर वन टेनिस खिलाड़ी कौन था? | A: रोजर फ़ेडरर | B: विश्व के नंबर वन टेनिस खिलाड़ी नोवाक जोकोविच हैं। | Gold: रोजर फ़ेडरर
+- [hi_in_20543372f84d80781ae6676c69c44763 religion Δ-69.2] Q: धन की देवी कौन है? | A: लक्ष्मी | B: माता लक्ष्मी को धन की देवी (Goddess of Wealth) मा… | Gold: लक्ष्मी
+- [bn_in_f7ad2b43ecb0f445e203e32959ebc2a1 plants Δ-55.8] Q: টেকসই উন্নয়ন অভীষ্ট কয়টি ও কি কি? | A: লক্ষ্য ১: দারিদ্র্য বিলোপ ... লক্ষ্য ২: ক্ষুধা মু… | B: টেকসই উন্নয়নের লক্ষ্যগুলি হল: 1. সম্পদের ব্যবহার… | Gold: লক্ষ্য ১: দারিদ্র্য বিলোপ ... লক্ষ্য ২: ক্ষুধা মু…
+- [en_bd_1320a09a62206b64ff64508a8178ac1b general Δ-54.8] Q: Is there freedom of speech in Bangladesh? | A: Free speech is enshrined under Article 39. | B: The Constitution of Bangladesh provides for freed… | Gold: Free speech is enshrined under Article 39.
+- [en_qa_f2ceb75ef5dfed6d2b5422088e788f7a general Δ-54.8] Q: Which job position has highest salary? | A: Commercial Pilots. Doctors and Surgeons. Data Sci… | B: Chief Executive Officer (CEO) Chief Technology Of… | Gold: Commercial Pilots. Doctors and Surgeons. Data Sci…
