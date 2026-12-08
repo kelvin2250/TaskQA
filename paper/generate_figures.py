@@ -243,9 +243,9 @@ def build_fig1() -> None:
         (3, "w5m1", "W5-M1 (59.21)", 11.91, 2.93,
          "runs/kaggle/taskqa-e14-cultura-mbr-fbeta-w5m1g412bmbr/**/log.txt",
          "runs/kaggle/taskqa-e14-cultura-mbr-fbeta-w5m1g412bmbr/**/best_dev_summary.json"),
-        (4, "w6m1a", "W6C-M7 12.2B Champion\n(60.38 dev! | M1a: 60.01)", 12.25, 4.92,
+        (4, "w6m1a", "W6C-M7a 12.2B Champion\n(60.55 dev! | Ship: 60.49)", 12.25, 4.92,
          "runs/kaggle/taskqa-e18-cultura-mbr-v2-w6m1akru212bmbr/**/log.txt",
-         "runs/kaggle/taskqa-e26-m7-pareto-genmbr-w6cm7s1337norgpo/**/best_dev_summary.json"),
+         "runs/kaggle/taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka/**/best_dev_summary.json"),
         (5, "w6m1b", "W6-M1b (59.84) / W5-M2 (59.81)", 13.51, 4.92,
          "runs/kaggle/taskqa-e18-cultura-mbr-v2-w6m1bmin314bmbr/**/log.txt",
          "runs/kaggle/taskqa-e18-cultura-mbr-v2-w6m1bmin314bmbr/**/best_dev_summary.json"),
@@ -336,7 +336,7 @@ def build_fig1() -> None:
     # CULTURA-MBR stars & vertical lift arrows
     pos_mbr_a = {
         "w5m1": ((1.1, 59.22), "left", True),
-        "w6m1a": ((7.4, 60.78), "center", True),
+        "w6m1a": ((7.4, 60.96), "center", True),
         "w6m1b": ((18.8, 60.62), "center", True),
         "w4g2": ((16.4, 59.22), "left", True),
         "w4x9": ((23.3, 59.86), "center", True),
@@ -356,7 +356,7 @@ def build_fig1() -> None:
         _callout(ax1, mlbl, (act_b, y_mbr), txt_xy, color="#0c4a6e", fontweight=fw, ha=ha, leader=use_ldr, fontsize=6.8)
 
     ax1.set_xlim(0.4, 35.4)
-    ax1.set_ylim(50.9, 61.35)
+    ax1.set_ylim(50.9, 61.50)
     ax1.set_xlabel("Active Parameters per Token (Billions, Single Multilingual Model)")
     ax1.set_ylabel("Dev 4-Language Macro BERTScore-F1")
     ax1.set_title("(a) Active-Capacity Scaling & Single-Model CULTURA-MBR Lifts")
