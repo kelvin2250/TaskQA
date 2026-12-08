@@ -1,0 +1,26 @@
+# Digest E25_m6_hc_dr_grpo/smokew6m6min — 20261207T201349_E25_m6_hc_dr_grpo_a07fc714
+Giả thuyết: Wave 6S Smoke Gate #2 (acc5, RTX PRO 6000): verify M6 2-stage HC-Dr. GRPO (INIT_MERGE_SPEC + on-policy rollout + zero-VRAM bypass_lora k3 KL + alpha sweep) on Ministral-3-14B
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16", "MODEL_HINT": "ministral3-14b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "INIT_MERGE_SPEC": {"name": "w5x2_isoc_init", "adapters": ["w5x2_ministral3_14b"], "method": "iso_c", "weights": [1.0], "norm_preserve": false}} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 1 | 0.05h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 56.36** (`0.5636`) | BS-P 57.06 (`0.5706`) | BS-R 56.36 (`0.5636`) | R-1 32.99 (`0.3299`) | R-L 27.44 (`0.2744`) | METEOR 26.01 (`0.2601`) | BLEU 14.65 (`0.1465`) | Script 100.00% | Words pred/gold: 34.5/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+1 |    -   | 56.36 | 57.06 | 56.36
+
+Theo Ngôn ngữ: as (n=12): F1 64.31 [P 65.0/R 64.3, scr 100.0%] | bn (n=12): F1 53.65 [P 56.6/R 51.3, scr 100.0%] | en (n=12): F1 55.69 [P 56.6/R 55.3, scr 100.0%] | hi (n=12): F1 51.80 [P 50.0/R 54.6, scr 100.0%]
+Theo Vùng (lang_region): as_in: 64.31 (w=29/29) | bn_bd: 53.65 (w=36/63) | en_bd: 55.69 (w=43/48) | hi_in: 51.80 (w=30/25)
+Theo Category (thấp -> cao): names: 45.8 | immigration: 54.6 | plants: 61.3 | literature: 68.5
+Theo độ dài Gold (từ): 1-10: 46.61 (n=6) | 11-25: 63.41 (n=8) | 26-45: 60.16 (n=17) | 46+: 52.69 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 32.0 (P 30/R 35)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: भारत में कृषि क्षेत्र सबसे अधिक रोजगार प्रदान करता है। | Gold: चीनी उद्योग
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 32.6 (P 26/R 44)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: विशेष मामलों को छोड़कर वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसो… | Gold: 30 दिन
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 36.2 (P 35/R 37)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Only for the purpose of official duty, business, investment and touri… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [en_bd_8573ad2fc7608e5c38ec4493361cea1b | en_bd | immigration | F1 37.1 (P 34/R 41)] Q: Is no visa required on arrival in Bangladesh? | Pred: Visa on Arrival is available to the nationals of 48 countries. The li… | Gold: Foreign citizens (except SAARC countries) of Bangladeshi origin along…
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 38.3 (P 38/R 39)] Q: What is the property inheritance law in Bangladesh? | Pred: The law of inheritance in Bangladesh is governed by the Muslim Person… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [bn_bd_8c29ea179b65926d62d925befdd254f8 | bn_bd | immigration | F1 41.1 (P 46/R 37)] Q: জার্মানি ভিসা লাগবে কি? | Pred: জার্মান ভিসা বিভিন্ন আমলাতান্ত্রিক প্রক্রিয়ার সাপেক্ষে এবং সাধারণত আ… | Gold: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জা…
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 41.2 (P 47/R 37)] Q: What happens if you overstay? | Pred: Overstaying a visa can have serious consequences, including fines, de… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [en_bd_b0af926add85125f24af47ad83af4ee0 | en_bd | immigration | F1 41.7 (P 49/R 36)] Q: Can a tourist visa be extended in Bangladesh? | Pred: Tourist visa can be extended for a maximum of 30 days. | Gold: According to Visa Rules-2006 If any foreigner wants to extend his/her…
+- [as_in_62d357170dd24dd2bd24e9b98e3c8bd3 | as_in | names | F1 41.8 (P 47/R 38)] Q: বল শব্দৰ অৰ্থ কি? | Pred: বল শব্দৰ অৰ্থ হৈছে বলা, কহা। | Gold: বল হৈছে এটা ভেক্টৰ পৰিমাণ, অৰ্থাৎ ইয়াৰ মাত্ৰা আৰু দিশ দুয়োটা থাকে। …
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 43.3 (P 46/R 41)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: ইতালিতে ভ্রমণের জন্য, আপনার একটি বৈধ পাসপোর্ট থাকতে হবে যা কমপক্ষে ছয… | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …

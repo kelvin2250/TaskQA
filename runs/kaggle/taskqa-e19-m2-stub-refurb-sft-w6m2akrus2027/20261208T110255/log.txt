@@ -1,0 +1,710 @@
+     8.8s [stderr] /usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+     8.8s [stderr]   _validate(nbdict, ref, version, version_minor, relax_add_props)
+    10.2s [stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+    10.2s [stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+    10.2s [stderr] 0.00s - to python to disable frozen modules.
+    10.2s [stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+    10.7s [stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+    10.7s [stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+    10.7s [stderr] 0.00s - to python to disable frozen modules.
+    10.7s [stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+EXPERIMENT: E19_m2_stub_refurb_sft
+{
+  "RUN_MODE": "full",
+  "SUBTASK": "2B",
+  "LANGS": [
+    "bn",
+    "en",
+    "as",
+    "hi"
+  ],
+  "EVAL_DEV_TEST": true,
+  "SEAL_DEV_TEST": true,
+  "SAVE_BEST_ADAPTER": true,
+  "OUTPUT_ROOT": "/kaggle/working/taskqa_runs",
+  "SEED": 2027,
+  "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+  "MODEL_PATH": "",
+  "MODEL_HINT": "qwen25-7b-instruct",
+  "TRUST_REMOTE_CODE": false,
+  "CHAT_TEMPLATE_KWARGS": {},
+  "PROMPT_MODE": "slice_calibrated",
+  "EXEMPLAR_K": 2,
+  "EXEMPLAR_DROPOUT": 0.35,
+  "FILTER_EXEMPLARS": true,
+  "KEEP_SHORT_COMPLETE_EXEMPLARS": true,
+  "EXEMPLAR_USE_BGE_M3": false,
+  "EXEMPLAR_MIN_BM25": 5.0,
+  "EXEMPLAR_HYBRID_RRF": true,
+  "CATEGORY_BOOST": 1.3,
+  "ADAPTIVE_BUDGET": true,
+  "TAG_EXEMPLAR_MATCH": true,
+  "AS_ORTHO_FIX": true,
+  "SCRIPT_GUARD": true,
+  "STRICT_BANGLA_BANS": true,
+  "SYNTH_EXPORT_MODE": false,
+  "SYNTH_MAX_ITEMS": 1650,
+  "SYNTH_AS_SOURCES": [
+    "hi",
+    "bn"
+  ],
+  "SYNTH_BN_BD_FROM_EN_BD": false,
+  "SYNTH_BN_MAX_ITEMS": 1300,
+  "INLINE_CLEAN_BRIDGE": false,
+  "STUB_REFURBISH": true,
+  "REFURB_TEACHER_ADAPTER": "",
+  "REFURB_MIN_BS_R": 0.8,
+  "REFURB_MAX_ITEMS": 1500,
+  "DISTILL_EXPORT_MODE": false,
+  "DISTILL_MAX_ITEMS": 8600,
+  "DISTILL_AS_K": 3,
+  "DISTILL_MIN_BS_F1": 0.62,
+  "DISTILL_MIN_BS_R": 0.64,
+  "DISTILL_TRAIN_FILE": "",
+  "RAG_PASSAGES_FILE": "",
+  "RAG_TOP_K": 2,
+  "RAG_MIN_SCORE": 0.6,
+  "RAG_CATEGORIES": [],
+  "RAG_DEDUP_TOPO": false,
+  "RAG_USE_BGE_RERANKER": false,
+  "RAG_RERANK_MIN_PROB": 0.68,
+  "SA_RETROBUST_PROB": 0.0,
+  "MAX_PROMPT_TOKENS": 1408,
+  "MAX_TARGET_TOKENS": 512,
+  "MAX_NEW_TOKENS": 352,
+  "MAX_NEW_TOKENS_BY_LANG": {
+    "en": 144,
+    "hi": 296,
+    "bn": 352,
+    "as": 352
+  },
+  "TRAIN": true,
+  "TRAIN_STAGE": "sft",
+  "INIT_ADAPTER": "",
+  "INIT_MERGE_SPEC": {},
+  "LORA_VARIANT": "lora",
+  "CLEAN_TRAIN": true,
+  "UNIMAX_MIX": true,
+  "SLICE_WEIGHTS": {},
+  "SYNTH_TRAIN_FILE": "",
+  "METHOD": "neftune",
+  "AS_UPSAMPLE": 1,
+  "LANG_TEMP_ALPHA": 1.0,
+  "NUM_EPOCHS": 1,
+  "LEARNING_RATE": 0.0002,
+  "WEIGHT_DECAY": 0.0,
+  "WARMUP_RATIO": 0.05,
+  "MAX_GRAD_NORM": 1.0,
+  "LORA_R": 32,
+  "LORA_ALPHA": 64,
+  "RSLORA": true,
+  "LORA_DROPOUT": 0.05,
+  "LORA_TARGETS": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "NEFT_ALPHA": 5.0,
+  "GRADIENT_CHECKPOINTING": true,
+  "PREF_PROMPTS": 9600,
+  "PREF_K": 6,
+  "SIMPO_BETA": 2.5,
+  "SIMPO_GAMMA_RATIO": 0.5,
+  "SIMPO_BC_WEIGHT": 0.15,
+  "GRPO_STAGES": 2,
+  "GRPO_PROMPTS_PER_STAGE": 1400,
+  "GRPO_G": 8,
+  "GRPO_CLIP_EPS": 0.2,
+  "GRPO_KL_BETA": 0.04,
+  "GRPO_MAX_KL": 0.18,
+  "GRPO_CONS_WEIGHT": 0.3,
+  "GRPO_L_NORM": 64.0,
+  "GRPO_INTERP_ALPHAS": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "AUTO_HARDWARE": true,
+  "TOKENS_PER_BATCH": 32768,
+  "MICRO_TOKENS": 4096,
+  "TRAIN_GPUS": 0,
+  "GEN_GPUS": 0,
+  "EVAL_MULTI_GPU": true,
+  "GEN_TOKENS_PER_BATCH": 16384,
+  "GEN_MAX_BATCH": 16,
+  "DECODE_MODE": "greedy",
+  "REPETITION_PENALTY": 1.06,
+  "PROMPT_SAFE_REP_PENALTY": true,
+  "PILOT_UNCONSTRAINED_GREEDY": false,
+  "INTENT_DYNAMIC_HORIZON": false,
+  "DYNAMIC_SHORT_WORD_THR": 12,
+  "MBR_DYNAMIC_SHORT_BETA": 0.95,
+  "MBR_RAG_VIEW": false,
+  "MBR_GEN_SYNTH": false,
+  "MBR_GEN_TOPK": 3,
+  "MBR_GEN_MAX_JACCARD": 0.8,
+  "MBR_GEN_TEMPS": [
+    0.3,
+    0.55
+  ],
+  "AUDIT_GRASSMANN": false,
+  "GRASSMANN_MAX_OVERLAP": 0.15,
+  "EOS_MIN_WORDS_BY_REGION": {},
+  "EOS_MIN_NEW_TOKENS_BY_REGION": {},
+  "EOS_PENALTY": 1.0,
+  "EOS_SOFT_PENALTY": 1.07,
+  "LOOP_STOPPER_MAX_PERIOD": 36,
+  "SAMPLE_MODE": "single",
+  "SAMPLE_N": 8,
+  "SAMPLE_N_BY_LANG": {},
+  "SAMPLE_TEMPERATURE": 0.7,
+  "SAMPLE_TOP_P": 0.9,
+  "SAMPLE_MIN_P": 0.0,
+  "MBR_BETA": 1.0,
+  "MBR_BETA_BY_LANG": {},
+  "MBR_BETA_BY_REGION": {},
+  "MBR_SHORT_FACTOID_BETA": 0.95,
+  "MBR_POWER": 1.0,
+  "MBR_GREEDY_WEIGHT": 1.0,
+  "MBR_UTILITY_MODE": "raw",
+  "MBR_LEX_WEIGHT": 0.12,
+  "MBR_CENTROID_BONUS": 0.0,
+  "MBR_MULTIVIEW_AS": false,
+  "MBR_MULTIVIEW_LANGS": [],
+  "MBR_MULTIVIEW_K_VIEWS": [],
+  "MBR_MULTIVIEW_LOW_BM25": 0.0,
+  "EXEMPLAR_SWAP": false,
+  "SAVE_DEV_MBR_CANDS": true,
+  "SAMPLE_TOKENS_PER_BATCH": 10240,
+  "LOAD_ADAPTER": "",
+  "LOAD_ADAPTER_ALPHA": 0,
+  "LOAD_ADAPTER_RSLORA": null,
+  "SOUP_ADAPTERS": [],
+  "SOUP_NORM_PRESERVE": false,
+  "MERGE_ADAPTERS": [],
+  "MERGE_BASIN_GROUPS": [],
+  "MERGE_SVD_TOPK": 0,
+  "MERGE_METHOD": "knots_ties",
+  "MERGE_WEIGHTS": [],
+  "MERGE_ALPHAS": [],
+  "MERGE_RSLORA": [],
+  "MERGE_DENSITY": 0.5,
+  "MERGE_LAMBDA": 1.0,
+  "NORM_PRESERVE": true,
+  "MERGE_SWEEP_SPECS": [],
+  "SCORER_BATCH_SIZE": 32,
+  "SMOKE_TRAIN_PER_LANG": 24,
+  "SMOKE_EVAL_PER_LANG": 12,
+  "SMOKE_MAX_STEPS": 10,
+  "EXPERIMENT": "E19_m2_stub_refurb_sft"
+}
+Overrides: {
+  "RUN_MODE": "full",
+  "SUBTASK": "2B",
+  "LANGS": [
+    "bn",
+    "en",
+    "as",
+    "hi"
+  ],
+  "EVAL_DEV_TEST": false,
+  "SEAL_DEV_TEST": true,
+  "SAVE_BEST_ADAPTER": true,
+  "OUTPUT_ROOT": "/kaggle/working/taskqa_runs",
+  "SEED": 2027,
+  "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+  "MODEL_PATH": "",
+  "MODEL_HINT": "krutrim2-12b",
+  "TRUST_REMOTE_CODE": false,
+  "CHAT_TEMPLATE_KWARGS": {
+    "enable_thinking": false
+  },
+  "PROMPT_MODE": "slice_calibrated",
+  "EXEMPLAR_K": 2,
+  "EXEMPLAR_DROPOUT": 0.35,
+  "FILTER_EXEMPLARS": true,
+  "KEEP_SHORT_COMPLETE_EXEMPLARS": true,
+  "EXEMPLAR_USE_BGE_M3": false,
+  "EXEMPLAR_MIN_BM25": 5.0,
+  "EXEMPLAR_HYBRID_RRF": true,
+  "CATEGORY_BOOST": 1.3,
+  "ADAPTIVE_BUDGET": true,
+  "TAG_EXEMPLAR_MATCH": true,
+  "AS_ORTHO_FIX": true,
+  "SCRIPT_GUARD": true,
+  "STRICT_BANGLA_BANS": true,
+  "SYNTH_EXPORT_MODE": false,
+  "SYNTH_MAX_ITEMS": 1650,
+  "SYNTH_AS_SOURCES": [
+    "hi",
+    "bn"
+  ],
+  "SYNTH_BN_BD_FROM_EN_BD": false,
+  "SYNTH_BN_MAX_ITEMS": 1300,
+  "INLINE_CLEAN_BRIDGE": false,
+  "STUB_REFURBISH": true,
+  "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b",
+  "REFURB_MIN_BS_R": 0.8,
+  "REFURB_MAX_ITEMS": 1500,
+  "DISTILL_EXPORT_MODE": false,
+  "DISTILL_MAX_ITEMS": 8600,
+  "DISTILL_AS_K": 3,
+  "DISTILL_MIN_BS_F1": 0.62,
+  "DISTILL_MIN_BS_R": 0.64,
+  "DISTILL_TRAIN_FILE": "",
+  "RAG_PASSAGES_FILE": "",
+  "RAG_TOP_K": 2,
+  "RAG_MIN_SCORE": 0.6,
+  "RAG_CATEGORIES": [],
+  "RAG_DEDUP_TOPO": false,
+  "RAG_USE_BGE_RERANKER": false,
+  "RAG_RERANK_MIN_PROB": 0.68,
+  "SA_RETROBUST_PROB": 0.0,
+  "MAX_PROMPT_TOKENS": 1408,
+  "MAX_TARGET_TOKENS": 512,
+  "MAX_NEW_TOKENS": 352,
+  "MAX_NEW_TOKENS_BY_LANG": {
+    "en": 144,
+    "hi": 296,
+    "bn": 352,
+    "as": 352
+  },
+  "TRAIN": true,
+  "TRAIN_STAGE": "sft",
+  "INIT_ADAPTER": "",
+  "INIT_MERGE_SPEC": {},
+  "LORA_VARIANT": "lora",
+  "CLEAN_TRAIN": true,
+  "UNIMAX_MIX": true,
+  "SLICE_WEIGHTS": {},
+  "SYNTH_TRAIN_FILE": "",
+  "METHOD": "neftune",
+  "AS_UPSAMPLE": 1,
+  "LANG_TEMP_ALPHA": 1.0,
+  "NUM_EPOCHS": 1,
+  "LEARNING_RATE": 0.00016,
+  "WEIGHT_DECAY": 0.0,
+  "WARMUP_RATIO": 0.05,
+  "MAX_GRAD_NORM": 1.0,
+  "LORA_R": 32,
+  "LORA_ALPHA": 64,
+  "RSLORA": true,
+  "LORA_DROPOUT": 0.05,
+  "LORA_TARGETS": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "NEFT_ALPHA": 5.0,
+  "GRADIENT_CHECKPOINTING": true,
+  "PREF_PROMPTS": 9600,
+  "PREF_K": 6,
+  "SIMPO_BETA": 2.5,
+  "SIMPO_GAMMA_RATIO": 0.5,
+  "SIMPO_BC_WEIGHT": 0.15,
+  "GRPO_STAGES": 2,
+  "GRPO_PROMPTS_PER_STAGE": 1400,
+  "GRPO_G": 8,
+  "GRPO_CLIP_EPS": 0.2,
+  "GRPO_KL_BETA": 0.04,
+  "GRPO_MAX_KL": 0.18,
+  "GRPO_CONS_WEIGHT": 0.3,
+  "GRPO_L_NORM": 64.0,
+  "GRPO_INTERP_ALPHAS": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "AUTO_HARDWARE": true,
+  "TOKENS_PER_BATCH": 32768,
+  "MICRO_TOKENS": 4096,
+  "TRAIN_GPUS": 0,
+  "GEN_GPUS": 0,
+  "EVAL_MULTI_GPU": true,
+  "GEN_TOKENS_PER_BATCH": 16384,
+  "GEN_MAX_BATCH": 16,
+  "DECODE_MODE": "greedy",
+  "REPETITION_PENALTY": 1.06,
+  "PROMPT_SAFE_REP_PENALTY": true,
+  "PILOT_UNCONSTRAINED_GREEDY": false,
+  "INTENT_DYNAMIC_HORIZON": false,
+  "DYNAMIC_SHORT_WORD_THR": 12,
+  "MBR_DYNAMIC_SHORT_BETA": 0.95,
+  "MBR_RAG_VIEW": false,
+  "MBR_GEN_SYNTH": false,
+  "MBR_GEN_TOPK": 3,
+  "MBR_GEN_MAX_JACCARD": 0.8,
+  "MBR_GEN_TEMPS": [
+    0.3,
+    0.55
+  ],
+  "AUDIT_GRASSMANN": false,
+  "GRASSMANN_MAX_OVERLAP": 0.15,
+  "EOS_MIN_WORDS_BY_REGION": {},
+  "EOS_MIN_NEW_TOKENS_BY_REGION": {},
+  "EOS_PENALTY": 1.0,
+  "EOS_SOFT_PENALTY": 1.07,
+  "LOOP_STOPPER_MAX_PERIOD": 36,
+  "SAMPLE_MODE": "single",
+  "SAMPLE_N": 8,
+  "SAMPLE_N_BY_LANG": {},
+  "SAMPLE_TEMPERATURE": 0.7,
+  "SAMPLE_TOP_P": 0.9,
+  "SAMPLE_MIN_P": 0.0,
+  "MBR_BETA": 1.0,
+  "MBR_BETA_BY_LANG": {},
+  "MBR_BETA_BY_REGION": {},
+  "MBR_SHORT_FACTOID_BETA": 0.95,
+  "MBR_POWER": 1.0,
+  "MBR_GREEDY_WEIGHT": 1.0,
+  "MBR_UTILITY_MODE": "raw",
+  "MBR_LEX_WEIGHT": 0.12,
+  "MBR_CENTROID_BONUS": 0.0,
+  "MBR_MULTIVIEW_AS": false,
+  "MBR_MULTIVIEW_LANGS": [],
+  "MBR_MULTIVIEW_K_VIEWS": [],
+  "MBR_MULTIVIEW_LOW_BM25": 0.0,
+  "EXEMPLAR_SWAP": false,
+  "SAVE_DEV_MBR_CANDS": true,
+  "SAMPLE_TOKENS_PER_BATCH": 10240,
+  "LOAD_ADAPTER": "",
+  "LOAD_ADAPTER_ALPHA": 0,
+  "LOAD_ADAPTER_RSLORA": null,
+  "SOUP_ADAPTERS": [],
+  "SOUP_NORM_PRESERVE": false,
+  "MERGE_ADAPTERS": [],
+  "MERGE_BASIN_GROUPS": [],
+  "MERGE_SVD_TOPK": 0,
+  "MERGE_METHOD": "knots_ties",
+  "MERGE_WEIGHTS": [],
+  "MERGE_ALPHAS": [],
+  "MERGE_RSLORA": [],
+  "MERGE_DENSITY": 0.5,
+  "MERGE_LAMBDA": 1.0,
+  "NORM_PRESERVE": true,
+  "MERGE_SWEEP_SPECS": [],
+  "SCORER_BATCH_SIZE": 32,
+  "SMOKE_TRAIN_PER_LANG": 24,
+  "SMOKE_EVAL_PER_LANG": 12,
+  "SMOKE_MAX_STEPS": 10,
+  "EXPERIMENT": "E19_m2_stub_refurb_sft"
+}
+GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition | CUDA devices: 1 | VRAM/GPU: 95.0 GB | dtype: torch.bfloat16
+Auto-Hardware tuned -> MICRO_TOKENS=8192, TOKENS_PER_BATCH=32768, GEN_TOKENS_PER_BATCH=32768, GEN_MAX_BATCH=48, GRAD_CKPT=True
+Loaded offline scorer bundle: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers
+CLEAN_TRAIN active: kept 34716/37301 train rows (dropped 2585 noisy/fragment/wrong-script rows)
+UniMax-2B slice=as_in: 1097 x 3.50 -> 3840
+UniMax-2B slice=bn_bd: 6752 x 0.95 -> 6414
+UniMax-2B slice=bn_in: 6144 x 1.10 -> 6758
+UniMax-2B slice=en_bd: 4644 x 1.15 -> 5341
+UniMax-2B slice=en_qa: 7868 x 1.00 -> 7868
+UniMax-2B slice=hi_in: 8211 x 1.35 -> 11085
+TASK_ROOT: /kaggle/input/datasets/caohuyen74/blp27-task2-data | train=41306 | dev=5146 | dev_test=10392
+FILTER_EXEMPLARS active: kept 31102/37301 clean exemplars (short_complete_5_9w=1564)
+Bangla csebuetnlp normalizer active: True
+Found offline LLM candidates: ['/kaggle/input/notebooks/caohuyen74/stage-krutrim2-12b-p1/krutrim2-12b-p1']
+Assembled multi-part offline LLM (10 shards from 4 dirs) at /tmp/llm_merged_krutrim2_12b
+Loaded AutoTokenizer with fix_mistral_regex=True
+Loaded base LLM on cuda:0 | base weights VRAM: 22.81 GB / 95.0 GB
+RTX 96GB Midweight (12B-14B, deltanet=False) tuned -> MICRO_TOKENS=12288, GEN_MAX_BATCH=96, GRAD_CKPT=True
+Initialized LORA on 280 linear layers (114.03M trainable / 114.03M total LoRA params)
+Detected turn end token: '</s>' | STOP_IDS: [2] | THOUGHT_END_IDS: []
+Folded 1 adapters into native Linear via 'linear' (weights=[1.0], svd_topk=0, density=0.5, norm_preserve=False, lambda=1.0) in 0.90s
+   550.7s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+   550.7s [stderr] Key                                               | Status     |  | 
+   550.7s [stderr] --------------------------------------------------+------------+--+-
+   550.7s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+   550.7s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+   550.7s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+   550.7s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+   550.7s [stderr] 
+   550.7s [stderr] Notes:
+   550.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   550.7s [stderr] 
+   550.7s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+   550.7s [stderr] Key                                               | Status     |  | 
+   550.7s [stderr] --------------------------------------------------+------------+--+-
+   550.7s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+   550.7s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+   550.7s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+   550.7s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+   550.7s [stderr] 
+   550.7s [stderr] Notes:
+   550.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   570.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+   570.6s [stderr] Key                                        | Status     |  | 
+   570.6s [stderr] -------------------------------------------+------------+--+-
+   570.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   570.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   570.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   570.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   570.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   570.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   570.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   570.6s [stderr] 
+   570.6s [stderr] Notes:
+   570.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   570.6s [stderr] 
+   570.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+   570.6s [stderr] Key                                        | Status     |  | 
+   570.6s [stderr] -------------------------------------------+------------+--+-
+   570.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   570.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   570.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   570.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   570.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   570.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   570.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   570.6s [stderr] 
+   570.6s [stderr] Notes:
+   570.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   601.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   601.3s [stderr] Key                                        | Status     |  | 
+   601.3s [stderr] -------------------------------------------+------------+--+-
+   601.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   601.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   601.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   601.3s [stderr] 
+   601.3s [stderr] Notes:
+   601.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   601.3s [stderr] 
+   601.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   601.3s [stderr] Key                                        | Status     |  | 
+   601.3s [stderr] -------------------------------------------+------------+--+-
+   601.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   601.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   601.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   601.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   601.3s [stderr] 
+   601.3s [stderr] Notes:
+   601.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   607.7s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   607.7s [stderr] Key                                        | Status     |  | 
+   607.7s [stderr] -------------------------------------------+------------+--+-
+   607.7s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   607.7s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   607.7s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   607.7s [stderr] 
+   607.7s [stderr] Notes:
+   607.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   607.7s [stderr] 
+   607.7s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+   607.7s [stderr] Key                                        | Status     |  | 
+   607.7s [stderr] -------------------------------------------+------------+--+-
+   607.7s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+   607.7s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+   607.7s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+   607.7s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+   607.7s [stderr] 
+   607.7s [stderr] Notes:
+   607.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[M2 STUB_REFURBISH] Accepted 75/717 refurbished explanatory stubs (updated 84 train rows, 100% digit retention, BS-R>=0.8) in 153.9s
+Encoded 41306 SFT examples | token lengths p50=420, p95=643, max=1023
+TRAIN_PROGRESS epoch 1 step 1/533 loss=1.9344 lr=1.23e-05 | 0.2m elapsed, ETA 95.1m
+TRAIN_PROGRESS epoch 1 step 25/533 loss=1.3929 lr=1.59e-04 | 4.3m elapsed, ETA 87.4m
+TRAIN_PROGRESS epoch 1 step 50/533 loss=1.3477 lr=1.57e-04 | 8.6m elapsed, ETA 83.1m
+TRAIN_PROGRESS epoch 1 step 75/533 loss=1.3227 lr=1.52e-04 | 12.9m elapsed, ETA 78.9m
+TRAIN_PROGRESS epoch 1 step 100/533 loss=1.2964 lr=1.47e-04 | 17.2m elapsed, ETA 74.6m
+TRAIN_PROGRESS epoch 1 step 125/533 loss=1.2707 lr=1.39e-04 | 21.6m elapsed, ETA 70.4m
+TRAIN_PROGRESS epoch 1 step 150/533 loss=1.2500 lr=1.31e-04 | 25.8m elapsed, ETA 65.9m
+TRAIN_PROGRESS epoch 1 step 175/533 loss=1.2573 lr=1.21e-04 | 30.1m elapsed, ETA 61.6m
+TRAIN_PROGRESS epoch 1 step 200/533 loss=1.2448 lr=1.11e-04 | 34.4m elapsed, ETA 57.4m
+TRAIN_PROGRESS epoch 1 step 225/533 loss=1.2390 lr=9.94e-05 | 38.8m elapsed, ETA 53.1m
+TRAIN_PROGRESS epoch 1 step 250/533 loss=1.2307 lr=8.78e-05 | 43.1m elapsed, ETA 48.8m
+TRAIN_PROGRESS epoch 1 step 275/533 loss=1.2192 lr=7.60e-05 | 47.4m elapsed, ETA 44.5m
+TRAIN_PROGRESS epoch 1 step 300/533 loss=1.2111 lr=6.43e-05 | 51.7m elapsed, ETA 40.2m
+TRAIN_PROGRESS epoch 1 step 325/533 loss=1.2126 lr=5.30e-05 | 56.0m elapsed, ETA 35.9m
+TRAIN_PROGRESS epoch 1 step 350/533 loss=1.2071 lr=4.22e-05 | 60.3m elapsed, ETA 31.5m
+TRAIN_PROGRESS epoch 1 step 375/533 loss=1.1971 lr=3.23e-05 | 64.6m elapsed, ETA 27.2m
+TRAIN_PROGRESS epoch 1 step 400/533 loss=1.1878 lr=2.33e-05 | 68.9m elapsed, ETA 22.9m
+TRAIN_PROGRESS epoch 1 step 425/533 loss=1.1835 lr=1.57e-05 | 73.2m elapsed, ETA 18.6m
+TRAIN_PROGRESS epoch 1 step 450/533 loss=1.1765 lr=9.38e-06 | 77.6m elapsed, ETA 14.3m
+TRAIN_PROGRESS epoch 1 step 475/533 loss=1.1696 lr=4.63e-06 | 81.9m elapsed, ETA 10.0m
+TRAIN_PROGRESS epoch 1 step 500/533 loss=1.1664 lr=1.51e-06 | 86.2m elapsed, ETA 5.7m
+TRAIN_PROGRESS epoch 1 step 525/533 loss=1.1571 lr=8.89e-08 | 90.6m elapsed, ETA 1.4m
+TRAIN_PROGRESS epoch 1 step 533/533 loss=1.1565 lr=0.00e+00 | 91.9m elapsed, ETA 0.0m
+Saved trained LoRA adapter at /kaggle/working/taskqa_runs/_trained_adapter/lora.safetensors
+Unwrapped & folded 280 LoRALinear modules into native nn.Linear!
+Peak GPU VRAM during training (GB): [36.04]
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 15.0m
+  7116.2s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  7116.2s [stderr] Key                                               | Status     |  | 
+  7116.2s [stderr] --------------------------------------------------+------------+--+-
+  7116.2s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  7116.2s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  7116.2s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  7116.2s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  7116.2s [stderr] 
+  7116.2s [stderr] Notes:
+  7116.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7116.2s [stderr] 
+  7116.2s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  7116.2s [stderr] Key                                               | Status     |  | 
+  7116.2s [stderr] --------------------------------------------------+------------+--+-
+  7116.2s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  7116.2s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  7116.2s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  7116.2s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  7116.2s [stderr] 
+  7116.2s [stderr] Notes:
+  7116.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7121.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  7121.3s [stderr] Key                                        | Status     |  | 
+  7121.3s [stderr] -------------------------------------------+------------+--+-
+  7121.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7121.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7121.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7121.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7121.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7121.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7121.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7121.3s [stderr] 
+  7121.3s [stderr] Notes:
+  7121.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7121.3s [stderr] 
+  7121.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  7121.3s [stderr] Key                                        | Status     |  | 
+  7121.3s [stderr] -------------------------------------------+------------+--+-
+  7121.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7121.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7121.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7121.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7121.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7121.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7121.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7121.3s [stderr] 
+  7121.3s [stderr] Notes:
+  7121.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7125.3s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  7125.3s [stderr] 
+  7125.3s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  7125.3s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  7125.3s [stderr] 
+  7125.3s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  7125.3s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  7125.3s [stderr] 
+  7125.3s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  7125.7s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  7125.7s [stderr] Key                                        | Status     |  | 
+  7125.7s [stderr] -------------------------------------------+------------+--+-
+  7125.7s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7125.7s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7125.7s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7125.7s [stderr] 
+  7125.7s [stderr] Notes:
+  7125.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7125.7s [stderr] 
+  7125.7s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  7125.7s [stderr] Key                                        | Status     |  | 
+  7125.7s [stderr] -------------------------------------------+------------+--+-
+  7125.7s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7125.7s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7125.7s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7125.7s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7125.7s [stderr] 
+  7125.7s [stderr] Notes:
+  7125.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7127.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  7127.3s [stderr] Key                                        | Status     |  | 
+  7127.3s [stderr] -------------------------------------------+------------+--+-
+  7127.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7127.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7127.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7127.3s [stderr] 
+  7127.3s [stderr] Notes:
+  7127.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7127.3s [stderr] 
+  7127.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/caohuyen74/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  7127.3s [stderr] Key                                        | Status     |  | 
+  7127.3s [stderr] -------------------------------------------+------------+--+-
+  7127.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7127.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7127.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7127.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7127.3s [stderr] 
+  7127.3s [stderr] Notes:
+  7127.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+===== KẾT QUẢ DEV [E19_m2_stub_refurb_sft] =====
+Macro BS-F1: 58.45 (0.5845) | BS-P: 61.38 | BS-R: 56.85 | ROUGE-L: 27.47 | Script: 99.96%
+lang    n     BS_F1      BS_P      BS_R   ROUGE_L     Script  pred_words  gold_words   ROUGE_1   ROUGE_2    METEOR      BLEU
+  as  157 58.387837 60.524438 57.345473 28.652608 100.000000   23.668790   28.490446 32.588520 17.375532 25.315105 14.832333
+  bn 1883 57.077491 59.420945 56.493271 25.493952 100.000000   18.825279   26.527350 28.620897 12.839675 22.202352  9.512429
+  en 1820 60.953808 63.546402 59.294596 29.927635  99.835165   30.642857   39.550549 37.249926 17.071599 27.807927 15.327262
+  hi 1286 57.388209 62.026691 54.248867 25.789132 100.000000   21.553655   34.966563 31.198318 13.039248 21.236440  7.959451
+
+Theo vùng (lang_region):
+lang_region    n     BS_F1      BS_P      BS_R   ROUGE_L     Script  pred_words  gold_words
+      as_in  157 58.387837 60.524438 57.345473 25.509559 100.000000   23.668790   28.490446
+      bn_bd  953 58.141850 61.526262 56.330424 23.687189 100.000000   19.544596   31.623295
+      bn_in  930 55.986809 57.263561 56.660145 21.390318 100.000000   18.088172   21.305376
+      en_bd  656 61.181381 63.697582 59.579694 27.676731  99.847561   31.890244   41.265244
+      en_qa 1164 60.825554 63.461201 59.133922 27.119395  99.828179   29.939863   38.584192
+      hi_in 1286 57.388209 62.026691 54.248867 24.213661 100.000000   21.553655   34.966563
+Moved adapter to /kaggle/working/taskqa_runs/20261208T034646_E19_m2_stub_refurb_sft_0f4de95a/best_model/lora.safetensors
+Run directory: /kaggle/working/taskqa_runs/20261208T034646_E19_m2_stub_refurb_sft_0f4de95a
+  7135.9s [stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  7135.9s [stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+  7136.0s [stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  7136.0s [stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+  7136.5s [stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+  7136.6s [stderr] [NbConvertApp] Writing 522521 bytes to __notebook__.ipynb
+  7137.8s [stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+  7138.7s [stderr] [NbConvertApp] Writing 2024556 bytes to __results__.html

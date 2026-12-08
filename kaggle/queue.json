@@ -1,19 +1,24 @@
 {
   "accounts": [
-    "default",
-    "acc7"
+    "acc8",
+    "acc9",
+    "acc10",
+    "acc11",
+    "acc12",
+    "acc13",
+    "acc14"
   ],
   "default_profile": "rtx",
   "max_per_account": 1,
-  "budget_hours": 140.0,
+  "budget_hours": 240,
   "halt_if_bs_f1_below": 25.0,
   "halt_after_failures": 12,
-  "keep_alive": true,
+  "keep_alive": false,
   "jobs": [
     {
       "id": "W0-smoke-qwen7b",
       "wave": "W0",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "default",
       "experiment": "E4_lora_as_up",
@@ -32,7 +37,7 @@
     {
       "id": "W0-smoke-qwen14b",
       "wave": "W0",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc5",
       "experiment": "E4_lora_as_up",
@@ -51,7 +56,7 @@
     {
       "id": "W0-smoke-qwen32b",
       "wave": "W0",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc7",
       "experiment": "E4_lora_as_up",
@@ -89,7 +94,7 @@
     {
       "id": "W1-E1-lora-minimal-qwen7b",
       "wave": "W1",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc2",
       "after": [
@@ -108,7 +113,7 @@
     {
       "id": "W1-E2-lora-geo-qwen7b",
       "wave": "W1",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc4",
       "after": [
@@ -127,7 +132,7 @@
     {
       "id": "W1-E3-lora-bm25-qwen7b",
       "wave": "W1",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "after": [
         "W0-smoke-qwen7b"
@@ -145,7 +150,7 @@
     {
       "id": "W1-E4-lora-asup4-qwen7b",
       "wave": "W1",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "default",
       "after": [
@@ -164,7 +169,7 @@
     {
       "id": "W1-B1-qwen14b-asup4",
       "wave": "W1",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "after": [
         "W0-smoke-qwen14b"
@@ -225,7 +230,7 @@
     {
       "id": "W2-smoke-qwen3-14b",
       "wave": "W2_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "experiment": "E13_unimax_clean_v1",
       "name": "smokeq314b",
@@ -247,7 +252,7 @@
     {
       "id": "W2-smoke-qwen3-32b",
       "wave": "W2_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "experiment": "E13_unimax_clean_v1",
       "name": "smokeq332b",
@@ -288,7 +293,7 @@
     {
       "id": "W2-C2-qwen3-32b-unimax",
       "wave": "W2",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "accounts": [
         "default",
@@ -327,7 +332,7 @@
     {
       "id": "W2-C1-qwen3-14b-unimax",
       "wave": "W2",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "after": [
         "W2-smoke-qwen3-14b"
@@ -386,7 +391,7 @@
     {
       "id": "W2-C4-qwen3-14b-neftune-s1337",
       "wave": "W2",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "after": [
         "W2-smoke-qwen3-14b"
@@ -411,7 +416,7 @@
     {
       "id": "W3-smoke-qwen3-14b-rag",
       "wave": "W3_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "experiment": "E13_unimax_clean_v1",
       "name": "smokeq314brag",
@@ -678,7 +683,7 @@
     {
       "id": "W3-smoke-v23-merge-mbr",
       "wave": "W3A_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc6",
       "experiment": "E16_deltaw_merge_mbr",
@@ -749,7 +754,7 @@
     {
       "id": "W3-smoke-v23-simpo-janus",
       "wave": "W3A_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc2",
       "experiment": "E15_simpo_bc_align",
@@ -777,7 +782,7 @@
     {
       "id": "W3-smoke-v23-synth",
       "wave": "W3A_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc7",
       "experiment": "E17_synth_as_bridge",
@@ -803,7 +808,7 @@
     {
       "id": "W3-I1-qwen3-14b-merge-sweep",
       "wave": "W3B",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc6",
       "after": [
@@ -883,7 +888,7 @@
     {
       "id": "W3-M0-qwen3-14b-cultura-mbr",
       "wave": "W3B",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc5",
       "after": [
@@ -939,7 +944,7 @@
     {
       "id": "W3-S1-qwen3-14b-simpo-v23",
       "wave": "W3B",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc2",
       "after": [
@@ -971,7 +976,7 @@
     {
       "id": "W3-T3-qwen3-14b-janus-s2027",
       "wave": "W3B",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc4",
       "after": [
@@ -999,7 +1004,7 @@
     {
       "id": "W3-P0-synth-as-bridge",
       "wave": "W3B",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc7",
       "after": [
@@ -1029,7 +1034,7 @@
     {
       "id": "W3-T4-qwen3-14b-as-bridge",
       "wave": "W3B",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc7",
       "after": [
@@ -1061,7 +1066,7 @@
     {
       "id": "W3-X1-qwen3-32b-v23-clean",
       "wave": "W3B",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "default",
       "after": [
@@ -1087,7 +1092,7 @@
     {
       "id": "W3-M1-qwen3-14b-c4clean-mbr-dev",
       "wave": "W3B",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc6",
       "after": [
@@ -1121,7 +1126,7 @@
     {
       "id": "W4-G0-qwen3-14b-c1c4t3-knots-sweep",
       "wave": "W4",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc4",
       "after": [
@@ -1211,7 +1216,7 @@
     {
       "id": "W4-smoke-v24-hbsm-mbr",
       "wave": "W4_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "experiment": "E16_deltaw_merge_mbr",
       "name": "smokev24hm",
@@ -1322,7 +1327,7 @@
     {
       "id": "W4-G1-qwen3-14b-grand-merge-sweep",
       "wave": "W4",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "accounts": [
         "acc6",
@@ -1499,7 +1504,7 @@
     {
       "id": "W4-M2-qwen3-14b-c4clean-mbr-ship",
       "wave": "W4",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc5",
       "after": [
@@ -1550,7 +1555,7 @@
     {
       "id": "W4-G2-qwen3-14b-grand-cultura-mbr",
       "wave": "W4",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc6",
       "after": [
@@ -1618,7 +1623,7 @@
     {
       "id": "W4-X8-gemma4-31b-cultura-mbr",
       "wave": "W4",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc7",
       "after": [
@@ -1737,7 +1742,7 @@
     {
       "id": "W4-smoke-gemma4-31b",
       "wave": "W4_arch_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "experiment": "E13_unimax_clean_v1",
       "name": "smokeg431b",
@@ -1761,7 +1766,7 @@
     {
       "id": "W4-smoke-sarvam-30b",
       "wave": "W4_arch_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "experiment": "E13_unimax_clean_v1",
       "name": "smokesarvam30b",
@@ -1796,7 +1801,7 @@
     {
       "id": "W4-smoke-sarvam-m-24b",
       "wave": "W4_arch_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "experiment": "E13_unimax_clean_v1",
       "name": "smokesarvamm24b",
@@ -1822,7 +1827,7 @@
     {
       "id": "W4-smoke-qwen35-27b",
       "wave": "W4_arch_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "experiment": "E13_unimax_clean_v1",
       "name": "smokeq3527b",
@@ -1882,7 +1887,7 @@
     {
       "id": "W4-X3-gemma4-31b-neftune",
       "wave": "W4_arch",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "accounts": [
         "acc7",
@@ -1912,7 +1917,7 @@
     {
       "id": "W4-X5-sarvam-30b-neftune",
       "wave": "W4_arch",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "accounts": [
         "acc7",
@@ -1953,7 +1958,7 @@
     {
       "id": "W4-X6-sarvam-m-24b-neftune",
       "wave": "W4_arch",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "accounts": [
         "acc7",
@@ -1985,7 +1990,7 @@
     {
       "id": "W4-X4-qwen35-27b-neftune",
       "wave": "W4_arch",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "accounts": [
         "acc4",
@@ -2037,7 +2042,7 @@
     {
       "id": "W4-X9-sarvamm-24b-cultura-mbr",
       "wave": "W4",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc4",
       "after": [
@@ -2097,7 +2102,7 @@
     {
       "id": "W4-G3-qwen3-14b-isoc-mechanism-ablation",
       "wave": "W4",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc5",
       "after": [
@@ -2277,7 +2282,7 @@
     {
       "id": "W5-smoke-gemma4-12b",
       "wave": "W5_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "default",
       "experiment": "E13_unimax_clean_v1",
@@ -2302,7 +2307,7 @@
     {
       "id": "W5-X1-gemma4-12b-neftune",
       "wave": "W5_sft",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "default",
       "after": [
@@ -2328,7 +2333,7 @@
     {
       "id": "W5-M1-gemma4-12b-cultura-mbr",
       "wave": "W5_mbr",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "default",
       "after": [
@@ -2387,7 +2392,7 @@
     {
       "id": "W5-smoke-ministral3-14b",
       "wave": "W5_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc7",
       "experiment": "E13_unimax_clean_v1",
@@ -2413,7 +2418,7 @@
     {
       "id": "W5-X2-ministral3-14b-neftune",
       "wave": "W5_sft",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc7",
       "after": [
@@ -2440,7 +2445,7 @@
     {
       "id": "W5-M2-ministral3-14b-cultura-mbr",
       "wave": "W5_mbr",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc7",
       "after": [
@@ -2498,7 +2503,7 @@
     {
       "id": "W5-smoke-krutrim2-12b",
       "wave": "W5_smoke",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc6",
       "experiment": "E13_unimax_clean_v1",
@@ -2524,7 +2529,7 @@
     {
       "id": "W5-X3-krutrim2-12b-neftune",
       "wave": "W5_sft",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc6",
       "after": [
@@ -2719,6 +2724,1767 @@
         "MBR_GREEDY_WEIGHT": 1.15
       },
       "why": "Wave 5 Midweight Contender #4 Stage B (~3.8h on acc5): Google Gemma-3-12B-IT + Soft EOS Horizon + Cardinal Layer-9 F_beta^1.65 CULTURA-MBR + 3-view Assamese MV-MBR"
+    },
+    {
+      "id": "W6-smoke-m1-kru12b",
+      "wave": "W6_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "experiment": "E18_cultura_mbr_v2",
+      "name": "smokew6m1kru",
+      "allow_low": true,
+      "datasets": [
+        "blp27-w5-adapters"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 6,
+          "hi": 4,
+          "bn": 4,
+          "en": 4
+        }
+      },
+      "why": "Wave 6S Smoke Gate (default, RTX PRO 6000): verify M1 CULTURA-MBR v2 (Pilot Unconstrained Greedy + Intent-Dynamic Horizon + 4-lang MV-MBR) on Krutrim-2-12B w5x3"
+    },
+    {
+      "id": "W6-smoke-m5m7-min14b",
+      "wave": "W6_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc9",
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "smokew6m7min",
+      "allow_low": true,
+      "datasets": [
+        "blp27-w5-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "w5x2_ministral3_14b"
+        ],
+        "MERGE_METHOD": "iso_c",
+        "NORM_PRESERVE": false,
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 6,
+          "hi": 4,
+          "bn": 4,
+          "en": 4
+        }
+      },
+      "why": "Wave 6S Smoke Gate #1 (acc5, RTX PRO 6000): verify M5 Iso-C + M4 BGE-M3/Reranker View-4 RAG + M7 Leave-One-Out Pareto-Safe GenMBR on Ministral-3-14B"
+    },
+    {
+      "id": "W6-smoke-m6-grpo-min14b",
+      "wave": "W6_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc9",
+      "after": [
+        "W6-smoke-m5m7-min14b"
+      ],
+      "experiment": "E25_m6_hc_dr_grpo",
+      "name": "smokew6m6min",
+      "allow_low": true,
+      "datasets": [
+        "blp27-w5-adapters"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "w5x2_isoc_init",
+          "adapters": [
+            "w5x2_ministral3_14b"
+          ],
+          "method": "iso_c",
+          "weights": [
+            1.0
+          ],
+          "norm_preserve": false
+        }
+      },
+      "why": "Wave 6S Smoke Gate #2 (acc5, RTX PRO 6000): verify M6 2-stage HC-Dr. GRPO (INIT_MERGE_SPEC + on-policy rollout + zero-VRAM bypass_lora k3 KL + alpha sweep) on Ministral-3-14B"
+    },
+    {
+      "id": "W6-smoke-m3b-g431b-distill",
+      "wave": "W6_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc14",
+      "experiment": "E21_m3b_distill_export",
+      "name": "smokew6m3bg431b",
+      "allow_low": true,
+      "models": [
+        "google/gemma-4/transformers/gemma-4-31b-it/1"
+      ],
+      "kernels": [],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "google/gemma-4-31B-it",
+        "MODEL_HINT": "gemma-4-31b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w4x3_gemma4_31b",
+        "GEN_MAX_BATCH": 48,
+        "GEN_TOKENS_PER_BATCH": 49152,
+        "SAMPLE_TOKENS_PER_BATCH": 24576
+      },
+      "why": "Wave 6S Smoke Gate (acc7, RTX PRO 6000): verify Track B M3b train-only consensus distillation export (0% holdout IDs, Layer-9 gold verification) on Gemma-4-31B W4-X3",
+      "datasets": [
+        "blp27-w5-adapters"
+      ]
+    },
+    {
+      "id": "W6-smoke-m2-kru12b-refurb",
+      "wave": "W6_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc14",
+      "experiment": "E19_m2_stub_refurb_sft",
+      "name": "smokew6m2kru",
+      "allow_low": true,
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 2027
+      },
+      "why": "Wave 6S Smoke Gate (acc6, RTX PRO 6000): verify M2 KEEP_SHORT_COMPLETE_EXEMPLARS + Fact-Locked Stub Refurbishment (BS-R>=0.90 & digit lock) + Hybrid RRF SFT on Krutrim-2-12B",
+      "after": [
+        "W6-smoke-m3b-g431b-distill"
+      ],
+      "datasets": [
+        "blp27-w5-adapters"
+      ]
+    },
+    {
+      "id": "W6-smoke-m3-kru12b-lori",
+      "wave": "W6_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc14",
+      "experiment": "E20_m3_clean_bridge_lori",
+      "name": "smokew6m3kru",
+      "allow_low": true,
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00022,
+        "SEED": 3407,
+        "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b"
+      },
+      "why": "Wave 6S Smoke Gate (acc4, RTX PRO 6000): verify M3 Clean hi_in->as_in (0% bn_in) + en_bd->bn_bd Bridge + LoRI (frozen orthogonal A, trainable B) on Krutrim-2-12B",
+      "after": [
+        "W6-smoke-m2-kru12b-refurb"
+      ],
+      "datasets": [
+        "blp27-w5-adapters"
+      ]
+    },
+    {
+      "id": "W6-smoke-m4-kru12b-bgem3",
+      "wave": "W6_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc14",
+      "experiment": "E23_m4_bgem3_retrobust",
+      "name": "smokew6m4kru",
+      "allow_low": true,
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00016,
+        "SEED": 4099
+      },
+      "why": "Wave 6S Smoke Gate (acc2, RTX PRO 6000): verify M4 Offline BGE-M3 Dense-Lexical RRF + BGE-Reranker-v2-m3 + Doha-Tower dedup + SA-RetRobust SFT on Krutrim-2-12B",
+      "after": [
+        "W6-smoke-m3-kru12b-lori"
+      ]
+    },
+    {
+      "id": "W6-smoke-m8-qwen35-9b",
+      "wave": "W6_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc3",
+      "experiment": "E13_unimax_clean_v1",
+      "name": "smokew6q359b",
+      "allow_low": true,
+      "kernels": [
+        "stage-qwen35-9b-p1",
+        "stage-qwen35-9b-p2"
+      ],
+      "set": {
+        "RUN_MODE": "smoke",
+        "MODEL_NAME": "Qwen/Qwen3.5-9B",
+        "MODEL_HINT": "qwen35-9b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "KEEP_SHORT_COMPLETE_EXEMPLARS": true,
+        "EXEMPLAR_HYBRID_RRF": true,
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00018,
+        "SEED": 1337
+      },
+      "why": "Wave 6S Smoke Gate (acc3, RTX PRO 6000): verify M8 Qwen3.5-9B (9.0B Gated DeltaNet _has_deltanet VRAM guard + DeltaNet linear LoRA targets + BF16 text tower unwrap)"
+    },
+    {
+      "id": "W6-M1a-kru12b-mbr-v2",
+      "wave": "W6A_mbr",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "after": [
+        "W6-smoke-m1-kru12b"
+      ],
+      "experiment": "E18_cultura_mbr_v2",
+      "name": "w6m1akru212bmbr",
+      "datasets": [
+        "blp27-w5-adapters"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        }
+      },
+      "why": "M1a Full Stage B on Krutrim-2-12B (12.25B, 58.96 Greedy -> CULTURA-MBR v2: Pilot Unconstrained Greedy + Dynamic Horizon + 4-lang MV-MBR; full Dev + DevTest submission)"
+    },
+    {
+      "id": "W6-M1b-min14b-mbr-v2",
+      "wave": "W6A_mbr",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc9",
+      "after": [
+        "W6-smoke-m6-grpo-min14b"
+      ],
+      "experiment": "E18_cultura_mbr_v2",
+      "name": "w6m1bmin314bmbr",
+      "datasets": [
+        "blp27-w5-adapters"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x2_ministral3_14b",
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        }
+      },
+      "why": "M1b Matched Control vs W5-M2 (59.81) on Ministral-3-14B (13.5B): isolates pure CULTURA-MBR v2 gain (Dynamic Horizon + 4-lang MV-MBR + short-complete Hybrid RRF exemplars)"
+    },
+    {
+      "id": "W6-M3b-g431b-train-distill",
+      "wave": "W6A_m3b",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc14",
+      "after": [
+        "W6-smoke-m4-kru12b-bgem3"
+      ],
+      "experiment": "E21_m3b_distill_export",
+      "name": "w6m3bg431b",
+      "models": [
+        "google/gemma-4/transformers/gemma-4-31b-it/1"
+      ],
+      "kernels": [],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-31B-it",
+        "MODEL_HINT": "gemma-4-31b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w4x3_gemma4_31b",
+        "DISTILL_MAX_ITEMS": 6200,
+        "DISTILL_AS_K": 3,
+        "GEN_MAX_BATCH": 48,
+        "GEN_TOKENS_PER_BATCH": 49152,
+        "SAMPLE_TOKENS_PER_BATCH": 24576
+      },
+      "why": "Track B (M3b) Teacher Export on acc7: Gemma-4-31B W4-X3 generates gold-verified (Layer-9 BS-F1>=0.62, BS-R>=0.64, 100% digit lock) consensus targets STRICTLY on train_all (0% dev/dev_test)",
+      "datasets": [
+        "blp27-w5-adapters"
+      ]
+    },
+    {
+      "id": "W6-M3b-S1-kru12b-s5150",
+      "wave": "W6A_sft",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "after": [
+        "W6-M3b-g431b-train-distill"
+      ],
+      "experiment": "E22_m3b_distill_sft",
+      "name": "w6m3bs1krus5150",
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "taskqa-e21-m3b-distill-export-w6m3bg431b"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DISTILL_TRAIN_FILE": "train_distill_31b.jsonl",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 5150,
+        "EVAL_DEV_TEST": false
+      },
+      "why": "Track B (M3b-S1) 5th Orthogonal Trajectory (s5150) on Krutrim-2-12B (12.25B): SFT on train_distill_31b.jsonl (0% holdout leakage) for Track B 5-way Rank-160 Iso-C vs Track A 4-way Rank-128 Iso-C",
+      "allow_account_fallback": false
+    },
+    {
+      "id": "W6-M3b-S2-min14b-s5150",
+      "wave": "W6A_sft",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc14",
+      "after": [
+        "W6-M3b-g431b-train-distill"
+      ],
+      "experiment": "E22_m3b_distill_sft",
+      "name": "w6m3bs2mins5150",
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2",
+        "taskqa-e21-m3b-distill-export-w6m3bg431b"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DISTILL_TRAIN_FILE": "train_distill_31b.jsonl",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 5150,
+        "EVAL_DEV_TEST": false
+      },
+      "why": "Track B (M3b-S2) 5th Orthogonal Trajectory (s5150) on Ministral-3-14B (13.5B): SFT on train_distill_31b.jsonl (0% holdout leakage) for Track B 5-way Rank-160 Iso-C"
+    },
+    {
+      "id": "W6-M2a-kru12b-refurb-s2027",
+      "wave": "W6A_sft",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc9",
+      "after": [
+        "W6-smoke-m2-kru12b-refurb"
+      ],
+      "experiment": "E19_m2_stub_refurb_sft",
+      "name": "w6m2akrus2027",
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 2027,
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M2a Orthogonal Trajectory #2 (s2027) on Krutrim-2-12B: Fact-Locked Stub Refurbishment (Layer-9 BS-R>=0.90 + digit lock) + Short-Complete Exemplars + Hybrid Word/Char RRF + Adaptive Budget",
+      "datasets": [
+        "blp27-w5-adapters"
+      ],
+      "allow_account_fallback": true
+    },
+    {
+      "id": "W6-M2b-min14b-refurb-s2027",
+      "wave": "W6A_sft",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "after": [
+        "W6-M2a-kru12b-refurb-s2027"
+      ],
+      "experiment": "E19_m2_stub_refurb_sft",
+      "name": "w6m2bmins2027",
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "REFURB_TEACHER_ADAPTER": "w5x2_ministral3_14b",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 2027,
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M2b Orthogonal Trajectory #2 (s2027) on Ministral-3-14B: Fact-Locked Stub Refurbishment + Short-Complete Exemplars + Hybrid Word/Char RRF + Adaptive Budget",
+      "datasets": [
+        "blp27-w5-adapters"
+      ]
+    },
+    {
+      "id": "W6-M3a-kru12b-lori-s3407",
+      "wave": "W6A_sft",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc14",
+      "after": [
+        "W6-smoke-m3-kru12b-lori"
+      ],
+      "experiment": "E20_m3_clean_bridge_lori",
+      "name": "w6m3akrus3407",
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00022,
+        "SEED": 3407,
+        "EVAL_DEV_TEST": false,
+        "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b"
+      },
+      "why": "M3a Orthogonal Trajectory #3 (s3407) on Krutrim-2-12B: Clean hi_in->as_in (0% bn_in source, 0% Bangla bleed) + en_bd->bn_bd Dhaka Bridge + LoRI Orthogonal Subspace Training",
+      "datasets": [
+        "blp27-w5-adapters"
+      ],
+      "allow_account_fallback": true
+    },
+    {
+      "id": "W6-M3c-min14b-lori-s3407",
+      "wave": "W6A_sft",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc9",
+      "after": [
+        "W6-M3a-kru12b-lori-s3407"
+      ],
+      "experiment": "E20_m3_clean_bridge_lori",
+      "name": "w6m3cmins3407",
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00022,
+        "SEED": 3407,
+        "EVAL_DEV_TEST": false,
+        "REFURB_TEACHER_ADAPTER": "w5x2_ministral3_14b"
+      },
+      "why": "M3c Orthogonal Trajectory #3 (s3407) on Ministral-3-14B: Clean hi_in->as_in + en_bd->bn_bd Dhaka Bridge + LoRI Orthogonal Subspace Training",
+      "datasets": [
+        "blp27-w5-adapters"
+      ]
+    },
+    {
+      "id": "W6-M4a-kru12b-bgem3-s4099",
+      "wave": "W6A_sft",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "after": [
+        "W6-smoke-m4-kru12b-bgem3"
+      ],
+      "experiment": "E23_m4_bgem3_retrobust",
+      "name": "w6m4akrus4099",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00016,
+        "SEED": 4099,
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M4a Orthogonal Trajectory #4 (s4099) on Krutrim-2-12B: BGE-M3 Dense-Lexical RRF Exemplar Retrieval + BGE-Reranker-v2-m3 + Doha-Tower dedup + 20% SA-RetRobust training",
+      "allow_account_fallback": true
+    },
+    {
+      "id": "W6-M4b-min14b-bgem3-s4099",
+      "wave": "W6A_sft",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc9",
+      "after": [
+        "W6-M4a-kru12b-bgem3-s4099"
+      ],
+      "experiment": "E23_m4_bgem3_retrobust",
+      "name": "w6m4bmins4099",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00016,
+        "SEED": 4099,
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M4b Orthogonal Trajectory #4 (s4099) on Ministral-3-14B: BGE-M3 Dense-Lexical RRF Exemplar Retrieval + BGE-Reranker-v2-m3 + Doha-Tower dedup + 20% SA-RetRobust training"
+    },
+    {
+      "id": "W6-M8a-gemma4-12b-s2027",
+      "wave": "W6A_m8",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "default",
+      "after": [
+        "W6-M1a-kru12b-mbr-v2"
+      ],
+      "experiment": "E19_m2_stub_refurb_sft",
+      "name": "w6m8ag412bs2027",
+      "models": [
+        "google/gemma-4/transformers/gemma-4-12b-it/2"
+      ],
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w5x1g412b"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-12B-it",
+        "MODEL_HINT": "gemma-4-12b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "REFURB_TEACHER_ADAPTER": "taskqa-e13-unimax-clean-v1-w5x1g412b",
+        "LEARNING_RATE": 0.00014,
+        "SEED": 2027,
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M8a 3rd Sub-14B Family Orthogonal Trajectory (s2027) on Gemma-4-12B (11.91B): pairs with W5-X1 (s1337) for 2-seed Iso-C + CULTURA-MBR v2"
+    },
+    {
+      "id": "W6-M8b-gemma4-12b-isoc-mbrv2",
+      "wave": "W6A_m8",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "default",
+      "after": [
+        "W6-M8a-gemma4-12b-s2027"
+      ],
+      "experiment": "E18_cultura_mbr_v2",
+      "name": "w6m8bg412bisocmbr",
+      "models": [
+        "google/gemma-4/transformers/gemma-4-12b-it/2"
+      ],
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w5x1g412b",
+        "taskqa-e19-m2-stub-refurb-sft-w6m8ag412bs2027"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-12B-it",
+        "MODEL_HINT": "gemma-4-12b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "taskqa-e13-unimax-clean-v1-w5x1g412b",
+          "taskqa-e19-m2-stub-refurb-sft-w6m8ag412bs2027"
+        ],
+        "MERGE_METHOD": "iso_c",
+        "MERGE_WEIGHTS": [
+          0.5,
+          0.5
+        ],
+        "NORM_PRESERVE": false,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        }
+      },
+      "why": "M8b 3rd Sub-14B Family Generalization Proof on Gemma-4-12B (11.91B): 2-seed Rank-64 Iso-C (norm_preserve=False) + CULTURA-MBR v2 vs W5-M1 (59.21)"
+    },
+    {
+      "id": "W6-M8c-qwen35-9b-s1337",
+      "wave": "W6A_m8",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc3",
+      "after": [
+        "W6-smoke-m8-qwen35-9b"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "w6m8cq359bs1337",
+      "kernels": [
+        "stage-qwen35-9b-p1",
+        "stage-qwen35-9b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3.5-9B",
+        "MODEL_HINT": "qwen35-9b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "KEEP_SHORT_COMPLETE_EXEMPLARS": true,
+        "EXEMPLAR_HYBRID_RRF": true,
+        "METHOD": "neftune",
+        "LEARNING_RATE": 0.00018,
+        "SEED": 1337
+      },
+      "why": "M8c 4th Sub-14B Family Stage A on Qwen3.5-9B (9.0B Gated DeltaNet, 248K vocab): UniMax-2B + Short-Complete Hybrid RRF + NEFTune across all attention/MLP/DeltaNet projections"
+    },
+    {
+      "id": "W6-M8d-qwen35-9b-mbr-v2",
+      "wave": "W6A_m8",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc3",
+      "after": [
+        "W6-M8c-qwen35-9b-s1337"
+      ],
+      "experiment": "E18_cultura_mbr_v2",
+      "name": "w6m8dq359bmbr",
+      "kernels": [
+        "stage-qwen35-9b-p1",
+        "stage-qwen35-9b-p2",
+        "taskqa-e13-unimax-clean-v1-w6m8cq359bs1337"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3.5-9B",
+        "MODEL_HINT": "qwen35-9b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w6m8cq359bs1337",
+        "SAMPLE_N_BY_LANG": {
+          "as": 14,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M8d 4th Sub-14B Family Stage B on Qwen3.5-9B (9.0B): CULTURA-MBR v2 on Dev completing the 4-architecture sub-14B scaling table (9.0B / 11.9B / 12.25B / 13.5B)"
+    },
+    {
+      "id": "W6B-M5a-kru12b-isoc-sweep",
+      "wave": "W6B_m5",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "after": [
+        "W6-M2a-kru12b-refurb-s2027",
+        "W6-M3a-kru12b-lori-s3407",
+        "W6-M4a-kru12b-bgem3-s4099",
+        "W6-M3b-S1-kru12b-s5150"
+      ],
+      "experiment": "E24_m5_isoc_rank128_sweep",
+      "name": "w6bm5akruisoc",
+      "datasets": [
+        "blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "AUDIT_GRASSMANN": true,
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "s1337_control",
+            "adapters": [
+              "w5x3_krutrim2_12b"
+            ],
+            "method": "linear",
+            "weights": [
+              1.0
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackA_isoc_rank64_2way_m2",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.52,
+              0.48
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackA_isoc_rank96_3way_no_lori",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.34,
+              0.32,
+              0.34
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackA_linear_4way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "linear",
+            "weights": [
+              0.3,
+              0.28,
+              0.13,
+              0.29
+            ],
+            "norm_preserve": true,
+            "lambda": 0.85
+          },
+          {
+            "name": "trackA_isoc_rank128_4way_raw",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.28,
+              0.24,
+              0.24,
+              0.24
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackA_isoc_rank128_4way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.3,
+              0.28,
+              0.13,
+              0.29
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackB_isoc_rank128_4way_no_lori",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackB_linear_5way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "linear",
+            "weights": [
+              0.22,
+              0.22,
+              0.11,
+              0.23,
+              0.22
+            ],
+            "norm_preserve": true,
+            "lambda": 0.85
+          },
+          {
+            "name": "trackB_isoc_rank160_5way_raw",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.23,
+              0.2,
+              0.19,
+              0.19,
+              0.19
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackB_isoc_rank160_5way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.22,
+              0.22,
+              0.11,
+              0.23,
+              0.22
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackB_isoc_rank160_5way_np10",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.22,
+              0.22,
+              0.11,
+              0.23,
+              0.22
+            ],
+            "norm_preserve": true,
+            "lambda": 1.0
+          }
+        ],
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M5a Krutrim-2-12B Grassmann Audit + Single-Kernel Merge Sweep: 1-seed control vs 4-way Linear Soup vs Track A 4-way Rank-128 Iso-C vs Track B 5-way Rank-160 Iso-C (norm_preserve=False)",
+      "allow_account_fallback": true
+    },
+    {
+      "id": "W6B-M5b-min14b-isoc-sweep",
+      "wave": "W6B_m5",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "after": [
+        "W6-M2b-min14b-refurb-s2027",
+        "W6-M3c-min14b-lori-s3407",
+        "W6-M4b-min14b-bgem3-s4099",
+        "W6-M3b-S2-min14b-s5150"
+      ],
+      "experiment": "E24_m5_isoc_rank128_sweep",
+      "name": "w6bm5bminisoc",
+      "datasets": [
+        "blp27-w6-min14b-adapters"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "AUDIT_GRASSMANN": true,
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "s1337_control",
+            "adapters": [
+              "w5x2_ministral3_14b"
+            ],
+            "method": "linear",
+            "weights": [
+              1.0
+            ],
+            "norm_preserve": false
+          },
+          {
+            "name": "trackA_isoc_rank64_2way_m2",
+            "adapters": [
+              "w5x2_ministral3_14b",
+              "w6m2b_min_s2027"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.52,
+              0.48
+            ],
+            "norm_preserve": false
+          },
+          {
+            "name": "trackA_isoc_rank96_3way_no_lori",
+            "adapters": [
+              "w5x2_ministral3_14b",
+              "w6m2b_min_s2027",
+              "w6m4b_min_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.36,
+              0.32,
+              0.32
+            ],
+            "norm_preserve": false
+          },
+          {
+            "name": "trackA_linear_4way",
+            "adapters": [
+              "w5x2_ministral3_14b",
+              "w6m2b_min_s2027",
+              "w6m3c_min_s3407",
+              "w6m4b_min_s4099"
+            ],
+            "method": "linear",
+            "weights": [
+              0.28,
+              0.24,
+              0.24,
+              0.24
+            ],
+            "norm_preserve": false
+          },
+          {
+            "name": "trackA_isoc_rank128_4way",
+            "adapters": [
+              "w5x2_ministral3_14b",
+              "w6m2b_min_s2027",
+              "w6m3c_min_s3407",
+              "w6m4b_min_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.28,
+              0.24,
+              0.24,
+              0.24
+            ],
+            "norm_preserve": false
+          },
+          {
+            "name": "trackB_isoc_rank160_5way",
+            "adapters": [
+              "w5x2_ministral3_14b",
+              "w6m2b_min_s2027",
+              "w6m3c_min_s3407",
+              "w6m4b_min_s4099",
+              "w6m3bs2_min_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.23,
+              0.2,
+              0.19,
+              0.19,
+              0.19
+            ],
+            "norm_preserve": false
+          }
+        ]
+      },
+      "why": "M5b Ministral-3-14B Grassmann Audit + Single-Kernel Merge Sweep: 1-seed control vs 4-way Linear Soup vs Track A 4-way Rank-128 Iso-C vs Track B 5-way Rank-160 Iso-C (norm_preserve=False)"
+    },
+    {
+      "id": "W6B-M6a-kru12b-hcdr-grpo",
+      "wave": "W6B_m6",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc9",
+      "after": [
+        "W6B-M5a-kru12b-isoc-sweep"
+      ],
+      "experiment": "E25_m6_hc_dr_grpo",
+      "name": "w6bm6akrugrpo",
+      "datasets": [
+        "blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "s1337_control",
+          "adapters": [
+            "w5x3_krutrim2_12b"
+          ],
+          "method": "linear",
+          "weights": [
+            1.0
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M6a Track A (Pure <=14.0B) 2-Stage Semi-Online HC-Dr. GRPO on Krutrim-2-12B initialized from M5a #1 winner s1337_control (59.50 Greedy under v2.5.1) with exact Tiiiger Layer-9 reward + 6-region disjoint stratified sampling",
+      "allow_account_fallback": true
+    },
+    {
+      "id": "W6B-M6b-min14b-hcdr-grpo",
+      "wave": "W6B_m6",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "after": [
+        "W6B-M5b-min14b-isoc-sweep"
+      ],
+      "experiment": "E25_m6_hc_dr_grpo",
+      "name": "w6bm6bmingrpo",
+      "datasets": [
+        "blp27-w6-min14b-adapters"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "trackA_isoc_rank128_4way",
+          "adapters": [
+            "w5x2_ministral3_14b",
+            "w6m2b_min_s2027",
+            "w6m3c_min_s3407",
+            "w6m4b_min_s4099"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.28,
+            0.24,
+            0.24,
+            0.24
+          ],
+          "norm_preserve": false
+        },
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M6b 2-Stage Semi-Online HC-Dr. GRPO on Ministral-3-14B initialized from M5b Rank-128 Iso-C (zero-VRAM bypass_lora k3 KL<=0.18 guard + [0, 0.25, 0.5, 0.75, 1.0] alpha sweep)"
+    },
+    {
+      "id": "W6C-M7a-kru12b-trackA-genmbr",
+      "wave": "W6C_m7",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc9",
+      "after": [
+        "W6B-M6a-kru12b-hcdr-grpo"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7akrutracka",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3",
+        "taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "s1337_control",
+          "adapters": [
+            "w5x3_krutrim2_12b"
+          ],
+          "method": "linear",
+          "weights": [
+            1.0
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "LOAD_ADAPTER": "taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo",
+        "LOAD_ADAPTER_ALPHA": 32,
+        "LOAD_ADAPTER_RSLORA": true,
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true
+      },
+      "why": "M7a Track A (Pure <=14.0B, Full dev+dev_test shippable task.zip on acc9 ~4.4h): s1337_control + M6a HC-Dr. GRPO (alpha*-scaled) + Engine v2.5.1 + BGE-M3 + View-4 RAG + Pareto-Safe GenMBR",
+      "allow_account_fallback": false
+    },
+    {
+      "id": "W6C-M7b-kru12b-trackB-genmbr",
+      "wave": "W6C_m7",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc14",
+      "after": [
+        "W6B-M6b-kru12b-trackB-grpo"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7bkrutrackb",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3",
+        "taskqa-e25-m6-hc-dr-grpo-w6bm6bkrutrackb"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e25-m6-hc-dr-grpo-w6bm6bkrutrackb",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "trackB_isoc_rank160_5way_raw",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099",
+            "w6m3bs1_kru_s5150"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.23,
+            0.2,
+            0.19,
+            0.19,
+            0.19
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "LOAD_ADAPTER_ALPHA": 32,
+        "LOAD_ADAPTER_RSLORA": true,
+        "EVAL_DEV_TEST": true
+      },
+      "why": "M7b Track B (Train-Distilled <=14.0B, Full dev+dev_test shippable task.zip on acc14 ~4.4h): 5-way Rank-160 Iso-C (+s5150 M3b) + M6b HC-Dr. GRPO (alpha*-scaled) + Engine v2.5.1 + BGE-M3 + View-4 RAG + Pareto-Safe GenMBR",
+      "allow_account_fallback": false
+    },
+    {
+      "id": "W6C-M7c-min14b-trackA-genmbr",
+      "wave": "W6C_m7",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "after": [
+        "W6B-M6b-min14b-hcdr-grpo"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7cmintracka",
+      "datasets": [
+        "blp27-w6-min14b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3",
+        "taskqa-e25-m6-hc-dr-grpo-w6bm6bmingrpo"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "trackA_isoc_rank128_4way",
+          "adapters": [
+            "w5x2_ministral3_14b",
+            "w6m2b_min_s2027",
+            "w6m3c_min_s3407",
+            "w6m4b_min_s4099"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.28,
+            0.24,
+            0.24,
+            0.24
+          ],
+          "norm_preserve": false
+        },
+        "LOAD_ADAPTER": "taskqa-e25-m6-hc-dr-grpo-w6bm6bmingrpo",
+        "LOAD_ADAPTER_ALPHA": 32,
+        "LOAD_ADAPTER_RSLORA": true,
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        }
+      },
+      "why": "M7c Track A (Pure <=14.0B) Championship Finalist on Ministral-3-14B (13.5B): M5b+M6b Single Checkpoint + M1 Dynamic Horizon + M4 View-4 RAG + M7 Leave-One-Out Pareto-Safe GenMBR"
+    },
+    {
+      "id": "W6C-M7d-min14b-trackB-genmbr",
+      "wave": "W6C_m7",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc8",
+      "after": [
+        "W6B-M5b-min14b-isoc-sweep"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7dmintrackb",
+      "datasets": [
+        "blp27-w6-min14b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "w5x2_ministral3_14b",
+          "w6m2b_min_s2027",
+          "w6m3c_min_s3407",
+          "w6m4b_min_s4099",
+          "w6m3bs2_min_s5150"
+        ],
+        "MERGE_WEIGHTS": [
+          0.23,
+          0.2,
+          0.19,
+          0.19,
+          0.19
+        ],
+        "MERGE_METHOD": "iso_c",
+        "NORM_PRESERVE": false,
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        }
+      },
+      "why": "M7d Track B (Train-Distilled <=14.0B) Championship Finalist on Ministral-3-14B (13.5B): 5-way Rank-160 Iso-C (+s5150 M3b) + M1 Dynamic Horizon + M4 View-4 RAG + M7 Pareto-Safe GenMBR"
+    },
+    {
+      "id": "W6B-M6b-kru12b-trackB-grpo",
+      "wave": "W6B_m6",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc14",
+      "after": [
+        "W6B-M5a-kru12b-isoc-sweep"
+      ],
+      "experiment": "E25_m6_hc_dr_grpo",
+      "name": "w6bm6bkrutrackb",
+      "datasets": [
+        "blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "trackB_isoc_rank160_5way_raw",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099",
+            "w6m3bs1_kru_s5150"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.23,
+            0.2,
+            0.19,
+            0.19,
+            0.19
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M6b Track B (Train-Distilled <=14.0B) 2-Stage Semi-Online HC-Dr. GRPO on Krutrim-2-12B initialized from 5-way Rank-160 Iso-C (59.23 Greedy, bn 57.57, en 61.79) to recover as_in while preserving Rank-160 spectral superiority",
+      "allow_account_fallback": true
+    },
+    {
+      "id": "W6C-M7-s1337-norgpo-dev",
+      "wave": "W6C_m7",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc13",
+      "after": [
+        "W6B-M5a-kru12b-isoc-sweep"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7s1337norgpo",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "EVAL_DEV_TEST": false
+      },
+      "why": "M7-noGRPO Causal Control (dev-only ~2.1h on idle acc8): isolates pure Engine v2.5.1 + BGE-M3 + View-4 Reranked RAG + Pareto-Safe GenMBR over W6-M1a (60.01) BEFORE adding HC-Dr. GRPO",
+      "allow_account_fallback": true
+    },
+    {
+      "id": "W6C-M7-r160-norgpo-dev",
+      "wave": "W6C_m7",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc11",
+      "after": [
+        "W6B-M5a-kru12b-isoc-sweep"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7r160norgpo",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "EVAL_DEV_TEST": false,
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "w5x3_krutrim2_12b",
+          "w6m2a_kru_s2027",
+          "w6m3a_kru_s3407",
+          "w6m4a_kru_s4099",
+          "w6m3bs1_kru_s5150"
+        ],
+        "MERGE_WEIGHTS": [
+          0.23,
+          0.2,
+          0.19,
+          0.19,
+          0.19
+        ],
+        "MERGE_METHOD": "iso_c",
+        "NORM_PRESERVE": false,
+        "MERGE_LAMBDA": 1.0
+      },
+      "why": "M7-TrackB-Rank160-noGRPO Causal Ablation (dev-only ~2.1h on acc11): isolates 5-way Rank-160 Iso-C (59.23 Greedy, bn=57.57/en=61.79) + Engine v2.5.1 + BGE-M3 + View-4 RAG + Pareto-Safe GenMBR BEFORE GRPO",
+      "allow_account_fallback": true
+    },
+    {
+      "id": "W6C-M7-s1337-full-ship",
+      "wave": "W6C_m7",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc10",
+      "allow_account_fallback": false,
+      "after": [
+        "W6B-M5a-kru12b-isoc-sweep"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7s1337ship",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true
+      },
+      "why": "Full dev+dev_test shippable task.zip on acc10 (~4.4h): #1 M5a s1337_control (59.50 Greedy) + Engine v2.5.1 + BGE-M3 + View-4 Reranked RAG + Pareto-Safe GenMBR (K={12,5,5,4})"
+    },
+    {
+      "id": "W6C-M7-r128-full-ship",
+      "wave": "W6C_m7",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc12",
+      "allow_account_fallback": false,
+      "after": [
+        "W6B-M5a-kru12b-isoc-sweep"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7r128ship",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "w5x3_krutrim2_12b",
+          "w6m2a_kru_s2027",
+          "w6m3a_kru_s3407",
+          "w6m4a_kru_s4099"
+        ],
+        "MERGE_WEIGHTS": [
+          0.28,
+          0.24,
+          0.24,
+          0.24
+        ],
+        "MERGE_METHOD": "iso_c",
+        "NORM_PRESERVE": false,
+        "MERGE_LAMBDA": 1.0,
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true
+      },
+      "why": "Full dev+dev_test shippable task.zip on acc12 (~4.4h): #2 M5a 4-way Rank-128 Iso-C (59.30 Greedy, BS-R=58.00 record, hi=57.70) + Engine v2.5.1 + BGE-M3 + View-4 Reranked RAG + Pareto-Safe GenMBR (K={12,5,5,4})"
     }
   ]
 }

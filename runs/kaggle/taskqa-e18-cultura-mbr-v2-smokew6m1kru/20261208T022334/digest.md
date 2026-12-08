@@ -1,0 +1,26 @@
+# Digest E18_cultura_mbr_v2/smokew6m1kru — 20261207T191838_E18_cultura_mbr_v2_87a2e0d1
+Giả thuyết: Wave 6S Smoke Gate (default, RTX PRO 6000): verify M1 CULTURA-MBR v2 (Pilot Unconstrained Greedy + Intent-Dynamic Horizon + 4-lang MV-MBR) on Krutrim-2-12B w5x3
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct", "MODEL_HINT": "krutrim2-12b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "LOAD_ADAPTER": "w5x3_krutrim2_12b", "GEN_MAX_BATCH": 96, "GEN_TOKENS_PER_BATCH": 114688, "SAMPLE_TOKENS_PER_BATCH": 81920, "SAMPLE_N_BY_LANG": {"as": 6, "hi": 4, "bn": 4, "en": 4}} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 57.39** (`0.5739`) | BS-P 59.92 (`0.5992`) | BS-R 55.97 (`0.5597`) | R-1 31.58 (`0.3158`) | R-L 26.86 (`0.2686`) | METEOR 23.51 (`0.2351`) | BLEU 13.69 (`0.1369`) | Script 100.00% | Words pred/gold: 29.0/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 57.39 | 59.92 | 55.97
+
+Theo Ngôn ngữ: as (n=12): F1 67.04 [P 69.1/R 65.7, scr 100.0%] | bn (n=12): F1 50.89 [P 57.8/R 46.0, scr 100.0%] | en (n=12): F1 59.05 [P 61.6/R 56.9, scr 100.0%] | hi (n=12): F1 52.60 [P 51.2/R 55.2, scr 100.0%]
+Theo Vùng (lang_region): as_in: 67.04 (w=27/29) | bn_bd: 50.89 (w=27/63) | en_bd: 59.05 (w=34/48) | hi_in: 52.60 (w=28/25)
+Theo Category (thấp -> cao): names: 49.9 | immigration: 55.1 | plants: 56.6 | literature: 74.5
+Theo độ dài Gold (từ): 1-10: 51.84 (n=6) | 11-25: 60.43 (n=8) | 26-45: 60.46 (n=17) | 46+: 54.87 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 34.8 (P 32/R 38)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र भारत में सबसे बड़ा रोजगार क्षेत्र है। | Gold: चीनी उद्योग
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 36.2 (P 29/R 47)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसों की आवश्यकता होती है। | Gold: 30 दिन
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 38.6 (P 39/R 38)] Q: What is the property inheritance law in Bangladesh? | Pred: The law of inheritance in Bangladesh is based on the Muslim Personal … | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 40.5 (P 38/R 44)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Bangladesh Visa on Arrival Only for the purpose of official duty, bus… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [bn_bd_d0303d7c8dd1c36123276f1837e2bbcb | bn_bd | immigration | F1 44.2 (P 54/R 38)] Q: ই পাসপোর্ট দিয়ে কি করা যায়? | Pred: ইলেকট্রনিক পাসপোর্ট বা ই-পাসপোর্ট হলো একটি প্রযুক্তি নির্ভর যাত্রা সু… | Gold: ই-পাসপোর্টের সবচেয়ে বড় সুবিধা হচ্ছে এর মাধ্যমে ই-গেট ব্যবহার করে খু…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 44.5 (P 58/R 36)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: একটি বিমানের মাধ্যমে বাংলাদেশ থেকে আমেরিকায় যেতে প্রায় 13 ঘন্টা সময… | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [as_in_fe4bdb18ca42865b3bffed3074028330 | as_in | names | F1 45.0 (P 42/R 48)] Q: অসমৰ প্ৰধান সংস্কৃতি কি? | Pred: অসম বিভিন্ন সংস্কৃতিৰ গলনাংক। মনোমোহা ৰাজ্য অসমৰ জনসাধাৰণ মংগোলয়ড, ভ… | Gold: সত্ৰীয়া নৃত্য অসমৰ ধৰ্মীয় আৰু সাংস্কৃতিক গাঁথনিৰ ভেটি সত্ৰীয়া সংস্…
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 45.1 (P 44/R 46)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: পাসপোর্ট ফর্ম ডাউনলোড করতে নিচের ধাপগুলো অনুসরণ করুন: বাংলাদেশ পাসপোর… | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 45.5 (P 56/R 38)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: জার্মানিতে সবচেয়ে বেশি চাকরির সুযোগ রয়েছে আইটি, মেডিসিন এবং ফিন্যান… | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [bn_bd_9a08d485c8278c3eebc35d08aedf2e80 | bn_bd | immigration | F1 46.7 (P 49/R 45)] Q: বাংলাদেশে পাসপোর্ট স্ট্যাটাস চেক? | Pred: আপনার ই পাসপোর্ট আবেদন প্রদত্ত হলে সেটি মোবাইলে এসএমএসের মাধ্যমে জানত… | Gold: আপনি www.dip.gov.bd-এ ক্লিক করে স্থিতি পরীক্ষা করতে পারেন , আপনাকে সে…

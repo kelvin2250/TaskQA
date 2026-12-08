@@ -35,7 +35,7 @@ def upload_one(alias: str, slug: str, src_dir: Path, tmp_root: Path, message: st
             except OSError:
                 shutil.copy2(f, dst)
     (d / "dataset-metadata.json").write_text(
-        json.dumps({"title": slug, "id": ds_id, "licenses": [{"name": "other"}]}, indent=2),
+        json.dumps({"title": f"{slug}-{acc['username']}", "id": ds_id, "licenses": [{"name": "other"}]}, indent=2),
         encoding="utf-8",
     )
     if exists:

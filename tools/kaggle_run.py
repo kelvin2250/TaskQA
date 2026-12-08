@@ -392,9 +392,22 @@ import json
 from kaggle.api.kaggle_api_extended import KaggleApi
 from kagglesdk.kernels.types.kernels_api_service import ApiGetAcceleratorQuotaStatisticsRequest
 api = KaggleApi(); api.authenticate()
+def _td_sec(v):
+    if hasattr(v, "total_seconds"):
+        return float(v.total_seconds())
+    return str(v or "0")
 with api.build_kaggle_client() as k:
     r = k.kernels.kernels_api_client.get_accelerator_quota_statistics(ApiGetAcceleratorQuotaStatisticsRequest())
-    print(r.to_json())
+    out = {"quotaRefreshTime": str(getattr(r, "quota_refresh_time", "") or "")}
+    for kind, attr in (("gpuQuota", "gpu_quota"), ("tpuQuota", "tpu_quota")):
+        q = getattr(r, attr, None)
+        if q is not None:
+            out[kind] = {
+                "timeUsed": _td_sec(getattr(q, "time_used", 0)),
+                "timeReserved": _td_sec(getattr(q, "time_reserved", 0)),
+                "totalTimeAllowed": _td_sec(getattr(q, "total_time_allowed", 0)),
+            }
+    print(json.dumps(out))
 """
 
 

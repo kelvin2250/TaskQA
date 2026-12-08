@@ -1,0 +1,2009 @@
+     4.2s [stderr] /usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+     4.2s [stderr]   _validate(nbdict, ref, version, version_minor, relax_add_props)
+     4.8s [stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+     4.8s [stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+     4.8s [stderr] 0.00s - to python to disable frozen modules.
+     4.8s [stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+     5.1s [stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+     5.1s [stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+     5.1s [stderr] 0.00s - to python to disable frozen modules.
+     5.1s [stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+EXPERIMENT: E24_m5_isoc_rank128_sweep
+{
+  "RUN_MODE": "full",
+  "SUBTASK": "2B",
+  "LANGS": [
+    "bn",
+    "en",
+    "as",
+    "hi"
+  ],
+  "EVAL_DEV_TEST": true,
+  "SEAL_DEV_TEST": true,
+  "SAVE_BEST_ADAPTER": true,
+  "OUTPUT_ROOT": "/kaggle/working/taskqa_runs",
+  "SEED": 42,
+  "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+  "MODEL_PATH": "",
+  "MODEL_HINT": "qwen25-7b-instruct",
+  "TRUST_REMOTE_CODE": false,
+  "CHAT_TEMPLATE_KWARGS": {},
+  "PROMPT_MODE": "slice_calibrated",
+  "EXEMPLAR_K": 2,
+  "EXEMPLAR_DROPOUT": 0.0,
+  "FILTER_EXEMPLARS": true,
+  "KEEP_SHORT_COMPLETE_EXEMPLARS": true,
+  "EXEMPLAR_USE_BGE_M3": false,
+  "EXEMPLAR_MIN_BM25": 5.0,
+  "EXEMPLAR_HYBRID_RRF": true,
+  "CATEGORY_BOOST": 1.3,
+  "ADAPTIVE_BUDGET": false,
+  "TAG_EXEMPLAR_MATCH": false,
+  "AS_ORTHO_FIX": true,
+  "SCRIPT_GUARD": true,
+  "STRICT_BANGLA_BANS": true,
+  "SYNTH_EXPORT_MODE": false,
+  "SYNTH_MAX_ITEMS": 1650,
+  "SYNTH_AS_SOURCES": [
+    "hi",
+    "bn"
+  ],
+  "SYNTH_BN_BD_FROM_EN_BD": false,
+  "SYNTH_BN_MAX_ITEMS": 1300,
+  "INLINE_CLEAN_BRIDGE": false,
+  "STUB_REFURBISH": false,
+  "REFURB_TEACHER_ADAPTER": "",
+  "REFURB_MIN_BS_R": 0.9,
+  "REFURB_MAX_ITEMS": 1600,
+  "DISTILL_EXPORT_MODE": false,
+  "DISTILL_MAX_ITEMS": 8600,
+  "DISTILL_AS_K": 3,
+  "DISTILL_MIN_BS_F1": 0.62,
+  "DISTILL_MIN_BS_R": 0.64,
+  "DISTILL_TRAIN_FILE": "",
+  "RAG_PASSAGES_FILE": "",
+  "RAG_TOP_K": 2,
+  "RAG_MIN_SCORE": 0.6,
+  "RAG_CATEGORIES": [],
+  "RAG_DEDUP_TOPO": false,
+  "RAG_USE_BGE_RERANKER": false,
+  "RAG_RERANK_MIN_PROB": 0.68,
+  "SA_RETROBUST_PROB": 0.0,
+  "MAX_PROMPT_TOKENS": 1408,
+  "MAX_TARGET_TOKENS": 512,
+  "MAX_NEW_TOKENS": 352,
+  "MAX_NEW_TOKENS_BY_LANG": {
+    "en": 144,
+    "hi": 296,
+    "bn": 352,
+    "as": 352
+  },
+  "TRAIN": false,
+  "TRAIN_STAGE": "sft",
+  "INIT_ADAPTER": "",
+  "INIT_MERGE_SPEC": {},
+  "LORA_VARIANT": "lora",
+  "CLEAN_TRAIN": false,
+  "UNIMAX_MIX": false,
+  "SLICE_WEIGHTS": {},
+  "SYNTH_TRAIN_FILE": "",
+  "METHOD": "base",
+  "AS_UPSAMPLE": 1,
+  "LANG_TEMP_ALPHA": 1.0,
+  "NUM_EPOCHS": 2,
+  "LEARNING_RATE": 0.0002,
+  "WEIGHT_DECAY": 0.0,
+  "WARMUP_RATIO": 0.05,
+  "MAX_GRAD_NORM": 1.0,
+  "LORA_R": 32,
+  "LORA_ALPHA": 64,
+  "RSLORA": true,
+  "LORA_DROPOUT": 0.05,
+  "LORA_TARGETS": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "NEFT_ALPHA": 5.0,
+  "GRADIENT_CHECKPOINTING": true,
+  "PREF_PROMPTS": 9600,
+  "PREF_K": 6,
+  "SIMPO_BETA": 2.5,
+  "SIMPO_GAMMA_RATIO": 0.5,
+  "SIMPO_BC_WEIGHT": 0.15,
+  "GRPO_STAGES": 2,
+  "GRPO_PROMPTS_PER_STAGE": 1400,
+  "GRPO_G": 8,
+  "GRPO_CLIP_EPS": 0.2,
+  "GRPO_KL_BETA": 0.04,
+  "GRPO_MAX_KL": 0.18,
+  "GRPO_CONS_WEIGHT": 0.3,
+  "GRPO_L_NORM": 64.0,
+  "GRPO_INTERP_ALPHAS": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "GRPO_REGION_QUOTAS": {
+    "hi_in": 0.3,
+    "as_in": 0.22,
+    "en_qa": 0.17,
+    "bn_in": 0.14,
+    "bn_bd": 0.12,
+    "en_bd": 0.05
+  },
+  "AUTO_HARDWARE": true,
+  "TOKENS_PER_BATCH": 16384,
+  "MICRO_TOKENS": 4096,
+  "TRAIN_GPUS": 0,
+  "GEN_GPUS": 0,
+  "EVAL_MULTI_GPU": true,
+  "GEN_TOKENS_PER_BATCH": 16384,
+  "GEN_MAX_BATCH": 16,
+  "DECODE_MODE": "greedy",
+  "REPETITION_PENALTY": 1.06,
+  "PROMPT_SAFE_REP_PENALTY": true,
+  "PILOT_UNCONSTRAINED_GREEDY": false,
+  "INTENT_DYNAMIC_HORIZON": false,
+  "DYNAMIC_SHORT_WORD_THR": 12,
+  "MBR_DYNAMIC_SHORT_BETA": 0.95,
+  "MBR_RAG_VIEW": false,
+  "MBR_GEN_SYNTH": false,
+  "MBR_GEN_TOPK": 3,
+  "MBR_GEN_MAX_JACCARD": 0.8,
+  "MBR_GEN_TEMPS": [
+    0.3,
+    0.55
+  ],
+  "AUDIT_GRASSMANN": true,
+  "GRASSMANN_MAX_OVERLAP": 0.15,
+  "EOS_MIN_WORDS_BY_REGION": {},
+  "EOS_MIN_NEW_TOKENS_BY_REGION": {},
+  "EOS_PENALTY": 1.0,
+  "EOS_SOFT_PENALTY": 1.07,
+  "LOOP_STOPPER_MAX_PERIOD": 36,
+  "SAMPLE_MODE": "single",
+  "SAMPLE_N": 8,
+  "SAMPLE_N_BY_LANG": {},
+  "SAMPLE_TEMPERATURE": 0.7,
+  "SAMPLE_TOP_P": 0.9,
+  "SAMPLE_MIN_P": 0.0,
+  "MBR_BETA": 1.0,
+  "MBR_BETA_BY_LANG": {},
+  "MBR_BETA_BY_REGION": {},
+  "MBR_SHORT_FACTOID_BETA": 0.95,
+  "MBR_POWER": 1.0,
+  "MBR_GREEDY_WEIGHT": 1.0,
+  "MBR_UTILITY_MODE": "raw",
+  "MBR_LEX_WEIGHT": 0.12,
+  "MBR_CENTROID_BONUS": 0.0,
+  "MBR_MULTIVIEW_AS": false,
+  "MBR_MULTIVIEW_LANGS": [],
+  "MBR_MULTIVIEW_K_VIEWS": [],
+  "MBR_MULTIVIEW_LOW_BM25": 0.0,
+  "EXEMPLAR_SWAP": false,
+  "SAVE_DEV_MBR_CANDS": true,
+  "SAMPLE_TOKENS_PER_BATCH": 10240,
+  "LOAD_ADAPTER": "",
+  "LOAD_ADAPTER_ALPHA": 0,
+  "LOAD_ADAPTER_RSLORA": null,
+  "SOUP_ADAPTERS": [],
+  "SOUP_NORM_PRESERVE": false,
+  "MERGE_ADAPTERS": [],
+  "MERGE_BASIN_GROUPS": [],
+  "MERGE_SVD_TOPK": 0,
+  "MERGE_METHOD": "iso_c",
+  "MERGE_WEIGHTS": [],
+  "MERGE_ALPHAS": [],
+  "MERGE_RSLORA": [],
+  "MERGE_DENSITY": 0.5,
+  "MERGE_LAMBDA": 1.0,
+  "NORM_PRESERVE": false,
+  "MERGE_SWEEP_SPECS": [],
+  "SCORER_BATCH_SIZE": 32,
+  "SMOKE_TRAIN_PER_LANG": 24,
+  "SMOKE_EVAL_PER_LANG": 12,
+  "SMOKE_MAX_STEPS": 10,
+  "EXPERIMENT": "E24_m5_isoc_rank128_sweep"
+}
+Overrides: {
+  "RUN_MODE": "full",
+  "SUBTASK": "2B",
+  "LANGS": [
+    "bn",
+    "en",
+    "as",
+    "hi"
+  ],
+  "EVAL_DEV_TEST": false,
+  "SEAL_DEV_TEST": true,
+  "SAVE_BEST_ADAPTER": true,
+  "OUTPUT_ROOT": "/kaggle/working/taskqa_runs",
+  "SEED": 42,
+  "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+  "MODEL_PATH": "",
+  "MODEL_HINT": "krutrim2-12b",
+  "TRUST_REMOTE_CODE": false,
+  "CHAT_TEMPLATE_KWARGS": {
+    "enable_thinking": false
+  },
+  "PROMPT_MODE": "slice_calibrated",
+  "EXEMPLAR_K": 2,
+  "EXEMPLAR_DROPOUT": 0.0,
+  "FILTER_EXEMPLARS": true,
+  "KEEP_SHORT_COMPLETE_EXEMPLARS": true,
+  "EXEMPLAR_USE_BGE_M3": false,
+  "EXEMPLAR_MIN_BM25": 5.0,
+  "EXEMPLAR_HYBRID_RRF": true,
+  "CATEGORY_BOOST": 1.3,
+  "ADAPTIVE_BUDGET": false,
+  "TAG_EXEMPLAR_MATCH": false,
+  "AS_ORTHO_FIX": true,
+  "SCRIPT_GUARD": true,
+  "STRICT_BANGLA_BANS": true,
+  "SYNTH_EXPORT_MODE": false,
+  "SYNTH_MAX_ITEMS": 1650,
+  "SYNTH_AS_SOURCES": [
+    "hi",
+    "bn"
+  ],
+  "SYNTH_BN_BD_FROM_EN_BD": false,
+  "SYNTH_BN_MAX_ITEMS": 1300,
+  "INLINE_CLEAN_BRIDGE": false,
+  "STUB_REFURBISH": false,
+  "REFURB_TEACHER_ADAPTER": "",
+  "REFURB_MIN_BS_R": 0.9,
+  "REFURB_MAX_ITEMS": 1600,
+  "DISTILL_EXPORT_MODE": false,
+  "DISTILL_MAX_ITEMS": 8600,
+  "DISTILL_AS_K": 3,
+  "DISTILL_MIN_BS_F1": 0.62,
+  "DISTILL_MIN_BS_R": 0.64,
+  "DISTILL_TRAIN_FILE": "",
+  "RAG_PASSAGES_FILE": "",
+  "RAG_TOP_K": 2,
+  "RAG_MIN_SCORE": 0.6,
+  "RAG_CATEGORIES": [],
+  "RAG_DEDUP_TOPO": false,
+  "RAG_USE_BGE_RERANKER": false,
+  "RAG_RERANK_MIN_PROB": 0.68,
+  "SA_RETROBUST_PROB": 0.0,
+  "MAX_PROMPT_TOKENS": 1408,
+  "MAX_TARGET_TOKENS": 512,
+  "MAX_NEW_TOKENS": 352,
+  "MAX_NEW_TOKENS_BY_LANG": {
+    "en": 144,
+    "hi": 296,
+    "bn": 352,
+    "as": 352
+  },
+  "TRAIN": false,
+  "TRAIN_STAGE": "sft",
+  "INIT_ADAPTER": "",
+  "INIT_MERGE_SPEC": {},
+  "LORA_VARIANT": "lora",
+  "CLEAN_TRAIN": false,
+  "UNIMAX_MIX": false,
+  "SLICE_WEIGHTS": {},
+  "SYNTH_TRAIN_FILE": "",
+  "METHOD": "base",
+  "AS_UPSAMPLE": 1,
+  "LANG_TEMP_ALPHA": 1.0,
+  "NUM_EPOCHS": 2,
+  "LEARNING_RATE": 0.0002,
+  "WEIGHT_DECAY": 0.0,
+  "WARMUP_RATIO": 0.05,
+  "MAX_GRAD_NORM": 1.0,
+  "LORA_R": 32,
+  "LORA_ALPHA": 64,
+  "RSLORA": true,
+  "LORA_DROPOUT": 0.05,
+  "LORA_TARGETS": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "NEFT_ALPHA": 5.0,
+  "GRADIENT_CHECKPOINTING": true,
+  "PREF_PROMPTS": 9600,
+  "PREF_K": 6,
+  "SIMPO_BETA": 2.5,
+  "SIMPO_GAMMA_RATIO": 0.5,
+  "SIMPO_BC_WEIGHT": 0.15,
+  "GRPO_STAGES": 2,
+  "GRPO_PROMPTS_PER_STAGE": 1400,
+  "GRPO_G": 8,
+  "GRPO_CLIP_EPS": 0.2,
+  "GRPO_KL_BETA": 0.04,
+  "GRPO_MAX_KL": 0.18,
+  "GRPO_CONS_WEIGHT": 0.3,
+  "GRPO_L_NORM": 64.0,
+  "GRPO_INTERP_ALPHAS": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "GRPO_REGION_QUOTAS": {
+    "hi_in": 0.3,
+    "as_in": 0.22,
+    "en_qa": 0.17,
+    "bn_in": 0.14,
+    "bn_bd": 0.12,
+    "en_bd": 0.05
+  },
+  "AUTO_HARDWARE": true,
+  "TOKENS_PER_BATCH": 16384,
+  "MICRO_TOKENS": 4096,
+  "TRAIN_GPUS": 0,
+  "GEN_GPUS": 0,
+  "EVAL_MULTI_GPU": true,
+  "GEN_TOKENS_PER_BATCH": 16384,
+  "GEN_MAX_BATCH": 16,
+  "DECODE_MODE": "greedy",
+  "REPETITION_PENALTY": 1.06,
+  "PROMPT_SAFE_REP_PENALTY": true,
+  "PILOT_UNCONSTRAINED_GREEDY": false,
+  "INTENT_DYNAMIC_HORIZON": false,
+  "DYNAMIC_SHORT_WORD_THR": 12,
+  "MBR_DYNAMIC_SHORT_BETA": 0.95,
+  "MBR_RAG_VIEW": false,
+  "MBR_GEN_SYNTH": false,
+  "MBR_GEN_TOPK": 3,
+  "MBR_GEN_MAX_JACCARD": 0.8,
+  "MBR_GEN_TEMPS": [
+    0.3,
+    0.55
+  ],
+  "AUDIT_GRASSMANN": true,
+  "GRASSMANN_MAX_OVERLAP": 0.15,
+  "EOS_MIN_WORDS_BY_REGION": {},
+  "EOS_MIN_NEW_TOKENS_BY_REGION": {},
+  "EOS_PENALTY": 1.0,
+  "EOS_SOFT_PENALTY": 1.07,
+  "LOOP_STOPPER_MAX_PERIOD": 36,
+  "SAMPLE_MODE": "single",
+  "SAMPLE_N": 8,
+  "SAMPLE_N_BY_LANG": {},
+  "SAMPLE_TEMPERATURE": 0.7,
+  "SAMPLE_TOP_P": 0.9,
+  "SAMPLE_MIN_P": 0.0,
+  "MBR_BETA": 1.0,
+  "MBR_BETA_BY_LANG": {},
+  "MBR_BETA_BY_REGION": {},
+  "MBR_SHORT_FACTOID_BETA": 0.95,
+  "MBR_POWER": 1.0,
+  "MBR_GREEDY_WEIGHT": 1.0,
+  "MBR_UTILITY_MODE": "raw",
+  "MBR_LEX_WEIGHT": 0.12,
+  "MBR_CENTROID_BONUS": 0.0,
+  "MBR_MULTIVIEW_AS": false,
+  "MBR_MULTIVIEW_LANGS": [],
+  "MBR_MULTIVIEW_K_VIEWS": [],
+  "MBR_MULTIVIEW_LOW_BM25": 0.0,
+  "EXEMPLAR_SWAP": false,
+  "SAVE_DEV_MBR_CANDS": true,
+  "SAMPLE_TOKENS_PER_BATCH": 10240,
+  "LOAD_ADAPTER": "",
+  "LOAD_ADAPTER_ALPHA": 0,
+  "LOAD_ADAPTER_RSLORA": null,
+  "SOUP_ADAPTERS": [],
+  "SOUP_NORM_PRESERVE": false,
+  "MERGE_ADAPTERS": [],
+  "MERGE_BASIN_GROUPS": [],
+  "MERGE_SVD_TOPK": 0,
+  "MERGE_METHOD": "iso_c",
+  "MERGE_WEIGHTS": [],
+  "MERGE_ALPHAS": [],
+  "MERGE_RSLORA": [],
+  "MERGE_DENSITY": 0.5,
+  "MERGE_LAMBDA": 1.0,
+  "NORM_PRESERVE": false,
+  "MERGE_SWEEP_SPECS": [
+    {
+      "name": "s1337_control",
+      "adapters": [
+        "w5x3_krutrim2_12b"
+      ],
+      "method": "linear",
+      "weights": [
+        1.0
+      ],
+      "norm_preserve": false,
+      "lambda": 1.0
+    },
+    {
+      "name": "trackA_isoc_rank64_2way_m2",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027"
+      ],
+      "method": "iso_c",
+      "weights": [
+        0.52,
+        0.48
+      ],
+      "norm_preserve": false,
+      "lambda": 1.0
+    },
+    {
+      "name": "trackA_isoc_rank96_3way_no_lori",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m4a_kru_s4099"
+      ],
+      "method": "iso_c",
+      "weights": [
+        0.34,
+        0.32,
+        0.34
+      ],
+      "norm_preserve": true,
+      "lambda": 0.8
+    },
+    {
+      "name": "trackA_linear_4way_normbal",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099"
+      ],
+      "method": "linear",
+      "weights": [
+        0.3,
+        0.28,
+        0.13,
+        0.29
+      ],
+      "norm_preserve": true,
+      "lambda": 0.85
+    },
+    {
+      "name": "trackA_isoc_rank128_4way_raw",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099"
+      ],
+      "method": "iso_c",
+      "weights": [
+        0.28,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "norm_preserve": false,
+      "lambda": 1.0
+    },
+    {
+      "name": "trackA_isoc_rank128_4way_normbal",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099"
+      ],
+      "method": "iso_c",
+      "weights": [
+        0.3,
+        0.28,
+        0.13,
+        0.29
+      ],
+      "norm_preserve": true,
+      "lambda": 0.8
+    },
+    {
+      "name": "trackB_isoc_rank128_4way_no_lori",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m4a_kru_s4099",
+        "w6m3bs1_kru_s5150"
+      ],
+      "method": "iso_c",
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "norm_preserve": true,
+      "lambda": 0.8
+    },
+    {
+      "name": "trackB_linear_5way_normbal",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099",
+        "w6m3bs1_kru_s5150"
+      ],
+      "method": "linear",
+      "weights": [
+        0.22,
+        0.22,
+        0.11,
+        0.23,
+        0.22
+      ],
+      "norm_preserve": true,
+      "lambda": 0.85
+    },
+    {
+      "name": "trackB_isoc_rank160_5way_raw",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099",
+        "w6m3bs1_kru_s5150"
+      ],
+      "method": "iso_c",
+      "weights": [
+        0.23,
+        0.2,
+        0.19,
+        0.19,
+        0.19
+      ],
+      "norm_preserve": false,
+      "lambda": 1.0
+    },
+    {
+      "name": "trackB_isoc_rank160_5way_normbal",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099",
+        "w6m3bs1_kru_s5150"
+      ],
+      "method": "iso_c",
+      "weights": [
+        0.22,
+        0.22,
+        0.11,
+        0.23,
+        0.22
+      ],
+      "norm_preserve": true,
+      "lambda": 0.8
+    },
+    {
+      "name": "trackB_isoc_rank160_5way_np10",
+      "adapters": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099",
+        "w6m3bs1_kru_s5150"
+      ],
+      "method": "iso_c",
+      "weights": [
+        0.22,
+        0.22,
+        0.11,
+        0.23,
+        0.22
+      ],
+      "norm_preserve": true,
+      "lambda": 1.0
+    }
+  ],
+  "SCORER_BATCH_SIZE": 32,
+  "SMOKE_TRAIN_PER_LANG": 24,
+  "SMOKE_EVAL_PER_LANG": 12,
+  "SMOKE_MAX_STEPS": 10,
+  "EXPERIMENT": "E24_m5_isoc_rank128_sweep"
+}
+GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition | CUDA devices: 1 | VRAM/GPU: 95.0 GB | dtype: torch.bfloat16
+Auto-Hardware tuned -> MICRO_TOKENS=8192, TOKENS_PER_BATCH=16384, GEN_TOKENS_PER_BATCH=32768, GEN_MAX_BATCH=48, GRAD_CKPT=True
+Loaded offline scorer bundle: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers
+TASK_ROOT: /kaggle/input/datasets/bichthuy93/blp27-task2-data | train=37301 | dev=5146 | dev_test=10392
+FILTER_EXEMPLARS active: kept 31102/37301 clean exemplars (short_complete_5_9w=1564)
+Bangla csebuetnlp normalizer active: True
+Found offline LLM candidates: ['/kaggle/input/notebooks/bichthuy93/stage-krutrim2-12b-p1/krutrim2-12b-p1']
+Assembled multi-part offline LLM (10 shards from 4 dirs) at /tmp/llm_merged_krutrim2_12b
+Loaded AutoTokenizer with fix_mistral_regex=True
+Loaded base LLM on cuda:0 | base weights VRAM: 22.81 GB / 95.0 GB
+RTX 96GB Midweight (12B-14B, deltanet=False) tuned -> MICRO_TOKENS=12288, GEN_MAX_BATCH=96, GRAD_CKPT=True
+Preloaded 5 unique adapter checkpoints into CPU RAM for MERGE_SWEEP_SPECS
+Backed up 280 base linear weight matrices to CPU RAM for MERGE_SWEEP_SPECS
+Detected turn end token: '</s>' | STOP_IDS: [2] | THOUGHT_END_IDS: []
+[M5 Grassmann Subspace Audit] adapters=['w5x3_krutrim2_12b', 'w6m2a_kru_s2027', 'w6m4a_kru_s4099', 'w6m3a_kru_s3407', 'w6m3bs1_kru_s5150'] | max_offdiag=2.69% (limit=15.0%) | mean_matrix=[[1.0, 0.02651, 0.02691, 0.02089, 0.02668], [0.02651, 1.0, 0.02645, 0.0206, 0.02583], [0.02691, 0.02645, 1.0, 0.02052, 0.02623], [0.02089, 0.0206, 0.02052, 1.0, 0.02077], [0.02668, 0.02583, 0.02623, 0.02077, 1.0]]
+Folded 1 adapters into native Linear via 'linear' (weights=[1.0], svd_topk=0, density=0.5, norm_preserve=False, lambda=1.0) in 0.49s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 14.8m
+  1361.1s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  1361.1s [stderr] Key                                               | Status     |  | 
+  1361.1s [stderr] --------------------------------------------------+------------+--+-
+  1361.1s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  1361.1s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  1361.1s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  1361.1s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  1361.1s [stderr] 
+  1361.1s [stderr] Notes:
+  1361.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  1361.1s [stderr] 
+  1361.1s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  1361.1s [stderr] Key                                               | Status     |  | 
+  1361.1s [stderr] --------------------------------------------------+------------+--+-
+  1361.1s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  1361.1s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  1361.1s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  1361.1s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  1361.1s [stderr] 
+  1361.1s [stderr] Notes:
+  1361.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  1383.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  1383.5s [stderr] Key                                        | Status     |  | 
+  1383.5s [stderr] -------------------------------------------+------------+--+-
+  1383.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  1383.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  1383.5s [stderr] 
+  1383.5s [stderr] Notes:
+  1383.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  1383.5s [stderr] 
+  1383.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  1383.5s [stderr] Key                                        | Status     |  | 
+  1383.5s [stderr] -------------------------------------------+------------+--+-
+  1383.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  1383.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  1383.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  1383.5s [stderr] 
+  1383.5s [stderr] Notes:
+  1383.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  1406.1s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  1406.1s [stderr] 
+  1406.1s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  1406.1s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  1406.1s [stderr] 
+  1406.1s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  1406.1s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  1406.1s [stderr] 
+  1406.1s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  1419.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  1419.5s [stderr] Key                                        | Status     |  | 
+  1419.5s [stderr] -------------------------------------------+------------+--+-
+  1419.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  1419.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  1419.5s [stderr] 
+  1419.5s [stderr] Notes:
+  1419.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  1419.5s [stderr] 
+  1419.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  1419.5s [stderr] Key                                        | Status     |  | 
+  1419.5s [stderr] -------------------------------------------+------------+--+-
+  1419.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  1419.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  1419.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  1419.5s [stderr] 
+  1419.5s [stderr] Notes:
+  1419.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  1426.9s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  1426.9s [stderr] Key                                        | Status     |  | 
+  1426.9s [stderr] -------------------------------------------+------------+--+-
+  1426.9s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  1426.9s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  1426.9s [stderr] 
+  1426.9s [stderr] Notes:
+  1426.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  1426.9s [stderr] 
+  1426.9s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  1426.9s [stderr] Key                                        | Status     |  | 
+  1426.9s [stderr] -------------------------------------------+------------+--+-
+  1426.9s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  1426.9s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  1426.9s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  1426.9s [stderr] 
+  1426.9s [stderr] Notes:
+  1426.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 1/11] s1337_control: Macro BS-F1=59.50 (P=62.51/R=57.77, words=24.3) | by_lang={'as': 61.75, 'bn': 57.32, 'en': 61.4, 'hi': 57.53} | CI=None
+Folded 2 adapters into native Linear via 'iso_c' (weights=[0.52, 0.48], svd_topk=0, density=0.5, norm_preserve=False, lambda=1.0) in 1.42s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 18.0m
+  2524.6s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  2524.6s [stderr] Key                                               | Status     |  | 
+  2524.6s [stderr] --------------------------------------------------+------------+--+-
+  2524.6s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  2524.6s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  2524.6s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  2524.6s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  2524.6s [stderr] 
+  2524.6s [stderr] Notes:
+  2524.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  2524.6s [stderr] 
+  2524.6s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  2524.6s [stderr] Key                                               | Status     |  | 
+  2524.6s [stderr] --------------------------------------------------+------------+--+-
+  2524.6s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  2524.6s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  2524.6s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  2524.6s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  2524.6s [stderr] 
+  2524.6s [stderr] Notes:
+  2524.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  2527.7s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  2527.7s [stderr] Key                                        | Status     |  | 
+  2527.7s [stderr] -------------------------------------------+------------+--+-
+  2527.7s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  2527.7s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  2527.7s [stderr] 
+  2527.7s [stderr] Notes:
+  2527.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  2527.7s [stderr] 
+  2527.7s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  2527.7s [stderr] Key                                        | Status     |  | 
+  2527.7s [stderr] -------------------------------------------+------------+--+-
+  2527.7s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  2527.7s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  2527.7s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  2527.7s [stderr] 
+  2527.7s [stderr] Notes:
+  2527.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  2531.3s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  2531.3s [stderr] 
+  2531.3s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  2531.3s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  2531.3s [stderr] 
+  2531.3s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  2531.3s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  2531.3s [stderr] 
+  2531.3s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  2531.8s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  2531.8s [stderr] Key                                        | Status     |  | 
+  2531.8s [stderr] -------------------------------------------+------------+--+-
+  2531.8s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  2531.8s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  2531.8s [stderr] 
+  2531.8s [stderr] Notes:
+  2531.8s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  2531.8s [stderr] 
+  2531.8s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  2531.8s [stderr] Key                                        | Status     |  | 
+  2531.8s [stderr] -------------------------------------------+------------+--+-
+  2531.8s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  2531.8s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  2531.8s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  2531.8s [stderr] 
+  2531.8s [stderr] Notes:
+  2531.8s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  2533.1s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  2533.1s [stderr] Key                                        | Status     |  | 
+  2533.1s [stderr] -------------------------------------------+------------+--+-
+  2533.1s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  2533.1s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  2533.1s [stderr] 
+  2533.1s [stderr] Notes:
+  2533.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  2533.1s [stderr] 
+  2533.1s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  2533.1s [stderr] Key                                        | Status     |  | 
+  2533.1s [stderr] -------------------------------------------+------------+--+-
+  2533.1s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  2533.1s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  2533.1s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  2533.1s [stderr] 
+  2533.1s [stderr] Notes:
+  2533.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 2/11] trackA_isoc_rank64_2way_m2: Macro BS-F1=59.25 (P=61.95/R=57.79, words=25.6) | by_lang={'as': 60.26, 'bn': 57.52, 'en': 61.52, 'hi': 57.69} | CI={'vs': 's1337_control', 'ci95': [-0.657, 0.131], 'p_one_sided': 0.9035, 'passes_gate2': False}
+Folded 3 adapters into native Linear via 'iso_c' (weights=[0.34, 0.32, 0.34], svd_topk=0, density=0.5, norm_preserve=True, lambda=0.8) in 1.98s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 16.8m
+  3561.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  3561.9s [stderr] Key                                               | Status     |  | 
+  3561.9s [stderr] --------------------------------------------------+------------+--+-
+  3561.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  3561.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  3561.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  3561.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  3561.9s [stderr] 
+  3561.9s [stderr] Notes:
+  3561.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  3561.9s [stderr] 
+  3561.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  3561.9s [stderr] Key                                               | Status     |  | 
+  3561.9s [stderr] --------------------------------------------------+------------+--+-
+  3561.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  3561.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  3561.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  3561.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  3561.9s [stderr] 
+  3561.9s [stderr] Notes:
+  3561.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  3565.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  3565.0s [stderr] Key                                        | Status     |  | 
+  3565.0s [stderr] -------------------------------------------+------------+--+-
+  3565.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  3565.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  3565.0s [stderr] 
+  3565.0s [stderr] Notes:
+  3565.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  3565.0s [stderr] 
+  3565.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  3565.0s [stderr] Key                                        | Status     |  | 
+  3565.0s [stderr] -------------------------------------------+------------+--+-
+  3565.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  3565.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  3565.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  3565.0s [stderr] 
+  3565.0s [stderr] Notes:
+  3565.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  3568.5s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  3568.5s [stderr] 
+  3568.5s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  3568.5s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  3568.5s [stderr] 
+  3568.5s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  3568.5s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  3568.5s [stderr] 
+  3568.5s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  3569.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  3569.0s [stderr] Key                                        | Status     |  | 
+  3569.0s [stderr] -------------------------------------------+------------+--+-
+  3569.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  3569.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  3569.0s [stderr] 
+  3569.0s [stderr] Notes:
+  3569.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  3569.0s [stderr] 
+  3569.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  3569.0s [stderr] Key                                        | Status     |  | 
+  3569.0s [stderr] -------------------------------------------+------------+--+-
+  3569.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  3569.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  3569.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  3569.0s [stderr] 
+  3569.0s [stderr] Notes:
+  3569.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  3570.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  3570.3s [stderr] Key                                        | Status     |  | 
+  3570.3s [stderr] -------------------------------------------+------------+--+-
+  3570.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  3570.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  3570.3s [stderr] 
+  3570.3s [stderr] Notes:
+  3570.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  3570.3s [stderr] 
+  3570.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  3570.3s [stderr] Key                                        | Status     |  | 
+  3570.3s [stderr] -------------------------------------------+------------+--+-
+  3570.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  3570.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  3570.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  3570.3s [stderr] 
+  3570.3s [stderr] Notes:
+  3570.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 3/11] trackA_isoc_rank96_3way_no_lori: Macro BS-F1=59.11 (P=61.81/R=57.64, words=25.0) | by_lang={'as': 60.27, 'bn': 57.16, 'en': 61.66, 'hi': 57.37} | CI={'vs': 's1337_control', 'ci95': [-0.821, -0.013], 'p_one_sided': 0.9785, 'passes_gate2': False}
+Folded 4 adapters into native Linear via 'linear' (weights=[0.3, 0.28, 0.13, 0.29], svd_topk=0, density=0.5, norm_preserve=True, lambda=0.85) in 1.14s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 14.2m
+  4442.5s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  4442.5s [stderr] Key                                               | Status     |  | 
+  4442.5s [stderr] --------------------------------------------------+------------+--+-
+  4442.5s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  4442.5s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  4442.5s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  4442.5s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  4442.5s [stderr] 
+  4442.5s [stderr] Notes:
+  4442.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  4442.5s [stderr] 
+  4442.5s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  4442.5s [stderr] Key                                               | Status     |  | 
+  4442.5s [stderr] --------------------------------------------------+------------+--+-
+  4442.5s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  4442.5s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  4442.5s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  4442.5s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  4442.5s [stderr] 
+  4442.5s [stderr] Notes:
+  4442.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  4445.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  4445.5s [stderr] Key                                        | Status     |  | 
+  4445.5s [stderr] -------------------------------------------+------------+--+-
+  4445.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  4445.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  4445.5s [stderr] 
+  4445.5s [stderr] Notes:
+  4445.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  4445.5s [stderr] 
+  4445.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  4445.5s [stderr] Key                                        | Status     |  | 
+  4445.5s [stderr] -------------------------------------------+------------+--+-
+  4445.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  4445.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  4445.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  4445.5s [stderr] 
+  4445.5s [stderr] Notes:
+  4445.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  4448.9s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  4448.9s [stderr] 
+  4448.9s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  4448.9s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  4448.9s [stderr] 
+  4448.9s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  4448.9s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  4448.9s [stderr] 
+  4448.9s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  4449.4s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  4449.4s [stderr] Key                                        | Status     |  | 
+  4449.4s [stderr] -------------------------------------------+------------+--+-
+  4449.4s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  4449.4s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  4449.4s [stderr] 
+  4449.4s [stderr] Notes:
+  4449.4s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  4449.4s [stderr] 
+  4449.4s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  4449.4s [stderr] Key                                        | Status     |  | 
+  4449.4s [stderr] -------------------------------------------+------------+--+-
+  4449.4s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  4449.4s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  4449.4s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  4449.4s [stderr] 
+  4449.4s [stderr] Notes:
+  4449.4s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  4450.7s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  4450.7s [stderr] Key                                        | Status     |  | 
+  4450.7s [stderr] -------------------------------------------+------------+--+-
+  4450.7s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  4450.7s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  4450.7s [stderr] 
+  4450.7s [stderr] Notes:
+  4450.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  4450.7s [stderr] 
+  4450.7s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  4450.7s [stderr] Key                                        | Status     |  | 
+  4450.7s [stderr] -------------------------------------------+------------+--+-
+  4450.7s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  4450.7s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  4450.7s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  4450.7s [stderr] 
+  4450.7s [stderr] Notes:
+  4450.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 4/11] trackA_linear_4way_normbal: Macro BS-F1=58.25 (P=61.43/R=56.39, words=22.5) | by_lang={'as': 59.0, 'bn': 56.69, 'en': 61.0, 'hi': 56.3} | CI={'vs': 's1337_control', 'ci95': [-1.758, -0.767], 'p_one_sided': 1.0, 'passes_gate2': False}
+Folded 4 adapters into native Linear via 'iso_c' (weights=[0.28, 0.24, 0.24, 0.24], svd_topk=0, density=0.5, norm_preserve=False, lambda=1.0) in 2.39s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 19.3m
+  5627.7s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  5627.7s [stderr] Key                                               | Status     |  | 
+  5627.7s [stderr] --------------------------------------------------+------------+--+-
+  5627.7s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  5627.7s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  5627.7s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  5627.7s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  5627.7s [stderr] 
+  5627.7s [stderr] Notes:
+  5627.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  5627.7s [stderr] 
+  5627.7s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  5627.7s [stderr] Key                                               | Status     |  | 
+  5627.7s [stderr] --------------------------------------------------+------------+--+-
+  5627.7s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  5627.7s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  5627.7s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  5627.7s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  5627.7s [stderr] 
+  5627.7s [stderr] Notes:
+  5627.7s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  5630.8s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  5630.8s [stderr] Key                                        | Status     |  | 
+  5630.8s [stderr] -------------------------------------------+------------+--+-
+  5630.8s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  5630.8s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  5630.8s [stderr] 
+  5630.8s [stderr] Notes:
+  5630.8s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  5630.8s [stderr] 
+  5630.8s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  5630.8s [stderr] Key                                        | Status     |  | 
+  5630.8s [stderr] -------------------------------------------+------------+--+-
+  5630.8s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  5630.8s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  5630.8s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  5630.8s [stderr] 
+  5630.8s [stderr] Notes:
+  5630.8s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  5634.4s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  5634.4s [stderr] 
+  5634.4s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  5634.4s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  5634.4s [stderr] 
+  5634.4s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  5634.4s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  5634.4s [stderr] 
+  5634.4s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  5634.9s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  5634.9s [stderr] Key                                        | Status     |  | 
+  5634.9s [stderr] -------------------------------------------+------------+--+-
+  5634.9s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  5634.9s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  5634.9s [stderr] 
+  5634.9s [stderr] Notes:
+  5634.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  5634.9s [stderr] 
+  5634.9s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  5634.9s [stderr] Key                                        | Status     |  | 
+  5634.9s [stderr] -------------------------------------------+------------+--+-
+  5634.9s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  5634.9s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  5634.9s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  5634.9s [stderr] 
+  5634.9s [stderr] Notes:
+  5634.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  5636.2s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  5636.2s [stderr] Key                                        | Status     |  | 
+  5636.2s [stderr] -------------------------------------------+------------+--+-
+  5636.2s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  5636.2s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  5636.2s [stderr] 
+  5636.2s [stderr] Notes:
+  5636.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  5636.2s [stderr] 
+  5636.2s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  5636.2s [stderr] Key                                        | Status     |  | 
+  5636.2s [stderr] -------------------------------------------+------------+--+-
+  5636.2s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  5636.2s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  5636.2s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  5636.2s [stderr] 
+  5636.2s [stderr] Notes:
+  5636.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 5/11] trackA_isoc_rank128_4way_raw: Macro BS-F1=59.30 (P=61.83/R=58.00, words=26.1) | by_lang={'as': 60.36, 'bn': 57.46, 'en': 61.68, 'hi': 57.7} | CI={'vs': 's1337_control', 'ci95': [-0.642, 0.234], 'p_one_sided': 0.815, 'passes_gate2': False}
+Folded 4 adapters into native Linear via 'iso_c' (weights=[0.3, 0.28, 0.13, 0.29], svd_topk=0, density=0.5, norm_preserve=True, lambda=0.8) in 2.53s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 17.5m
+  6702.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  6702.9s [stderr] Key                                               | Status     |  | 
+  6702.9s [stderr] --------------------------------------------------+------------+--+-
+  6702.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  6702.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  6702.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  6702.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  6702.9s [stderr] 
+  6702.9s [stderr] Notes:
+  6702.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  6702.9s [stderr] 
+  6702.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  6702.9s [stderr] Key                                               | Status     |  | 
+  6702.9s [stderr] --------------------------------------------------+------------+--+-
+  6702.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  6702.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  6702.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  6702.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  6702.9s [stderr] 
+  6702.9s [stderr] Notes:
+  6702.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  6705.9s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  6705.9s [stderr] Key                                        | Status     |  | 
+  6705.9s [stderr] -------------------------------------------+------------+--+-
+  6705.9s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  6705.9s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  6705.9s [stderr] 
+  6705.9s [stderr] Notes:
+  6705.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  6705.9s [stderr] 
+  6705.9s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  6705.9s [stderr] Key                                        | Status     |  | 
+  6705.9s [stderr] -------------------------------------------+------------+--+-
+  6705.9s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  6705.9s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  6705.9s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  6705.9s [stderr] 
+  6705.9s [stderr] Notes:
+  6705.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  6709.5s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  6709.5s [stderr] 
+  6709.5s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  6709.5s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  6709.5s [stderr] 
+  6709.5s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  6709.5s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  6709.5s [stderr] 
+  6709.5s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  6710.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  6710.0s [stderr] Key                                        | Status     |  | 
+  6710.0s [stderr] -------------------------------------------+------------+--+-
+  6710.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  6710.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  6710.0s [stderr] 
+  6710.0s [stderr] Notes:
+  6710.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  6710.0s [stderr] 
+  6710.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  6710.0s [stderr] Key                                        | Status     |  | 
+  6710.0s [stderr] -------------------------------------------+------------+--+-
+  6710.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  6710.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  6710.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  6710.0s [stderr] 
+  6710.0s [stderr] Notes:
+  6710.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  6711.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  6711.3s [stderr] Key                                        | Status     |  | 
+  6711.3s [stderr] -------------------------------------------+------------+--+-
+  6711.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  6711.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  6711.3s [stderr] 
+  6711.3s [stderr] Notes:
+  6711.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  6711.3s [stderr] 
+  6711.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  6711.3s [stderr] Key                                        | Status     |  | 
+  6711.3s [stderr] -------------------------------------------+------------+--+-
+  6711.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  6711.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  6711.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  6711.3s [stderr] 
+  6711.3s [stderr] Notes:
+  6711.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 6/11] trackA_isoc_rank128_4way_normbal: Macro BS-F1=58.77 (P=61.35/R=57.40, words=25.1) | by_lang={'as': 59.2, 'bn': 57.28, 'en': 61.52, 'hi': 57.08} | CI={'vs': 's1337_control', 'ci95': [-1.221, -0.284], 'p_one_sided': 1.0, 'passes_gate2': False}
+Folded 4 adapters into native Linear via 'iso_c' (weights=[0.25, 0.25, 0.25, 0.25], svd_topk=0, density=0.5, norm_preserve=True, lambda=0.8) in 2.53s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 15.7m
+  7673.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  7673.9s [stderr] Key                                               | Status     |  | 
+  7673.9s [stderr] --------------------------------------------------+------------+--+-
+  7673.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  7673.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  7673.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  7673.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  7673.9s [stderr] 
+  7673.9s [stderr] Notes:
+  7673.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7673.9s [stderr] 
+  7673.9s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  7673.9s [stderr] Key                                               | Status     |  | 
+  7673.9s [stderr] --------------------------------------------------+------------+--+-
+  7673.9s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  7673.9s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  7673.9s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  7673.9s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  7673.9s [stderr] 
+  7673.9s [stderr] Notes:
+  7673.9s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7677.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  7677.0s [stderr] Key                                        | Status     |  | 
+  7677.0s [stderr] -------------------------------------------+------------+--+-
+  7677.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7677.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7677.0s [stderr] 
+  7677.0s [stderr] Notes:
+  7677.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7677.0s [stderr] 
+  7677.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  7677.0s [stderr] Key                                        | Status     |  | 
+  7677.0s [stderr] -------------------------------------------+------------+--+-
+  7677.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7677.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7677.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7677.0s [stderr] 
+  7677.0s [stderr] Notes:
+  7677.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7680.5s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  7680.5s [stderr] 
+  7680.5s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  7680.5s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  7680.5s [stderr] 
+  7680.5s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  7680.5s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  7680.5s [stderr] 
+  7680.5s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  7681.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  7681.0s [stderr] Key                                        | Status     |  | 
+  7681.0s [stderr] -------------------------------------------+------------+--+-
+  7681.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7681.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7681.0s [stderr] 
+  7681.0s [stderr] Notes:
+  7681.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7681.0s [stderr] 
+  7681.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  7681.0s [stderr] Key                                        | Status     |  | 
+  7681.0s [stderr] -------------------------------------------+------------+--+-
+  7681.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7681.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7681.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7681.0s [stderr] 
+  7681.0s [stderr] Notes:
+  7681.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7682.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  7682.3s [stderr] Key                                        | Status     |  | 
+  7682.3s [stderr] -------------------------------------------+------------+--+-
+  7682.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7682.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7682.3s [stderr] 
+  7682.3s [stderr] Notes:
+  7682.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  7682.3s [stderr] 
+  7682.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  7682.3s [stderr] Key                                        | Status     |  | 
+  7682.3s [stderr] -------------------------------------------+------------+--+-
+  7682.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  7682.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  7682.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  7682.3s [stderr] 
+  7682.3s [stderr] Notes:
+  7682.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 7/11] trackB_isoc_rank128_4way_no_lori: Macro BS-F1=58.96 (P=61.64/R=57.49, words=24.8) | by_lang={'as': 59.88, 'bn': 57.4, 'en': 61.48, 'hi': 57.08} | CI={'vs': 's1337_control', 'ci95': [-0.987, -0.146], 'p_one_sided': 0.9975, 'passes_gate2': False}
+Folded 5 adapters into native Linear via 'linear' (weights=[0.22, 0.22, 0.11, 0.23, 0.22], svd_topk=0, density=0.5, norm_preserve=True, lambda=0.85) in 1.35s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 13.2m
+  8494.4s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  8494.4s [stderr] Key                                               | Status     |  | 
+  8494.4s [stderr] --------------------------------------------------+------------+--+-
+  8494.4s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  8494.4s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  8494.4s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  8494.4s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  8494.4s [stderr] 
+  8494.4s [stderr] Notes:
+  8494.4s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  8494.4s [stderr] 
+  8494.4s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  8494.4s [stderr] Key                                               | Status     |  | 
+  8494.4s [stderr] --------------------------------------------------+------------+--+-
+  8494.4s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  8494.4s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  8494.4s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  8494.4s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  8494.4s [stderr] 
+  8494.4s [stderr] Notes:
+  8494.4s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  8497.4s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  8497.4s [stderr] Key                                        | Status     |  | 
+  8497.4s [stderr] -------------------------------------------+------------+--+-
+  8497.4s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  8497.4s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  8497.4s [stderr] 
+  8497.4s [stderr] Notes:
+  8497.4s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  8497.4s [stderr] 
+  8497.4s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  8497.4s [stderr] Key                                        | Status     |  | 
+  8497.4s [stderr] -------------------------------------------+------------+--+-
+  8497.4s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  8497.4s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  8497.4s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  8497.4s [stderr] 
+  8497.4s [stderr] Notes:
+  8497.4s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  8500.8s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  8500.8s [stderr] 
+  8500.8s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  8500.8s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  8500.8s [stderr] 
+  8500.8s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  8500.8s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  8500.8s [stderr] 
+  8500.8s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  8501.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  8501.3s [stderr] Key                                        | Status     |  | 
+  8501.3s [stderr] -------------------------------------------+------------+--+-
+  8501.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  8501.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  8501.3s [stderr] 
+  8501.3s [stderr] Notes:
+  8501.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  8501.3s [stderr] 
+  8501.3s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  8501.3s [stderr] Key                                        | Status     |  | 
+  8501.3s [stderr] -------------------------------------------+------------+--+-
+  8501.3s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  8501.3s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  8501.3s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  8501.3s [stderr] 
+  8501.3s [stderr] Notes:
+  8501.3s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  8502.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  8502.6s [stderr] Key                                        | Status     |  | 
+  8502.6s [stderr] -------------------------------------------+------------+--+-
+  8502.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  8502.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  8502.6s [stderr] 
+  8502.6s [stderr] Notes:
+  8502.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  8502.6s [stderr] 
+  8502.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  8502.6s [stderr] Key                                        | Status     |  | 
+  8502.6s [stderr] -------------------------------------------+------------+--+-
+  8502.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  8502.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  8502.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  8502.6s [stderr] 
+  8502.6s [stderr] Notes:
+  8502.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 8/11] trackB_linear_5way_normbal: Macro BS-F1=57.96 (P=61.21/R=56.05, words=22.1) | by_lang={'as': 58.22, 'bn': 56.56, 'en': 60.86, 'hi': 56.2} | CI={'vs': 's1337_control', 'ci95': [-2.068, -1.038], 'p_one_sided': 1.0, 'passes_gate2': False}
+Folded 5 adapters into native Linear via 'iso_c' (weights=[0.23, 0.2, 0.19, 0.19, 0.19], svd_topk=0, density=0.5, norm_preserve=False, lambda=1.0) in 3.09s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 18.7m
+  9643.0s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  9643.0s [stderr] Key                                               | Status     |  | 
+  9643.0s [stderr] --------------------------------------------------+------------+--+-
+  9643.0s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  9643.0s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  9643.0s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  9643.0s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  9643.0s [stderr] 
+  9643.0s [stderr] Notes:
+  9643.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  9643.0s [stderr] 
+  9643.0s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+  9643.0s [stderr] Key                                               | Status     |  | 
+  9643.0s [stderr] --------------------------------------------------+------------+--+-
+  9643.0s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+  9643.0s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+  9643.0s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+  9643.0s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+  9643.0s [stderr] 
+  9643.0s [stderr] Notes:
+  9643.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  9646.1s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  9646.1s [stderr] Key                                        | Status     |  | 
+  9646.1s [stderr] -------------------------------------------+------------+--+-
+  9646.1s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  9646.1s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  9646.1s [stderr] 
+  9646.1s [stderr] Notes:
+  9646.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  9646.1s [stderr] 
+  9646.1s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+  9646.1s [stderr] Key                                        | Status     |  | 
+  9646.1s [stderr] -------------------------------------------+------------+--+-
+  9646.1s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  9646.1s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  9646.1s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  9646.1s [stderr] 
+  9646.1s [stderr] Notes:
+  9646.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  9649.8s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  9649.8s [stderr] 
+  9649.8s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+  9649.8s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  9649.8s [stderr] 
+  9649.8s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+  9649.8s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  9649.8s [stderr] 
+  9649.8s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+  9650.2s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  9650.2s [stderr] Key                                        | Status     |  | 
+  9650.2s [stderr] -------------------------------------------+------------+--+-
+  9650.2s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  9650.2s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  9650.2s [stderr] 
+  9650.2s [stderr] Notes:
+  9650.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  9650.2s [stderr] 
+  9650.2s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  9650.2s [stderr] Key                                        | Status     |  | 
+  9650.2s [stderr] -------------------------------------------+------------+--+-
+  9650.2s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  9650.2s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  9650.2s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  9650.2s [stderr] 
+  9650.2s [stderr] Notes:
+  9650.2s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  9651.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  9651.6s [stderr] Key                                        | Status     |  | 
+  9651.6s [stderr] -------------------------------------------+------------+--+-
+  9651.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  9651.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  9651.6s [stderr] 
+  9651.6s [stderr] Notes:
+  9651.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  9651.6s [stderr] 
+  9651.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+  9651.6s [stderr] Key                                        | Status     |  | 
+  9651.6s [stderr] -------------------------------------------+------------+--+-
+  9651.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+  9651.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+  9651.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+  9651.6s [stderr] 
+  9651.6s [stderr] Notes:
+  9651.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 9/11] trackB_isoc_rank160_5way_raw: Macro BS-F1=59.23 (P=61.84/R=57.85, words=26.2) | by_lang={'as': 60.04, 'bn': 57.57, 'en': 61.79, 'hi': 57.52} | CI={'vs': 's1337_control', 'ci95': [-0.746, 0.185], 'p_one_sided': 0.875, 'passes_gate2': False}
+Folded 5 adapters into native Linear via 'iso_c' (weights=[0.22, 0.22, 0.11, 0.23, 0.22], svd_topk=0, density=0.5, norm_preserve=True, lambda=0.8) in 3.24s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 15.8m
+ 10619.0s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+ 10619.0s [stderr] Key                                               | Status     |  | 
+ 10619.0s [stderr] --------------------------------------------------+------------+--+-
+ 10619.0s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+ 10619.0s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+ 10619.0s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+ 10619.0s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+ 10619.0s [stderr] 
+ 10619.0s [stderr] Notes:
+ 10619.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 10619.0s [stderr] 
+ 10619.0s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+ 10619.0s [stderr] Key                                               | Status     |  | 
+ 10619.0s [stderr] --------------------------------------------------+------------+--+-
+ 10619.0s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+ 10619.0s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+ 10619.0s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+ 10619.0s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+ 10619.0s [stderr] 
+ 10619.0s [stderr] Notes:
+ 10619.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 10622.1s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+ 10622.1s [stderr] Key                                        | Status     |  | 
+ 10622.1s [stderr] -------------------------------------------+------------+--+-
+ 10622.1s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 10622.1s [stderr] 
+ 10622.1s [stderr] Notes:
+ 10622.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 10622.1s [stderr] 
+ 10622.1s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+ 10622.1s [stderr] Key                                        | Status     |  | 
+ 10622.1s [stderr] -------------------------------------------+------------+--+-
+ 10622.1s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 10622.1s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 10622.1s [stderr] 
+ 10622.1s [stderr] Notes:
+ 10622.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 10625.7s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+ 10625.7s [stderr] 
+ 10625.7s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+ 10625.7s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+ 10625.7s [stderr] 
+ 10625.7s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+ 10625.7s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+ 10625.7s [stderr] 
+ 10625.7s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+ 10626.1s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+ 10626.1s [stderr] Key                                        | Status     |  | 
+ 10626.1s [stderr] -------------------------------------------+------------+--+-
+ 10626.1s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 10626.1s [stderr] 
+ 10626.1s [stderr] Notes:
+ 10626.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 10626.1s [stderr] 
+ 10626.1s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+ 10626.1s [stderr] Key                                        | Status     |  | 
+ 10626.1s [stderr] -------------------------------------------+------------+--+-
+ 10626.1s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 10626.1s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 10626.1s [stderr] 
+ 10626.1s [stderr] Notes:
+ 10626.1s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 10627.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+ 10627.5s [stderr] Key                                        | Status     |  | 
+ 10627.5s [stderr] -------------------------------------------+------------+--+-
+ 10627.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 10627.5s [stderr] 
+ 10627.5s [stderr] Notes:
+ 10627.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 10627.5s [stderr] 
+ 10627.5s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+ 10627.5s [stderr] Key                                        | Status     |  | 
+ 10627.5s [stderr] -------------------------------------------+------------+--+-
+ 10627.5s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 10627.5s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 10627.5s [stderr] 
+ 10627.5s [stderr] Notes:
+ 10627.5s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 10/11] trackB_isoc_rank160_5way_normbal: Macro BS-F1=58.96 (P=61.47/R=57.64, words=24.8) | by_lang={'as': 60.19, 'bn': 57.13, 'en': 61.46, 'hi': 57.06} | CI={'vs': 's1337_control', 'ci95': [-0.981, -0.129], 'p_one_sided': 0.997, 'passes_gate2': False}
+Folded 5 adapters into native Linear via 'iso_c' (weights=[0.22, 0.22, 0.11, 0.23, 0.22], svd_topk=0, density=0.5, norm_preserve=True, lambda=1.0) in 3.25s
+Inference active on 1 GPU(s): ['cuda:0']
+Generated 5146 items (n_samples=0, T=0.7) across 1 GPU(s) in 15.5m
+ 11576.6s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+ 11576.6s [stderr] Key                                               | Status     |  | 
+ 11576.6s [stderr] --------------------------------------------------+------------+--+-
+ 11576.6s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+ 11576.6s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+ 11576.6s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+ 11576.6s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+ 11576.6s [stderr] 
+ 11576.6s [stderr] Notes:
+ 11576.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 11576.6s [stderr] 
+ 11576.6s [stderr] [transformers] [1mElectraModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/csebuetnlp/banglabert
+ 11576.6s [stderr] Key                                               | Status     |  | 
+ 11576.6s [stderr] --------------------------------------------------+------------+--+-
+ 11576.6s [stderr] discriminator_predictions.dense_prediction.bias   | UNEXPECTED |  | 
+ 11576.6s [stderr] discriminator_predictions.dense_prediction.weight | UNEXPECTED |  | 
+ 11576.6s [stderr] discriminator_predictions.dense.bias              | UNEXPECTED |  | 
+ 11576.6s [stderr] discriminator_predictions.dense.weight            | UNEXPECTED |  | 
+ 11576.6s [stderr] 
+ 11576.6s [stderr] Notes:
+ 11576.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 11579.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+ 11579.6s [stderr] Key                                        | Status     |  | 
+ 11579.6s [stderr] -------------------------------------------+------------+--+-
+ 11579.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 11579.6s [stderr] 
+ 11579.6s [stderr] Notes:
+ 11579.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 11579.6s [stderr] 
+ 11579.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/bert-base-uncased
+ 11579.6s [stderr] Key                                        | Status     |  | 
+ 11579.6s [stderr] -------------------------------------------+------------+--+-
+ 11579.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 11579.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 11579.6s [stderr] 
+ 11579.6s [stderr] Notes:
+ 11579.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 11583.1s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+ 11583.1s [stderr] 
+ 11583.1s [stderr] WARNING:sacrebleu:That's 100 lines that end in a tokenized period ('.')
+ 11583.1s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+ 11583.1s [stderr] 
+ 11583.1s [stderr] WARNING:sacrebleu:It looks like you forgot to detokenize your test data, which may hurt your score.
+ 11583.1s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+ 11583.1s [stderr] 
+ 11583.1s [stderr] WARNING:sacrebleu:If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+ 11583.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+ 11583.6s [stderr] Key                                        | Status     |  | 
+ 11583.6s [stderr] -------------------------------------------+------------+--+-
+ 11583.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 11583.6s [stderr] 
+ 11583.6s [stderr] Notes:
+ 11583.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 11583.6s [stderr] 
+ 11583.6s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+ 11583.6s [stderr] Key                                        | Status     |  | 
+ 11583.6s [stderr] -------------------------------------------+------------+--+-
+ 11583.6s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 11583.6s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 11583.6s [stderr] 
+ 11583.6s [stderr] Notes:
+ 11583.6s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 11585.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+ 11585.0s [stderr] Key                                        | Status     |  | 
+ 11585.0s [stderr] -------------------------------------------+------------+--+-
+ 11585.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 11585.0s [stderr] 
+ 11585.0s [stderr] Notes:
+ 11585.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+ 11585.0s [stderr] 
+ 11585.0s [stderr] [transformers] [1mBertModel LOAD REPORT[0m from: /kaggle/input/notebooks/bichthuy93/stage-blp27-scorers/blp27-scorers/models/ai4bharat/IndicBERTv2-MLM-only
+ 11585.0s [stderr] Key                                        | Status     |  | 
+ 11585.0s [stderr] -------------------------------------------+------------+--+-
+ 11585.0s [stderr] cls.seq_relationship.bias                  | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.decoder.bias               | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.decoder.weight             | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.seq_relationship.weight                | UNEXPECTED |  | 
+ 11585.0s [stderr] cls.predictions.bias                       | UNEXPECTED |  | 
+ 11585.0s [stderr] 
+ 11585.0s [stderr] Notes:
+ 11585.0s [stderr] - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[MERGE_SWEEP 11/11] trackB_isoc_rank160_5way_np10: Macro BS-F1=58.34 (P=60.96/R=56.91, words=24.1) | by_lang={'as': 59.24, 'bn': 56.72, 'en': 61.12, 'hi': 56.28} | CI={'vs': 's1337_control', 'ci95': [-1.663, -0.635], 'p_one_sided': 1.0, 'passes_gate2': False}
+==> MERGE_SWEEP WINNER on Dev: [0] s1337_control (BS-F1=59.50)
+
+===== KẾT QUẢ DEV [E24_m5_isoc_rank128_sweep] =====
+Macro BS-F1: 59.50 (0.5950) | BS-P: 62.51 | BS-R: 57.77 | ROUGE-L: 28.93 | Script: 99.95%
+lang    n     BS_F1      BS_P      BS_R   ROUGE_L     Script  pred_words  gold_words   ROUGE_1   ROUGE_2    METEOR      BLEU
+  as  157 61.751367 64.176429 60.170669 33.281236 100.000000   22.980892   28.490446 36.854424 22.629014 29.662303 20.071202
+  bn 1883 57.324023 59.704694 56.698607 25.875421  99.946893   19.337759   26.527350 28.968445 13.324939 22.474582 10.367821
+  en 1820 61.400768 63.782875 59.913798 30.537130  99.835165   31.452198   39.550549 37.939994 17.707443 28.598294 15.979587
+  hi 1286 57.526475 62.373264 54.284054 26.012625 100.000000   21.699067   34.966563 31.378809 13.215043 21.325959  8.087892
+
+Theo vùng (lang_region):
+lang_region    n     BS_F1      BS_P      BS_R   ROUGE_L     Script  pred_words  gold_words
+      as_in  157 61.751367 64.176429 60.170669 30.319557 100.000000   22.980892   28.490446
+      bn_bd  953 58.150463 61.797884 56.196811 23.740246 100.000000   19.762854   31.623295
+      bn_in  930 56.477145 57.559736 57.212813 22.038205  99.892473   18.902151   21.305376
+      en_bd  656 61.837970 64.067289 60.374646 28.627452  99.847561   32.384146   41.265244
+      en_qa 1164 61.154372 63.622586 59.654075 27.593268  99.828179   30.926976   38.584192
+      hi_in 1286 57.526475 62.373264 54.284054 24.340404 100.000000   21.699067   34.966563
+Run directory: /kaggle/working/taskqa_runs/20261208T061845_E24_m5_isoc_rank128_sweep_9271a5af
+ 11593.7s [stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+ 11593.7s [stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+ 11593.8s [stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+ 11593.8s [stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+ 11594.2s [stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+ 11594.2s [stderr] [NbConvertApp] Writing 1004862 bytes to __notebook__.ipynb
+ 11595.4s [stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+ 11596.3s [stderr] [NbConvertApp] Writing 2460275 bytes to __results__.html

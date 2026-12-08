@@ -3350,5 +3350,1414 @@
       "run_mode": "full",
       "seconds": 0.0
     }
+  },
+  {
+    "kernel_id": "caohuyen74/taskqa-e18-cultura-mbr-v2-smokew6m1kru",
+    "account": "acc9",
+    "experiment": "E18_cultura_mbr_v2",
+    "name": "smokew6m1kru",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 6,
+        "hi": 4,
+        "bn": 4,
+        "en": 4
+      }
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T01:47:14",
+    "status": "queued",
+    "why": "Wave 6S Smoke Gate (default, RTX PRO 6000): verify M1 CULTURA-MBR v2 (Pilot Unconstrained Greedy + Intent-Dynamic Horizon + 4-lang MV-MBR) on Krutrim-2-12B w5x3",
+    "dataset_sources": [
+      "caohuyen74/blp27-task2-data",
+      "caohuyen74/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "caohuyen74/stage-blp27-scorers",
+      "caohuyen74/stage-krutrim2-12b-p1",
+      "caohuyen74/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e18-cultura-mbr-v2-smokew6m1kru\\20261208T022334",
+    "dev": {
+      "BS_F1": 57.39,
+      "BS_P": 59.92,
+      "BS_R": 55.97,
+      "ROUGE_L": 26.86,
+      "Script": 100.0,
+      "epoch": 0,
+      "run_mode": "smoke",
+      "seconds": 0.0
+    }
+  },
+  {
+    "kernel_id": "bichthuy93/taskqa-e21-m3b-distill-export-smokew6m3bg431b",
+    "account": "acc8",
+    "experiment": "E21_m3b_distill_export",
+    "name": "smokew6m3bg431b",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "google/gemma-4-31B-it",
+      "MODEL_HINT": "gemma-4-31b-it",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "w4x3_gemma4_31b",
+      "GEN_MAX_BATCH": 48,
+      "GEN_TOKENS_PER_BATCH": 49152,
+      "SAMPLE_TOKENS_PER_BATCH": 24576
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T02:09:19",
+    "status": "queued",
+    "why": "Wave 6S Smoke Gate (acc7, RTX PRO 6000): verify Track B M3b train-only consensus distillation export (0% holdout IDs, Layer-9 gold verification) on Gemma-4-31B W4-X3",
+    "dataset_sources": [
+      "bichthuy93/blp27-task2-data",
+      "bichthuy93/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "bichthuy93/stage-blp27-scorers"
+    ],
+    "model_sources": [
+      "google/gemma-4/transformers/gemma-4-31b-it/1"
+    ],
+    "fetched_to": "runs\\kaggle\\taskqa-e21-m3b-distill-export-smokew6m3bg431b\\20261208T024338",
+    "dev": {
+      "BS_F1": 57.28,
+      "BS_P": 58.73,
+      "BS_R": 56.89,
+      "ROUGE_L": 28.41,
+      "Script": 100.0,
+      "epoch": 0,
+      "run_mode": "smoke",
+      "seconds": 0.0
+    }
+  },
+  {
+    "kernel_id": "duckzuykobip/taskqa-e26-m7-pareto-genmbr-smokew6m7min",
+    "account": "acc14",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "smokew6m7min",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+      "MODEL_HINT": "ministral3-14b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "",
+      "MERGE_ADAPTERS": [
+        "w5x2_ministral3_14b"
+      ],
+      "MERGE_METHOD": "iso_c",
+      "NORM_PRESERVE": false,
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68,
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 6,
+        "hi": 4,
+        "bn": 4,
+        "en": 4
+      }
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T02:20:42",
+    "status": "queued",
+    "why": "Wave 6S Smoke Gate #1 (acc5, RTX PRO 6000): verify M5 Iso-C + M4 BGE-M3/Reranker View-4 RAG + M7 Leave-One-Out Pareto-Safe GenMBR on Ministral-3-14B",
+    "dataset_sources": [
+      "duckzuykobip/blp27-task2-data",
+      "duckzuykobip/blp27-w5-adapters",
+      "duckzuykobip/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "duckzuykobip/stage-blp27-scorers",
+      "duckzuykobip/stage-ministral3-14b-p1",
+      "duckzuykobip/stage-ministral3-14b-p2",
+      "duckzuykobip/stage-bge-m3",
+      "duckzuykobip/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-smokew6m7min\\20261208T030007",
+    "dev": {
+      "BS_F1": 56.55,
+      "BS_P": 58.03,
+      "BS_R": 56.0,
+      "ROUGE_L": 25.99,
+      "Script": 100.0,
+      "epoch": 0,
+      "run_mode": "smoke",
+      "seconds": 0.0
+    }
+  },
+  {
+    "kernel_id": "caohuyen74/taskqa-e18-cultura-mbr-v2-w6m1akru212bmbr",
+    "account": "acc9",
+    "experiment": "E18_cultura_mbr_v2",
+    "name": "w6m1akru212bmbr",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 16,
+        "hi": 6,
+        "bn": 6,
+        "en": 5
+      }
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T02:24:51",
+    "status": "queued",
+    "why": "M1a Full Stage B on Krutrim-2-12B (12.25B, 58.96 Greedy -> CULTURA-MBR v2: Pilot Unconstrained Greedy + Dynamic Horizon + 4-lang MV-MBR; full Dev + DevTest submission)",
+    "dataset_sources": [
+      "caohuyen74/blp27-task2-data",
+      "caohuyen74/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "caohuyen74/stage-blp27-scorers",
+      "caohuyen74/stage-krutrim2-12b-p1",
+      "caohuyen74/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e18-cultura-mbr-v2-w6m1akru212bmbr\\20261208T074251",
+    "dev": {
+      "BS_F1": 60.01,
+      "BS_P": 62.64,
+      "BS_R": 58.56,
+      "ROUGE_L": 28.88,
+      "Script": 99.95,
+      "epoch": 0,
+      "run_mode": "full",
+      "seconds": 0.0
+    }
+  },
+  {
+    "kernel_id": "bichthuy93/taskqa-e19-m2-stub-refurb-sft-smokew6m2kru",
+    "account": "acc8",
+    "experiment": "E19_m2_stub_refurb_sft",
+    "name": "smokew6m2kru",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b",
+      "LEARNING_RATE": 0.00016,
+      "SEED": 2027
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T02:44:48",
+    "status": "queued",
+    "why": "Wave 6S Smoke Gate (acc6, RTX PRO 6000): verify M2 KEEP_SHORT_COMPLETE_EXEMPLARS + Fact-Locked Stub Refurbishment (BS-R>=0.90 & digit lock) + Hybrid RRF SFT on Krutrim-2-12B",
+    "dataset_sources": [
+      "bichthuy93/blp27-task2-data",
+      "bichthuy93/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "bichthuy93/stage-blp27-scorers",
+      "bichthuy93/stage-krutrim2-12b-p1",
+      "bichthuy93/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e19-m2-stub-refurb-sft-smokew6m2kru\\20261208T030704",
+    "dev": {
+      "BS_F1": 52.85,
+      "BS_P": 57.01,
+      "BS_R": 50.43,
+      "ROUGE_L": 21.71,
+      "Script": 100.0,
+      "epoch": 1,
+      "run_mode": "smoke",
+      "seconds": 17.033804655075073
+    }
+  },
+  {
+    "kernel_id": "duckzuykobip/taskqa-e25-m6-hc-dr-grpo-smokew6m6min",
+    "account": "acc14",
+    "experiment": "E25_m6_hc_dr_grpo",
+    "name": "smokew6m6min",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+      "MODEL_HINT": "ministral3-14b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "INIT_MERGE_SPEC": {
+        "name": "w5x2_isoc_init",
+        "adapters": [
+          "w5x2_ministral3_14b"
+        ],
+        "method": "iso_c",
+        "weights": [
+          1.0
+        ],
+        "norm_preserve": false
+      }
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T03:01:24",
+    "status": "queued",
+    "why": "Wave 6S Smoke Gate #2 (acc5, RTX PRO 6000): verify M6 2-stage HC-Dr. GRPO (INIT_MERGE_SPEC + on-policy rollout + zero-VRAM bypass_lora k3 KL + alpha sweep) on Ministral-3-14B",
+    "dataset_sources": [
+      "duckzuykobip/blp27-task2-data",
+      "duckzuykobip/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "duckzuykobip/stage-blp27-scorers",
+      "duckzuykobip/stage-ministral3-14b-p1",
+      "duckzuykobip/stage-ministral3-14b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e25-m6-hc-dr-grpo-smokew6m6min\\20261208T031457",
+    "dev": {
+      "BS_F1": 56.36,
+      "BS_P": 57.06,
+      "BS_R": 56.36,
+      "ROUGE_L": 27.44,
+      "Script": 100.0,
+      "epoch": 1,
+      "run_mode": "smoke",
+      "seconds": 162.08662271499634
+    }
+  },
+  {
+    "kernel_id": "duckzuykobip/taskqa-e20-m3-clean-bridge-lori-smokew6m3kru",
+    "account": "acc14",
+    "experiment": "E20_m3_clean_bridge_lori",
+    "name": "smokew6m3kru",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LEARNING_RATE": 0.00022,
+      "SEED": 3407,
+      "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b"
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T03:14:57",
+    "status": "queued",
+    "why": "Wave 6S Smoke Gate (acc4, RTX PRO 6000): verify M3 Clean hi_in->as_in (0% bn_in) + en_bd->bn_bd Bridge + LoRI (frozen orthogonal A, trainable B) on Krutrim-2-12B",
+    "dataset_sources": [
+      "duckzuykobip/blp27-task2-data",
+      "duckzuykobip/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "duckzuykobip/stage-blp27-scorers",
+      "duckzuykobip/stage-krutrim2-12b-p1",
+      "duckzuykobip/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e20-m3-clean-bridge-lori-smokew6m3kru\\20261208T032258",
+    "dev": {
+      "BS_F1": 51.31,
+      "BS_P": 56.38,
+      "BS_R": 47.99,
+      "ROUGE_L": 19.14,
+      "Script": 100.0,
+      "epoch": 1,
+      "run_mode": "smoke",
+      "seconds": 17.60519766807556
+    }
+  },
+  {
+    "kernel_id": "duckzuykobip/taskqa-e18-cultura-mbr-v2-w6m1bmin314bmbr",
+    "account": "acc14",
+    "experiment": "E18_cultura_mbr_v2",
+    "name": "w6m1bmin314bmbr",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+      "MODEL_HINT": "ministral3-14b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "w5x2_ministral3_14b",
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 16,
+        "hi": 6,
+        "bn": 6,
+        "en": 5
+      }
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T03:22:58",
+    "status": "queued",
+    "why": "M1b Matched Control vs W5-M2 (59.81) on Ministral-3-14B (13.5B): isolates pure CULTURA-MBR v2 gain (Dynamic Horizon + 4-lang MV-MBR + short-complete Hybrid RRF exemplars)",
+    "dataset_sources": [
+      "duckzuykobip/blp27-task2-data",
+      "duckzuykobip/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "duckzuykobip/stage-blp27-scorers",
+      "duckzuykobip/stage-ministral3-14b-p1",
+      "duckzuykobip/stage-ministral3-14b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e18-cultura-mbr-v2-w6m1bmin314bmbr\\20261208T085714",
+    "dev": {
+      "BS_F1": 59.84,
+      "BS_P": 62.21,
+      "BS_R": 58.57,
+      "ROUGE_L": 28.93,
+      "Script": 99.99,
+      "epoch": 0,
+      "run_mode": "full",
+      "seconds": 0.0
+    }
+  },
+  {
+    "kernel_id": "bichthuy93/taskqa-e23-m4-bgem3-retrobust-smokew6m4kru",
+    "account": "acc8",
+    "experiment": "E23_m4_bgem3_retrobust",
+    "name": "smokew6m4kru",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LEARNING_RATE": 0.00016,
+      "SEED": 4099
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T03:40:11",
+    "status": "queued",
+    "why": "Wave 6S Smoke Gate (acc2, RTX PRO 6000): verify M4 Offline BGE-M3 Dense-Lexical RRF + BGE-Reranker-v2-m3 + Doha-Tower dedup + SA-RetRobust SFT on Krutrim-2-12B",
+    "dataset_sources": [
+      "bichthuy93/blp27-task2-data",
+      "bichthuy93/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "bichthuy93/stage-blp27-scorers",
+      "bichthuy93/stage-krutrim2-12b-p1",
+      "bichthuy93/stage-krutrim2-12b-p2",
+      "bichthuy93/stage-bge-m3",
+      "bichthuy93/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e23-m4-bgem3-retrobust-smokew6m4kru\\20261208T035350",
+    "dev": {
+      "BS_F1": 54.64,
+      "BS_P": 57.25,
+      "BS_R": 53.47,
+      "ROUGE_L": 23.36,
+      "Script": 100.0,
+      "epoch": 1,
+      "run_mode": "smoke",
+      "seconds": 15.927968502044678
+    }
+  },
+  {
+    "kernel_id": "bichthuy93/taskqa-e21-m3b-distill-export-w6m3bg431b",
+    "account": "acc8",
+    "experiment": "E21_m3b_distill_export",
+    "name": "w6m3bg431b",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "google/gemma-4-31B-it",
+      "MODEL_HINT": "gemma-4-31b-it",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "w4x3_gemma4_31b",
+      "DISTILL_MAX_ITEMS": 6200,
+      "DISTILL_AS_K": 3,
+      "GEN_MAX_BATCH": 48,
+      "GEN_TOKENS_PER_BATCH": 49152,
+      "SAMPLE_TOKENS_PER_BATCH": 24576
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T04:15:19",
+    "status": "queued",
+    "why": "Track B (M3b) Teacher Export on acc7: Gemma-4-31B W4-X3 generates gold-verified (Layer-9 BS-F1>=0.62, BS-R>=0.64, 100% digit lock) consensus targets STRICTLY on train_all (0% dev/dev_test)",
+    "dataset_sources": [
+      "bichthuy93/blp27-task2-data",
+      "bichthuy93/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "bichthuy93/stage-blp27-scorers"
+    ],
+    "model_sources": [
+      "google/gemma-4/transformers/gemma-4-31b-it/1"
+    ],
+    "fetched_to": "runs\\kaggle\\taskqa-e21-m3b-distill-export-w6m3bg431b\\20261208T053534",
+    "dev": {
+      "BS_F1": 58.66,
+      "BS_P": 60.97,
+      "BS_R": 57.5,
+      "ROUGE_L": 28.86,
+      "Script": 100.0,
+      "epoch": 0,
+      "run_mode": "full",
+      "seconds": 0.0
+    }
+  },
+  {
+    "kernel_id": "bichthuy93/taskqa-e22-m3b-distill-sft-w6m3bs1krus5150",
+    "account": "acc8",
+    "experiment": "E22_m3b_distill_sft",
+    "name": "w6m3bs1krus5150",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "DISTILL_TRAIN_FILE": "train_distill_31b.jsonl",
+      "LEARNING_RATE": 0.00016,
+      "SEED": 5150,
+      "EVAL_DEV_TEST": false
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T09:03:08",
+    "status": "queued",
+    "why": "Track B (M3b-S1) 5th Orthogonal Trajectory (s5150) on Krutrim-2-12B (12.25B): SFT on train_distill_31b.jsonl (0% holdout leakage) for Track B 5-way Rank-160 Iso-C vs Track A 4-way Rank-128 Iso-C",
+    "dataset_sources": [
+      "bichthuy93/blp27-task2-data"
+    ],
+    "kernel_sources": [
+      "bichthuy93/stage-blp27-scorers",
+      "bichthuy93/stage-krutrim2-12b-p1",
+      "bichthuy93/stage-krutrim2-12b-p2",
+      "bichthuy93/taskqa-e21-m3b-distill-export-w6m3bg431b"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e22-m3b-distill-sft-w6m3bs1krus5150\\20261208T104805",
+    "dev": {
+      "BS_F1": 58.61,
+      "BS_P": 61.7,
+      "BS_R": 56.84,
+      "ROUGE_L": 27.57,
+      "Script": 99.95,
+      "epoch": 1,
+      "run_mode": "full",
+      "seconds": 5030.274165630341
+    }
+  },
+  {
+    "kernel_id": "caohuyen74/taskqa-e19-m2-stub-refurb-sft-w6m2akrus2027",
+    "account": "acc9",
+    "experiment": "E19_m2_stub_refurb_sft",
+    "name": "w6m2akrus2027",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b",
+      "LEARNING_RATE": 0.00016,
+      "SEED": 2027,
+      "EVAL_DEV_TEST": false
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T09:03:31",
+    "status": "queued",
+    "why": "M2a Orthogonal Trajectory #2 (s2027) on Krutrim-2-12B: Fact-Locked Stub Refurbishment (Layer-9 BS-R>=0.90 + digit lock) + Short-Complete Exemplars + Hybrid Word/Char RRF + Adaptive Budget",
+    "dataset_sources": [
+      "caohuyen74/blp27-task2-data",
+      "caohuyen74/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "caohuyen74/stage-blp27-scorers",
+      "caohuyen74/stage-krutrim2-12b-p1",
+      "caohuyen74/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e19-m2-stub-refurb-sft-w6m2akrus2027\\20261208T110255",
+    "dev": {
+      "BS_F1": 58.45,
+      "BS_P": 61.38,
+      "BS_R": 56.85,
+      "ROUGE_L": 27.47,
+      "Script": 99.96,
+      "epoch": 1,
+      "run_mode": "full",
+      "seconds": 5515.465974807739
+    }
+  },
+  {
+    "kernel_id": "duckzuykobip/taskqa-e20-m3-clean-bridge-lori-w6m3akrus3407",
+    "account": "acc14",
+    "experiment": "E20_m3_clean_bridge_lori",
+    "name": "w6m3akrus3407",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LEARNING_RATE": 0.00022,
+      "SEED": 3407,
+      "EVAL_DEV_TEST": false,
+      "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b"
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T09:03:53",
+    "status": "queued",
+    "why": "M3a Orthogonal Trajectory #3 (s3407) on Krutrim-2-12B: Clean hi_in->as_in (0% bn_in source, 0% Bangla bleed) + en_bd->bn_bd Dhaka Bridge + LoRI Orthogonal Subspace Training",
+    "dataset_sources": [
+      "duckzuykobip/blp27-task2-data",
+      "duckzuykobip/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "duckzuykobip/stage-blp27-scorers",
+      "duckzuykobip/stage-krutrim2-12b-p1",
+      "duckzuykobip/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e20-m3-clean-bridge-lori-w6m3akrus3407\\20261208T112000",
+    "dev": {
+      "BS_F1": 58.59,
+      "BS_P": 61.49,
+      "BS_R": 56.95,
+      "ROUGE_L": 27.4,
+      "Script": 99.95,
+      "epoch": 1,
+      "run_mode": "full",
+      "seconds": 5310.865419387817
+    }
+  },
+  {
+    "kernel_id": "bichthuy93/taskqa-e23-m4-bgem3-retrobust-w6m4akrus4099",
+    "account": "acc8",
+    "experiment": "E23_m4_bgem3_retrobust",
+    "name": "w6m4akrus4099",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LEARNING_RATE": 0.00016,
+      "SEED": 4099,
+      "EVAL_DEV_TEST": false
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T10:48:05",
+    "status": "queued",
+    "why": "M4a Orthogonal Trajectory #4 (s4099) on Krutrim-2-12B: BGE-M3 Dense-Lexical RRF Exemplar Retrieval + BGE-Reranker-v2-m3 + Doha-Tower dedup + 20% SA-RetRobust training",
+    "dataset_sources": [
+      "bichthuy93/blp27-task2-data",
+      "bichthuy93/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "bichthuy93/stage-blp27-scorers",
+      "bichthuy93/stage-krutrim2-12b-p1",
+      "bichthuy93/stage-krutrim2-12b-p2",
+      "bichthuy93/stage-bge-m3",
+      "bichthuy93/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e23-m4-bgem3-retrobust-w6m4akrus4099\\20261208T125201",
+    "dev": {
+      "BS_F1": 58.77,
+      "BS_P": 61.66,
+      "BS_R": 57.19,
+      "ROUGE_L": 27.92,
+      "Script": 99.97,
+      "epoch": 1,
+      "run_mode": "full",
+      "seconds": 5225.174668550491
+    }
+  },
+  {
+    "kernel_id": "caohuyen74/taskqa-e25-m6-hc-dr-grpo-smokew6v251m6",
+    "account": "acc9",
+    "experiment": "E25_m6_hc_dr_grpo",
+    "name": "smokew6v251m6",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": "{enable_thinking:false}",
+      "INIT_ADAPTER": "w5x3_krutrim2_12b"
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T11:43:15",
+    "status": "error",
+    "why": null,
+    "dataset_sources": [
+      "caohuyen74/blp27-task2-data",
+      "caohuyen74/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "caohuyen74/stage-blp27-scorers",
+      "caohuyen74/stage-krutrim2-12b-p1",
+      "caohuyen74/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": [],
+    "checked_at": "2026-12-08T11:46:58",
+    "fetched_to": "runs\\kaggle\\taskqa-e25-m6-hc-dr-grpo-smokew6v251m6\\20261208T114658"
+  },
+  {
+    "kernel_id": "duckzuykobip/taskqa-e26-m7-pareto-genmbr-smokew6v251m7",
+    "account": "acc14",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "smokew6v251m7",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": "{enable_thinking:false}",
+      "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T11:43:21",
+    "status": "error",
+    "why": null,
+    "dataset_sources": [
+      "duckzuykobip/blp27-task2-data",
+      "duckzuykobip/blp27-w5-adapters",
+      "duckzuykobip/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "duckzuykobip/stage-blp27-scorers",
+      "duckzuykobip/stage-krutrim2-12b-p1",
+      "duckzuykobip/stage-krutrim2-12b-p2",
+      "duckzuykobip/stage-bge-m3",
+      "duckzuykobip/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": [],
+    "checked_at": "2026-12-08T12:01:03",
+    "fetched_to": "runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-smokew6v251m7\\20261208T120103"
+  },
+  {
+    "kernel_id": "caohuyen74/taskqa-e25-m6-hc-dr-grpo-smokew6v251m6",
+    "account": "acc9",
+    "experiment": "E25_m6_hc_dr_grpo",
+    "name": "smokew6v251m6",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "INIT_MERGE_SPEC": {
+        "name": "smoke_s1337",
+        "adapters": [
+          "w5x3_krutrim2_12b"
+        ],
+        "method": "linear",
+        "weights": [
+          1.0
+        ],
+        "norm_preserve": false
+      }
+    },
+    "version": 2,
+    "pushed_at": "2026-12-08T11:47:37",
+    "status": "queued",
+    "why": null,
+    "dataset_sources": [
+      "caohuyen74/blp27-task2-data",
+      "caohuyen74/blp27-w5-adapters"
+    ],
+    "kernel_sources": [
+      "caohuyen74/stage-blp27-scorers",
+      "caohuyen74/stage-krutrim2-12b-p1",
+      "caohuyen74/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e25-m6-hc-dr-grpo-smokew6v251m6\\20261208T115433",
+    "dev": {
+      "BS_F1": 57.73,
+      "BS_P": 60.0,
+      "BS_R": 56.74,
+      "ROUGE_L": 27.91,
+      "Script": 100.0,
+      "epoch": 1,
+      "run_mode": "smoke",
+      "seconds": 138.95417499542236
+    }
+  },
+  {
+    "kernel_id": "duckzuykobip/taskqa-e26-m7-pareto-genmbr-smokew6v251m7",
+    "account": "acc14",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "smokew6v251m7",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "RUN_MODE": "smoke",
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68
+    },
+    "version": 2,
+    "pushed_at": "2026-12-08T12:02:07",
+    "status": "complete",
+    "why": null,
+    "dataset_sources": [
+      "duckzuykobip/blp27-task2-data",
+      "duckzuykobip/blp27-w5-adapters",
+      "duckzuykobip/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "duckzuykobip/stage-blp27-scorers",
+      "duckzuykobip/stage-krutrim2-12b-p1",
+      "duckzuykobip/stage-krutrim2-12b-p2",
+      "duckzuykobip/stage-bge-m3",
+      "duckzuykobip/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": [],
+    "checked_at": "2026-12-08T12:31:24",
+    "fetched_to": "runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-smokew6v251m7\\20261208T123124",
+    "dev": {
+      "BS_F1": 57.65,
+      "BS_P": 60.26,
+      "BS_R": 55.99,
+      "ROUGE_L": 26.35,
+      "Script": 100.0,
+      "epoch": 0,
+      "run_mode": "smoke",
+      "seconds": 0.0
+    }
+  },
+  {
+    "kernel_id": "bichthuy93/taskqa-e24-m5-isoc-rank128-sweep-w6bm5akruisoc",
+    "account": "acc8",
+    "experiment": "E24_m5_isoc_rank128_sweep",
+    "name": "w6bm5akruisoc",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "AUDIT_GRASSMANN": true,
+      "MERGE_SWEEP_SPECS": [
+        {
+          "name": "s1337_control",
+          "adapters": [
+            "w5x3_krutrim2_12b"
+          ],
+          "method": "linear",
+          "weights": [
+            1.0
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        {
+          "name": "trackA_isoc_rank64_2way_m2",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.52,
+            0.48
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        {
+          "name": "trackA_isoc_rank96_3way_no_lori",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m4a_kru_s4099"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.34,
+            0.32,
+            0.34
+          ],
+          "norm_preserve": true,
+          "lambda": 0.8
+        },
+        {
+          "name": "trackA_linear_4way_normbal",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099"
+          ],
+          "method": "linear",
+          "weights": [
+            0.3,
+            0.28,
+            0.13,
+            0.29
+          ],
+          "norm_preserve": true,
+          "lambda": 0.85
+        },
+        {
+          "name": "trackA_isoc_rank128_4way_raw",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.28,
+            0.24,
+            0.24,
+            0.24
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        {
+          "name": "trackA_isoc_rank128_4way_normbal",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.3,
+            0.28,
+            0.13,
+            0.29
+          ],
+          "norm_preserve": true,
+          "lambda": 0.8
+        },
+        {
+          "name": "trackB_isoc_rank128_4way_no_lori",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m4a_kru_s4099",
+            "w6m3bs1_kru_s5150"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "norm_preserve": true,
+          "lambda": 0.8
+        },
+        {
+          "name": "trackB_linear_5way_normbal",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099",
+            "w6m3bs1_kru_s5150"
+          ],
+          "method": "linear",
+          "weights": [
+            0.22,
+            0.22,
+            0.11,
+            0.23,
+            0.22
+          ],
+          "norm_preserve": true,
+          "lambda": 0.85
+        },
+        {
+          "name": "trackB_isoc_rank160_5way_raw",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099",
+            "w6m3bs1_kru_s5150"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.23,
+            0.2,
+            0.19,
+            0.19,
+            0.19
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        {
+          "name": "trackB_isoc_rank160_5way_normbal",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099",
+            "w6m3bs1_kru_s5150"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.22,
+            0.22,
+            0.11,
+            0.23,
+            0.22
+          ],
+          "norm_preserve": true,
+          "lambda": 0.8
+        },
+        {
+          "name": "trackB_isoc_rank160_5way_np10",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099",
+            "w6m3bs1_kru_s5150"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.22,
+            0.22,
+            0.11,
+            0.23,
+            0.22
+          ],
+          "norm_preserve": true,
+          "lambda": 1.0
+        }
+      ],
+      "EVAL_DEV_TEST": false
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T13:05:06",
+    "status": "queued",
+    "why": "M5a Krutrim-2-12B Grassmann Audit + Single-Kernel Merge Sweep: 1-seed control vs 4-way Linear Soup vs Track A 4-way Rank-128 Iso-C vs Track B 5-way Rank-160 Iso-C (norm_preserve=False)",
+    "dataset_sources": [
+      "bichthuy93/blp27-task2-data",
+      "bichthuy93/blp27-w6-kru12b-adapters"
+    ],
+    "kernel_sources": [
+      "bichthuy93/stage-blp27-scorers",
+      "bichthuy93/stage-krutrim2-12b-p1",
+      "bichthuy93/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e24-m5-isoc-rank128-sweep-w6bm5akruisoc\\20261208T192845",
+    "dev": {
+      "BS_F1": 59.5,
+      "BS_P": 62.51,
+      "BS_R": 57.77,
+      "ROUGE_L": 28.93,
+      "Script": 99.95,
+      "epoch": 0,
+      "run_mode": "full",
+      "seconds": 0.0
+    }
+  },
+  {
+    "kernel_id": "caohuyen74/taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo",
+    "account": "acc9",
+    "experiment": "E25_m6_hc_dr_grpo",
+    "name": "w6bm6akrugrpo",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "INIT_MERGE_SPEC": {
+        "name": "s1337_control",
+        "adapters": [
+          "w5x3_krutrim2_12b"
+        ],
+        "method": "linear",
+        "weights": [
+          1.0
+        ],
+        "norm_preserve": false,
+        "lambda": 1.0
+      },
+      "EVAL_DEV_TEST": false
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T19:37:52",
+    "status": "queued",
+    "why": "M6a Track A (Pure <=14.0B) 2-Stage Semi-Online HC-Dr. GRPO on Krutrim-2-12B initialized from M5a #1 winner s1337_control (59.50 Greedy under v2.5.1) with exact Tiiiger Layer-9 reward + 6-region disjoint stratified sampling",
+    "dataset_sources": [
+      "caohuyen74/blp27-task2-data",
+      "caohuyen74/blp27-w6-kru12b-adapters"
+    ],
+    "kernel_sources": [
+      "caohuyen74/stage-blp27-scorers",
+      "caohuyen74/stage-krutrim2-12b-p1",
+      "caohuyen74/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": []
+  },
+  {
+    "kernel_id": "duckzuykobip/taskqa-e25-m6-hc-dr-grpo-w6bm6bkrutrackb",
+    "account": "acc14",
+    "experiment": "E25_m6_hc_dr_grpo",
+    "name": "w6bm6bkrutrackb",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "INIT_MERGE_SPEC": {
+        "name": "trackB_isoc_rank160_5way_raw",
+        "adapters": [
+          "w5x3_krutrim2_12b",
+          "w6m2a_kru_s2027",
+          "w6m3a_kru_s3407",
+          "w6m4a_kru_s4099",
+          "w6m3bs1_kru_s5150"
+        ],
+        "method": "iso_c",
+        "weights": [
+          0.23,
+          0.2,
+          0.19,
+          0.19,
+          0.19
+        ],
+        "norm_preserve": false,
+        "lambda": 1.0
+      },
+      "EVAL_DEV_TEST": false
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T19:46:15",
+    "status": "queued",
+    "why": "M6b Track B (Train-Distilled <=14.0B) 2-Stage Semi-Online HC-Dr. GRPO on Krutrim-2-12B initialized from 5-way Rank-160 Iso-C (59.23 Greedy, bn 57.57, en 61.79) to recover as_in while preserving Rank-160 spectral superiority",
+    "dataset_sources": [
+      "duckzuykobip/blp27-task2-data",
+      "duckzuykobip/blp27-w6-kru12b-adapters"
+    ],
+    "kernel_sources": [
+      "duckzuykobip/stage-blp27-scorers",
+      "duckzuykobip/stage-krutrim2-12b-p1",
+      "duckzuykobip/stage-krutrim2-12b-p2"
+    ],
+    "model_sources": []
+  },
+  {
+    "kernel_id": "namhunhh/taskqa-e26-m7-pareto-genmbr-w6cm7s1337norgpo",
+    "account": "acc13",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "w6cm7s1337norgpo",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68,
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 16,
+        "hi": 6,
+        "bn": 6,
+        "en": 5
+      },
+      "EVAL_DEV_TEST": false
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T21:52:45",
+    "status": "queued",
+    "why": "M7-noGRPO Causal Control (dev-only ~2.1h on idle acc8): isolates pure Engine v2.5.1 + BGE-M3 + View-4 Reranked RAG + Pareto-Safe GenMBR over W6-M1a (60.01) BEFORE adding HC-Dr. GRPO",
+    "dataset_sources": [
+      "namhunhh/blp27-task2-data",
+      "namhunhh/blp27-w6-kru12b-adapters",
+      "namhunhh/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "namhunhh/stage-blp27-scorers",
+      "namhunhh/stage-krutrim2-12b-p1",
+      "namhunhh/stage-krutrim2-12b-p2",
+      "namhunhh/stage-bge-m3",
+      "namhunhh/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": []
+  },
+  {
+    "kernel_id": "nguyenmanh0404/taskqa-e26-m7-pareto-genmbr-w6cm7r160norgpo",
+    "account": "acc11",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "w6cm7r160norgpo",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68,
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 16,
+        "hi": 6,
+        "bn": 6,
+        "en": 5
+      },
+      "EVAL_DEV_TEST": false,
+      "LOAD_ADAPTER": "",
+      "MERGE_ADAPTERS": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099",
+        "w6m3bs1_kru_s5150"
+      ],
+      "MERGE_WEIGHTS": [
+        0.23,
+        0.2,
+        0.19,
+        0.19,
+        0.19
+      ],
+      "MERGE_METHOD": "iso_c",
+      "NORM_PRESERVE": false,
+      "MERGE_LAMBDA": 1.0
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T21:54:17",
+    "status": "queued",
+    "why": "M7-TrackB-Rank160-noGRPO Causal Ablation (dev-only ~2.1h on acc11): isolates 5-way Rank-160 Iso-C (59.23 Greedy, bn=57.57/en=61.79) + Engine v2.5.1 + BGE-M3 + View-4 RAG + Pareto-Safe GenMBR BEFORE GRPO",
+    "dataset_sources": [
+      "nguyenmanh0404/blp27-task2-data",
+      "nguyenmanh0404/blp27-w6-kru12b-adapters",
+      "nguyenmanh0404/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "nguyenmanh0404/stage-blp27-scorers",
+      "nguyenmanh0404/stage-krutrim2-12b-p1",
+      "nguyenmanh0404/stage-krutrim2-12b-p2",
+      "nguyenmanh0404/stage-bge-m3",
+      "nguyenmanh0404/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": []
+  },
+  {
+    "kernel_id": "caotienminh1/taskqa-e26-m7-pareto-genmbr-w6cm7s1337ship",
+    "account": "acc10",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "w6cm7s1337ship",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68,
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 12,
+        "hi": 5,
+        "bn": 5,
+        "en": 4
+      },
+      "EVAL_DEV_TEST": true
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T22:11:56",
+    "status": "queued",
+    "why": "Full dev+dev_test shippable task.zip on acc10 (~4.4h): #1 M5a s1337_control (59.50 Greedy) + Engine v2.5.1 + BGE-M3 + View-4 Reranked RAG + Pareto-Safe GenMBR (K={12,5,5,4})",
+    "dataset_sources": [
+      "caotienminh1/blp27-task2-data",
+      "caotienminh1/blp27-w6-kru12b-adapters",
+      "caotienminh1/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "caotienminh1/stage-blp27-scorers",
+      "caotienminh1/stage-krutrim2-12b-p1",
+      "caotienminh1/stage-krutrim2-12b-p2",
+      "caotienminh1/stage-bge-m3",
+      "caotienminh1/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": []
+  },
+  {
+    "kernel_id": "hai1108/taskqa-e26-m7-pareto-genmbr-w6cm7r128ship",
+    "account": "acc12",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "w6cm7r128ship",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "LOAD_ADAPTER": "",
+      "MERGE_ADAPTERS": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099"
+      ],
+      "MERGE_WEIGHTS": [
+        0.28,
+        0.24,
+        0.24,
+        0.24
+      ],
+      "MERGE_METHOD": "iso_c",
+      "NORM_PRESERVE": false,
+      "MERGE_LAMBDA": 1.0,
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68,
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 12,
+        "hi": 5,
+        "bn": 5,
+        "en": 4
+      },
+      "EVAL_DEV_TEST": true
+    },
+    "version": 1,
+    "pushed_at": "2026-12-08T22:13:13",
+    "status": "queued",
+    "why": "Full dev+dev_test shippable task.zip on acc12 (~4.4h): #2 M5a 4-way Rank-128 Iso-C (59.30 Greedy, BS-R=58.00 record, hi=57.70) + Engine v2.5.1 + BGE-M3 + View-4 Reranked RAG + Pareto-Safe GenMBR (K={12,5,5,4})",
+    "dataset_sources": [
+      "hai1108/blp27-task2-data",
+      "hai1108/blp27-w6-kru12b-adapters",
+      "hai1108/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "hai1108/stage-blp27-scorers",
+      "hai1108/stage-krutrim2-12b-p1",
+      "hai1108/stage-krutrim2-12b-p2",
+      "hai1108/stage-bge-m3",
+      "hai1108/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": []
   }
 ]

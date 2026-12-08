@@ -1,0 +1,26 @@
+# Digest E21_m3b_distill_export/smokew6m3bg431b — 20261207T194221_E21_m3b_distill_export_96f2b1bc
+Giả thuyết: Wave 6S Smoke Gate (acc7, RTX PRO 6000): verify Track B M3b train-only consensus distillation export (0% holdout IDs, Layer-9 gold verification) on Gemma-4-31B W4-X3
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "google/gemma-4-31B-it", "MODEL_HINT": "gemma-4-31b-it", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "LOAD_ADAPTER": "w4x3_gemma4_31b", "GEN_MAX_BATCH": 48, "GEN_TOKENS_PER_BATCH": 49152, "SAMPLE_TOKENS_PER_BATCH": 24576} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 57.28** (`0.5728`) | BS-P 58.73 (`0.5873`) | BS-R 56.89 (`0.5689`) | R-1 33.62 (`0.3362`) | R-L 28.41 (`0.2841`) | METEOR 26.73 (`0.2673`) | BLEU 15.33 (`0.1533`) | Script 100.00% | Words pred/gold: 30.7/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 57.28 | 58.73 | 56.89
+
+Theo Ngôn ngữ: as (n=12): F1 64.08 [P 64.0/R 64.4, scr 100.0%] | bn (n=12): F1 56.51 [P 62.0/R 52.5, scr 100.0%] | en (n=12): F1 56.98 [P 58.5/R 56.0, scr 100.0%] | hi (n=12): F1 51.57 [P 50.4/R 54.7, scr 100.0%]
+Theo Vùng (lang_region): as_in: 64.08 (w=30/29) | bn_bd: 56.51 (w=29/63) | en_bd: 56.98 (w=38/48) | hi_in: 51.57 (w=26/25)
+Theo Category (thấp -> cao): names: 47.0 | plants: 55.6 | immigration: 55.9 | literature: 69.9
+Theo độ dài Gold (từ): 1-10: 45.19 (n=6) | 11-25: 67.14 (n=8) | 26-45: 59.46 (n=17) | 46+: 54.74 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 33.2 (P 25/R 48)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा की प्रक्रिया में केवल कुछ ही दिन लग सकते हैं, लेकिन कभी-कभी इसम… | Gold: 30 दिन
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 34.1 (P 30/R 40)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र भारत में सबसे अधिक रोजगार प्रदान करता है। | Gold: चीनी उद्योग
+- [hi_in_d87ac9438cd8db0555b5ea626845ad9f | hi_in | immigration | F1 35.5 (P 37/R 34)] Q: कनाडा जाने के लिए क्या क्या डॉक्यूमेंट चाहिए? | Pred: पासपोर्ट वीजा आवेदन पत्र फोटो वित्तीय प्रमाण प्रवेश अनुमति पत्र (LOA) | Gold: वैध पासपोर्ट के बिना, आप भारत या किसी अन्य भारत से कनाडा में प्रवास न…
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 36.2 (P 35/R 37)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Only for the purpose of official duty, business, investment and touri… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 38.0 (P 39/R 37)] Q: What is the property inheritance law in Bangladesh? | Pred: The law of inheritance in Bangladesh is based on the Sharia (Islamic)… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [en_bd_8573ad2fc7608e5c38ec4493361cea1b | en_bd | immigration | F1 38.9 (P 36/R 42)] Q: Is no visa required on arrival in Bangladesh? | Pred: Visa on Arrival: Visa on arrival is available for citizens of the fol… | Gold: Foreign citizens (except SAARC countries) of Bangladeshi origin along…
+- [en_bd_b0af926add85125f24af47ad83af4ee0 | en_bd | immigration | F1 43.4 (P 49/R 39)] Q: Can a tourist visa be extended in Bangladesh? | Pred: The tourist visa can be extended for a maximum of 90 days. | Gold: According to Visa Rules-2006 If any foreigner wants to extend his/her…
+- [as_in_fe4bdb18ca42865b3bffed3074028330 | as_in | names | F1 44.6 (P 42/R 48)] Q: অসমৰ প্ৰধান সংস্কৃতি কি? | Pred: অসমৰ জনসাধাৰণ মংগোলয়ড, ভাৰত-বাৰ্মিজ, ভাৰত-ইৰাণী আৰু আৰিয়ান আদি বিভি… | Gold: সত্ৰীয়া নৃত্য অসমৰ ধৰ্মীয় আৰু সাংস্কৃতিক গাঁথনিৰ ভেটি সত্ৰীয়া সংস্…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 45.3 (P 58/R 37)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে ফ্লাইটে কত সময় লাগে? বাংলাদেশ থে… | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [bn_bd_ec2085b75d80e8051456c1ec4ec27d71 | bn_bd | immigration | F1 46.9 (P 58/R 39)] Q: পাসপোর্ট ডেলিভারি ট্র্যাকিং? | Pred: পাসপোর্ট ডেলিভারি ট্র্যাকিং নম্বরটি আপনার পাসপোর্ট আবেদনের সাথে সংযুক… | Gold: আপনি যদি আপনার পাসপোর্টের জন্য ব্যক্তিগতভাবে বা ডাকযোগে আবেদন করেন, আ…

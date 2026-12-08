@@ -136,7 +136,7 @@ PRESETS: dict[str, dict] = {
     },
     "bge-m3": {
         "repo": "BAAI/bge-m3",
-        "patterns": DEFAULT_PATTERNS,
+        "patterns": DEFAULT_PATTERNS + ["pytorch_model.bin"],
     },
     "bge-reranker-v2-m3": {
         "repo": "BAAI/bge-reranker-v2-m3",
@@ -203,6 +203,25 @@ PRESETS: dict[str, dict] = {
             "pytorch_model-00008-of-00010.bin",
             "pytorch_model-00009-of-00010.bin",
             "pytorch_model-00010-of-00010.bin",
+        ],
+    },
+    "qwen35-9b-p1": {
+        "repo": "Qwen/Qwen3.5-9B",
+        "patterns": [
+            "*.json",
+            "*.txt",
+            "*.model",
+            "*.tiktoken",
+            "*.jinja",
+            "model.safetensors-00001-of-00004.safetensors",
+            "model.safetensors-00002-of-00004.safetensors",
+        ],
+    },
+    "qwen35-9b-p2": {
+        "repo": "Qwen/Qwen3.5-9B",
+        "patterns": [
+            "model.safetensors-00003-of-00004.safetensors",
+            "model.safetensors-00004-of-00004.safetensors",
         ],
     },
 }

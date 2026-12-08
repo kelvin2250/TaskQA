@@ -286,22 +286,56 @@ def main() -> None:
                 if any(state["jobs"].get(d, {}).get("status") not in ok_set for d in deps):
                     continue
 
-                allowed = [job["account"]] if job.get("account") else [a for a in (job.get("accounts") or accounts) if a in accounts]
+                req_kernel_slugs = {ks.split("/")[-1] for ks in (job.get("kernels") or [])}
+                affinity_accs = {
+                    state["jobs"][d]["account"]
+                    for d in deps
+                    if state["jobs"].get(d, {}).get("kernel_id", "").split("/")[-1] in req_kernel_slugs
+                    and state["jobs"].get(d, {}).get("account") in accounts
+                }
+                prim_acc = job.get("account")
+                allow_fb = bool(job.get("allow_account_fallback", str(job.get("wave", "")).startswith("W6")))
+                if affinity_accs:
+                    allowed = [a for a in accounts if a in affinity_accs]
+                elif prim_acc:
+                    if allow_fb:
+                        pool_fb = [a for a in (job.get("accounts") or accounts) if a in accounts and a != prim_acc]
+                        allowed = ([prim_acc] if prim_acc in accounts else []) + pool_fb
+                    else:
+                        allowed = [prim_acc] if prim_acc in accounts else []
+                else:
+                    allowed = [a for a in (job.get("accounts") or accounts) if a in accounts]
+
                 tried = set(entry.get("tried_accounts") or [])
                 rr_order = [accounts[(rr_idx + i) % len(accounts)] for i in range(len(accounts))]
                 candidates = sorted(
                     (a for a in allowed if running_cnt.get(a, 0) < limit and busy_until.get(a, 0) <= time.time()),
-                    key=lambda a: (running_cnt.get(a, 0), a in tried, rr_order.index(a) if a in rr_order else 999),
+                    key=lambda a: (
+                        0 if (prim_acc and a == prim_acc) else 1,
+                        running_cnt.get(a, 0),
+                        a in tried,
+                        rr_order.index(a) if a in rr_order else 999,
+                    ),
                 )
-                stage_reqs = [ks for ks in (job.get("kernels") or []) if ks.startswith("stage-")]
+                unqual_k_reqs = [ks for ks in (job.get("kernels") or []) if "/" not in ks]
+                unqual_d_reqs = [ds for ds in (job.get("datasets") or []) if "/" not in ds]
                 for acc in candidates:
-                    if stage_reqs:
-                        acc_user = kr.account(acc)["username"]
-                        st_list = [kr.kernel_status({"account": acc, "kernel_id": f"{acc_user}/{ks}"}) for ks in stage_reqs]
-                        if any(s in {"error", "cancelacknowledged", "cancelrequested"} for s in st_list):
-                            busy_until[acc] = time.time() + 600
-                            continue
-                        if any(s != "complete" for s in st_list):
+                    acc_user = kr.account(acc)["username"]
+                    if unqual_k_reqs:
+                        k_to_chk = unqual_k_reqs if (prim_acc and acc != prim_acc) else [ks for ks in unqual_k_reqs if ks.startswith("stage-")]
+                        if k_to_chk:
+                            st_list = [kr.kernel_status({"account": acc, "kernel_id": f"{acc_user}/{ks}"}) for ks in k_to_chk]
+                            if any(s in {"error", "cancelacknowledged", "cancelrequested"} for s in st_list):
+                                busy_until[acc] = time.time() + 600
+                                continue
+                            if any(s != "complete" for s in st_list):
+                                continue
+                    if prim_acc and acc != prim_acc and unqual_d_reqs:
+                        ds_ok = all(
+                            "ready" in kr.kaggle(kr.account(acc), "datasets", "status", f"{acc_user}/{ds}", check=False).lower()
+                            for ds in unqual_d_reqs
+                        )
+                        if not ds_ok:
                             continue
                     res, detail = push_job(job, acc, default_profile=default_profile)
                     if res == "ok" and detail:
@@ -318,7 +352,7 @@ def main() -> None:
                         event("PUSH", f"{job_id} -> {acc} ({detail})")
                         break
                     if res == "busy":
-                        busy_until[acc] = time.time() + 240
+                        busy_until[acc] = time.time() + 60
                         continue
                     if res == "quota":
                         if busy_until.get(acc, 0) <= time.time():

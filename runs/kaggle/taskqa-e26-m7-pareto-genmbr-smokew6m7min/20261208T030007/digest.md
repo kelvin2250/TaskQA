@@ -1,0 +1,26 @@
+# Digest E26_m7_pareto_genmbr/smokew6m7min — 20261207T195208_E26_m7_pareto_genmbr_3a6a0347
+Giả thuyết: Wave 6S Smoke Gate #1 (acc5, RTX PRO 6000): verify M5 Iso-C + M4 BGE-M3/Reranker View-4 RAG + M7 Leave-One-Out Pareto-Safe GenMBR on Ministral-3-14B
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16", "MODEL_HINT": "ministral3-14b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "LOAD_ADAPTER": "", "MERGE_ADAPTERS": ["w5x2_ministral3_14b"], "MERGE_METHOD": "iso_c", "NORM_PRESERVE": false, "EXEMPLAR_USE_BGE_M3": true, "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl", "RAG_TOP_K": 1, "RAG_MIN_SCORE": 16.0, "RAG_DEDUP_TOPO": true, "RAG_USE_BGE_RERANKER": true, "RAG_RERANK_MIN_PROB": 0.68, "GEN_MAX_BATCH": 96, "GEN_TOKENS_PER_BATCH": 114688, "SAMPLE_TOKENS_PER_BATCH": 81920, "SAMPLE_N_BY_LANG": {"as": 6, "hi": 4, "bn": 4, "en": 4}} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 56.55** (`0.5655`) | BS-P 58.03 (`0.5803`) | BS-R 56.00 (`0.5600`) | R-1 32.01 (`0.3201`) | R-L 25.99 (`0.2599`) | METEOR 23.18 (`0.2318`) | BLEU 12.26 (`0.1226`) | Script 100.00% | Words pred/gold: 31.5/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 56.55 | 58.03 | 56.00
+
+Theo Ngôn ngữ: as (n=12): F1 65.64 [P 67.0/R 64.9, scr 100.0%] | bn (n=12): F1 50.91 [P 55.1/R 47.7, scr 100.0%] | en (n=12): F1 57.22 [P 59.3/R 55.5, scr 100.0%] | hi (n=12): F1 52.42 [P 50.7/R 55.8, scr 100.0%]
+Theo Vùng (lang_region): as_in: 65.64 (w=28/29) | bn_bd: 50.91 (w=33/63) | en_bd: 57.22 (w=34/48) | hi_in: 52.42 (w=30/25)
+Theo Category (thấp -> cao): names: 45.3 | immigration: 54.5 | plants: 58.5 | literature: 72.2
+Theo độ dài Gold (từ): 1-10: 49.13 (n=6) | 11-25: 62.21 (n=8) | 26-45: 61.31 (n=17) | 46+: 51.74 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 32.6 (P 28/R 38)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र भारत में सबसे अधिक रोजगार देने वाला क्षेत्र है। | Gold: चीनी उद्योग
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 36.2 (P 35/R 37)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Only for the purpose of official duty, business, investment and touri… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 36.8 (P 28/R 52)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: 3 से 4 सप्ताह पहले आवेदन करें। हालाँकि वीज़ा की प्रक्रिया में केवल कु… | Gold: 30 दिन
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 40.1 (P 40/R 40)] Q: What is the property inheritance law in Bangladesh? | Pred: The law of inheritance in Bangladesh is governed by the Hindu Success… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 41.9 (P 44/R 40)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: বাংলাদেশে পাসপোর্ট আবেদন ফরম ডাউনলোড করতে, আপনি বাংলাদেশের পাসপোর্ট ও… | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 42.2 (P 56/R 34)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকা যেতে গড়ে 15 ঘন্টা 23 মিনিট সময় লাগে। | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 43.7 (P 52/R 38)] Q: What happens if you overstay? | Pred: Overstaying your visa can lead to serious consequences, including fin… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [as_in_62d357170dd24dd2bd24e9b98e3c8bd3 | as_in | names | F1 45.0 (P 54/R 39)] Q: বল শব্দৰ অৰ্থ কি? | Pred: বল শব্দৰ অৰ্থ হৈছে বল বা বল। | Gold: বল হৈছে এটা ভেক্টৰ পৰিমাণ, অৰ্থাৎ ইয়াৰ মাত্ৰা আৰু দিশ দুয়োটা থাকে। …
+- [as_in_fe4bdb18ca42865b3bffed3074028330 | as_in | names | F1 45.6 (P 43/R 49)] Q: অসমৰ প্ৰধান সংস্কৃতি কি? | Pred: অসমৰ লোকসংস্কৃতি অতি সমৃদ্ধ আৰু বৈচিত্ৰ্যপূৰ্ণ। বৰ্তমান ৰাজ্যখনত বিভি… | Gold: সত্ৰীয়া নৃত্য অসমৰ ধৰ্মীয় আৰু সাংস্কৃতিক গাঁথনিৰ ভেটি সত্ৰীয়া সংস্…
+- [bn_bd_d0303d7c8dd1c36123276f1837e2bbcb | bn_bd | immigration | F1 46.1 (P 47/R 45)] Q: ই পাসপোর্ট দিয়ে কি করা যায়? | Pred: ই-পাসপোর্ট হল একটি ইলেকট্রনিক পাসপোর্ট যার ডেটা চিপ রয়েছে, যা পাসপোর… | Gold: ই-পাসপোর্টের সবচেয়ে বড় সুবিধা হচ্ছে এর মাধ্যমে ই-গেট ব্যবহার করে খু…

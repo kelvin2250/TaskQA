@@ -97,6 +97,8 @@ BASE_CFG = {
     "EXEMPLAR_K": 2,                    # số cặp (Q, A) cùng (lang, region) lấy bằng Unicode-BM25 từ tập train
     "EXEMPLAR_DROPOUT": 0.0,            # xác suất giảm/bỏ ngẫu nhiên exemplar lúc train để học tri thức tham số thực
     "FILTER_EXEMPLARS": False,          # lọc bỏ exemplar quá ngắn (<=7 từ), quá dài (>65 từ) hoặc sai script
+    "KEEP_SHORT_COMPLETE_EXEMPLARS": False, # M2: giữ lại câu đơn hoàn chỉnh 5-9 từ kết thúc bằng ।/. khi FILTER_EXEMPLARS=True
+    "EXEMPLAR_USE_BGE_M3": False,       # M4: kết hợp BAAI/bge-m3 dense cosine vào RRF của RegionalExemplarBank
     "EXEMPLAR_MIN_BM25": 0.0,           # ngưỡng điểm BM25 tối thiểu để giữ exemplar (vd. 5.0 chống nhiễu stopword)
     "EXEMPLAR_HYBRID_RRF": False,       # True = kết hợp Word BM25 + Char 4-gram BM25 qua Reciprocal Rank Fusion (RRF)
     "CATEGORY_BOOST": 1.25,             # hệ số ưu tiên cùng category khi truy xuất BM25
@@ -107,10 +109,28 @@ BASE_CFG = {
     "STRICT_BANGLA_BANS": True,         # chặn từ hư/trợ động từ thuần Bangla rò rỉ sang dữ liệu tổng hợp Assamese (0% FP trên gold as)
     "SYNTH_EXPORT_MODE": False,         # chế độ tổng hợp & lọc dữ liệu cầu nối Assamese (/kaggle/working/as_bridge_train.jsonl)
     "SYNTH_MAX_ITEMS": 1650,            # số mẫu nguồn pan-Indian tối đa đem chuyển dịch sang Assamese ở SYNTH_EXPORT_MODE
+    "SYNTH_AS_SOURCES": ["hi", "bn"],   # M3: đặt ["hi"] để loại bỏ 100% nguồn bn_in nhiễm từ hư Bangla
+    "SYNTH_BN_BD_FROM_EN_BD": False,    # M3: tổng hợp thêm cầu nối văn hóa Dhaka en_bd -> bn_bd chuẩn csebuetnlp
+    "SYNTH_BN_MAX_ITEMS": 1300,         # số mẫu nguồn en_bd tối đa đem chuyển dịch sang bn_bd
+    "INLINE_CLEAN_BRIDGE": False,       # M3: tổng hợp cầu nối sạch ngay đầu job SFT (không tốn wave chờ)
+    "STUB_REFURBISH": False,            # M2: tân trang mảnh cụt thiếu vị ngữ/dấu câu trên câu hỏi giải thích (Layer-9 BS-R >= 0.90)
+    "REFURB_TEACHER_ADAPTER": "",       # adapter <=14B tạm gập để chạy STUB_REFURBISH / INLINE_CLEAN_BRIDGE rồi khôi phục W0
+    "REFURB_MIN_BS_R": 0.90,            # ngưỡng Layer-9 BERTScore Recall tối thiểu so với gold gốc khi tân trang mảnh cụt
+    "REFURB_MAX_ITEMS": 1600,           # số mảnh cụt tối đa đưa qua bộ tân trang M2
+    "DISTILL_EXPORT_MODE": False,       # M3b (Track B): xuất đáp án đồng thuận Teacher (vd. Gemma-4-31B W4-X3) CHỈ trên tập train
+    "DISTILL_MAX_ITEMS": 8600,          # số mẫu train phân tầng tối đa đưa qua Teacher ở DISTILL_EXPORT_MODE
+    "DISTILL_AS_K": 3,                  # số ứng viên lấy mẫu đồng thuận trên as_in khi chạy DISTILL_EXPORT_MODE
+    "DISTILL_MIN_BS_F1": 0.62,          # chốt chống ảo giác Teacher so với gold train (Layer-9 BS-F1 >= ngưỡng)
+    "DISTILL_MIN_BS_R": 0.64,           # chốt bảo toàn Recall Teacher so với gold train (Layer-9 BS-R >= ngưỡng)
+    "DISTILL_TRAIN_FILE": "",           # M3b (Track B): file JSONL chưng cất Teacher trên train (khóa cứng 0% dev/dev_test)
     "RAG_PASSAGES_FILE": "",            # chuỗi con tên file JSONL chứa external passages (nếu thử nghiệm RAG)
     "RAG_TOP_K": 2,                     # số đoạn văn tối đa đưa vào prompt
     "RAG_MIN_SCORE": 0.60,              # chốt chặn Gated RAG: đoạn văn có rerank score < ngưỡng sẽ bị loại bỏ
     "RAG_CATEGORIES": [],               # rỗng = mọi category; hoặc chỉ bật cho ["immigration","literature","names","geography"]
+    "RAG_DEDUP_TOPO": False,            # M4: khử bẫy trùng địa danh 3x title trong StaticCorpusBM25
+    "RAG_USE_BGE_RERANKER": False,      # M4: chấm chéo (question, passage) bằng BAAI/bge-reranker-v2-m3
+    "RAG_RERANK_MIN_PROB": 0.68,        # M4: chỉ cấp đoạn RAG có xác suất reranker >= 0.68
+    "SA_RETROBUST_PROB": 0.0,           # M4: tỉ lệ mẫu SFT gắn đoạn RAG khớp cao / nhiễu khó 50:50 (Yoran et al. ICLR 2024)
     "MAX_PROMPT_TOKENS": 1280,
     "MAX_TARGET_TOKENS": 512,
     "MAX_NEW_TOKENS": 192,
@@ -118,8 +138,10 @@ BASE_CFG = {
 
     # --- Training (Pure-PyTorch LoRA SFT & On-Policy SimPO+BC) ---
     "TRAIN": True,                      # False = chỉ chạy inference (zero-shot / LOAD_ADAPTER / SOUP / MERGE)
-    "TRAIN_STAGE": "sft",               # "sft" | "simpo_bc" (hậu huấn luyện đối chiếu trực tiếp Layer-9 BERTScore)
+    "TRAIN_STAGE": "sft",               # "sft" | "simpo_bc" | "hc_dr_grpo" (M6: 2-Stage Semi-Online Hybrid Consensus Dr. GRPO)
     "INIT_ADAPTER": "",                 # nạp lora.safetensors khởi đầu khi chạy TRAIN_STAGE="simpo_bc"
+    "INIT_MERGE_SPEC": {},              # M6: gập cấu hình merge M5 (vd. Rank-128 Iso-C) vào W0 trước khi gắn LoRA RL
+    "LORA_VARIANT": "lora",             # "lora" | "lori" (M3: đóng băng ma trận chiếu ngẫu nhiên trực giao A, chỉ train B)
     "CLEAN_TRAIN": False,               # lọc bỏ mẫu train sai script, mảnh vụn <=3 từ (ngoài names) và văn bản >110 từ
     "UNIMAX_MIX": False,                # cân bằng 1-epoch UniMax-2B (as x3.5, hi x1.35, bn_in x1.1, bn_bd x0.95, en_bd x1.15, en_qa x1.0)
     "SLICE_WEIGHTS": {},                # ghi đè tỉ lệ nhân bản theo "lang_region" (vd. {"as_in": 4.0, "hi_in": 1.4})
@@ -144,6 +166,16 @@ BASE_CFG = {
     "SIMPO_BETA": 2.5,
     "SIMPO_GAMMA_RATIO": 0.5,
     "SIMPO_BC_WEIGHT": 0.15,
+    "GRPO_STAGES": 2,                   # M6: số chặng bán trực tuyến của HC-Dr. GRPO
+    "GRPO_PROMPTS_PER_STAGE": 1400,     # M6: số câu hỏi train mỗi chặng HC-Dr. GRPO
+    "GRPO_G": 8,                        # M6: kích thước nhóm mẫu G mỗi câu hỏi
+    "GRPO_CLIP_EPS": 0.20,              # M6: biên cắt tỉ số xác suất PPO/GRPO
+    "GRPO_KL_BETA": 0.04,               # M6: hệ số neo KL không âm về policy gốc M5 (0 byte VRAM phụ nhờ bypass_lora)
+    "GRPO_MAX_KL": 0.18,                # M6: ngưỡng dừng sớm chống trượt khỏi basin nếu KL trung bình vượt ngưỡng
+    "GRPO_CONS_WEIGHT": 0.30,           # M6: tỉ trọng thưởng đồng thuận nội nhóm C-Dr. GRPO (1 - w là thưởng Layer-9 gold)
+    "GRPO_L_NORM": 64.0,                # M6: hằng số chuẩn hóa độ dài không chệch Dr. GRPO (thay vì chia 1/|y|)
+    "GRPO_INTERP_ALPHAS": [0.0, 0.25, 0.50, 0.75, 1.0], # M6: quét nội suy tuyến tính cùng basin với đối chứng M5 (alpha=0.0)
+    "GRPO_REGION_QUOTAS": {"hi_in": 0.30, "as_in": 0.22, "en_qa": 0.17, "bn_in": 0.14, "bn_bd": 0.12, "en_bd": 0.05}, # M6: phân bổ vùng phân tầng không giao nhau qua các chặng
 
     # --- Hardware & Multi-GPU Auto-Scaling ---
     "AUTO_HARDWARE": True,              # tự chỉnh ngân sách token theo VRAM thực tế (RTX PRO 6000 96GB vs 4xL4 24GB vs T4)
@@ -159,6 +191,17 @@ BASE_CFG = {
     "DECODE_MODE": "greedy",            # "greedy" | "mbr_token" | "mbr_bertscore"
     "REPETITION_PENALTY": 1.05,
     "PROMPT_SAFE_REP_PENALTY": True,    # chỉ phạt lặp trên các token mới sinh (không phạt token trong prompt/exemplars)
+    "PILOT_UNCONSTRAINED_GREEDY": False,# M1: tách cands[0] chạy Pilot Greedy không ép EOS_MIN_WORDS
+    "INTENT_DYNAMIC_HORIZON": False,    # M1: tự tắt EOS_MIN_WORDS=0 cho cands[1..K-1] & hạ beta trên câu hỏi sự kiện ngắn
+    "DYNAMIC_SHORT_WORD_THR": 12,       # M1: ngưỡng max(4, len(cands[0])) <= 12 kích hoạt chế độ câu ngắn (đã loại bỏ c3_ex_only từ ex_med_w)
+    "MBR_DYNAMIC_SHORT_BETA": 0.95,     # M1: beta đối xứng F1 bảo vệ Precision mà không làm tụt Recall trên câu ngắn khi bật INTENT_DYNAMIC_HORIZON
+    "MBR_RAG_VIEW": False,              # M4: cô lập đoạn RAG rerank_prob >= 0.68 vào riêng View 4 của MV-MBR (khi BM25 < median)
+    "MBR_GEN_SYNTH": False,             # M7: Pareto-Safe CULTURA-GenMBR (Single-Model Self-MoA x Layer-9 MBR)
+    "MBR_GEN_TOPK": 3,                  # M7: số bản nháp đồng thuận cao nhưng khác góc nhìn đưa vào bước tổng hợp đơn mô hình
+    "MBR_GEN_MAX_JACCARD": 0.80,        # M7: ngưỡng Jaccard tối đa giữa các bản nháp được chọn để đảm bảo bổ sung dữ kiện
+    "MBR_GEN_TEMPS": [0.30, 0.55],      # M7: nhiệt độ sinh 2 ứng viên hợp nhất y_syn1, y_syn2 từ chính mô hình đơn <=14B
+    "AUDIT_GRASSMANN": False,           # M5: kiểm toán độ chồng lấp không gian con Grassmann mọi cặp adapter trước Iso-C
+    "GRASSMANN_MAX_OVERLAP": 0.15,      # M5: ngưỡng cảnh báo độ chồng lấp Grassmann (15%)
     "EOS_MIN_WORDS_BY_REGION": {},      # vd. {"as_in": 24, "hi_in": 24, "bn_bd": 22}; quy đổi theo fertility thực của tokenizer & tự tắt trên factoid
     "EOS_MIN_NEW_TOKENS_BY_REGION": {}, # vd. {"as_in": 96, "hi_in": 76, "bn_bd": 84}; tự tắt (=0) trên câu hỏi factoid hẹp
     "EOS_PENALTY": 1.0,                 # > 1.0 (vd. 1.08): ghi đè EOS_SOFT_PENALTY trên đúng STOP_IDS / END_ID
@@ -187,6 +230,8 @@ BASE_CFG = {
     "SAVE_DEV_MBR_CANDS": True,         # xuất dev_mbr_cands.jsonl khi chạy mbr_bertscore để hậu kiểm/tinh chỉnh
     "SAMPLE_TOKENS_PER_BATCH": 10240,
     "LOAD_ADAPTER": "",                 # chuỗi con đường dẫn lora.safetensors đã train (khi TRAIN=False)
+    "LOAD_ADAPTER_ALPHA": 0,            # > 0 (vd. 32 cho adapter M6 r=16): ghi đè LORA_ALPHA riêng khi gập LOAD_ADAPTER trên nền INIT_MERGE_SPEC
+    "LOAD_ADAPTER_RSLORA": None,        # None = theo RSLORA; True/False = ghi đè cờ rsLoRA riêng cho LOAD_ADAPTER
     "SOUP_ADAPTERS": [],                # danh sách đường dẫn con tới K file lora.safetensors để gộp Weight Soup
     "SOUP_NORM_PRESERVE": False,        # mặc định False cho Weight Soup tuyến tính thuần túy; True nếu muốn bảo toàn chuẩn
     "MERGE_ADAPTERS": [],               # gộp chính xác float32 DeltaW = (alpha/r)*B@A thẳng vào base.weight
@@ -281,6 +326,122 @@ EXPERIMENTS = {
         "DECODE_MODE": "greedy",
     },
 
+    # Wave 6 (Engine v2.5): Sub-14B Single-Model Championship & Paper Suite (M1..M8 + Track B M3b)
+    "E18_cultura_mbr_v2":     {
+        "TRAIN": False, "PROMPT_MODE": "slice_calibrated", "EXEMPLAR_K": 2,
+        "FILTER_EXEMPLARS": True, "KEEP_SHORT_COMPLETE_EXEMPLARS": True, "EXEMPLAR_HYBRID_RRF": True,
+        "EXEMPLAR_MIN_BM25": 5.0, "CATEGORY_BOOST": 1.30, "AS_ORTHO_FIX": True, "SCRIPT_GUARD": True,
+        "LORA_R": 32, "LORA_ALPHA": 64, "RSLORA": True,
+        "MAX_PROMPT_TOKENS": 1408, "MAX_TARGET_TOKENS": 512, "MAX_NEW_TOKENS": 352,
+        "MAX_NEW_TOKENS_BY_LANG": {"en": 144, "hi": 296, "bn": 352, "as": 352}, "REPETITION_PENALTY": 1.06,
+        "DECODE_MODE": "mbr_bertscore", "SAMPLE_MODE": "three_tier_minp", "SAMPLE_N": 8,
+        "PILOT_UNCONSTRAINED_GREEDY": True, "INTENT_DYNAMIC_HORIZON": True,
+        "DYNAMIC_SHORT_WORD_THR": 12, "MBR_DYNAMIC_SHORT_BETA": 0.95,
+        "EOS_MIN_WORDS_BY_REGION": {"as_in": 24, "hi_in": 24, "bn_bd": 20, "en_qa": 0, "bn_in": 0},
+        "EOS_SOFT_PENALTY": 1.07,
+        "MBR_MULTIVIEW_LANGS": ["as", "hi", "bn", "en"],
+        "SAMPLE_N_BY_LANG": {"as": 18, "hi": 8, "bn": 8, "en": 6},
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_BETA_BY_REGION": {"as_in": 1.24, "hi_in": 1.24, "bn_bd": 1.15, "bn_in": 1.04, "en_bd": 1.15, "en_qa": 1.15},
+        "MBR_SHORT_FACTOID_BETA": 0.95, "MBR_POWER": 1.65, "MBR_GREEDY_WEIGHT": 1.15,
+    },
+    "E19_m2_stub_refurb_sft": {
+        "TRAIN": True, "NUM_EPOCHS": 1, "CLEAN_TRAIN": True, "UNIMAX_MIX": True,
+        "TOKENS_PER_BATCH": 32768, "PROMPT_MODE": "slice_calibrated", "EXEMPLAR_K": 2, "EXEMPLAR_DROPOUT": 0.35,
+        "FILTER_EXEMPLARS": True, "KEEP_SHORT_COMPLETE_EXEMPLARS": True, "EXEMPLAR_HYBRID_RRF": True,
+        "ADAPTIVE_BUDGET": True, "TAG_EXEMPLAR_MATCH": True,
+        "STUB_REFURBISH": True, "REFURB_MIN_BS_R": 0.80, "REFURB_MAX_ITEMS": 1500,
+        "EXEMPLAR_MIN_BM25": 5.0, "CATEGORY_BOOST": 1.30,
+        "AS_ORTHO_FIX": True, "SCRIPT_GUARD": True, "LORA_R": 32, "LORA_ALPHA": 64, "RSLORA": True,
+        "METHOD": "neftune", "SEED": 2027,
+        "MAX_PROMPT_TOKENS": 1408, "MAX_TARGET_TOKENS": 512, "MAX_NEW_TOKENS": 352,
+        "MAX_NEW_TOKENS_BY_LANG": {"en": 144, "hi": 296, "bn": 352, "as": 352}, "REPETITION_PENALTY": 1.06,
+    },
+    "E20_m3_clean_bridge_lori": {
+        "TRAIN": True, "NUM_EPOCHS": 1, "CLEAN_TRAIN": True, "UNIMAX_MIX": True,
+        "TOKENS_PER_BATCH": 32768, "PROMPT_MODE": "slice_calibrated", "EXEMPLAR_K": 2, "EXEMPLAR_DROPOUT": 0.35,
+        "FILTER_EXEMPLARS": True, "KEEP_SHORT_COMPLETE_EXEMPLARS": True, "EXEMPLAR_HYBRID_RRF": True,
+        "INLINE_CLEAN_BRIDGE": True, "SYNTH_AS_SOURCES": ["hi"], "SYNTH_MAX_ITEMS": 1350,
+        "SYNTH_BN_BD_FROM_EN_BD": True, "SYNTH_BN_MAX_ITEMS": 1350,
+        "LORA_VARIANT": "lori", "LORA_R": 32, "LORA_ALPHA": 64, "RSLORA": True,
+        "EXEMPLAR_MIN_BM25": 5.0, "CATEGORY_BOOST": 1.30, "AS_ORTHO_FIX": True, "SCRIPT_GUARD": True,
+        "METHOD": "neftune", "SEED": 3407,
+        "MAX_PROMPT_TOKENS": 1408, "MAX_TARGET_TOKENS": 512, "MAX_NEW_TOKENS": 352,
+        "MAX_NEW_TOKENS_BY_LANG": {"en": 144, "hi": 296, "bn": 352, "as": 352}, "REPETITION_PENALTY": 1.06,
+    },
+    "E21_m3b_distill_export": {
+        "TRAIN": False, "DISTILL_EXPORT_MODE": True, "DISTILL_MAX_ITEMS": 8600, "DISTILL_AS_K": 3,
+        "DISTILL_MIN_BS_F1": 0.62, "DISTILL_MIN_BS_R": 0.64, "EVAL_DEV_TEST": False,
+        "PROMPT_MODE": "slice_calibrated", "EXEMPLAR_K": 2,
+        "FILTER_EXEMPLARS": True, "EXEMPLAR_MIN_BM25": 5.0, "CATEGORY_BOOST": 1.30,
+        "AS_ORTHO_FIX": True, "SCRIPT_GUARD": True, "LORA_R": 32, "LORA_ALPHA": 64, "RSLORA": True,
+        "MAX_PROMPT_TOKENS": 1408, "MAX_TARGET_TOKENS": 512, "MAX_NEW_TOKENS": 352,
+        "MAX_NEW_TOKENS_BY_LANG": {"en": 144, "hi": 296, "bn": 352, "as": 352}, "REPETITION_PENALTY": 1.06,
+    },
+    "E22_m3b_distill_sft":    {
+        "TRAIN": True, "NUM_EPOCHS": 1, "CLEAN_TRAIN": True, "UNIMAX_MIX": True,
+        "TOKENS_PER_BATCH": 32768, "PROMPT_MODE": "slice_calibrated", "EXEMPLAR_K": 2, "EXEMPLAR_DROPOUT": 0.35,
+        "FILTER_EXEMPLARS": True, "KEEP_SHORT_COMPLETE_EXEMPLARS": True, "EXEMPLAR_HYBRID_RRF": True,
+        "EXEMPLAR_MIN_BM25": 5.0, "CATEGORY_BOOST": 1.30,
+        "AS_ORTHO_FIX": True, "SCRIPT_GUARD": True, "LORA_R": 32, "LORA_ALPHA": 64, "RSLORA": True,
+        "METHOD": "neftune", "SEED": 5150,
+        "MAX_PROMPT_TOKENS": 1408, "MAX_TARGET_TOKENS": 512, "MAX_NEW_TOKENS": 352,
+        "MAX_NEW_TOKENS_BY_LANG": {"en": 144, "hi": 296, "bn": 352, "as": 352}, "REPETITION_PENALTY": 1.06,
+    },
+    "E23_m4_bgem3_retrobust": {
+        "TRAIN": True, "NUM_EPOCHS": 1, "CLEAN_TRAIN": True, "UNIMAX_MIX": True,
+        "TOKENS_PER_BATCH": 32768, "PROMPT_MODE": "slice_calibrated", "EXEMPLAR_K": 2, "EXEMPLAR_DROPOUT": 0.35,
+        "FILTER_EXEMPLARS": True, "KEEP_SHORT_COMPLETE_EXEMPLARS": True, "EXEMPLAR_HYBRID_RRF": True,
+        "EXEMPLAR_USE_BGE_M3": True, "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1, "RAG_MIN_SCORE": 16.0, "RAG_DEDUP_TOPO": True,
+        "RAG_USE_BGE_RERANKER": True, "RAG_RERANK_MIN_PROB": 0.68, "SA_RETROBUST_PROB": 0.20,
+        "EXEMPLAR_MIN_BM25": 5.0, "CATEGORY_BOOST": 1.30,
+        "AS_ORTHO_FIX": True, "SCRIPT_GUARD": True, "LORA_R": 32, "LORA_ALPHA": 64, "RSLORA": True,
+        "METHOD": "neftune", "SEED": 4099,
+        "MAX_PROMPT_TOKENS": 1408, "MAX_TARGET_TOKENS": 512, "MAX_NEW_TOKENS": 352,
+        "MAX_NEW_TOKENS_BY_LANG": {"en": 144, "hi": 296, "bn": 352, "as": 352}, "REPETITION_PENALTY": 1.06,
+    },
+    "E24_m5_isoc_rank128_sweep": {
+        "TRAIN": False, "PROMPT_MODE": "slice_calibrated", "EXEMPLAR_K": 2,
+        "FILTER_EXEMPLARS": True, "KEEP_SHORT_COMPLETE_EXEMPLARS": True, "EXEMPLAR_HYBRID_RRF": True,
+        "EXEMPLAR_MIN_BM25": 5.0, "CATEGORY_BOOST": 1.30,
+        "AS_ORTHO_FIX": True, "SCRIPT_GUARD": True, "LORA_R": 32, "LORA_ALPHA": 64, "RSLORA": True,
+        "MAX_PROMPT_TOKENS": 1408, "MAX_TARGET_TOKENS": 512, "MAX_NEW_TOKENS": 352,
+        "MAX_NEW_TOKENS_BY_LANG": {"en": 144, "hi": 296, "bn": 352, "as": 352}, "REPETITION_PENALTY": 1.06,
+        "DECODE_MODE": "greedy", "MERGE_METHOD": "iso_c", "NORM_PRESERVE": False, "AUDIT_GRASSMANN": True,
+    },
+    "E25_m6_hc_dr_grpo":      {
+        "TRAIN": True, "TRAIN_STAGE": "hc_dr_grpo", "NUM_EPOCHS": 1, "LEARNING_RATE": 5e-6,
+        "CLEAN_TRAIN": True, "PROMPT_MODE": "slice_calibrated", "EXEMPLAR_K": 2,
+        "FILTER_EXEMPLARS": True, "KEEP_SHORT_COMPLETE_EXEMPLARS": True, "EXEMPLAR_HYBRID_RRF": True,
+        "EXEMPLAR_MIN_BM25": 5.0, "CATEGORY_BOOST": 1.30,
+        "AS_ORTHO_FIX": True, "SCRIPT_GUARD": True, "LORA_R": 16, "LORA_ALPHA": 32, "RSLORA": True,
+        "GRPO_STAGES": 2, "GRPO_PROMPTS_PER_STAGE": 1400, "GRPO_G": 8,
+        "GRPO_CLIP_EPS": 0.20, "GRPO_KL_BETA": 0.04, "GRPO_MAX_KL": 0.18, "GRPO_CONS_WEIGHT": 0.30,
+        "MAX_PROMPT_TOKENS": 1408, "MAX_TARGET_TOKENS": 512, "MAX_NEW_TOKENS": 352,
+        "MAX_NEW_TOKENS_BY_LANG": {"en": 144, "hi": 296, "bn": 352, "as": 352}, "REPETITION_PENALTY": 1.06,
+    },
+    "E26_m7_pareto_genmbr":   {
+        "TRAIN": False, "PROMPT_MODE": "slice_calibrated", "EXEMPLAR_K": 2,
+        "FILTER_EXEMPLARS": True, "KEEP_SHORT_COMPLETE_EXEMPLARS": True, "EXEMPLAR_HYBRID_RRF": True,
+        "EXEMPLAR_MIN_BM25": 5.0, "CATEGORY_BOOST": 1.30, "AS_ORTHO_FIX": True, "SCRIPT_GUARD": True,
+        "LORA_R": 32, "LORA_ALPHA": 64, "RSLORA": True,
+        "MAX_PROMPT_TOKENS": 1408, "MAX_TARGET_TOKENS": 512, "MAX_NEW_TOKENS": 352,
+        "MAX_NEW_TOKENS_BY_LANG": {"en": 144, "hi": 296, "bn": 352, "as": 352}, "REPETITION_PENALTY": 1.06,
+        "DECODE_MODE": "mbr_bertscore", "SAMPLE_MODE": "three_tier_minp", "SAMPLE_N": 8,
+        "PILOT_UNCONSTRAINED_GREEDY": True, "INTENT_DYNAMIC_HORIZON": True,
+        "DYNAMIC_SHORT_WORD_THR": 12, "MBR_DYNAMIC_SHORT_BETA": 0.95,
+        "EOS_MIN_WORDS_BY_REGION": {"as_in": 24, "hi_in": 24, "bn_bd": 20, "en_qa": 0, "bn_in": 0},
+        "EOS_SOFT_PENALTY": 1.07,
+        "MBR_MULTIVIEW_LANGS": ["as", "hi", "bn", "en"],
+        "SAMPLE_N_BY_LANG": {"as": 18, "hi": 8, "bn": 8, "en": 6},
+        "MBR_RAG_VIEW": True, "MBR_GEN_SYNTH": True, "MBR_GEN_TOPK": 3, "MBR_GEN_MAX_JACCARD": 0.75,
+        "MBR_GEN_TEMPS": [0.30, 0.55],
+        "MBR_UTILITY_MODE": "raw",
+        "MBR_BETA_BY_REGION": {"as_in": 1.24, "hi_in": 1.24, "bn_bd": 1.15, "bn_in": 1.04, "en_bd": 1.15, "en_qa": 1.15},
+        "MBR_SHORT_FACTOID_BETA": 0.95, "MBR_POWER": 1.65, "MBR_GREEDY_WEIGHT": 1.00,
+    },
+
     # Wave 4: Subtask 2A Monolingual Specialists (có thể gộp 4 job vào 1 kernel L4x4 bằng pack_run.py!)
     "M2A_bn": {"SUBTASK": "2A", "LANGS": ["bn"], "TRAIN": True, "PROMPT_MODE": "geo_persona", "EXEMPLAR_K": 2, "TRAIN_GPUS": 1, "GEN_GPUS": 1, "EVAL_MULTI_GPU": False},
     "M2A_en": {"SUBTASK": "2A", "LANGS": ["en"], "TRAIN": True, "PROMPT_MODE": "geo_persona", "EXEMPLAR_K": 2, "TRAIN_GPUS": 1, "GEN_GPUS": 1, "EVAL_MULTI_GPU": False},
@@ -289,6 +450,7 @@ EXPERIMENTS = {
 }
 
 VALID_LANGS = ("bn", "en", "as", "hi")
+VALID_REGIONS = ("as_in", "bn_bd", "bn_in", "en_bd", "en_qa", "hi_in")
 
 
 def validate_config(cfg):
@@ -299,7 +461,8 @@ def validate_config(cfg):
         assert len(cfg["LANGS"]) == 1, "Subtask 2A mỗi run chuẩn hóa phụ trách đúng 1 ngôn ngữ trong LANGS."
     assert cfg["PROMPT_MODE"] in {"minimal", "geo_persona", "concise_expert", "native_complete", "slice_calibrated"}
     assert cfg["METHOD"] in {"base", "neftune"}
-    assert cfg["TRAIN_STAGE"] in {"sft", "simpo_bc"}
+    assert cfg["TRAIN_STAGE"] in {"sft", "simpo_bc", "hc_dr_grpo"}
+    assert cfg["LORA_VARIANT"] in {"lora", "lori"}
     assert cfg["DECODE_MODE"] in {"greedy", "mbr_token", "mbr_bertscore"}
     assert cfg["SAMPLE_MODE"] in {"single", "three_tier_minp"}
     assert cfg["MERGE_METHOD"] in {"linear", "slerp", "knots_ties", "ct_knots", "hbsm", "iso_c", "ties", "dare_ties", "della"}
@@ -313,10 +476,32 @@ def validate_config(cfg):
     assert isinstance(cfg["MBR_MULTIVIEW_AS"], bool)
     assert int(cfg["MERGE_SVD_TOPK"]) >= 0
     assert isinstance(cfg["MBR_MULTIVIEW_LANGS"], list) and set(cfg["MBR_MULTIVIEW_LANGS"]) <= set(VALID_LANGS)
+    assert isinstance(cfg["SYNTH_AS_SOURCES"], list) and len(cfg["SYNTH_AS_SOURCES"]) >= 1 and set(cfg["SYNTH_AS_SOURCES"]) <= {"hi", "bn"}
+    assert 0.0 <= float(cfg["SA_RETROBUST_PROB"]) <= 1.0
+    assert 0.0 <= float(cfg["RAG_RERANK_MIN_PROB"]) <= 1.0
+    assert int(cfg["GRPO_STAGES"]) >= 1 and int(cfg["GRPO_G"]) >= 2 and float(cfg["GRPO_KL_BETA"]) >= 0.0
+    _gr_q = cfg.get("GRPO_REGION_QUOTAS")
+    assert _gr_q is None or (
+        isinstance(_gr_q, dict)
+        and set(_gr_q.keys()) <= set(VALID_REGIONS)
+        and all(math.isfinite(float(v)) and float(v) >= 0.0 for v in _gr_q.values())
+        and (not _gr_q or sum(float(v) for v in _gr_q.values()) > 0.0)
+    )
+    assert int(cfg["MBR_GEN_TOPK"]) >= 2 and isinstance(cfg["MBR_GEN_TEMPS"], list) and len(cfg["MBR_GEN_TEMPS"]) >= 1
+    assert float(cfg.get("LOAD_ADAPTER_ALPHA", 0) or 0) >= 0.0
+    assert cfg.get("LOAD_ADAPTER_RSLORA") in {None, True, False}
+    has_direct_merge = bool(cfg["MERGE_ADAPTERS"] or cfg["MERGE_BASIN_GROUPS"])
+    if cfg["INIT_MERGE_SPEC"]:
+        assert cfg["TRAIN"] or bool(cfg["LOAD_ADAPTER"]), (
+            "INIT_MERGE_SPEC chỉ dùng khi TRAIN=True (M6 khởi tạo từ M5) hoặc đi kèm LOAD_ADAPTER khi TRAIN=False (M7 tái tạo đúng W0 + M5 + M6)"
+        )
+        assert not (cfg["SOUP_ADAPTERS"] or has_direct_merge or cfg["MERGE_SWEEP_SPECS"]), (
+            "Không kết hợp INIT_MERGE_SPEC với SOUP_ADAPTERS / MERGE_ADAPTERS / MERGE_BASIN_GROUPS / MERGE_SWEEP_SPECS"
+        )
+        assert cfg["INIT_MERGE_SPEC"].get("adapters") or cfg["INIT_MERGE_SPEC"].get("basin_groups") or cfg["INIT_MERGE_SPEC"].get("basins")
     assert cfg["EXEMPLAR_K"] >= 0 and cfg["AS_UPSAMPLE"] >= 1
     assert cfg["NUM_EPOCHS"] >= 1 and cfg["LORA_R"] >= 1
     assert cfg["MICRO_TOKENS"] <= cfg["TOKENS_PER_BATCH"]
-    has_direct_merge = bool(cfg["MERGE_ADAPTERS"] or cfg["MERGE_BASIN_GROUPS"])
     assert not (cfg["MERGE_ADAPTERS"] and cfg["MERGE_BASIN_GROUPS"]), "Chỉ dùng một trong hai: MERGE_ADAPTERS hoặc MERGE_BASIN_GROUPS"
     assert not (cfg["LOAD_ADAPTER"] and cfg["TRAIN"]), "LOAD_ADAPTER chỉ dùng khi TRAIN=False (dùng INIT_ADAPTER cho simpo_bc)"
     assert not (cfg["SOUP_ADAPTERS"] and (cfg["TRAIN"] or cfg["LOAD_ADAPTER"] or has_direct_merge or cfg["MERGE_SWEEP_SPECS"])), "SOUP_ADAPTERS chỉ dùng riêng khi TRAIN=False"
@@ -521,15 +706,21 @@ if CFG["CLEAN_TRAIN"]:
 else:
     train_pool_for_sft = train_all
 
+def _cap_per_lang(rows, k):
+    out = []
+    for lg in CFG["LANGS"]:
+        out.extend([r for r in rows if r["lang"] == lg][:k])
+    return out
+
+
 if CFG["RUN_MODE"] == "smoke":
-    def _cap_per_lang(rows, k):
-        out = []
-        for lg in CFG["LANGS"]:
-            out.extend([r for r in rows if r["lang"] == lg][:k])
-        return out
     train_rows = _cap_per_lang(train_pool_for_sft, CFG["SMOKE_TRAIN_PER_LANG"])
     dev_rows = _cap_per_lang(dev_all, CFG["SMOKE_EVAL_PER_LANG"])
     dev_test_rows = _cap_per_lang(dev_test_all, CFG["SMOKE_EVAL_PER_LANG"]) if dev_test_all else []
+elif CFG.get("DISTILL_EXPORT_MODE", False):
+    train_rows = [r for r in train_pool_for_sft if r["lang"] in CFG["LANGS"]]
+    dev_rows = _cap_per_lang(dev_all, 16)
+    dev_test_rows = []
 else:
     train_rows = [r for r in train_pool_for_sft if r["lang"] in CFG["LANGS"]]
     dev_rows = [r for r in dev_all if r["lang"] in CFG["LANGS"]]
@@ -547,6 +738,60 @@ def resolve_synth_train_file(sub):
         )
     assert len(shits) >= 1, f"Cần ít nhất 1 file SYNTH_TRAIN_FILE khớp '{sub}', thấy: {shits}"
     return shits[0]
+
+
+def resolve_aux_model_path(hint):
+    p_direct = Path(hint)
+    if p_direct.is_dir() and (p_direct / "config.json").is_file():
+        return str(p_direct)
+    root = Path("/kaggle/input")
+    if root.exists():
+        h_low = hint.lower()
+        hits = sorted(
+            {
+                p.parent
+                for p in root.rglob("config.json")
+                if "blp27-scorers" not in str(p)
+                and h_low in str(p.parent).lower()
+                and (any(p.parent.glob("*.safetensors")) or any(p.parent.glob("*.bin")))
+            },
+            key=lambda p: (len(p.parts), str(p)),
+        )
+        if hits:
+            return str(hits[0])
+    return None
+
+
+if CFG.get("DISTILL_TRAIN_FILE") and CFG["TRAIN"]:
+    dpath = resolve_synth_train_file(CFG["DISTILL_TRAIN_FILE"])
+    drows = read_jsonl_rows(dpath)
+    holdout_ids = {r["id"] for r in dev_all} | {r["id"] for r in dev_test_all}
+    valid_tr_ids = {r["id"] for r in train_all}
+    distill_map = {}
+    for dr in drows:
+        did = dr.get("id")
+        dans = str(dr.get("answer") or "").strip()
+        dlg = dr.get("lang")
+        assert did not in holdout_ids, f"FATAL LEAKAGE GUARD: DISTILL_TRAIN_FILE chứa holdout ID {did}!"
+        assert did in valid_tr_ids, f"DISTILL_TRAIN_FILE chứa ID lạ không thuộc train_all: {did}"
+        if dans and dlg in VALID_LANGS and script_ok(dans, dlg):
+            distill_map[did] = dans
+    replaced_distill = 0
+    new_pool = []
+    for r in train_pool_for_sft:
+        if r["id"] in distill_map:
+            rr = dict(r)
+            rr["answer"] = distill_map[r["id"]]
+            new_pool.append(rr)
+            replaced_distill += 1
+        else:
+            new_pool.append(r)
+    train_pool_for_sft = new_pool
+    if CFG["RUN_MODE"] == "smoke":
+        train_rows = _cap_per_lang(train_pool_for_sft, CFG["SMOKE_TRAIN_PER_LANG"])
+    else:
+        train_rows = [r for r in train_pool_for_sft if r["lang"] in CFG["LANGS"]]
+    print(f"[Track B M3b] Applied {replaced_distill} gold-verified train-only distilled targets from {dpath} (0% holdout overlap verified)")
 
 
 STRICT_BANGLA_LEX_BANS = frozenset(
@@ -706,13 +951,26 @@ def unicode_char_ngrams(text, ns=(3, 4, 5)):
 class RegionalExemplarBank:
     '''Truy xuất ví dụ mẫu cùng (lang, region) từ toàn bộ train_all; luôn loại trừ chính id câu hỏi hiện tại.'''
 
-    def __init__(self, pool_rows, category_boost=1.25, filter_quality=False, min_bm25=0.0, fix_as_ortho=False, hybrid_rrf=False):
+    def __init__(
+        self,
+        pool_rows,
+        category_boost=1.25,
+        filter_quality=False,
+        min_bm25=0.0,
+        fix_as_ortho=False,
+        hybrid_rrf=False,
+        keep_short_complete=False,
+        dense_q_vecs=None,
+    ):
         self.category_boost = category_boost
         self.min_bm25 = float(min_bm25)
+        self.fix_as_ortho = bool(fix_as_ortho)
         self.hybrid_rrf = bool(hybrid_rrf)
+        self.keep_short_complete = bool(keep_short_complete)
+        self.dense_q_vecs = dense_q_vecs or {}
         self.by_key = defaultdict(list)
         self.by_lang = defaultdict(list)
-        kept = 0
+        kept, kept_short = 0, 0
         for r in pool_rows:
             rr = dict(r)
             if fix_as_ortho and rr["lang"] == "as":
@@ -722,19 +980,57 @@ class RegionalExemplarBank:
                 ans = rr["answer"].strip()
                 nw = len(unicode_word_tokens(ans))
                 lo_w, hi_w = (8, 55) if (rr["lang"], rr["region"]) == ("bn", "in") else (10, 65)
-                if not script_ok(ans, rr["lang"]) or nw < lo_w or nw > hi_w or len(ans) > 330 or ans.count("\n") > 2:
+                short_ok = bool(self.keep_short_complete and 5 <= nw < lo_w and ans and ans[-1] in "।.?!")
+                if not script_ok(ans, rr["lang"]) or (nw < lo_w and not short_ok) or nw > hi_w or len(ans) > 330 or ans.count("\n") > 2:
                     continue
+                if short_ok:
+                    kept_short += 1
             self.by_key[(rr["lang"], rr["region"])].append(rr)
             self.by_lang[rr["lang"]].append(rr)
             kept += 1
         if filter_quality:
-            print(f"FILTER_EXEMPLARS active: kept {kept}/{len(pool_rows)} clean middle-length exemplars")
+            print(f"FILTER_EXEMPLARS active: kept {kept}/{len(pool_rows)} clean exemplars (short_complete_5_9w={kept_short})")
         self.idx_key = {k: PureBM25([unicode_word_tokens(x["question"]) for x in v]) for k, v in self.by_key.items()}
         self.idx_lang = {k: PureBM25([unicode_word_tokens(x["question"]) for x in v]) for k, v in self.by_lang.items()}
         self.char_idx_key = None
         self.char_idx_lang = None
         if self.hybrid_rrf:
             self._ensure_char_indices()
+        self.dense_mat_key = {}
+        self.dense_mat_lang = {}
+        if self.dense_q_vecs:
+            for k, items in self.by_key.items():
+                if all(x["id"] in self.dense_q_vecs for x in items):
+                    self.dense_mat_key[k] = torch.stack([self.dense_q_vecs[x["id"]] for x in items], dim=0)
+            for lg, items in self.by_lang.items():
+                if all(x["id"] in self.dense_q_vecs for x in items):
+                    self.dense_mat_lang[lg] = torch.stack([self.dense_q_vecs[x["id"]] for x in items], dim=0)
+        self.median_bm25_by_lang = {}
+        self.median_bm25_by_key = {}
+        for lg, items in self.by_lang.items():
+            probe_items = items[:: max(1, len(items) // 256)][:256]
+            s_vals = [self.top1_lexical_bm25(x) for x in probe_items]
+            self.median_bm25_by_lang[lg] = float(np.median(s_vals)) if s_vals else 12.0
+        for key_r, items in self.by_key.items():
+            probe_items = items[:: max(1, len(items) // 256)][:256]
+            s_vals = [self.top1_lexical_bm25(x) for x in probe_items]
+            self.median_bm25_by_key[key_r] = float(np.median(s_vals)) if s_vals else self.median_bm25_by_lang.get(key_r[0], 12.0)
+
+    def top1_lexical_bm25(self, row):
+        key = (row["lang"], row["region"])
+        use_key = key in self.idx_key
+        items = self.by_key[key] if use_key else self.by_lang.get(row["lang"], [])
+        bm25 = self.idx_key.get(key) if use_key else self.idx_lang.get(row["lang"])
+        if not items or bm25 is None:
+            return 0.0
+        q_txt = row["question"].replace("\u09b0", "\u09f0") if ((self.fix_as_ortho or CFG.get("AS_ORTHO_FIX")) and row["lang"] == "as") else row["question"]
+        sc = bm25.scores(unicode_word_tokens(q_txt))
+        best = 0.0
+        rid = row.get("id")
+        for i, v in enumerate(sc):
+            if v > best and items[i]["id"] != rid:
+                best = float(v)
+        return best
 
     def _ensure_char_indices(self):
         if self.char_idx_key is None:
@@ -746,14 +1042,19 @@ class RegionalExemplarBank:
             return []
         key = (row["lang"], row["region"])
         use_key = key in self.idx_key
+        if not use_key and row["lang"] not in self.idx_lang:
+            return []
         items = self.by_key[key] if use_key else self.by_lang[row["lang"]]
         bm25 = self.idx_key[key] if use_key else self.idx_lang[row["lang"]]
-        q_txt = row["question"].replace("\u09b0", "\u09f0") if (CFG.get("AS_ORTHO_FIX") and row["lang"] == "as") else row["question"]
+        q_txt = row["question"].replace("\u09b0", "\u09f0") if ((self.fix_as_ortho or CFG.get("AS_ORTHO_FIX")) and row["lang"] == "as") else row["question"]
         q_toks = unicode_word_tokens(q_txt)
         raw_scores = bm25.scores(q_toks)
         cat = row.get("category")
         min_thr = (0.9 * self.min_bm25) if row["lang"] == "as" else self.min_bm25
-        rrf_active = self.hybrid_rrf if use_hybrid_rrf is None else bool(use_hybrid_rrf)
+        rid = row.get("id")
+        q_dvec = self.dense_q_vecs.get(rid) if self.dense_q_vecs else None
+        d_mat = (self.dense_mat_key.get(key) if use_key else self.dense_mat_lang.get(row["lang"])) if q_dvec is not None else None
+        rrf_active = (self.hybrid_rrf or (d_mat is not None)) if use_hybrid_rrf is None else bool(use_hybrid_rrf)
         if not rrf_active:
             ranked = sorted(
                 range(len(items)),
@@ -763,7 +1064,7 @@ class RegionalExemplarBank:
             out, skipped = [], 0
             for i in ranked:
                 cand = items[i]
-                if cand["id"] == row["id"]:
+                if cand["id"] == rid:
                     continue
                 if min_thr > 0.0 and raw_scores[i] < min_thr:
                     break
@@ -778,29 +1079,41 @@ class RegionalExemplarBank:
         self._ensure_char_indices()
         c_bm25 = self.char_idx_key[key] if use_key else self.char_idx_lang[row["lang"]]
         char_scores = c_bm25.scores(unicode_char_ngrams(q_txt))
-        w_order = sorted(range(len(items)), key=raw_scores.__getitem__, reverse=True)
-        c_order = sorted(range(len(items)), key=char_scores.__getitem__, reverse=True)
         pool_cap = min(len(items), max(128, (top_k + skip_rank + 4) * 32))
         rrf_map = defaultdict(float)
         w_floor = max(1e-6, min_thr)
-        for rk, doc_i in enumerate(w_order[:pool_cap], start=1):
-            if raw_scores[doc_i] >= w_floor:
-                rrf_map[doc_i] += 1.0 / (60.0 + rk)
-        for rk, doc_i in enumerate(c_order[:pool_cap], start=1):
-            if (0.26 * char_scores[doc_i]) >= w_floor:
-                rrf_map[doc_i] += 1.0 / (60.0 + rk)
-        cand_pool = list(rrf_map.keys()) if rrf_map else list(w_order[: max(top_k + skip_rank + 4, 16)])
-        ranked = sorted(
-            cand_pool,
-            key=lambda i: rrf_map.get(i, 0.0) * (self.category_boost if cat and items[i].get("category") == cat else 1.0),
-            reverse=True,
-        )
+        w_hits = sorted((i for i, v in enumerate(raw_scores) if v >= w_floor and items[i]["id"] != rid), key=raw_scores.__getitem__, reverse=True)
+        c_hits = sorted((i for i, v in enumerate(char_scores) if (0.26 * v) >= w_floor and items[i]["id"] != rid), key=char_scores.__getitem__, reverse=True)
+        for rk, doc_i in enumerate(w_hits[:pool_cap], start=1):
+            rrf_map[doc_i] += 1.0 / (60.0 + rk)
+        for rk, doc_i in enumerate(c_hits[:pool_cap], start=1):
+            rrf_map[doc_i] += 1.0 / (60.0 + rk)
+        dense_sims = None
+        if d_mat is not None and q_dvec is not None:
+            dense_sims = (d_mat.float() @ q_dvec.float()).tolist()
+            d_hits = sorted((i for i, v in enumerate(dense_sims) if v >= 0.58 and items[i]["id"] != rid), key=dense_sims.__getitem__, reverse=True)
+            for rk, doc_i in enumerate(d_hits[:pool_cap], start=1):
+                rrf_map[doc_i] += 1.15 / (60.0 + rk)
+        if rrf_map:
+            rrf_cb = min(1.015, self.category_boost) if self.category_boost > 1.0 else 1.0
+            ranked = sorted(
+                rrf_map.keys(),
+                key=lambda i: rrf_map[i] * (rrf_cb if cat and items[i].get("category") == cat else 1.0),
+                reverse=True,
+            )
+        else:
+            ranked = sorted(
+                range(len(items)),
+                key=lambda i: raw_scores[i] * (self.category_boost if cat and items[i].get("category") == cat else 1.0),
+                reverse=True,
+            )[: max(top_k + skip_rank + 4, 16)]
         out, skipped = [], 0
         for i in ranked:
             cand = items[i]
-            if cand["id"] == row["id"]:
+            if cand["id"] == rid:
                 continue
-            eff_sc = max(float(raw_scores[i]), 0.26 * float(char_scores[i]))
+            d_equiv = (18.0 * float(dense_sims[i])) if (dense_sims is not None and dense_sims[i] >= 0.66) else 0.0
+            eff_sc = max(float(raw_scores[i]), 0.26 * float(char_scores[i]), d_equiv)
             if min_thr > 0.0 and eff_sc < min_thr:
                 continue
             if skipped < skip_rank:
@@ -812,6 +1125,36 @@ class RegionalExemplarBank:
         return out
 
 
+_BGE_DENSE_Q_VECS = {}
+if CFG.get("EXEMPLAR_USE_BGE_M3", False) and CFG["EXEMPLAR_K"] > 0:
+    _bge_path = resolve_aux_model_path("bge-m3")
+    if _bge_path is not None and torch.cuda.is_available():
+        from transformers import AutoModel as _AuxAutoModel, AutoTokenizer as _AuxAutoTok
+        _t_bge0 = time.time()
+        _btok = _AuxAutoTok.from_pretrained(_bge_path)
+        _bmdl = _AuxAutoModel.from_pretrained(_bge_path, torch_dtype=torch.float16).to("cuda").eval()
+        _uniq_q_rows = {}
+        for _qr in (train_all + dev_rows + dev_test_rows):
+            if _qr["id"] not in _uniq_q_rows:
+                _qt = _qr["question"].replace("\u09b0", "\u09f0") if (CFG.get("AS_ORTHO_FIX") and _qr["lang"] == "as") else _qr["question"]
+                _uniq_q_rows[_qr["id"]] = _qt
+        _q_ids = list(_uniq_q_rows.keys())
+        _q_txts = [_uniq_q_rows[_k] for _k in _q_ids]
+        with torch.no_grad():
+            for _st in range(0, len(_q_txts), 256):
+                _enc = _btok(_q_txts[_st : _st + 256], padding=True, truncation=True, max_length=128, return_tensors="pt").to("cuda")
+                _cls = F.normalize(_bmdl(**_enc).last_hidden_state[:, 0].float(), dim=-1).to(torch.float16).cpu()
+                for _bi, _qid in enumerate(_q_ids[_st : _st + 256]):
+                    _BGE_DENSE_Q_VECS[_qid] = _cls[_bi]
+                del _enc, _cls
+        del _bmdl, _btok
+        gc.collect()
+        torch.cuda.empty_cache()
+        print(f"[M4 BGE-M3] Encoded {len(_BGE_DENSE_Q_VECS)} questions into normalized FP16 vectors in {time.time()-_t_bge0:.1f}s (0 MB GPU retained)")
+    else:
+        print("[M4 BGE-M3] stage-bge-m3 not found in /kaggle/input; falling back to Hybrid Word+Char4gram RRF")
+
+
 EXEMPLAR_BANK = (
     RegionalExemplarBank(
         train_all,
@@ -820,55 +1163,109 @@ EXEMPLAR_BANK = (
         min_bm25=CFG["EXEMPLAR_MIN_BM25"],
         fix_as_ortho=CFG["AS_ORTHO_FIX"],
         hybrid_rrf=CFG.get("EXEMPLAR_HYBRID_RRF", False),
+        keep_short_complete=CFG.get("KEEP_SHORT_COMPLETE_EXEMPLARS", False),
+        dense_q_vecs=_BGE_DENSE_Q_VECS,
     )
     if CFG["EXEMPLAR_K"] > 0
     else None
 )
 
-# --- Optional Gated External RAG Bank (supports both per-id map & on-the-fly static corpus BM25) ---
+# --- Optional Gated External RAG Bank (supports per-id map, toponym-deduped BM25 & BGE-Reranker-v2-M3) ---
 RAG_MAP = {}
 WIKI_RAG_BANK = None
+RERANKED_RAG_CACHE = {}
+_BGE_RERANKER_READY = False
+
+_GENERIC_TOPO_STOPS = frozenset(
+    {
+        "india", "indian", "bangladesh", "bangladeshi", "dhaka", "kolkata", "west", "bengal",
+        "assam", "assamese", "delhi", "qatar", "qatari", "doha",
+        "ভাৰত", "ভাৰতৰ", "ভাৰতীয়", "অসম", "অসমৰ", "অসমত",
+        "বাংলাদেশ", "বাংলাদেশের", "বাংলাদেশে", "ঢাকা", "কলকাতা", "পশ্চিমবঙ্গ",
+        "भारत", "भारतीय", "दिल्ली",
+        "what", "who", "when", "where", "why", "how", "which", "is", "are", "was", "were", "the", "in", "of", "to", "for",
+        "কি", "কী", "কে", "কেন", "কবে", "কোথায়", "কিভাবে", "কোন", "কত", "কিমান", "কেতিয়া", "কিয়", "কেনেকৈ",
+        "क्या", "कौन", "कब", "कहाँ", "क्यों", "कैसे", "कितने", "किस", "है", "हैं", "था", "थे", "में", "का", "की", "के",
+    }
+)
 
 
 class StaticCorpusBM25:
     '''Truy xuất BM25 trực tiếp trên kho đoạn văn tĩnh (vd. Wikipedia 4 ngôn ngữ) hoàn toàn không rò rỉ dev/dev_test.'''
 
-    def __init__(self, docs):
+    def __init__(self, docs, dedup_topo=False):
+        self.dedup_topo = bool(dedup_topo)
         self.by_lang = defaultdict(list)
+        self.content_sets = defaultdict(list)
+        self.title_content_sets = defaultdict(list)
         for d in docs:
             lg = d.get("lang")
             txt = str(d.get("text") or "").strip()
             if lg in VALID_LANGS and txt:
+                title = str(d.get("title") or "").strip()
                 if lg == "as":
                     txt = txt.replace("\u09b0", "\u09f0")
-                self.by_lang[lg].append({"title": str(d.get("title") or ""), "text": txt})
+                    title = title.replace("\u09b0", "\u09f0")
+                self.by_lang[lg].append({"title": title, "text": txt})
+                if self.dedup_topo:
+                    t_toks = {t for t in unicode_word_tokens(title) if len(t) >= 2 and t not in _GENERIC_TOPO_STOPS}
+                    c_toks = {t for t in unicode_word_tokens(f"{title} {txt}") if len(t) >= 2 and t not in _GENERIC_TOPO_STOPS}
+                    self.title_content_sets[lg].append(t_toks)
+                    self.content_sets[lg].append(c_toks)
+        title_mult = 1 if self.dedup_topo else 3
         self.idx = {
-            lg: PureBM25([unicode_word_tokens((x["title"] + " ") * 3 + x["text"]) for x in items])
+            lg: PureBM25([unicode_word_tokens((x["title"] + " ") * title_mult + x["text"]) for x in items])
             for lg, items in self.by_lang.items()
         }
 
-    def retrieve(self, row, top_k, min_score):
+    def retrieve_candidates(self, row, top_k=5, min_score=12.0):
         lg = row["lang"]
         if top_k <= 0 or lg not in self.idx:
             return []
         q_txt = row["question"].replace("\u09b0", "\u09f0") if lg == "as" else row["question"]
-        sc = self.idx[lg].scores(unicode_word_tokens(q_txt))
+        q_toks = unicode_word_tokens(q_txt)
+        sc = self.idx[lg].scores(q_toks)
         thr = (12.0 * float(min_score)) if float(min_score) <= 1.5 else float(min_score)
         if lg == "as":
             thr *= 0.85
-        ranked = sorted(range(len(sc)), key=sc.__getitem__, reverse=True)
+        q_content = {t for t in q_toks if len(t) >= 2 and t not in _GENERIC_TOPO_STOPS}
+        idf_map = self.idx[lg].idf
+        max_corp_idf = math.log(1.0 + max(1, self.idx[lg].n) / 1.5)
+        rare_idf_floor = min(4.2, 0.72 * max_corp_idf)
+        hit_idxs = [i for i, v in enumerate(sc) if v >= thr]
+        if not hit_idxs:
+            return []
+        ranked = sorted(hit_idxs, key=sc.__getitem__, reverse=True)
         out = []
-        for i in ranked[: max(top_k * 2, 4)]:
+        for i in ranked[: max(top_k * 4, 16)]:
             if sc[i] < thr:
                 break
-            out.append(self.by_lang[lg][i]["text"])
+            if self.dedup_topo:
+                if not q_content:
+                    continue
+                matched_c = q_content & self.content_sets[lg][i]
+                if not matched_c:
+                    continue
+                if len(matched_c) < 2 and len(matched_c) < len(q_content):
+                    in_title = bool(matched_c & self.title_content_sets[lg][i])
+                    max_idf = max((idf_map.get(t, 0.0) for t in matched_c), default=0.0)
+                    if (not in_title) and max_idf < rare_idf_floor:
+                        continue
+            out.append((self.by_lang[lg][i]["text"], float(sc[i]), self.by_lang[lg][i]["title"]))
             if len(out) >= top_k:
                 break
         return out
 
+    def retrieve(self, row, top_k, min_score):
+        return [txt for txt, _, _ in self.retrieve_candidates(row, top_k=top_k, min_score=min_score)]
+
 
 if CFG["RAG_PASSAGES_FILE"]:
-    rag_hits = sorted(p for p in Path("/kaggle/input").rglob("*.jsonl") if CFG["RAG_PASSAGES_FILE"] in str(p))
+    _rag_direct = Path(CFG["RAG_PASSAGES_FILE"])
+    if _rag_direct.is_file():
+        rag_hits = [_rag_direct]
+    else:
+        rag_hits = sorted(p for p in Path("/kaggle/input").rglob("*.jsonl") if CFG["RAG_PASSAGES_FILE"] in str(p)) if Path("/kaggle/input").exists() else []
     assert len(rag_hits) == 1, f"Cần đúng 1 file RAG khớp '{CFG['RAG_PASSAGES_FILE']}', thấy: {rag_hits}"
     _rag_rows = read_jsonl_rows(rag_hits[0])
     if _rag_rows and "passages" in _rag_rows[0]:
@@ -877,12 +1274,75 @@ if CFG["RAG_PASSAGES_FILE"]:
         print(f"Loaded Gated RAG id-map ({len(RAG_MAP)} entries) from {rag_hits[0]}")
     else:
         t_rag0 = time.time()
-        WIKI_RAG_BANK = StaticCorpusBM25(_rag_rows)
+        WIKI_RAG_BANK = StaticCorpusBM25(_rag_rows, dedup_topo=CFG.get("RAG_DEDUP_TOPO", False))
         print(
-            f"Indexed StaticCorpusBM25 ({len(_rag_rows)} passages: "
+            f"Indexed StaticCorpusBM25 (dedup_topo={CFG.get('RAG_DEDUP_TOPO', False)}, {len(_rag_rows)} passages: "
             f"{ {k: len(v) for k, v in WIKI_RAG_BANK.by_lang.items()} }) in {time.time()-t_rag0:.2f}s"
         )
     del _rag_rows
+
+if CFG.get("RAG_USE_BGE_RERANKER", False) and WIKI_RAG_BANK is not None:
+    _rr_path = resolve_aux_model_path("bge-reranker-v2-m3")
+    if _rr_path is not None and torch.cuda.is_available():
+        from transformers import AutoModelForSequenceClassification as _AuxRerankMdl, AutoTokenizer as _AuxRerankTok
+        _t_rr0 = time.time()
+        _rtok = _AuxRerankTok.from_pretrained(_rr_path)
+        _rmdl = _AuxRerankMdl.from_pretrained(_rr_path, torch_dtype=torch.float16).to("cuda").eval()
+        _target_rag_rows = {}
+        for _er in (dev_rows + dev_test_rows):
+            if EXEMPLAR_BANK is None or EXEMPLAR_BANK.top1_lexical_bm25(_er) < EXEMPLAR_BANK.median_bm25_by_lang.get(_er["lang"], 14.0):
+                _target_rag_rows[_er["id"]] = _er
+        if CFG["TRAIN"] and float(CFG.get("SA_RETROBUST_PROB", 0.0)) > 0.0:
+            _sa_p = float(CFG["SA_RETROBUST_PROB"])
+            for _tr in train_rows:
+                _h_sa = (hash((CFG["SEED"], "sa_rr", _tr["id"])) & 0xFFFFFFFF) / 4294967296.0
+                if _h_sa < min(1.0, _sa_p * 1.25):
+                    _target_rag_rows[_tr["id"]] = _tr
+        _pair_q, _pair_p, _pair_meta = [], [], []
+        _rng_neg = random.Random(CFG["SEED"] + 4099)
+        for _rid, _rrow in _target_rag_rows.items():
+            _cands = WIKI_RAG_BANK.retrieve_candidates(_rrow, top_k=4, min_score=max(8.0, float(CFG["RAG_MIN_SCORE"]) * 0.65))
+            if not _cands:
+                continue
+            _qt = _rrow["question"].replace("\u09b0", "\u09f0") if _rrow["lang"] == "as" else _rrow["question"]
+            _st_idx = len(_pair_q)
+            for _ptxt, _, _ptitle in _cands:
+                _pair_q.append(_qt)
+                _pair_p.append(f"{_ptitle}: {_ptxt}" if _ptitle else _ptxt)
+            _lg_pool = WIKI_RAG_BANK.by_lang[_rrow["lang"]]
+            _neg_txt = _lg_pool[_rng_neg.randrange(len(_lg_pool))]["text"] if _lg_pool else ""
+            _pair_meta.append((_rid, _st_idx, len(_pair_q), [_c[0] for _c in _cands], _neg_txt))
+        _all_probs = []
+        with torch.no_grad():
+            for _st in range(0, len(_pair_q), 192):
+                _enc = _rtok(
+                    _pair_q[_st : _st + 192],
+                    _pair_p[_st : _st + 192],
+                    padding=True,
+                    truncation=True,
+                    max_length=320,
+                    return_tensors="pt",
+                ).to("cuda")
+                _lgts = _rmdl(**_enc).logits.squeeze(-1).float()
+                _all_probs.extend(torch.sigmoid(_lgts).cpu().tolist())
+                del _enc, _lgts
+        for _rid, _s0, _s1, _ctxts, _ntxt in _pair_meta:
+            _sub_p = _all_probs[_s0:_s1]
+            _bi = int(np.argmax(_sub_p))
+            _wi = int(np.argmin(_sub_p))
+            _hard_neg = _ctxts[_wi] if (_sub_p[_wi] < 0.30 and _wi != _bi) else _ntxt
+            RERANKED_RAG_CACHE[_rid] = {"pos": _ctxts[_bi], "prob": float(_sub_p[_bi]), "neg": _hard_neg}
+        del _rmdl, _rtok
+        gc.collect()
+        torch.cuda.empty_cache()
+        _BGE_RERANKER_READY = True
+        _pass_cnt = sum(1 for _v in RERANKED_RAG_CACHE.values() if _v["prob"] >= float(CFG.get("RAG_RERANK_MIN_PROB", 0.68)))
+        print(
+            f"[M4 BGE-Reranker-v2-M3] Scored {len(_pair_q)} pairs across {len(RERANKED_RAG_CACHE)} low-BM25/SA-RetRobust queries "
+            f"in {time.time()-_t_rr0:.1f}s | prob>={CFG.get('RAG_RERANK_MIN_PROB', 0.68)}: {_pass_cnt} (0 MB GPU retained)"
+        )
+    else:
+        print("[M4 BGE-Reranker-v2-M3] stage-bge-reranker-v2-m3 not found in /kaggle/input; falling back to deduped StaticCorpusBM25")
 """
     ),
     md("## 3. Thiết kế Geo-Cultural Prompt & Guardrails Hậu xử lý"),
@@ -905,9 +1365,44 @@ NON_EMPTY_FALLBACK = {
 }
 
 
-def select_gated_passages(row, cfg):
+def select_gated_passages(row, cfg, is_train=False):
     if cfg["RAG_CATEGORIES"] and row.get("category") not in cfg["RAG_CATEGORIES"]:
         return []
+    rr_cache = globals().get("RERANKED_RAG_CACHE") or {}
+    if is_train and float(cfg.get("SA_RETROBUST_PROB", 0.0)) > 0.0:
+        sa_p = float(cfg["SA_RETROBUST_PROB"])
+        rng_sa = random.Random(hash((cfg["SEED"], "sa_draw", row["id"], int(row.get("_rep", 0)))) & 0xFFFFFFFF)
+        if rng_sa.random() >= sa_p:
+            return []
+        use_pos = rng_sa.random() < 0.50
+        rec_rr = rr_cache.get(row["id"])
+        if rec_rr is not None:
+            if use_pos and rec_rr["prob"] >= 0.50 and rec_rr["pos"]:
+                return [rec_rr["pos"]][: cfg["RAG_TOP_K"]]
+            if (not use_pos) and rec_rr["neg"]:
+                return [rec_rr["neg"]][: cfg["RAG_TOP_K"]]
+        if WIKI_RAG_BANK is not None:
+            if use_pos:
+                hits_p = WIKI_RAG_BANK.retrieve(row, cfg["RAG_TOP_K"], cfg["RAG_MIN_SCORE"])
+                return hits_p[: cfg["RAG_TOP_K"]]
+            lg_pool = WIKI_RAG_BANK.by_lang.get(row["lang"]) or []
+            if lg_pool:
+                return [lg_pool[rng_sa.randrange(len(lg_pool))]["text"]][: cfg["RAG_TOP_K"]]
+        return []
+    if not is_train and cfg.get("MBR_RAG_VIEW", False) and not cfg.get("_ACTIVE_RAG_VIEW", False):
+        return []
+    if not is_train and (cfg.get("RAG_USE_BGE_RERANKER", False) or cfg.get("_ACTIVE_RAG_VIEW", False)):
+        if EXEMPLAR_BANK is not None:
+            _key_rg = (row["lang"], row.get("region", ""))
+            _med_by_k = getattr(EXEMPLAR_BANK, "median_bm25_by_key", {})
+            med_b = float(_med_by_k.get(_key_rg, EXEMPLAR_BANK.median_bm25_by_lang.get(row["lang"], 14.0)))
+            if med_b > 0.0 and EXEMPLAR_BANK.top1_lexical_bm25(row) >= med_b:
+                return []
+        if globals().get("_BGE_RERANKER_READY", False) or rr_cache:
+            rec_rr = rr_cache.get(row["id"])
+            if rec_rr is None or rec_rr["prob"] < float(cfg.get("RAG_RERANK_MIN_PROB", 0.68)):
+                return []
+            return [rec_rr["pos"]][: cfg["RAG_TOP_K"]]
     if WIKI_RAG_BANK is not None:
         return WIKI_RAG_BANK.retrieve(row, cfg["RAG_TOP_K"], cfg["RAG_MIN_SCORE"])
     if not RAG_MAP:
@@ -936,9 +1431,30 @@ _FACTOID_CUES = {
     "bn": ("কে ছিলেন", "কে?", "কত সালে", "কবে ", "কয়টি", "কতটি", "নাম কি", "রাজধানী কি"),
     "as": ("কোন আছিল", "কোন?", "কিমান চনত", "কেইটা", "নাম কি", "ৰাজধানী কি"),
 }
+_FACTOID_CUES_V2 = {
+    "en": _FACTOID_CUES["en"] + ("where is ", "which city", "what currency", "which river", "who founded", "who wrote"),
+    "hi": _FACTOID_CUES["hi"] + ("कौन सा", "कौन सी", "किसका", "किसने", "कहाँ है", "कहां है", "क्या नाम", "किस वर्ष", "किस शहर", "किस राज्य"),
+    "bn": _FACTOID_CUES["bn"] + ("কোথায় অবস্থিত", "কোনটি", "কার নাম", "কোন জেলায়", "কোন শহরে", "কে প্রতিষ্ঠা"),
+    "as": _FACTOID_CUES["as"] + ("ক'ত অৱস্থিত", "কত অৱস্থিত", "কোনখন", "কোনটো", "কোনে প্ৰতিষ্ঠা", "কাক কোৱা হয়"),
+}
+_EXPLANATORY_CUES = {
+    "en": ("why ", "how to ", "how do ", "how can ", "how does ", "explain ", "describe ", "what are the steps", "procedure"),
+    "hi": ("क्यों ", "कैसे ", "किस प्रकार", "किस तरह", "प्रक्रिया", "विवरण", "कारण क्या"),
+    "bn": ("কেন ", "কিভাবে", "কীভাবে", "পদ্ধতি", "কারণ কি", "কারণ কী", "বর্ণনা"),
+    "as": ("কিয় ", "কেনেকৈ", "পদ্ধতি", "কাৰণ কি", "বিৱৰণ"),
+}
 
 
-def _is_narrow_factoid(q_clean, lang_or_cat="", cat=None):
+def _is_explanatory_question(q_clean, lang=None):
+    q_str = str(q_clean or "").lower()
+    q_as = q_str.replace("\u09b0", "\u09f0")
+    if lang in _EXPLANATORY_CUES:
+        chk = q_as if lang == "as" else q_str
+        return any(c in chk for c in _EXPLANATORY_CUES[lang])
+    return any(c in q_str or c in q_as for cues in _EXPLANATORY_CUES.values() for c in cues)
+
+
+def _is_narrow_factoid(q_clean, lang_or_cat="", cat=None, dynamic=False):
     if cat is None:
         cat = lang_or_cat
         lang = None
@@ -948,12 +1464,16 @@ def _is_narrow_factoid(q_clean, lang_or_cat="", cat=None):
         return True
     q_str = str(q_clean or "")
     q_low = q_str.lower()
-    if len(unicode_word_tokens(q_str)) <= 9:
-        if lang in _FACTOID_CUES:
+    if dynamic and _is_explanatory_question(q_str, lang):
+        return False
+    cue_table = _FACTOID_CUES_V2 if dynamic else _FACTOID_CUES
+    max_q_w = 11 if dynamic else 9
+    if len(unicode_word_tokens(q_str)) <= max_q_w:
+        if lang in cue_table:
             q_chk = q_low.replace("\u09b0", "\u09f0") if lang == "as" else q_low
-            return any(cue in q_chk for cue in _FACTOID_CUES[lang])
+            return any(cue in q_chk for cue in cue_table[lang])
         q_as_norm = q_low.replace("\u09b0", "\u09f0")
-        return any(cue in q_low or cue in q_as_norm for cues in _FACTOID_CUES.values() for cue in cues)
+        return any(cue in q_low or cue in q_as_norm for cues in cue_table.values() for cue in cues)
     return False
 
 
@@ -1038,7 +1558,7 @@ def build_messages(row, cfg, is_train=False):
                 ex_txt = "\n\n".join(f"Example {i+1}:\nQ: {e['question'].strip()}\nA: {e['answer'].strip()}" for i, e in enumerate(exs))
                 parts.append("Similar local Q&A examples:\n" + ex_txt)
 
-    passages = select_gated_passages(row, cfg)
+    passages = select_gated_passages(row, cfg, is_train=is_train)
     if passages:
         parts.append("Verified reference notes (use only if directly relevant):\n" + "\n".join(f"[{i+1}] {p}" for i, p in enumerate(passages)))
 
@@ -1503,9 +2023,17 @@ MODEL_VRAM_GB = torch.cuda.memory_allocated(0) / (1024 ** 3)
 print(f"Loaded base LLM on {DEVICE} | base weights VRAM: {MODEL_VRAM_GB:.2f} GB / {VRAM_GB:.1f} GB")
 
 if CFG["AUTO_HARDWARE"] and VRAM_GB >= 70.0:
+    _has_deltanet = any("deltanet" in type(m).__name__.lower() for m in model.modules())
+    if _has_deltanet:
+        for _dn_t in ("in_proj_qkv", "in_proj_z", "out_proj"):
+            if _dn_t not in CFG["LORA_TARGETS"] and any(
+                isinstance(ch, nn.Linear) and cn == _dn_t
+                for _, mod in model.named_modules()
+                for cn, ch in mod.named_children()
+            ):
+                CFG["LORA_TARGETS"] = list(CFG["LORA_TARGETS"]) + [_dn_t]
     if MODEL_VRAM_GB >= 48.0:
         # 27B-32B BF16 (~50-66 GB weights on 96 GB RTX PRO 6000): ~30-45 GB free VRAM
-        _has_deltanet = any("deltanet" in type(m).__name__.lower() for m in model.modules())
         CFG["MICRO_TOKENS"] = 6144
         CFG["TOKENS_PER_BATCH"] = max(CFG["TOKENS_PER_BATCH"], 16384)
         CFG["GEN_TOKENS_PER_BATCH"] = 32768 if _has_deltanet else 49152
@@ -1515,47 +2043,63 @@ if CFG["AUTO_HARDWARE"] and VRAM_GB >= 70.0:
         print(f"RTX 96GB Heavyweight (27B-32B, deltanet={_has_deltanet}) tuned -> MICRO_TOKENS={CFG['MICRO_TOKENS']}, GEN_MAX_BATCH={CFG['GEN_MAX_BATCH']}, GRAD_CKPT=True")
     elif MODEL_VRAM_GB >= 36.0:
         # 20B-26B BF16 (~38-47 GB weights on 96 GB RTX PRO 6000, vd. Sarvam-M-24B): ~50 GB free VRAM
-        CFG["MICRO_TOKENS"] = 8192
+        CFG["MICRO_TOKENS"] = 6144 if _has_deltanet else 8192
         CFG["TOKENS_PER_BATCH"] = max(CFG["TOKENS_PER_BATCH"], 16384)
-        CFG["GEN_TOKENS_PER_BATCH"] = 65536
-        CFG["GEN_MAX_BATCH"] = 64
-        CFG["SAMPLE_TOKENS_PER_BATCH"] = 40960
+        CFG["GEN_TOKENS_PER_BATCH"] = 40960 if _has_deltanet else 65536
+        CFG["GEN_MAX_BATCH"] = 40 if _has_deltanet else 64
+        CFG["SAMPLE_TOKENS_PER_BATCH"] = 24576 if _has_deltanet else 40960
         CFG["GRADIENT_CHECKPOINTING"] = True
-        print(f"RTX 96GB Upper-Midweight (20B-26B) tuned -> MICRO_TOKENS={CFG['MICRO_TOKENS']}, GEN_MAX_BATCH={CFG['GEN_MAX_BATCH']}, GRAD_CKPT=True")
+        print(f"RTX 96GB Upper-Midweight (20B-26B, deltanet={_has_deltanet}) tuned -> MICRO_TOKENS={CFG['MICRO_TOKENS']}, GEN_MAX_BATCH={CFG['GEN_MAX_BATCH']}, GRAD_CKPT=True")
     elif MODEL_VRAM_GB >= 19.5:
         # 12B-14B BF16 (~20-30 GB text weights on 96 GB RTX PRO 6000): ~65-74 GB free VRAM
-        CFG["MICRO_TOKENS"] = 12288
+        CFG["MICRO_TOKENS"] = 8192 if _has_deltanet else 12288
         CFG["TOKENS_PER_BATCH"] = max(CFG["TOKENS_PER_BATCH"], 16384)
-        CFG["GEN_TOKENS_PER_BATCH"] = 114688
-        CFG["GEN_MAX_BATCH"] = 96
-        CFG["SAMPLE_TOKENS_PER_BATCH"] = 81920
+        CFG["GEN_TOKENS_PER_BATCH"] = 57344 if _has_deltanet else 114688
+        CFG["GEN_MAX_BATCH"] = 48 if _has_deltanet else 96
+        CFG["SAMPLE_TOKENS_PER_BATCH"] = 32768 if _has_deltanet else 81920
         CFG["GRADIENT_CHECKPOINTING"] = True
-        print(f"RTX 96GB Midweight (12B-14B) tuned -> MICRO_TOKENS={CFG['MICRO_TOKENS']}, GEN_MAX_BATCH={CFG['GEN_MAX_BATCH']}, GRAD_CKPT=True")
+        print(f"RTX 96GB Midweight (12B-14B, deltanet={_has_deltanet}) tuned -> MICRO_TOKENS={CFG['MICRO_TOKENS']}, GEN_MAX_BATCH={CFG['GEN_MAX_BATCH']}, GRAD_CKPT=True")
     else:
-        # 7B-9B BF16 (~14-18 GB weights on 96 GB RTX PRO 6000): >75 GB free VRAM -> tắt grad_ckpt tăng gấp đôi tốc độ
-        CFG["MICRO_TOKENS"] = 16384
+        # 7B-9B BF16 (~14-18 GB weights on 96 GB RTX PRO 6000): bật grad_ckpt & giới hạn batch nếu có GatedDeltaNet (vd. Qwen3.5-9B 248k vocab)
+        CFG["MICRO_TOKENS"] = 8192 if _has_deltanet else 16384
         CFG["TOKENS_PER_BATCH"] = max(CFG["TOKENS_PER_BATCH"], 16384)
-        CFG["GEN_TOKENS_PER_BATCH"] = 65536
-        CFG["GEN_MAX_BATCH"] = 64
-        CFG["SAMPLE_TOKENS_PER_BATCH"] = 32768
-        CFG["GRADIENT_CHECKPOINTING"] = False
-        print(f"RTX 96GB Lightweight (7B-9B) tuned -> MICRO_TOKENS={CFG['MICRO_TOKENS']}, GEN_MAX_BATCH={CFG['GEN_MAX_BATCH']}, GRAD_CKPT=False")
+        CFG["GEN_TOKENS_PER_BATCH"] = 49152 if _has_deltanet else 65536
+        CFG["GEN_MAX_BATCH"] = 48 if _has_deltanet else 64
+        CFG["SAMPLE_TOKENS_PER_BATCH"] = 24576 if _has_deltanet else 32768
+        CFG["GRADIENT_CHECKPOINTING"] = bool(_has_deltanet)
+        print(f"RTX 96GB Lightweight (7B-9B, deltanet={_has_deltanet}) tuned -> MICRO_TOKENS={CFG['MICRO_TOKENS']}, GEN_MAX_BATCH={CFG['GEN_MAX_BATCH']}, GRAD_CKPT={CFG['GRADIENT_CHECKPOINTING']}")
 
 
 class LoRALinear(nn.Module):
-    def __init__(self, base, r, alpha, dropout, rslora=False):
+    def __init__(self, base, r, alpha, dropout, rslora=False, variant="lora"):
         super().__init__()
         self.base = base
+        self.variant = str(variant or "lora")
+        self.bypass_lora = False
         self.scale = (alpha / math.sqrt(r)) if rslora else (alpha / r)
         self.lora_A = nn.Parameter(torch.empty(r, base.in_features, device=base.weight.device, dtype=torch.float32))
         self.lora_B = nn.Parameter(torch.zeros(base.out_features, r, device=base.weight.device, dtype=torch.float32))
-        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
+        if self.variant == "lori":
+            # Zhang et al. (COLM 2025, arXiv:2504.07448): ma trận chiếu trực giao A đóng băng (A @ A^T = I_r), chỉ huấn luyện B
+            nn.init.orthogonal_(self.lora_A)
+            self.lora_A.requires_grad_(False)
+        else:
+            nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
         self.drop = nn.Dropout(dropout)
 
     def forward(self, x):
         out = self.base(x)
+        if self.bypass_lora:
+            return out
         delta = F.linear(F.linear(self.drop(x), self.lora_A.to(x.dtype)), self.lora_B.to(x.dtype))
         return out + delta * self.scale
+
+
+def set_lora_bypass(mdl, flag):
+    flag = bool(flag)
+    for mod in mdl.modules():
+        if isinstance(mod, LoRALinear):
+            mod.bypass_lora = flag
 
 
 _NON_TEXT_LORA_BANS = ("vision", "audio", "visual", "multi_modal", "multimodal", "aligner", "connector", "projector")
@@ -1577,13 +2121,21 @@ def _lora_target_match(parent_name, child_name, targets):
 
 def add_lora(mdl, cfg):
     targets, replaced = list(cfg["LORA_TARGETS"]), []
+    variant = cfg.get("LORA_VARIANT", "lora")
     for name, module in list(mdl.named_modules()):
         for child_name, child in list(module.named_children()):
             if isinstance(child, nn.Linear) and _lora_target_match(name, child_name, targets):
                 setattr(
                     module,
                     child_name,
-                    LoRALinear(child, cfg["LORA_R"], cfg["LORA_ALPHA"], cfg["LORA_DROPOUT"], rslora=cfg.get("RSLORA", False)),
+                    LoRALinear(
+                        child,
+                        cfg["LORA_R"],
+                        cfg["LORA_ALPHA"],
+                        cfg["LORA_DROPOUT"],
+                        rslora=cfg.get("RSLORA", False),
+                        variant=variant,
+                    ),
                 )
                 replaced.append(f"{name}.{child_name}")
     assert replaced, f"Không gắn được LoRA vào bất kỳ lớp nào trong {cfg['LORA_TARGETS']}"
@@ -2013,6 +2565,63 @@ def merge_lora_checkpoints_into_base(
     )
 
 
+@torch.no_grad()
+def compute_grassmann_overlap_matrix(state_map, max_layers=28):
+    '''Đo độ chồng lấp không gian con kỳ dị Grassmann trung bình G(i,j) = 0.5*(||U_i^T U_j||_F^2 + ||Vh_i Vh_j^T||_F^2)/min(r_i,r_j) trong [0, 1].'''
+    names = list(state_map.keys())
+    K = len(names)
+    if K < 2:
+        return {"adapters": names, "mean_overlap": [[1.0] * K for _ in range(K)], "right_overlap": [[1.0] * K for _ in range(K)], "max_offdiag": 0.0, "n_layers": 0}
+    a_keys = sorted(k for k in state_map[names[0]].keys() if k.endswith("lora_A"))
+    if len(a_keys) > max_layers:
+        step_l = max(1, len(a_keys) // max_layers)
+        a_keys = a_keys[::step_l][:max_layers]
+    sum_m = np.zeros((K, K), dtype=np.float64)
+    sum_r = np.zeros((K, K), dtype=np.float64)
+    cnt_l = 0
+    for ka in a_keys:
+        kb = ka[:-6] + "lora_B"
+        if not all(ka in state_map[nm] and kb in state_map[nm] for nm in names):
+            continue
+        Us, Vhs, rs = [], [], []
+        for nm in names:
+            A_k = state_map[nm][ka].to(DEVICE, dtype=torch.float32)
+            B_k = state_map[nm][kb].to(DEVICE, dtype=torch.float32)
+            if float(B_k.abs().max().item()) < 1e-12:
+                Q_a, _ = torch.linalg.qr(A_k.T, mode="reduced")
+                U_k = torch.zeros((B_k.size(0), Q_a.size(1)), device=DEVICE, dtype=torch.float32)
+                Vh_k = Q_a.T
+            else:
+                U_k, _, Vh_k = _qr_svd_lowrank(B_k, A_k)
+            Us.append(U_k)
+            Vhs.append(Vh_k)
+            rs.append(max(1, min(U_k.size(1), Vh_k.size(0))))
+        for i in range(K):
+            sum_m[i, i] += 1.0
+            sum_r[i, i] += 1.0
+            for j in range(i + 1, K):
+                r_min = float(max(1, min(rs[i], rs[j])))
+                ov_r = float((Vhs[i] @ Vhs[j].T).square().sum().item()) / r_min
+                ov_l = float((Us[i].T @ Us[j]).square().sum().item()) / r_min
+                ov_r = min(1.0, max(0.0, ov_r))
+                ov_m = min(1.0, max(0.0, 0.5 * (ov_r + ov_l)))
+                sum_r[i, j] = sum_r[j, i] = sum_r[i, j] + ov_r
+                sum_m[i, j] = sum_m[j, i] = sum_m[i, j] + ov_m
+        cnt_l += 1
+    denom = float(max(1, cnt_l))
+    mat_m = (sum_m / denom).tolist()
+    mat_r = (sum_r / denom).tolist()
+    max_off = max((mat_m[i][j] for i in range(K) for j in range(i + 1, K)), default=0.0)
+    short_names = [Path(n).stem for n in names]
+    return {
+        "adapters": short_names,
+        "mean_overlap": [[round(v, 5) for v in row] for row in mat_m],
+        "right_overlap": [[round(v, 5) for v in row] for row in mat_r],
+        "max_offdiag": round(float(max_off), 5),
+        "n_layers": cnt_l,
+    }
+
+
 def find_adapter_file(sub):
     p_direct = Path(sub)
     if p_direct.is_file():
@@ -2078,6 +2687,26 @@ RESOLVED_LOAD_ADAPTER_PATH = None
 PRELOADED_SYNTH_ADAPTER_STATE = None
 
 if CFG["TRAIN"]:
+    if CFG.get("INIT_MERGE_SPEC"):
+        _im_sp = CFG["INIT_MERGE_SPEC"]
+        _im_b = _im_sp.get("basin_groups") or _im_sp.get("basins")
+        _im_res_b = _resolve_basin_groups_paths(_im_b) if _im_b else None
+        _im_files = [find_adapter_file(s) for s in _im_sp["adapters"]] if (not _im_res_b and _im_sp.get("adapters")) else None
+        merge_lora_checkpoints_into_base(
+            model,
+            _im_files,
+            weights=_im_sp.get("weights"),
+            alphas=_im_sp.get("alphas"),
+            rslora_flags=_im_sp.get("rslora_flags"),
+            method=_im_sp.get("method", "iso_c"),
+            density=_im_sp.get("density", CFG["MERGE_DENSITY"]),
+            lambda_scale=_im_sp.get("lambda", 1.0),
+            norm_preserve=_im_sp.get("norm_preserve", False),
+            svd_topk=_im_sp.get("svd_topk", 0),
+            basin_groups=_im_res_b,
+            seed=CFG["SEED"],
+        )
+        print("Folded INIT_MERGE_SPEC into base W0 prior to RL/SFT LoRA attachment:", _im_sp.get("name", _im_sp.get("method", "iso_c")))
     lora_names = add_lora(model, CFG)
     HAS_LORA_WEIGHTS = True
     if CFG["INIT_ADAPTER"]:
@@ -2088,8 +2717,12 @@ if CFG["TRAIN"]:
             for n, t in istate.items():
                 params[n].copy_(t.to(params[n].device, params[n].dtype))
         print("Initialized trainable LoRA from INIT_ADAPTER:", ihit)
-    lora_params = [p for n, p in model.named_parameters() if "lora_" in n]
-    print(f"Initialized LoRA on {len(lora_names)} linear layers ({sum(p.numel() for p in lora_params)/1e6:.2f}M trainable params)")
+    lora_params = [p for n, p in model.named_parameters() if "lora_" in n and p.requires_grad]
+    all_lora_cnt = sum(p.numel() for n, p in model.named_parameters() if "lora_" in n)
+    print(
+        f"Initialized {CFG.get('LORA_VARIANT', 'lora').upper()} on {len(lora_names)} linear layers "
+        f"({sum(p.numel() for p in lora_params)/1e6:.2f}M trainable / {all_lora_cnt/1e6:.2f}M total LoRA params)"
+    )
     if CFG["GRADIENT_CHECKPOINTING"]:
         try:
             model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -2134,7 +2767,45 @@ elif CFG["MERGE_BASIN_GROUPS"] or CFG["MERGE_ADAPTERS"]:
     )
     model.requires_grad_(False)
 
-elif CFG["LOAD_ADAPTER"] and not CFG.get("SYNTH_EXPORT_MODE", False):
+elif CFG["LOAD_ADAPTER"] and not (CFG.get("SYNTH_EXPORT_MODE", False) or CFG.get("DISTILL_EXPORT_MODE", False)):
+    if CFG.get("INIT_MERGE_SPEC"):
+        _im_sp = CFG["INIT_MERGE_SPEC"]
+        _im_b = _im_sp.get("basin_groups") or _im_sp.get("basins")
+        _im_res_b = _resolve_basin_groups_paths(_im_b) if _im_b else None
+        _im_files = [find_adapter_file(s) for s in _im_sp["adapters"]] if (not _im_res_b and _im_sp.get("adapters")) else None
+        merge_lora_checkpoints_into_base(
+            model,
+            _im_files,
+            weights=_im_sp.get("weights"),
+            alphas=_im_sp.get("alphas"),
+            rslora_flags=_im_sp.get("rslora_flags"),
+            method=_im_sp.get("method", "iso_c"),
+            density=_im_sp.get("density", CFG["MERGE_DENSITY"]),
+            lambda_scale=_im_sp.get("lambda", 1.0),
+            norm_preserve=_im_sp.get("norm_preserve", False),
+            svd_topk=_im_sp.get("svd_topk", 0),
+            basin_groups=_im_res_b,
+            seed=CFG["SEED"],
+        )
+        print("Folded INIT_MERGE_SPEC base checkpoint into W0 prior to additive LOAD_ADAPTER:", _im_sp.get("name", _im_sp.get("method", "iso_c")))
+    hit = find_adapter_file(CFG["LOAD_ADAPTER"])
+    _ld_alpha = float(CFG.get("LOAD_ADAPTER_ALPHA") or CFG["LORA_ALPHA"])
+    _ld_rslora = bool(CFG.get("RSLORA", False) if CFG.get("LOAD_ADAPTER_RSLORA") is None else CFG["LOAD_ADAPTER_RSLORA"])
+    merge_lora_checkpoints_into_base(
+        model,
+        [hit],
+        weights=[1.0],
+        alphas=[_ld_alpha],
+        rslora_flags=[_ld_rslora],
+        method="linear",
+        norm_preserve=False,
+        seed=CFG["SEED"],
+    )
+    model.requires_grad_(False)
+    CFG["ADAPTER_SHA256"] = sha256_file(hit)
+    print(f"Loaded & folded trained LoRA adapter into native nn.Linear (alpha={_ld_alpha}, rslora={_ld_rslora}):", hit)
+
+elif CFG["LOAD_ADAPTER"] and CFG.get("DISTILL_EXPORT_MODE", False):
     hit = find_adapter_file(CFG["LOAD_ADAPTER"])
     merge_lora_checkpoints_into_base(
         model,
@@ -2148,7 +2819,7 @@ elif CFG["LOAD_ADAPTER"] and not CFG.get("SYNTH_EXPORT_MODE", False):
     )
     model.requires_grad_(False)
     CFG["ADAPTER_SHA256"] = sha256_file(hit)
-    print("Loaded & folded trained LoRA adapter into native nn.Linear:", hit)
+    print("[Track B M3b] Loaded & folded Teacher LoRA adapter for train-only consensus distillation:", hit)
 
 elif CFG["LOAD_ADAPTER"] and CFG.get("SYNTH_EXPORT_MODE", False):
     hit = find_adapter_file(CFG["LOAD_ADAPTER"])
@@ -2380,6 +3051,459 @@ TRAIN_SECONDS = 0.0
 
 if CFG["TRAIN"] and CFG["TRAIN_STAGE"] == "sft":
     from concurrent.futures import ThreadPoolExecutor
+
+    _DIGIT_NORM_TRANS = str.maketrans("০১২৩৪৫৬৭৮৯०१२३४५६७८९", "01234567890123456789")
+
+    def _ascii_numbers(txt):
+        return set(re.findall(r"\d+", str(txt or "").translate(_DIGIT_NORM_TRANS)))
+
+    @torch.no_grad()
+    def _pre_sft_batched_greedy(mdl, prompt_id_lists, max_new_toks=224):
+        if not prompt_id_lists:
+            return []
+        tok.padding_side = "left"
+        order_p = sorted(range(len(prompt_id_lists)), key=lambda idx_i: len(prompt_id_lists[idx_i]))
+        outs_p = [None] * len(prompt_id_lists)
+        p_ptr = 0
+        while p_ptr < len(order_p):
+            cands_b = order_p[p_ptr : p_ptr + CFG["GEN_MAX_BATCH"]]
+            bsz_p = 1
+            for kc in range(2, len(cands_b) + 1):
+                if kc * (len(prompt_id_lists[cands_b[kc - 1]]) + max_new_toks) > CFG["GEN_TOKENS_PER_BATCH"]:
+                    break
+                bsz_p = kc
+            b_idxs = cands_b[:bsz_p]
+            L_p = max(len(prompt_id_lists[j]) for j in b_idxs)
+            ids_p = torch.full((len(b_idxs), L_p), tok.pad_token_id, dtype=torch.long, device=DEVICE)
+            att_p = torch.zeros((len(b_idxs), L_p), dtype=torch.long, device=DEVICE)
+            for ri, j in enumerate(b_idxs):
+                ej = prompt_id_lists[j]
+                ids_p[ri, L_p - len(ej) :] = torch.tensor(ej, device=DEVICE)
+                att_p[ri, L_p - len(ej) :] = 1
+            gen_p = mdl.generate(
+                input_ids=ids_p,
+                attention_mask=att_p,
+                max_new_tokens=max_new_toks,
+                do_sample=False,
+                repetition_penalty=1.05,
+                eos_token_id=STOP_IDS,
+                pad_token_id=tok.pad_token_id,
+                use_cache=True,
+            )
+            _stop_s = set(STOP_IDS)
+            for ri, j in enumerate(b_idxs):
+                g_seq = gen_p[ri, L_p:].tolist()
+                for ck, tid in enumerate(g_seq):
+                    if tid in _stop_s:
+                        g_seq = g_seq[:ck]
+                        break
+                if _THOUGHT_END_IDS:
+                    last_th = -1
+                    for pk, tid in enumerate(g_seq):
+                        if tid in _THOUGHT_END_IDS:
+                            last_th = pk
+                    if last_th >= 0:
+                        g_seq = g_seq[last_th + 1 :]
+                outs_p[j] = tok.decode(g_seq, skip_special_tokens=True)
+            del gen_p, ids_p, att_p
+            p_ptr += len(b_idxs)
+        return outs_p
+
+    @torch.no_grad()
+    def _layer9_recall_batch(lang, hyps, refs):
+        try:
+            from scorer.bertscore import get_scorer
+            sc_o = get_scorer(lang=lang, batch_size=CFG["SCORER_BATCH_SIZE"], device="cuda")
+            _, R_l, F_l = sc_o.score(hyps, refs)
+            del sc_o
+            gc.collect()
+            torch.cuda.empty_cache()
+            return [float(x) for x in R_l], [float(x) for x in F_l]
+        except Exception:
+            from transformers import AutoModel as _L9M, AutoTokenizer as _L9T
+            repo_map = {"bn": ("csebuetnlp/banglabert", True), "en": ("bert-base-uncased", False), "hi": ("ai4bharat/IndicBERTv2-MLM-only", False), "as": ("ai4bharat/IndicBERTv2-MLM-only", False)}
+            repo, n_bn = repo_map[lang]
+            lroot = os.environ.get("BLP27_MODEL_DIR")
+            mp = str(Path(lroot) / repo) if lroot and (Path(lroot) / repo / "config.json").exists() else repo
+            et = _L9T.from_pretrained(mp)
+            em = _L9M.from_pretrained(mp).to("cuda").eval()
+            R_o, F_o = [0.0] * len(hyps), [0.0] * len(hyps)
+            cs = [(_BN_NORM(c.strip()) if (n_bn and _BN_NORM and c.strip()) else c.strip()) for c in hyps]
+            rs = [(_BN_NORM(r.strip()) if (n_bn and _BN_NORM and r.strip()) else r.strip()) for r in refs]
+            for st in range(0, len(cs), 64):
+                ec = et(cs[st : st + 64], padding=True, truncation=True, max_length=512, return_tensors="pt").to("cuda")
+                er = et(rs[st : st + 64], padding=True, truncation=True, max_length=512, return_tensors="pt").to("cuda")
+                hc = F.normalize(em(**ec, output_hidden_states=True).hidden_states[9].float(), dim=-1)
+                hr = F.normalize(em(**er, output_hidden_states=True).hidden_states[9].float(), dim=-1)
+                for bi in range(len(cs[st : st + 64])):
+                    lc = int(ec["attention_mask"][bi].sum().item())
+                    lr = int(er["attention_mask"][bi].sum().item())
+                    if lc > 2 and lr > 2:
+                        sim = hc[bi, :lc] @ hr[bi, :lr].T
+                        pv = float(sim[1 : lc - 1, :].max(dim=1).values.mean().item())
+                        rv = float(sim[:, 1 : lr - 1].max(dim=0).values.mean().item())
+                        R_o[st + bi] = rv
+                        F_o[st + bi] = (2.0 * pv * rv / (pv + rv)) if (pv + rv) > 0 else 0.0
+            del em, et
+            gc.collect()
+            torch.cuda.empty_cache()
+            return R_o, F_o
+
+    def _strip_thought_line0(raw_q):
+        s_q = str(raw_q or "").replace("\ufffd", "").strip()
+        s_q = re.sub(r"<think>.*?</think>", "", s_q, flags=re.S).strip()
+        s_q = re.sub(r"^.*?</think>", "", s_q, flags=re.S).strip()
+        s_q = re.sub(r"<\|channel>thought.*?<channel\|>", "", s_q, flags=re.S).strip()
+        s_q = re.sub(r"^.*?<channel\|>", "", s_q, flags=re.S).strip()
+        lns = [ln.strip() for ln in s_q.splitlines() if ln.strip()]
+        return lns[0] if lns else ""
+
+    def _enter_pre_sft_teacher(fold_teacher=True):
+        set_lora_bypass(model, True)
+        model.eval()
+        _set_model_use_cache(model, True)
+        try:
+            model.gradient_checkpointing_disable()
+        except Exception:
+            pass
+        w0_bak = []
+        if fold_teacher and CFG.get("REFURB_TEACHER_ADAPTER"):
+            thit = find_adapter_file(CFG["REFURB_TEACHER_ADAPTER"])
+            for mod in model.modules():
+                if isinstance(mod, LoRALinear):
+                    w0_bak.append((mod.base, mod.base.weight.detach().cpu().clone()))
+            merge_lora_checkpoints_into_base(model, [thit], weights=[1.0], method="linear", norm_preserve=False, seed=CFG["SEED"])
+        return w0_bak
+
+    def _fold_pre_sft_teacher_if_configured(w0_bak):
+        if (not w0_bak) and CFG.get("REFURB_TEACHER_ADAPTER"):
+            thit = find_adapter_file(CFG["REFURB_TEACHER_ADAPTER"])
+            for mod in model.modules():
+                if isinstance(mod, LoRALinear):
+                    w0_bak.append((mod.base, mod.base.weight.detach().cpu().clone()))
+            merge_lora_checkpoints_into_base(model, [thit], weights=[1.0], method="linear", norm_preserve=False, seed=CFG["SEED"])
+        return w0_bak
+
+    def _exit_pre_sft_teacher(w0_bak):
+        with torch.no_grad():
+            for base_lin, w_cpu in w0_bak:
+                base_lin.weight.copy_(w_cpu.to(base_lin.weight.device, base_lin.weight.dtype))
+        w0_bak.clear()
+        set_lora_bypass(model, False)
+        _set_model_use_cache(model, False)
+        if CFG["GRADIENT_CHECKPOINTING"]:
+            try:
+                model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            except Exception:
+                pass
+        gc.collect()
+        torch.cuda.empty_cache()
+
+    if CFG.get("STUB_REFURBISH", False):
+        _t_rf0 = time.time()
+        _stub_by_id = {}
+        for _r in train_rows:
+            _rid = _r["id"]
+            if _rid in _stub_by_id or _r.get("category") == "names":
+                continue
+            if _is_narrow_factoid(_r["question"], _r["lang"], _r.get("category", ""), dynamic=True):
+                continue
+            _ans = str(_r.get("answer") or "").strip()
+            _nw = len(unicode_word_tokens(_ans))
+            _is_stub = (4 <= _nw <= 11 and _ans and _ans[-1] not in "।.?!") or (
+                4 <= _nw <= 9 and _is_explanatory_question(_r["question"], _r["lang"])
+            )
+            if _is_stub:
+                _stub_by_id[_rid] = _r
+        _stub_cap = 8 if CFG["RUN_MODE"] == "smoke" else int(CFG.get("REFURB_MAX_ITEMS", 1500))
+        _stubs_by_sl = defaultdict(list)
+        for _sv in _stub_by_id.values():
+            _stubs_by_sl[(_sv["lang"], _sv["region"])].append(_sv)
+        _rng_rf = random.Random(CFG["SEED"] + 2027)
+        for _sl_items in _stubs_by_sl.values():
+            _rng_rf.shuffle(_sl_items)
+        _stub_list, _sl_ptr = [], 0
+        _sl_keys = sorted(_stubs_by_sl.keys())
+        while len(_stub_list) < _stub_cap and _sl_keys:
+            _added_rf = False
+            for _sk in _sl_keys:
+                if _sl_ptr < len(_stubs_by_sl[_sk]):
+                    _stub_list.append(_stubs_by_sl[_sk][_sl_ptr])
+                    _added_rf = True
+                    if len(_stub_list) >= _stub_cap:
+                        break
+            if not _added_rf:
+                break
+            _sl_ptr += 1
+        if _stub_list:
+            _wbak = _enter_pre_sft_teacher()
+            _rf_prompts = []
+            for _sr in _stub_list:
+                _lname = LANGUAGE_NAMES[_sr["lang"]]
+                _persona = REGION_PERSONA.get((_sr["lang"], _sr["region"]), _lname)
+                _sys_rf = (
+                    f"You are an editor writing in {_persona}. Expand the verified short answer note into 1 to 2 complete, "
+                    "grammatical native sentences (about 16 to 34 words) that directly answer the question while keeping "
+                    "100% of original names, numbers, dates, and facts without adding speculative claims or Markdown."
+                )
+                _usr_rf = f"Question: {_sr['question'].strip()}\nVerified Core Answer Note: {_sr['answer'].strip()}\nComplete Native Answer:"
+                _p_ids = tok(render_chat([{"role": "system", "content": _sys_rf}, {"role": "user", "content": _usr_rf}], answer=None), add_special_tokens=False)["input_ids"]
+                if tok.bos_token_id is not None and (not _p_ids or _p_ids[0] != tok.bos_token_id) and ("gemma" in CFG["MODEL_NAME"].lower() or bool(getattr(tok, "add_bos_token", False))):
+                    _p_ids = [tok.bos_token_id] + _p_ids
+                _rf_prompts.append(_p_ids[-CFG["MAX_PROMPT_TOKENS"] :])
+            _rf_raw = _pre_sft_batched_greedy(model, _rf_prompts, max_new_toks=192)
+            _exit_pre_sft_teacher(_wbak)
+            _pre_ok_by_lang = defaultdict(list)
+            for _sr, _raw_a in zip(_stub_list, _rf_raw):
+                _ca = clean_answer(_raw_a, _sr["lang"], row=_sr, cfg=CFG)
+                _cw = len(unicode_word_tokens(_ca))
+                if not (script_ok(_ca, _sr["lang"]) and 12 <= _cw <= 44 and _rep3(_ca) < 0.22 and _ca[-1:] in "।.?!" and _ca != NON_EMPTY_FALLBACK[_sr["lang"]]):
+                    continue
+                if not (_ascii_numbers(_sr["answer"]) <= _ascii_numbers(_ca)):
+                    continue
+                _pre_ok_by_lang[_sr["lang"]].append((_sr, _ca))
+            _refurb_accepted = {}
+            _min_bs_r = float(CFG.get("REFURB_MIN_BS_R", 0.90))
+            for _lg, _pairs in _pre_ok_by_lang.items():
+                _R_vals, _ = _layer9_recall_batch(_lg, [x[1] for x in _pairs], [x[0]["answer"] for x in _pairs])
+                for (_sr, _ca), _rv in zip(_pairs, _R_vals):
+                    if _rv >= _min_bs_r:
+                        _refurb_accepted[_sr["id"]] = _ca
+            _upd_cnt = 0
+            for _tr in train_rows:
+                if _tr["id"] in _refurb_accepted:
+                    _tr["answer"] = _refurb_accepted[_tr["id"]]
+                    _upd_cnt += 1
+            print(
+                f"[M2 STUB_REFURBISH] Accepted {len(_refurb_accepted)}/{len(_stub_list)} refurbished explanatory stubs "
+                f"(updated {_upd_cnt} train rows, 100% digit retention, BS-R>={_min_bs_r}) in {time.time()-_t_rf0:.1f}s",
+                flush=True,
+            )
+
+    if CFG.get("INLINE_CLEAN_BRIDGE", False) and CFG["SUBTASK"] == "2B":
+        _t_br0 = time.time()
+        _wbak_br = _enter_pre_sft_teacher(fold_teacher=False)
+        _new_bridge_rows = []
+        _rej_br = Counter()
+        _rng_br = random.Random(CFG["SEED"] + 3407)
+        _non_as_bans = (
+            "दिल्ली", "केजरीवाल", "नोएडा", "गुरुग्राम", "गुड़गांव", "कोलकाता", "ममता", "पश्चिम बंगाल",
+            "उत्तर प्रदेश", "योगी", "मुंबई", "महाराष्ट्र", "बिहार", "राजस्थान", "पंजाब", "हरियाणा", "गुजरात",
+            "मध्य प्रदेश", "छत्तीसगढ़", "झारखंड", "उत्तराखंड", "हिमाचल", "तमिलनाडु", "केरल", "कर्नाटक",
+            "आंध्र", "तेलंगाना", "ओडिशा", "गोवा", "कश्मीर", "लद्दाख", "चंडीगढ़", "पटना", "जयपुर", "लखनऊ", "भोपाल",
+            "কলকাতা", "পশ্চিমবঙ্গ", "মমতা", "বাংলাদেশ", "ঢাকা", "চট্টগ্রাম",
+        )
+        # 1) Clean Asymmetric Bridge hi_in -> as_in (0% bn_in source, 0% STRICT_BANGLA_LEX_BANS)
+        _as_srcs_by_cat = defaultdict(list)
+        _allowed_as_src = set(CFG.get("SYNTH_AS_SOURCES") or ["hi"])
+        for _r in train_all:
+            if _r.get("lang") in _allowed_as_src and _r.get("region") == "in":
+                _qt, _at = str(_r.get("question") or "").strip(), str(_r.get("answer") or "").strip()
+                _nw = len(unicode_word_tokens(_at))
+                if script_ok(_qt, _r["lang"]) and script_ok(_at, _r["lang"]) and 16 <= _nw <= 46 and len(_at) <= 300:
+                    if not any(_b in f"{_qt} {_at}" for _b in _non_as_bans):
+                        _as_srcs_by_cat[_r["category"]].append(_r)
+        for _cl in _as_srcs_by_cat.values():
+            _rng_br.shuffle(_cl)
+        _as_cap = 8 if CFG["RUN_MODE"] == "smoke" else int(CFG.get("SYNTH_MAX_ITEMS", 1350))
+        _as_sel, _ptr = [], 0
+        _cats_as = sorted(_as_srcs_by_cat.keys())
+        while len(_as_sel) < _as_cap and _cats_as:
+            _added = False
+            for _ck in _cats_as:
+                if _ptr < len(_as_srcs_by_cat[_ck]):
+                    _as_sel.append(_as_srcs_by_cat[_ck][_ptr])
+                    _added = True
+                    if len(_as_sel) >= _as_cap:
+                        break
+            if not _added:
+                break
+            _ptr += 1
+        if _as_sel:
+            _q_sys_as = (
+                "Translate the Indian Hindi question accurately into natural Assamese (অসমীয়া). "
+                "Strictly use Assamese orthography ('ৰ' and 'ৱ', never Bangla 'র', and Assamese digits ০-৯). "
+                "Output ONLY the translated Assamese question on a single line."
+            )
+            _fs_as = [
+                {"role": "system", "content": _q_sys_as},
+                {"role": "user", "content": "भारत का राष्ट्रीय गीत कौन सा है?"},
+                {"role": "assistant", "content": "ভাৰতৰ ৰাষ্ট্ৰীয় গীতৰ নাম কি?"},
+                {"role": "user", "content": "भारत में सबसे अधिक खेले जाने वाला खेल कौन सा है?"},
+                {"role": "assistant", "content": "ভাৰতত সৰ্বাধিক খেলা খেল কোনখন?"},
+            ]
+            _qp_as = []
+            for _s in _as_sel:
+                _ids_q = tok(render_chat(_fs_as + [{"role": "user", "content": _s["question"].strip()}], answer=None), add_special_tokens=False)["input_ids"]
+                if tok.bos_token_id is not None and (not _ids_q or _ids_q[0] != tok.bos_token_id) and ("gemma" in CFG["MODEL_NAME"].lower() or bool(getattr(tok, "add_bos_token", False))):
+                    _ids_q = [tok.bos_token_id] + _ids_q
+                _qp_as.append(_ids_q[-CFG["MAX_PROMPT_TOKENS"] :])
+            _rq_as = _pre_sft_batched_greedy(model, _qp_as, max_new_toks=96)
+            _seen_as_q = {" ".join(unicode_word_tokens(r["question"].replace("\u09b0", "\u09f0"))) for r in train_all if r["lang"] == "as"}
+            _has_deva = lambda s: any(("\u0900" <= ch <= "\u0963") or ("\u0966" <= ch <= "\u097f") for ch in s)
+            _pb_as, _ap_as = [], []
+            for _s, _rq in zip(_as_sel, _rq_as):
+                _q0 = _strip_thought_line0(_rq)
+                _q0 = re.sub(r"^(?:Q_AS|Question|Assamese|প্ৰশ্ন|প্রশ্ন)\s*[:：\-]\s*", "", _q0, flags=re.I).strip(" \"'`*")
+                _qa = unicodedata.normalize("NFC", _q0).replace("\u09b0", "\u09f0").translate(_AS_DIGIT_TRANS)
+                _qw = unicode_word_tokens(_qa)
+                _qk = " ".join(_qw)
+                if not (_qa and script_ok(_qa, "as") and not _has_deva(_qa) and 2 <= len(_qw) <= 32 and _qk not in _seen_as_q):
+                    _rej_br["as_q_script_or_len"] += 1
+                    continue
+                if set(unicode_word_tokens(_canon_bn_as_lex(_qa))) & _STRICT_BANGLA_LEX_BANS_CANON:
+                    _rej_br["as_q_bn_bleed"] += 1
+                    continue
+                _seen_as_q.add(_qk)
+                if _qa[-1] not in "?।!":
+                    _qa += "?"
+                _asr = {"id": f"clean_as_{_s['id']}", "lang": "as", "region": "in", "category": _s["category"], "question": _qa}
+                _ma = build_messages(_asr, {**CFG, "SA_RETROBUST_PROB": 0.0}, is_train=False)
+                _ma[1]["content"] = _ma[1]["content"].replace(
+                    "Language: Assamese",
+                    (
+                        "Verified reference notes (adapt into 2 complete Assamese sentences; strictly use pure Assamese words like "
+                        "আছে/কৰিছে/এটা/আৰু/বাবে/পৰা and NEVER Hindi or Bangla words like রয়েছে/করেছে/একটি/এবং/জন্য/থেকে):\n"
+                        f"[1] {_s['answer'].strip()}\n\nLanguage: Assamese"
+                    ),
+                    1,
+                )
+                _ids_a = tok(render_chat(_ma, answer=None), add_special_tokens=False)["input_ids"]
+                if tok.bos_token_id is not None and (not _ids_a or _ids_a[0] != tok.bos_token_id) and ("gemma" in CFG["MODEL_NAME"].lower() or bool(getattr(tok, "add_bos_token", False))):
+                    _ids_a = [tok.bos_token_id] + _ids_a
+                _pb_as.append((_s, _asr))
+                _ap_as.append(_ids_a[-CFG["MAX_PROMPT_TOKENS"] :])
+        else:
+            _pb_as, _ap_as = [], []
+
+        # 2) Clean Asymmetric Dhaka Cultural Bridge en_bd -> bn_bd (Phase A question translation on pure Base LLM)
+        _bn_added_cnt = 0
+        _pb_bn, _ap_bn = [], []
+        if CFG.get("SYNTH_BN_BD_FROM_EN_BD", False):
+            _bn_srcs_by_cat = defaultdict(list)
+            for _r in train_all:
+                if _r.get("lang") == "en" and _r.get("region") == "bd":
+                    _qt, _at = str(_r.get("question") or "").strip(), str(_r.get("answer") or "").strip()
+                    _nw = len(unicode_word_tokens(_at))
+                    if script_ok(_qt, "en") and script_ok(_at, "en") and 14 <= _nw <= 48 and len(_at) <= 320:
+                        _bn_srcs_by_cat[_r["category"]].append(_r)
+            for _cl in _bn_srcs_by_cat.values():
+                _rng_br.shuffle(_cl)
+            _bn_cap = 8 if CFG["RUN_MODE"] == "smoke" else int(CFG.get("SYNTH_BN_MAX_ITEMS", 1350))
+            _bn_sel, _ptr = [], 0
+            _cats_bn = sorted(_bn_srcs_by_cat.keys())
+            while len(_bn_sel) < _bn_cap and _cats_bn:
+                _added = False
+                for _ck in _cats_bn:
+                    if _ptr < len(_bn_srcs_by_cat[_ck]):
+                        _bn_sel.append(_bn_srcs_by_cat[_ck][_ptr])
+                        _added = True
+                        if len(_bn_sel) >= _bn_cap:
+                            break
+                if not _added:
+                    break
+                _ptr += 1
+            if _bn_sel:
+                _q_sys_bn = (
+                    "Translate the Bangladeshi English question accurately into natural Bangladeshi Bangla (বাংলা, Dhaka register). "
+                    "Never use Assamese 'ৰ' or 'ৱ' or English words. Output ONLY the translated Bangla question on a single line."
+                )
+                _fs_bn = [
+                    {"role": "system", "content": _q_sys_bn},
+                    {"role": "user", "content": "What is the national flower of Bangladesh?"},
+                    {"role": "assistant", "content": "বাংলাদেশের জাতীয় ফুল কোনটি?"},
+                    {"role": "user", "content": "How can citizens apply for a machine-readable passport in Dhaka?"},
+                    {"role": "assistant", "content": "ঢাকায় নাগরিকরা কীভাবে মেশিন রিডেবল পাসপোর্টের জন্য আবেদন করতে পারেন?"},
+                ]
+                _qp_bn = []
+                for _s in _bn_sel:
+                    _ids_q = tok(render_chat(_fs_bn + [{"role": "user", "content": _s["question"].strip()}], answer=None), add_special_tokens=False)["input_ids"]
+                    if tok.bos_token_id is not None and (not _ids_q or _ids_q[0] != tok.bos_token_id) and ("gemma" in CFG["MODEL_NAME"].lower() or bool(getattr(tok, "add_bos_token", False))):
+                        _ids_q = [tok.bos_token_id] + _ids_q
+                    _qp_bn.append(_ids_q[-CFG["MAX_PROMPT_TOKENS"] :])
+                _rq_bn = _pre_sft_batched_greedy(model, _qp_bn, max_new_toks=96)
+                _seen_bn_q = {" ".join(unicode_word_tokens(r["question"])) for r in train_all if r["lang"] == "bn"}
+                for _s, _rq in zip(_bn_sel, _rq_bn):
+                    _q0 = _strip_thought_line0(_rq)
+                    _q0 = re.sub(r"^(?:Question|Bangla|প্রশ্ন)\s*[:：\-]\s*", "", _q0, flags=re.I).strip(" \"'`*")
+                    _qb = _q0.replace("\u09f0", "\u09b0").replace("\u09f1", "\u09ac")
+                    if _BN_NORM is not None and _qb:
+                        _qb = _BN_NORM(_qb)
+                    _qw = unicode_word_tokens(_qb)
+                    _qk = " ".join(_qw)
+                    if not (_qb and script_ok(_qb, "bn") and not re.search(r"[A-Za-z]", _qb) and 2 <= len(_qw) <= 32 and _qk not in _seen_bn_q):
+                        _rej_br["bn_q_script_or_len"] += 1
+                        continue
+                    _seen_bn_q.add(_qk)
+                    if _qb[-1] not in "?।!":
+                        _qb += "?"
+                    _bnr = {"id": f"clean_bn_{_s['id']}", "lang": "bn", "region": "bd", "category": _s["category"], "question": _qb}
+                    _mb = build_messages(_bnr, {**CFG, "SA_RETROBUST_PROB": 0.0}, is_train=False)
+                    _mb[1]["content"] = _mb[1]["content"].replace(
+                        "Language: Bangla",
+                        f"Verified reference notes (adapt these Bangladeshi facts into 2 complete Dhaka Bangla sentences; never copy English words):\n[1] {_s['answer'].strip()}\n\nLanguage: Bangla",
+                        1,
+                    )
+                    _ids_a = tok(render_chat(_mb, answer=None), add_special_tokens=False)["input_ids"]
+                    if tok.bos_token_id is not None and (not _ids_a or _ids_a[0] != tok.bos_token_id) and ("gemma" in CFG["MODEL_NAME"].lower() or bool(getattr(tok, "add_bos_token", False))):
+                        _ids_a = [tok.bos_token_id] + _ids_a
+                    _pb_bn.append((_s, _bnr))
+                    _ap_bn.append(_ids_a[-CFG["MAX_PROMPT_TOKENS"] :])
+
+        # Phase B: Fold optional REFURB_TEACHER_ADAPTER for cultural PAA answer generation, then restore pristine W0
+        _fold_pre_sft_teacher_if_configured(_wbak_br)
+        if _ap_as:
+            _ra_as = _pre_sft_batched_greedy(model, _ap_as, max_new_toks=288)
+            for (_s, _asr), _ra in zip(_pb_as, _ra_as):
+                _aa = clean_answer(_ra, "as", row=_asr, cfg=CFG)
+                _aw = unicode_word_tokens(_aa)
+                _jcanon = _canon_bn_as_lex(f"{_asr['question']} {_aa}")
+                if not (script_ok(_aa, "as") and "\u09b0" not in _aa and not _has_deva(_aa) and _aa != NON_EMPTY_FALLBACK["as"]):
+                    _rej_br["as_a_script"] += 1
+                elif not (("\u09f0" in (_asr["question"] + _aa)) or ("\u09f1" in (_asr["question"] + _aa))):
+                    _rej_br["as_a_no_as_char"] += 1
+                elif (set(unicode_word_tokens(_jcanon)) & _STRICT_BANGLA_LEX_BANS_CANON) or any(_sfx in _jcanon for _sfx in ("গুলো", "গুলি")):
+                    _rej_br["as_a_bn_bleed"] += 1
+                elif not (10 <= len(_aw) <= 52 and _rep3(_aa) < 0.25):
+                    _rej_br["as_a_len_or_rep"] += 1
+                else:
+                    if _aa[-1] not in "।.?!":
+                        _aa += "।"
+                    _new_bridge_rows.append({**_asr, "answer": _aa, "source_id": _s["id"]})
+        if _ap_bn:
+            _ra_bn = _pre_sft_batched_greedy(model, _ap_bn, max_new_toks=288)
+            for (_s, _bnr), _ra in zip(_pb_bn, _ra_bn):
+                _ab = clean_answer(_ra, "bn", row=_bnr, cfg=CFG)
+                _aw = unicode_word_tokens(_ab)
+                _lat_cnt = len(re.findall(r"[A-Za-z]", _ab))
+                if (
+                    script_ok(_ab, "bn")
+                    and _lat_cnt <= 8
+                    and 12 <= len(_aw) <= 50
+                    and _rep3(_ab) < 0.25
+                    and _ab != NON_EMPTY_FALLBACK["bn"]
+                ):
+                    if _ab[-1] not in "।.?!":
+                        _ab += "।"
+                    _new_bridge_rows.append({**_bnr, "answer": _ab, "source_id": _s["id"]})
+                    _bn_added_cnt += 1
+                else:
+                    _rej_br["bn_a_filter"] += 1
+
+        _exit_pre_sft_teacher(_wbak_br)
+        _cleaned_br = clean_synth_rows(_new_bridge_rows, CFG["LANGS"])
+        _out_br_dir = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path(CFG["OUTPUT_ROOT"])
+        _out_br_dir.mkdir(parents=True, exist_ok=True)
+        with open(_out_br_dir / "clean_bridge_train.jsonl", "w", encoding="utf-8") as _fbr:
+            for _it in _cleaned_br:
+                _fbr.write(json.dumps(_it, ensure_ascii=False) + "\n")
+        train_rows = list(train_rows) + _cleaned_br
+        print(
+            f"[M3 INLINE_CLEAN_BRIDGE] Added {len(_cleaned_br)} verified pairs "
+            f"(as_in={sum(1 for x in _cleaned_br if x['lang']=='as')}, bn_bd={sum(1 for x in _cleaned_br if x['lang']=='bn')}, "
+            f"0.0% Bangla lex bleed, rej={dict(_rej_br)}) in {(time.time()-_t_br0)/60:.1f}m",
+            flush=True,
+        )
 
     neft_handles = []
     if CFG["METHOD"] == "neftune":
@@ -2731,6 +3855,8 @@ def _tok_per_word_ratio(lang):
 
 
 def _row_min_new_tokens(row, cfg, cur_max_new=None):
+    if row.get("_no_eos", False):
+        return 0
     eos_tok_map = cfg.get("EOS_MIN_NEW_TOKENS_BY_REGION") or {}
     eos_word_map = cfg.get("EOS_MIN_WORDS_BY_REGION") or {}
     if not eos_tok_map and not eos_word_map:
@@ -2751,8 +3877,15 @@ def _row_min_new_tokens(row, cfg, cur_max_new=None):
     if lang == "as":
         q_clean = q_clean.replace("\u09b0", "\u09f0")
     nf_fn = globals().get("_is_narrow_factoid")
-    if callable(nf_fn) and nf_fn(q_clean, lang, row.get("category", "")):
-        return 0
+    if callable(nf_fn):
+        _nf_vars = getattr(getattr(nf_fn, "__code__", None), "co_varnames", ())
+        _is_nf = (
+            nf_fn(q_clean, lang, row.get("category", ""), dynamic=bool(cfg.get("INTENT_DYNAMIC_HORIZON", False)))
+            if "dynamic" in _nf_vars
+            else nf_fn(q_clean, lang, row.get("category", ""))
+        )
+        if _is_nf:
+            return 0
     if cur_max_new is not None:
         raw_min = min(raw_min, max(0, int(cur_max_new) - 8))
     return max(0, raw_min)
@@ -3011,7 +4144,7 @@ def cultura_mbr_select_lang(cand_lists_lang, rows_lang, lang, cfg):
         lens = enc["attention_mask"].sum(dim=-1).tolist()
         for b_i, u_idx in enumerate(idx_chunk):
             lc = int(lens[b_i])
-            emb_cache[u_idx] = h9[b_i, 1 : lc - 1].to(torch.float16) if lc > 2 else None
+            emb_cache[u_idx] = h9[b_i, :lc].to(torch.float16) if lc > 2 else None
         del enc, h9
 
     reg_beta_map = cfg.get("MBR_BETA_BY_REGION") or {}
@@ -3027,6 +4160,9 @@ def cultura_mbr_select_lang(cand_lists_lang, rows_lang, lang, cfg):
     chosen = []
     for row, cands, u_ids in zip(rows_lang, cand_lists_lang, prep_lists):
         K = len(cands)
+        n_orig = int(row.get("_n_orig_cands", K) or K)
+        if n_orig <= 0 or n_orig > K:
+            n_orig = K
         valid = [u_idx >= 0 and emb_cache[u_idx] is not None for u_idx in u_ids]
         if not any(valid):
             chosen.append(cands[0])
@@ -3036,14 +4172,17 @@ def cultura_mbr_select_lang(cand_lists_lang, rows_lang, lang, cfg):
         rep3_vals = [_rep3(c) for c in cands]
         soks = [script_ok(c, lang) for c in cands]
         valid_ref = [
-            ok_e and sok and (r3 < 0.32) and (c.strip() != fb_str)
-            for ok_e, sok, r3, c in zip(valid, soks, rep3_vals, cands)
+            (b_idx < n_orig) and ok_e and sok and (r3 < 0.32) and (c.strip() != fb_str)
+            for b_idx, (ok_e, sok, r3, c) in enumerate(zip(valid, soks, rep3_vals, cands))
         ]
         clean_lens = [word_lens[b] for b, ok_r in enumerate(valid_ref) if ok_r]
-        med_len = float(np.median(clean_lens if clean_lens else word_lens))
+        orig_lens = word_lens[:n_orig] if word_lens[:n_orig] else word_lens
+        med_len = float(np.median(clean_lens if clean_lens else orig_lens))
 
         reg_key = f"{lang}_{row['region']}"
-        if med_len <= 16.0 or row.get("category") == "names":
+        if row.get("_short_intent", False):
+            beta_row = float(cfg.get("MBR_DYNAMIC_SHORT_BETA", short_beta))
+        elif med_len <= 16.0 or row.get("category") == "names":
             beta_row = short_beta
         elif reg_key in reg_beta_map:
             beta_row = float(reg_beta_map[reg_key])
@@ -3056,17 +4195,20 @@ def cultura_mbr_select_lang(cand_lists_lang, rows_lang, lang, cfg):
         L_max = max(emb_cache[u_idx].size(0) for u_idx, ok in zip(u_ids, valid) if ok)
         d = next(emb_cache[u_idx].size(1) for u_idx, ok in zip(u_ids, valid) if ok)
         pad_e = torch.zeros((K, L_max, d), device="cuda", dtype=torch.float16)
-        mask_e = torch.zeros((K, L_max), device="cuda", dtype=torch.bool)
+        valid_mask = torch.zeros((K, L_max), device="cuda", dtype=torch.bool)
+        content_mask = torch.zeros((K, L_max), device="cuda", dtype=torch.bool)
         for a, (u_idx, ok) in enumerate(zip(u_ids, valid)):
             if ok:
                 t = emb_cache[u_idx]
-                pad_e[a, : t.size(0)] = t
-                mask_e[a, : t.size(0)] = True
+                L_a = t.size(0)
+                pad_e[a, :L_a] = t
+                valid_mask[a, :L_a] = True
+                content_mask[a, 1 : L_a - 1] = True
 
         sim = torch.einsum("ald,bmd->ablm", pad_e, pad_e).float()
-        sim.masked_fill_(~mask_e.unsqueeze(0).unsqueeze(2), -1e9)
-        max_sim = sim.max(dim=-1).values * mask_e.unsqueeze(1)
-        P_mat = max_sim.sum(dim=-1) / mask_e.sum(dim=-1).clamp(min=1).unsqueeze(1)
+        sim.masked_fill_(~valid_mask.unsqueeze(0).unsqueeze(2), -1e9)
+        max_sim = sim.max(dim=-1).values * content_mask.unsqueeze(1)
+        P_mat = max_sim.sum(dim=-1) / content_mask.sum(dim=-1).clamp(min=1).unsqueeze(1)
         v_mask = torch.tensor(valid, device="cuda")
         P_mat = P_mat * (v_mask.unsqueeze(1) & v_mask.unsqueeze(0))
         R_mat = P_mat.T
@@ -3076,11 +4218,14 @@ def cultura_mbr_select_lang(cand_lists_lang, rows_lang, lang, cfg):
 
         ref_weights = torch.ones(K, device="cuda")
         ref_weights[0] = greedy_w
+        if n_orig < K:
+            ref_weights[n_orig:] = 0.0
         for b_i, ok_r in enumerate(valid_ref):
             if not ok_r:
                 ref_weights[b_i] = 0.0
         if float(ref_weights.sum().item()) <= 1e-6:
-            ref_weights = torch.tensor([greedy_w if b_i == 0 else 1.0 for b_i in range(K)], device="cuda") * v_mask.float()
+            orig_mask = torch.tensor([b_i < n_orig for b_i in range(K)], device="cuda", dtype=torch.float32)
+            ref_weights = torch.tensor([greedy_w if b_i == 0 else 1.0 for b_i in range(K)], device="cuda") * v_mask.float() * orig_mask
         if float(ref_weights.sum().item()) <= 1e-6:
             chosen.append(cands[0])
             continue
@@ -3150,7 +4295,15 @@ def cultura_mbr_select_lang(cand_lists_lang, rows_lang, lang, cfg):
             if rho != 1.0:
                 U_mat = U_mat.clamp(min=0.0).pow(rho)
 
-        exp_util = (U_mat * ref_weights.unsqueeze(0)).sum(dim=1) / ref_weights.sum()
+        if n_orig < K and K >= 3:
+            # Leave-One-Out Pareto-Safe Expectation (M7): loại bỏ tự bầu đường chéo U(c_a, c_a)=1.0 của ứng viên gốc
+            # trong khi vẫn khóa cứng ref_weights[n_orig:] = 0.0 để các bản tổng hợp y_syn không thể thông đồng với nhau!
+            eye_loo = torch.eye(K, device="cuda", dtype=torch.float32)
+            w_row_mat = ref_weights.unsqueeze(0) * (1.0 - eye_loo)
+            row_den = w_row_mat.sum(dim=1)
+            exp_util = torch.where(row_den > 1e-6, (U_mat * w_row_mat).sum(dim=1) / row_den.clamp(min=1e-6), (U_mat * ref_weights.unsqueeze(0)).sum(dim=1) / ref_weights.sum())
+        else:
+            exp_util = (U_mat * ref_weights.unsqueeze(0)).sum(dim=1) / ref_weights.sum()
         if util_mode == "rank_centroid" and K >= 2 and c_bonus > 0.0 and bool(vr_mask.any().item()):
             c_vals = cent_j[v_mask]
             if c_vals.numel() > 1:
@@ -3167,6 +4320,7 @@ def cultura_mbr_select_lang(cand_lists_lang, rows_lang, lang, cfg):
                 or rep3_vals[a] >= 0.32
                 or (med_len >= 12.0 and word_lens[a] < 0.50 * med_len)
                 or (med_len <= 16.0 and word_lens[a] > max(26.0, 1.75 * med_len))
+                or (a >= n_orig and word_lens[a] > max(26.0, 1.38 * med_len))
             ):
                 exp_util[a] = -1.0
 
@@ -3193,25 +4347,192 @@ def _sample_single_view(sub_rows, cfg, n_req, seed_offset=0, encoded_override=No
     return generate_all(sub_rows, cfg, n_samples=n_req, encoded_override=encoded_override)
 
 
+@torch.no_grad()
+def _rank_diverse_drafts_lang(cand_lists_lang, rows_lang, lang, cfg):
+    '''Chọn Top-M bản nháp đồng thuận cao nhưng khác góc nhìn (Jaccard < MBR_GEN_MAX_JACCARD) để tổng hợp Self-MoA đơn mô hình (M7).'''
+    top_m = int(cfg.get("MBR_GEN_TOPK", 3))
+    max_jacc = float(cfg.get("MBR_GEN_MAX_JACCARD", 0.80))
+    fb_str = NON_EMPTY_FALLBACK[lang]
+    repo, layer, norm_bn = OFFICIAL_ENCODERS[lang]
+    _sc_obj = None
+    _dev_e = "cuda" if torch.cuda.is_available() else "cpu"
+    try:
+        from scorer.bertscore import get_scorer
+        _sc_obj = get_scorer(lang=lang, batch_size=cfg["SCORER_BATCH_SIZE"], device=_dev_e)
+        etok, emdl = _sc_obj._scorer._tokenizer, _sc_obj._scorer._model.eval()
+    except Exception:
+        from transformers import AutoModel, AutoTokenizer as _AT
+        local_root = os.environ.get("BLP27_MODEL_DIR")
+        mpath = str(Path(local_root) / repo) if local_root and (Path(local_root) / repo / "config.json").exists() else repo
+        etok = _AT.from_pretrained(mpath)
+        emdl = AutoModel.from_pretrained(mpath).to(_dev_e).eval()
+
+    prep_lists, uniq_map, uniq_texts = [], {}, []
+    for cands in cand_lists_lang:
+        r_ids = []
+        for c in cands:
+            s = _BN_NORM(c.strip()) if (norm_bn and _BN_NORM and c.strip()) else c.strip()
+            if not s:
+                r_ids.append(-1)
+            else:
+                if s not in uniq_map:
+                    uniq_map[s] = len(uniq_texts)
+                    uniq_texts.append(s)
+                r_ids.append(uniq_map[s])
+        prep_lists.append(r_ids)
+
+    emb_cache = [None] * len(uniq_texts)
+    bsz = max(64, cfg["SCORER_BATCH_SIZE"] * 2)
+    order = sorted(range(len(uniq_texts)), key=lambda i: len(uniq_texts[i]))
+    for st in range(0, len(order), bsz):
+        idx_chunk = order[st : st + bsz]
+        enc = etok([uniq_texts[i] for i in idx_chunk], padding=True, truncation=True, max_length=512, return_tensors="pt").to(_dev_e)
+        h9 = F.normalize(emdl(**enc, output_hidden_states=True).hidden_states[layer].float(), dim=-1)
+        lens = enc["attention_mask"].sum(dim=-1).tolist()
+        for b_i, u_idx in enumerate(idx_chunk):
+            lc = int(lens[b_i])
+            emb_cache[u_idx] = h9[b_i, :lc].to(torch.float16) if lc > 2 else None
+        del enc, h9
+
+    picked_all = []
+    for row, cands, u_ids in zip(rows_lang, cand_lists_lang, prep_lists):
+        K = len(cands)
+        valid = [u_idx >= 0 and emb_cache[u_idx] is not None for u_idx in u_ids]
+        tok_lists = [unicode_word_tokens(c) for c in cands]
+        word_lens = [len(tl) for tl in tok_lists]
+        rep3_vals = [_rep3(c) for c in cands]
+        soks = [script_ok(c, lang) for c in cands]
+        ok_cand = [
+            v and s and (r3 < 0.30) and (c.strip() != fb_str) and (wl >= 6)
+            for v, s, r3, c, wl in zip(valid, soks, rep3_vals, cands, word_lens)
+        ]
+        if sum(ok_cand) < 2:
+            picked_all.append([])
+            continue
+        L_max = max(emb_cache[u_idx].size(0) for u_idx, ok in zip(u_ids, valid) if ok)
+        d = next(emb_cache[u_idx].size(1) for u_idx, ok in zip(u_ids, valid) if ok)
+        pad_e = torch.zeros((K, L_max, d), device=_dev_e, dtype=torch.float16)
+        valid_mask = torch.zeros((K, L_max), device=_dev_e, dtype=torch.bool)
+        content_mask = torch.zeros((K, L_max), device=_dev_e, dtype=torch.bool)
+        for a, (u_idx, ok) in enumerate(zip(u_ids, valid)):
+            if ok:
+                t = emb_cache[u_idx]
+                L_a = t.size(0)
+                pad_e[a, :L_a] = t
+                valid_mask[a, :L_a] = True
+                content_mask[a, 1 : L_a - 1] = True
+        sim = torch.einsum("ald,bmd->ablm", pad_e, pad_e).float()
+        sim.masked_fill_(~valid_mask.unsqueeze(0).unsqueeze(2), -1e9)
+        max_sim = sim.max(dim=-1).values * content_mask.unsqueeze(1)
+        P_mat = max_sim.sum(dim=-1) / content_mask.sum(dim=-1).clamp(min=1).unsqueeze(1)
+        v_mask = torch.tensor(valid, device=_dev_e)
+        P_mat = P_mat * (v_mask.unsqueeze(1) & v_mask.unsqueeze(0))
+        R_mat = P_mat.T
+        F1_mat = torch.where((P_mat + R_mat) > 0, 2.0 * P_mat * R_mat / (P_mat + R_mat).clamp(min=1e-8), torch.zeros_like(P_mat))
+        w_ref = torch.tensor([1.0 if ok_r else 0.0 for ok_r in ok_cand], device=_dev_e)
+        util = (F1_mat * w_ref.unsqueeze(0)).sum(dim=1) / w_ref.sum().clamp(min=1.0)
+        order_c = sorted([i for i, ok_r in enumerate(ok_cand) if ok_r], key=lambda i: float(util[i].item()), reverse=True)
+        picked, picked_sets = [], []
+        for idx_c in order_c:
+            s_cur = set(tok_lists[idx_c])
+            if not s_cur:
+                continue
+            if all((len(s_cur & ps) / max(1, len(s_cur | ps))) < max_jacc for ps in picked_sets):
+                picked.append(cands[idx_c])
+                picked_sets.append(s_cur)
+                if len(picked) >= top_m:
+                    break
+        picked_all.append(picked if len(picked) >= 2 else [])
+
+    _sc_obj = None
+    del emdl, emb_cache
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return picked_all
+
+
+def _build_genmbr_synth_prompt_ids(row, drafts, cfg):
+    lang, region, cat = row["lang"], row["region"], row["category"]
+    lname = LANGUAGE_NAMES[lang]
+    persona = REGION_PERSONA.get((lang, region), lname)
+    q_clean = row["question"].strip()
+    if cfg.get("AS_ORTHO_FIX") and lang == "as":
+        q_clean = q_clean.replace("\u09b0", "\u09f0")
+    med_w = int(round(float(np.median([len(unicode_word_tokens(d)) for d in drafts]))))
+    lo_w = max(14, int(round(0.85 * med_w)))
+    hi_w = min(48, max(lo_w + 8, int(round(1.18 * med_w))))
+    sys_msg = (
+        f"You are an authoritative native local speaker answering in {persona}. Topic: {cat}. "
+        f"Synthesize ONE complete, accurate native answer (about {lo_w} to {hi_w} words, 2 to 3 concise sentences) "
+        "by combining the verified shared facts and complementary local details across the candidate drafts below. "
+        "Drop any isolated contradiction or filler, open directly with the question's core subject in natural native prose, "
+        "strictly keep the exact target language and script, and NEVER mention drafts or use Markdown."
+    )
+    draft_txt = "\n".join(f"Draft {i+1}: {d.strip()}" for i, d in enumerate(drafts))
+    usr_msg = f"Question ({lname}, {region}): {q_clean}\n\nCandidate Drafts:\n{draft_txt}\n\nUnified Native Answer:"
+    ids = tok(render_chat([{"role": "system", "content": sys_msg}, {"role": "user", "content": usr_msg}], answer=None), add_special_tokens=False)["input_ids"]
+    if tok.bos_token_id is not None and (not ids or ids[0] != tok.bos_token_id):
+        if "gemma" in cfg["MODEL_NAME"].lower() or bool(getattr(tok, "add_bos_token", False)):
+            ids = [tok.bos_token_id] + ids
+    if len(ids) > cfg["MAX_PROMPT_TOKENS"]:
+        if ids and tok.bos_token_id is not None and ids[0] == tok.bos_token_id:
+            ids = [tok.bos_token_id] + ids[-(cfg["MAX_PROMPT_TOKENS"] - 1) :]
+        else:
+            ids = ids[-cfg["MAX_PROMPT_TOKENS"] :]
+    return ids
+
+
 def predict_split(rows, cfg):
-    '''Sinh dự đoán cho một tập (dev hoặc dev_test) theo DECODE_MODE (hỗ trợ SAMPLE_N_BY_LANG & MBR_MULTIVIEW_AS / MBR_MULTIVIEW_LANGS).'''
+    '''Sinh dự đoán cho một tập (dev hoặc dev_test) theo DECODE_MODE (hỗ trợ M1 Dynamic Horizon, M4 View-4 RAG & M7 Pareto-Safe GenMBR).'''
     _ca_accepts_cfg = "cfg" in getattr(getattr(clean_answer, "__code__", None), "co_varnames", ())
     def _clean_one(txt, r):
         return clean_answer(txt, r["lang"], row=r, cfg=cfg) if _ca_accepts_cfg else clean_answer(txt, r["lang"], row=r)
-    greedy_raw = generate_all(rows, cfg, n_samples=0)
+    pilot_cfg = (
+        {**cfg, "EOS_MIN_WORDS_BY_REGION": {}, "EOS_MIN_NEW_TOKENS_BY_REGION": {}}
+        if cfg.get("PILOT_UNCONSTRAINED_GREEDY", False)
+        else cfg
+    )
+    greedy_raw = generate_all(rows, pilot_cfg, n_samples=0)
     greedy_clean = [_clean_one(t, r) for r, t in zip(rows, greedy_raw)]
     if cfg["DECODE_MODE"] == "greedy":
         return greedy_clean, [[c] for c in greedy_clean]
+
+    eval_rows = [dict(r) for r in rows]
+    ex_bank_cur = globals().get("EXEMPLAR_BANK")
+    if cfg.get("INTENT_DYNAMIC_HORIZON", False):
+        short_thr = int(cfg.get("DYNAMIC_SHORT_WORD_THR", 16))
+        expl_fn = globals().get("_is_explanatory_question")
+        nf_fn = globals().get("_is_narrow_factoid")
+        _nf_has_dyn = "dynamic" in getattr(getattr(nf_fn, "__code__", None), "co_varnames", ())
+        n_short_dyn = 0
+        for idx, r in enumerate(eval_rows):
+            q_s = r.get("question", "")
+            pw = len(unicode_word_tokens(greedy_clean[idx]))
+            is_expl = bool(callable(expl_fn) and expl_fn(q_s, r["lang"]))
+            is_nf = bool(
+                callable(nf_fn)
+                and (nf_fn(q_s, r["lang"], r.get("category", ""), dynamic=True) if _nf_has_dyn else nf_fn(q_s, r["lang"], r.get("category", "")))
+            )
+            eff_min_w = float(max(4, pw))
+            if (
+                (r.get("category") == "names" and pw <= short_thr + 6)
+                or (is_nf and (not is_expl) and (pw <= short_thr + 4))
+                or ((not is_expl) and (eff_min_w <= short_thr))
+            ):
+                r["_no_eos"] = True
+                r["_short_intent"] = True
+                n_short_dyn += 1
+        print(f"[M1 Dynamic Horizon] Bypassed Soft EOS & set beta={cfg.get('MBR_DYNAMIC_SHORT_BETA', 0.85)} on {n_short_dyn}/{len(eval_rows)} short-intent queries", flush=True)
 
     n_by_lang = cfg.get("SAMPLE_N_BY_LANG") or {}
     mv_langs = set(cfg.get("MBR_MULTIVIEW_LANGS") or [])
     if cfg.get("MBR_MULTIVIEW_AS", False):
         mv_langs.add("as")
     low_bm25_thr = float(cfg.get("MBR_MULTIVIEW_LOW_BM25", 0.0)) if cfg.get("MBR_MULTIVIEW_AS", False) else 0.0
-    ex_bank_cur = globals().get("EXEMPLAR_BANK")
     groups_std = defaultdict(list)
     groups_mv = defaultdict(list)
-    for idx, r in enumerate(rows):
+    for idx, r in enumerate(eval_rows):
         n_req = int(n_by_lang.get(r["lang"], cfg["SAMPLE_N"]))
         if cfg["RUN_MODE"] == "smoke":
             n_req = min(n_req, 6)
@@ -3225,49 +4546,64 @@ def predict_split(rows, cfg):
         else:
             groups_std[n_req].append(idx)
 
-    sampled_raw = [[] for _ in rows]
+    sampled_raw = [[] for _ in eval_rows]
     for n_req, g_idxs in sorted(groups_std.items()):
         if n_req <= 0:
             continue
-        sub_rows = [rows[idx] for idx in g_idxs]
+        sub_rows = [eval_rows[idx] for idx in g_idxs]
         sub_sampled = _sample_single_view(sub_rows, cfg, n_req, seed_offset=0)
         for idx, ss in zip(g_idxs, sub_sampled):
             sampled_raw[idx] = ss
 
     k_views_cfg = list(cfg.get("MBR_MULTIVIEW_K_VIEWS") or [])
+    sgp_fn = globals().get("select_gated_passages")
     for (lg_mv, n_req), g_idxs in sorted(groups_mv.items()):
-        sub_rows = [rows[idx] for idx in g_idxs]
-        base_k = int(cfg.get("EXEMPLAR_K", 2))
-        nv0 = (n_req + 2) // 3 if n_req >= 3 else 1
-        nv1 = (n_req + 1) // 3 if n_req >= 3 else (n_req - nv0)
-        nv2 = n_req - nv0 - nv1
-        if len(k_views_cfg) >= 3:
-            view_specs = [
-                (0, {**cfg, "EXEMPLAR_K": int(k_views_cfg[0]), "EXEMPLAR_SWAP": False}, nv0),
-                (1, {**cfg, "EXEMPLAR_K": int(k_views_cfg[1]), "EXEMPLAR_SWAP": False}, nv1),
-                (2, {**cfg, "EXEMPLAR_K": int(k_views_cfg[2]), "EXEMPLAR_SWAP": False}, nv2),
-            ]
-        else:
-            view_specs = [
-                (0, {**cfg, "EXEMPLAR_SWAP": False}, nv0),
-                (1, {**cfg, "EXEMPLAR_K": max(2, base_k), "EXEMPLAR_SWAP": True}, nv1),
-                (2, {**cfg, "EXEMPLAR_K": max(0, base_k - 1), "EXEMPLAR_SWAP": False}, nv2),
-            ]
-        view_parts = [[] for _ in sub_rows]
-        for v_i, v_cfg, nv in view_specs:
-            if nv <= 0:
+        rag_cfg_v4 = {**cfg, "_ACTIVE_RAG_VIEW": True, "EXEMPLAR_SWAP": False}
+        rag_hit_mask = [
+            bool(cfg.get("MBR_RAG_VIEW", False) and n_req >= 4 and callable(sgp_fn) and sgp_fn(eval_rows[idx], rag_cfg_v4))
+            for idx in g_idxs
+        ]
+        for has_v4 in (False, True):
+            sub_g_idxs = [idx for idx, hm in zip(g_idxs, rag_hit_mask) if hm == has_v4]
+            if not sub_g_idxs:
                 continue
-            enc_v = [encode_prompt_ids(r, v_cfg) for r in sub_rows]
-            part_v = _sample_single_view(sub_rows, v_cfg, nv, seed_offset=(100 * (v_i + 1)), encoded_override=enc_v)
-            for r_i, pv in enumerate(part_v):
-                view_parts[r_i].extend(pv)
-        print(f"Multi-view MBR sampled {len(sub_rows)} '{lg_mv}' rows across 3 prompt views (normal/swap/top1 counts={[nv0, nv1, nv2]})", flush=True)
-        for idx, ss in zip(g_idxs, view_parts):
-            sampled_raw[idx] = ss
+            sub_rows = [eval_rows[idx] for idx in sub_g_idxs]
+            base_k = int(cfg.get("EXEMPLAR_K", 2))
+            nv_rag = min(2, max(1, n_req // 4)) if has_v4 else 0
+            rem_n = n_req - nv_rag
+            nv0 = (rem_n + 2) // 3 if rem_n >= 3 else 1
+            nv1 = (rem_n + 1) // 3 if rem_n >= 3 else max(0, rem_n - nv0)
+            nv2 = max(0, rem_n - nv0 - nv1)
+            if len(k_views_cfg) >= 3:
+                view_specs = [
+                    (0, {**cfg, "EXEMPLAR_K": int(k_views_cfg[0]), "EXEMPLAR_SWAP": False}, nv0),
+                    (1, {**cfg, "EXEMPLAR_K": int(k_views_cfg[1]), "EXEMPLAR_SWAP": False}, nv1),
+                    (2, {**cfg, "EXEMPLAR_K": int(k_views_cfg[2]), "EXEMPLAR_SWAP": False}, nv2),
+                ]
+            else:
+                view_specs = [
+                    (0, {**cfg, "EXEMPLAR_SWAP": False}, nv0),
+                    (1, {**cfg, "EXEMPLAR_K": max(2, base_k), "EXEMPLAR_SWAP": True}, nv1),
+                    (2, {**cfg, "EXEMPLAR_K": max(0, base_k - 1), "EXEMPLAR_SWAP": False}, nv2),
+                ]
+            if nv_rag > 0:
+                view_specs.append((3, rag_cfg_v4, nv_rag))
+            view_parts = [[] for _ in sub_rows]
+            for v_i, v_cfg, nv in view_specs:
+                if nv <= 0:
+                    continue
+                enc_v = [encode_prompt_ids(r, v_cfg) for r in sub_rows]
+                part_v = _sample_single_view(sub_rows, v_cfg, nv, seed_offset=(100 * (v_i + 1)), encoded_override=enc_v)
+                for r_i, pv in enumerate(part_v):
+                    view_parts[r_i].extend(pv)
+            v_lbl = f"4 views (normal/swap/top1/gated_rag={[nv0, nv1, nv2, nv_rag]})" if has_v4 else f"3 prompt views (normal/swap/top1 counts={[nv0, nv1, nv2]})"
+            print(f"Multi-view MBR sampled {len(sub_rows)} '{lg_mv}' rows across {v_lbl}", flush=True)
+            for idx, ss in zip(sub_g_idxs, view_parts):
+                sampled_raw[idx] = ss
 
     cand_lists = [
         [g] + [_clean_one(s, r) for s in ss]
-        for r, g, ss in zip(rows, greedy_clean, sampled_raw)
+        for r, g, ss in zip(eval_rows, greedy_clean, sampled_raw)
     ]
 
     if cfg["DECODE_MODE"] == "mbr_token":
@@ -3283,16 +4619,86 @@ def predict_split(rows, cfg):
             chosen.append(cands[int(np.argmax(scores))])
         return chosen, cand_lists
 
+    if cfg.get("MBR_GEN_SYNTH", False):
+        t_gm0 = time.time()
+        synth_idxs, synth_rows, synth_prompts = [], [], []
+        for lg in sorted({r["lang"] for r in eval_rows}):
+            lg_elig = [
+                idx for idx, r in enumerate(eval_rows)
+                if r["lang"] == lg
+                and r.get("category") != "names"
+                and len(cand_lists[idx]) >= 3
+                and float(np.median([len(unicode_word_tokens(c)) for c in cand_lists[idx]])) >= 13.0
+            ]
+            if not lg_elig:
+                continue
+            draft_lists = _rank_diverse_drafts_lang(
+                [cand_lists[idx] for idx in lg_elig],
+                [eval_rows[idx] for idx in lg_elig],
+                lg,
+                cfg,
+            )
+            for idx, d_list in zip(lg_elig, draft_lists):
+                if len(d_list) >= 2:
+                    eval_rows[idx]["_n_orig_cands"] = len(cand_lists[idx])
+                    synth_idxs.append(idx)
+                    synth_rows.append({**eval_rows[idx], "_no_eos": True})
+                    synth_prompts.append(_build_genmbr_synth_prompt_ids(eval_rows[idx], d_list, cfg))
+        if synth_rows:
+            gen_temps = [float(t) for t in (cfg.get("MBR_GEN_TEMPS") or [0.30, 0.55])]
+            for t_i, t_syn in enumerate(gen_temps):
+                torch.manual_seed(cfg["SEED"] + 9100 + t_i)
+                mp_syn = 0.08 if t_syn >= 0.45 else 0.0
+                raw_syn = generate_all(
+                    synth_rows,
+                    {**cfg, "EOS_MIN_WORDS_BY_REGION": {}, "EOS_MIN_NEW_TOKENS_BY_REGION": {}},
+                    n_samples=1,
+                    temp_override=max(0.05, t_syn),
+                    min_p_override=mp_syn,
+                    encoded_override=synth_prompts,
+                )
+                for idx, rs_list in zip(synth_idxs, raw_syn):
+                    s_txt = rs_list[0] if isinstance(rs_list, list) else rs_list
+                    cand_lists[idx].append(_clean_one(s_txt, eval_rows[idx]))
+            print(f"[M7 Pareto-Safe GenMBR] Synthesized {len(gen_temps)} fused drafts for {len(synth_rows)}/{len(eval_rows)} multi-fact queries in {time.time()-t_gm0:.1f}s", flush=True)
+
     t_mbr = time.time()
     chosen = list(greedy_clean)
-    for lg in sorted({r["lang"] for r in rows}):
-        lg_indices = [idx for idx, r in enumerate(rows) if r["lang"] == lg]
+    chosen_v2 = list(greedy_clean) if cfg.get("MBR_GEN_SYNTH", False) else None
+    for lg in sorted({r["lang"] for r in eval_rows}):
+        lg_indices = [idx for idx, r in enumerate(eval_rows) if r["lang"] == lg]
         lg_cands = [cand_lists[idx] for idx in lg_indices]
-        lg_rows = [rows[idx] for idx in lg_indices]
+        lg_rows = [eval_rows[idx] for idx in lg_indices]
         lg_sel = cultura_mbr_select_lang(lg_cands, lg_rows, lg, cfg)
         for idx, ans in zip(lg_indices, lg_sel):
             chosen[idx] = ans
-    print(f"Vectorized Layer-9 CULTURA-MBR ({cfg.get('MBR_UTILITY_MODE', 'raw')}) selected {len(rows)} answers in {time.time()-t_mbr:.1f}s", flush=True)
+        if chosen_v2 is not None:
+            lg_orig_cands = [cand_lists[idx][: int(eval_rows[idx].get("_n_orig_cands", len(cand_lists[idx])))] for idx in lg_indices]
+            lg_orig_rows = [{k: v for k, v in eval_rows[idx].items() if k != "_n_orig_cands"} for idx in lg_indices]
+            lg_sel_v2 = cultura_mbr_select_lang(lg_orig_cands, lg_orig_rows, lg, cfg)
+            for idx, ans_v2 in zip(lg_indices, lg_sel_v2):
+                chosen_v2[idx] = ans_v2
+    n_elig, n_syn_win = 0, 0
+    if cfg.get("MBR_GEN_SYNTH", False):
+        n_elig = sum(1 for r in eval_rows if "_n_orig_cands" in r)
+        n_syn_win = sum(
+            1
+            for r, ch, cl in zip(eval_rows, chosen, cand_lists)
+            if "_n_orig_cands" in r and ch in cl[r["_n_orig_cands"] :] and ch not in cl[: r["_n_orig_cands"]]
+        )
+        print(
+            f"[M7 Pareto-Safe GenMBR] Synthesis strictly beat all individual samples on {n_syn_win}/{max(1, n_elig)} "
+            f"eligible queries ({100.0 * n_syn_win / max(1, n_elig):.1f}% eligible, {100.0 * n_syn_win / max(1, len(eval_rows)):.1f}% overall)",
+            flush=True,
+        )
+    globals()["LAST_PREDICT_META"] = {
+        "n_orig_cands": [int(r.get("_n_orig_cands", len(cl))) for r, cl in zip(eval_rows, cand_lists)],
+        "short_intent": [bool(r.get("_short_intent", False)) for r in eval_rows],
+        "chosen_mbr_v2": chosen_v2,
+        "n_elig": int(n_elig),
+        "n_syn_win": int(n_syn_win),
+    }
+    print(f"Vectorized Layer-9 CULTURA-MBR ({cfg.get('MBR_UTILITY_MODE', 'raw')}) selected {len(eval_rows)} answers in {time.time()-t_mbr:.1f}s", flush=True)
     return chosen, cand_lists
 
 
@@ -3321,19 +4727,18 @@ def build_lang_bertscorer(lang, batch_size=32):
                  chunk = keep[st : st + batch_size]
                  ec = etok([cs[i] for i in chunk], padding=True, truncation=True, max_length=512, return_tensors="pt").to("cuda")
                  er = etok([rs[i] for i in chunk], padding=True, truncation=True, max_length=512, return_tensors="pt").to("cuda")
-                 hc = F.normalize(emdl(**ec, output_hidden_states=True).hidden_states[layer], dim=-1)
-                 hr = F.normalize(emdl(**er, output_hidden_states=True).hidden_states[layer], dim=-1)
+                 hc = F.normalize(emdl(**ec, output_hidden_states=True).hidden_states[layer].float(), dim=-1)
+                 hr = F.normalize(emdl(**er, output_hidden_states=True).hidden_states[layer].float(), dim=-1)
                  for b_i, orig_i in enumerate(chunk):
                      lc = int(ec["attention_mask"][b_i].sum().item())
                      lr = int(er["attention_mask"][b_i].sum().item())
-                     # Bỏ [CLS] đầu và [SEP] cuối giống hệt bert_score
-                     vc = hc[b_i, 1 : max(2, lc - 1)]
-                     vr = hr[b_i, 1 : max(2, lr - 1)]
-                     sim = vc @ vr.T
-                     p = float(sim.max(dim=1).values.mean().item())
-                     r = float(sim.max(dim=0).values.mean().item())
-                     f = (2 * p * r / (p + r)) if (p + r) > 0 else 0.0
-                     P_all[orig_i], R_all[orig_i], F_all[orig_i] = p, r, f
+                     if lc > 2 and lr > 2:
+                         # Khớp chính xác Tiiiger/bert_score (idf=False): max-pool trên toàn bộ 0:l (gồm [CLS]/[SEP]), trung bình trên token nội dung 1:l-1
+                         sim = hc[b_i, :lc] @ hr[b_i, :lr].T
+                         p = float(sim[1 : lc - 1, :].max(dim=1).values.mean().item())
+                         r = float(sim[:, 1 : lr - 1].max(dim=0).values.mean().item())
+                         f = (2.0 * p * r / (p + r)) if (p + r) > 0 else 0.0
+                         P_all[orig_i], R_all[orig_i], F_all[orig_i] = p, r, f
             return P_all, R_all, F_all
 
         return _pure_layer9
@@ -3381,8 +4786,9 @@ def run_synth_as_bridge_export(cfg):
     global REPLICAS, PRELOADED_SYNTH_ADAPTER_STATE
     t_s0 = time.time()
     by_cat_src = defaultdict(list)
+    allowed_as_src = set(cfg.get("SYNTH_AS_SOURCES") or ["hi", "bn"])
     for r in train_all:
-        if r.get("lang") not in ("hi", "bn") or r.get("region") != "in":
+        if r.get("lang") not in allowed_as_src or r.get("region") != "in":
             continue
         q_txt, a_txt = str(r.get("question") or "").strip(), str(r.get("answer") or "").strip()
         if not (script_ok(q_txt, r["lang"]) and script_ok(a_txt, r["lang"])):
@@ -3558,6 +4964,127 @@ def run_synth_as_bridge_export(cfg):
 
 if CFG.get("SYNTH_EXPORT_MODE", False):
     run_synth_as_bridge_export(CFG)
+
+
+def run_distill_31b_train_export(cfg):
+    '''Track B (M3b): Chưng cất đồng thuận Teacher (vd. Gemma-4-31B W4-X3) KHÓA CỨNG 100% TRÊN TẬP TRAIN + kiểm định Layer-9 BERTScore vs gold train.'''
+    t_d0 = time.time()
+    holdout_ids = {r["id"] for r in dev_all} | {r["id"] for r in dev_test_all}
+    by_slice_tr = defaultdict(list)
+    for r in train_all:
+        assert r["id"] not in holdout_ids, f"FATAL: train_all chứa holdout ID {r['id']}!"
+        rr = dict(r)
+        if rr["lang"] == "as":
+            rr["question"] = rr["question"].replace("\u09b0", "\u09f0")
+            rr["answer"] = rr["answer"].replace("\u09b0", "\u09f0")
+        nw = len(unicode_word_tokens(rr["answer"]))
+        if script_ok(rr["question"], rr["lang"]) and (script_ok(rr["answer"], rr["lang"]) or rr.get("category") == "names") and 4 <= nw <= 100:
+            by_slice_tr[f"{rr['lang']}_{rr['region']}"].append(rr)
+
+    rng_d = random.Random(cfg["SEED"] + 5150)
+    for grp in by_slice_tr.values():
+        rng_d.shuffle(grp)
+    if cfg["RUN_MODE"] == "smoke":
+        sel_rows = [r for sk in sorted(by_slice_tr) for r in by_slice_tr[sk][:4]]
+        as_k = 2
+    else:
+        cap_tot = int(cfg.get("DISTILL_MAX_ITEMS", 8600))
+        as_list = list(by_slice_tr.get("as_in", []))
+        rem_cap = max(500, cap_tot - len(as_list))
+        slice_quotas = {"hi_in": 0.28, "bn_bd": 0.24, "bn_in": 0.18, "en_bd": 0.16, "en_qa": 0.14}
+        sel_rows = list(as_list)
+        for sk, frac in slice_quotas.items():
+            grp = by_slice_tr.get(sk, [])
+            take_n = min(len(grp), int(round(rem_cap * frac)))
+            sel_rows.extend(grp[:take_n])
+        as_k = max(1, int(cfg.get("DISTILL_AS_K", 3)))
+
+    assert all(r["id"] not in holdout_ids for r in sel_rows), "FATAL LEAKAGE GUARD!"
+    print(f"[Track B M3b DISTILL_EXPORT] Generating Teacher answers strictly on {len(sel_rows)} train rows (as_K={as_k}, 0 holdout IDs)...", flush=True)
+
+    greedy_t = generate_all(sel_rows, cfg, n_samples=0)
+    cands_t = [[clean_answer(g, r["lang"], row=r, cfg=cfg)] for r, g in zip(sel_rows, greedy_t)]
+    if as_k >= 2:
+        as_idxs = [i for i, r in enumerate(sel_rows) if r["lang"] == "as"]
+        if as_idxs:
+            as_sub = [sel_rows[i] for i in as_idxs]
+            torch.manual_seed(cfg["SEED"] + 3131)
+            as_extra = generate_all(as_sub, cfg, n_samples=(as_k - 1), temp_override=0.65, min_p_override=0.07)
+            for idx, ex_l in zip(as_idxs, as_extra):
+                cands_t[idx].extend([clean_answer(x, "as", row=sel_rows[idx], cfg=cfg) for x in ex_l])
+
+    _digit_tr = str.maketrans("০১২৩৪৫৬৭৮৯०१२३४५६७८९", "01234567890123456789")
+    _nums = lambda s: set(re.findall(r"\d+", str(s or "").translate(_digit_tr)))
+    min_f1 = float(cfg.get("DISTILL_MIN_BS_F1", 0.62))
+    min_r = float(cfg.get("DISTILL_MIN_BS_R", 0.64))
+    accepted = []
+    stats_by_lg = Counter()
+
+    for lg in sorted({r["lang"] for r in sel_rows}):
+        idxs = [i for i, r in enumerate(sel_rows) if r["lang"] == lg]
+        sc_fn = build_lang_bertscorer(lg, batch_size=cfg["SCORER_BATCH_SIZE"])
+        hyps_f, refs_f, offs = [], [], []
+        for idx in idxs:
+            st_o = len(hyps_f)
+            for c in cands_t[idx]:
+                hyps_f.append(c)
+                refs_f.append(sel_rows[idx]["answer"])
+            offs.append((st_o, len(hyps_f)))
+        P_f, R_f, F_f = sc_fn(hyps_f, refs_f)
+        del sc_fn
+        gc.collect()
+        torch.cuda.empty_cache()
+
+        for idx, (s0, s1) in zip(idxs, offs):
+            r = sel_rows[idx]
+            cs = cands_t[idx]
+            fs, rs = F_f[s0:s1], R_f[s0:s1]
+            gw = len(unicode_word_tokens(r["answer"]))
+            g_nums = _nums(r["answer"]) if gw <= 18 else set()
+            best_j, best_sc = -1, -1.0
+            for j, c in enumerate(cs):
+                if not script_ok(c, lg) or _rep3(c) >= 0.25 or c == NON_EMPTY_FALLBACK[lg]:
+                    continue
+                if fs[j] < min_f1 or rs[j] < min_r:
+                    continue
+                if g_nums and not (g_nums <= _nums(c)):
+                    continue
+                pw = len(unicode_word_tokens(c))
+                if gw <= 14 and pw > max(26, int(1.85 * gw)):
+                    continue
+                sc_j = 0.60 * float(fs[j]) + 0.40 * float(rs[j])
+                if sc_j > best_sc:
+                    best_sc = sc_j
+                    best_j = j
+            if best_j >= 0:
+                accepted.append(
+                    {
+                        "id": r["id"],
+                        "lang": lg,
+                        "region": r["region"],
+                        "category": r["category"],
+                        "answer": cs[best_j],
+                        "teacher_bs_f1": round(float(fs[best_j]), 4),
+                        "teacher_bs_r": round(float(rs[best_j]), 4),
+                    }
+                )
+                stats_by_lg[lg] += 1
+
+    out_dir = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path(cfg["OUTPUT_ROOT"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_p = out_dir / "train_distill_31b.jsonl"
+    with open(out_p, "w", encoding="utf-8") as fd:
+        for it in accepted:
+            fd.write(json.dumps(it, ensure_ascii=False) + "\n")
+    print(
+        f"[Track B M3b DISTILL_EXPORT] Wrote {len(accepted)}/{len(sel_rows)} Layer-9 gold-verified train targets "
+        f"(by_lang={dict(stats_by_lg)}) to {out_p} in {(time.time()-t_d0)/60:.1f}m",
+        flush=True,
+    )
+
+
+if CFG.get("DISTILL_EXPORT_MODE", False):
+    run_distill_31b_train_export(CFG)
 
 
 def _simpo_gold_len_ok(r):
@@ -3796,6 +5323,582 @@ if CFG["TRAIN"] and CFG["TRAIN_STAGE"] == "simpo_bc":
     unwrap_and_fold_lora(model)
     HAS_LORA_WEIGHTS = False
     REPLICAS = None
+
+
+def token_logps_on(m, ids, lab, att):
+    '''Trả về log-prob từng token đáp án (B, L-1) và mặt nạ (tgt != -100) cho HC-Dr. GRPO mà không cấp phát bảng (B, L, V).'''
+    decoder = _get_text_backbone(m)
+    if decoder is not None and m.get_output_embeddings() is not None:
+        h = decoder(input_ids=ids, attention_mask=att, use_cache=False)[0]
+        tgt = lab[:, 1:]
+        mask = tgt != -100
+        logits = _apply_lm_head(m, h[:, :-1][mask])
+        nll = F.cross_entropy(logits, tgt[mask], reduction="none")
+        tok_lp = torch.zeros_like(tgt, dtype=torch.float32)
+        tok_lp[mask] = -nll
+        return tok_lp, mask
+    out = m(input_ids=ids, attention_mask=att, use_cache=False).logits[:, :-1].float()
+    tgt = lab[:, 1:]
+    mask = tgt != -100
+    tok_lp = torch.zeros_like(tgt, dtype=torch.float32)
+    tok_lp[mask] = -F.cross_entropy(out[mask], tgt[mask], reduction="none")
+    return tok_lp, mask
+
+
+@torch.no_grad()
+def _score_hcdr_grpo_groups_lang(rows_lg, cands_grid_lg, lang, cfg):
+    '''Tính thưởng lai HC-Dr. GRPO = (1 - w_c) * R_gold_L9 + w_c * R_consensus_L9 - pen_bloat (không chia std, chống thiên lệch câu dài).'''
+    w_cons = float(cfg.get("GRPO_CONS_WEIGHT", 0.30))
+    fb_str = NON_EMPTY_FALLBACK[lang]
+    repo, layer, norm_bn = OFFICIAL_ENCODERS[lang]
+    _sc_obj = None
+    _dev_e = "cuda" if torch.cuda.is_available() else "cpu"
+    try:
+        from scorer.bertscore import get_scorer
+        _sc_obj = get_scorer(lang=lang, batch_size=cfg["SCORER_BATCH_SIZE"], device=_dev_e)
+        etok, emdl = _sc_obj._scorer._tokenizer, _sc_obj._scorer._model.eval()
+    except Exception:
+        from transformers import AutoModel, AutoTokenizer as _AT
+        local_root = os.environ.get("BLP27_MODEL_DIR")
+        mpath = str(Path(local_root) / repo) if local_root and (Path(local_root) / repo / "config.json").exists() else repo
+        etok = _AT.from_pretrained(mpath)
+        emdl = AutoModel.from_pretrained(mpath).to(_dev_e).eval()
+
+    uniq_map, uniq_texts = {}, []
+    def _reg_txt(t):
+        s = _BN_NORM(t.strip()) if (norm_bn and _BN_NORM and t.strip()) else t.strip()
+        if not s:
+            return -1
+        if s not in uniq_map:
+            uniq_map[s] = len(uniq_texts)
+            uniq_texts.append(s)
+        return uniq_map[s]
+
+    gold_uids = [_reg_txt(r["answer"]) for r in rows_lg]
+    cand_uids = [[_reg_txt(c) for c in cs] for cs in cands_grid_lg]
+
+    emb_cache = [None] * len(uniq_texts)
+    bsz = max(64, cfg["SCORER_BATCH_SIZE"] * 2)
+    order = sorted(range(len(uniq_texts)), key=lambda i: len(uniq_texts[i]))
+    for st in range(0, len(order), bsz):
+        idx_chunk = order[st : st + bsz]
+        enc = etok([uniq_texts[i] for i in idx_chunk], padding=True, truncation=True, max_length=512, return_tensors="pt").to(_dev_e)
+        h9 = F.normalize(emdl(**enc, output_hidden_states=True).hidden_states[layer].float(), dim=-1)
+        lens = enc["attention_mask"].sum(dim=-1).tolist()
+        for b_i, u_idx in enumerate(idx_chunk):
+            lc = int(lens[b_i])
+            emb_cache[u_idx] = h9[b_i, :lc].to(torch.float16) if lc > 2 else None
+        del enc, h9
+
+    adv_out = []
+    for r, cs, g_uid, c_uids in zip(rows_lg, cands_grid_lg, gold_uids, cand_uids):
+        G = len(cs)
+        g_emb = emb_cache[g_uid] if g_uid >= 0 else None
+        if g_emb is None or G < 2:
+            adv_out.append([0.0] * G)
+            continue
+        all_uids = [g_uid] + list(c_uids)
+        valid = [u >= 0 and emb_cache[u] is not None for u in all_uids]
+        L_max = max(emb_cache[u].size(0) for u, ok in zip(all_uids, valid) if ok)
+        d = g_emb.size(1)
+        pad_e = torch.zeros((G + 1, L_max, d), device=_dev_e, dtype=torch.float16)
+        valid_mask = torch.zeros((G + 1, L_max), device=_dev_e, dtype=torch.bool)
+        content_mask = torch.zeros((G + 1, L_max), device=_dev_e, dtype=torch.bool)
+        for a, (u, ok) in enumerate(zip(all_uids, valid)):
+            if ok:
+                t = emb_cache[u]
+                L_a = t.size(0)
+                pad_e[a, :L_a] = t
+                valid_mask[a, :L_a] = True
+                content_mask[a, 1 : L_a - 1] = True
+        sim = torch.einsum("ald,bmd->ablm", pad_e, pad_e).float()
+        sim.masked_fill_(~valid_mask.unsqueeze(0).unsqueeze(2), -1e9)
+        max_sim = sim.max(dim=-1).values * content_mask.unsqueeze(1)
+        P_all = max_sim.sum(dim=-1) / content_mask.sum(dim=-1).clamp(min=1).unsqueeze(1)
+        v_mask = torch.tensor(valid, device=_dev_e)
+        P_all = P_all * (v_mask.unsqueeze(1) & v_mask.unsqueeze(0))
+        R_all = P_all.T
+        F1_all = torch.where((P_all + R_all) > 0, 2.0 * P_all * R_all / (P_all + R_all).clamp(min=1e-8), torch.zeros_like(P_all))
+
+        gw = max(6, len(unicode_word_tokens(r["answer"])))
+        reg_key_gr = f"{lang}_{r['region']}"
+        is_short = (gw <= 15) or (r.get("category") == "names") or (reg_key_gr == "bn_in")
+        c_valid = [
+            valid[k_i + 1] and script_ok(cs[k_i], lang) and (cs[k_i].strip() != fb_str) and (_rep3(cs[k_i]) < 0.30)
+            for k_i in range(G)
+        ]
+        rewards = []
+        for k_i, c in enumerate(cs):
+            if not c_valid[k_i]:
+                rewards.append(0.0)
+                continue
+            p_g = float(P_all[k_i + 1, 0].item())
+            r_g = float(R_all[k_i + 1, 0].item())
+            f_g = float(F1_all[k_i + 1, 0].item())
+            if is_short:
+                r_ver = 0.75 * f_g + 0.25 * p_g
+            elif reg_key_gr in ("en_qa", "en_bd"):
+                r_ver = 0.80 * f_g + 0.20 * p_g
+            else:
+                r_ver = 0.80 * f_g + 0.20 * r_g
+            peers = [float(F1_all[k_i + 1, j_i + 1].item()) for j_i in range(G) if j_i != k_i and c_valid[j_i]]
+            r_cons = (sum(peers) / len(peers)) if peers else f_g
+            pw = len(unicode_word_tokens(c))
+            pen_len = 0.25 * max(0.0, (pw / float(gw)) - 1.22) + 0.12 * max(0.0, 0.50 - (pw / float(gw)))
+            rw = (1.0 - w_cons) * r_ver + w_cons * r_cons - pen_len - 0.20 * _rep3(c)
+            rewards.append(float(rw))
+        if (max(rewards) - min(rewards)) < 0.015:
+            adv_out.append([0.0] * G)
+        else:
+            r_mean = sum(rewards) / float(G)
+            # Dr. GRPO (Liu et al. 2025, arXiv:2503.20783): KHÔNG chia cho std(R)
+            adv_out.append([rw - r_mean for rw in rewards])
+
+    _sc_obj = None
+    del emdl, emb_cache
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return adv_out
+
+
+GRPO_REGION_QUOTAS = {
+    "hi_in": 0.30,
+    "as_in": 0.22,
+    "en_qa": 0.17,
+    "bn_in": 0.14,
+    "bn_bd": 0.12,
+    "en_bd": 0.05,
+}
+GRPO_LEN_BUCKET_MIX = {"short": 0.15, "mid": 0.35, "long": 0.50}
+GRPO_TIER1_CATEGORIES = frozenset({"sports", "animals", "general", "religion", "weather", "events", "travel", "geography"})
+
+
+def _grpo_len_bucket(nw):
+    if nw <= 12:
+        return "short"
+    if nw <= 25:
+        return "mid"
+    return "long"
+
+
+def _grpo_apportion_counts(total_n, weight_map, keys):
+    if total_n <= 0 or not keys:
+        return {k: 0 for k in keys}
+    w_sum = sum(max(0.0, float(weight_map.get(k, 0.0))) for k in keys)
+    if w_sum <= 0.0:
+        base, rem = divmod(total_n, len(keys))
+        return {k: base + (1 if i < rem else 0) for i, k in enumerate(keys)}
+    exact = {k: total_n * max(0.0, float(weight_map.get(k, 0.0))) / w_sum for k in keys}
+    floors = {k: int(math.floor(exact[k])) for k in keys}
+    rem = total_n - sum(floors.values())
+    if rem > 0:
+        order = sorted(keys, key=lambda k: (exact[k] - floors[k], float(weight_map.get(k, 0.0)), k), reverse=True)
+        for k in order[:rem]:
+            floors[k] += 1
+    return floors
+
+
+def _grpo_weighted_pick_no_replace(pool, k, rng_gr):
+    if k <= 0 or not pool:
+        return []
+    scored = []
+    for idx, r in enumerate(pool):
+        w = 1.6 if r.get("category") in GRPO_TIER1_CATEGORIES else 1.0
+        key = rng_gr.random() ** (1.0 / w)
+        scored.append((key, idx, r))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [x[2] for x in scored[:k]]
+
+
+def _sample_hcdr_grpo_stage_prompts(by_reg_gr, prompts_per_st, used_gr_ids, rng_gr, cfg, stage_idx=1, n_stages=2):
+    raw_quotas = dict(cfg.get("GRPO_REGION_QUOTAS") or GRPO_REGION_QUOTAS)
+    active_regs = [rk for rk, qv in raw_quotas.items() if float(qv) > 0.0 and len(by_reg_gr.get(rk, ())) > 0]
+    if not active_regs:
+        active_regs = sorted(rk for rk, pool in by_reg_gr.items() if pool)
+    reg_targets = _grpo_apportion_counts(int(prompts_per_st), raw_quotas, active_regs)
+
+    st_pool = []
+    reg_counts = {}
+    bucket_counts = {"short": 0, "mid": 0, "long": 0}
+    reused_by_reg = {}
+    b_keys = ("short", "mid", "long")
+
+    for rk in active_regs:
+        n_reg = reg_targets.get(rk, 0)
+        reg_pool = by_reg_gr.get(rk, [])
+        if n_reg <= 0 or not reg_pool:
+            reg_counts[rk] = 0
+            continue
+        unused_rk = [r for r in reg_pool if r["id"] not in used_gr_ids]
+        unused_by_b = {"short": [], "mid": [], "long": []}
+        for r in unused_rk:
+            unused_by_b[_grpo_len_bucket(len(unicode_word_tokens(r["answer"])))].append(r)
+
+        b_targets = _grpo_apportion_counts(n_reg, GRPO_LEN_BUCKET_MIX, b_keys)
+        picked_rk = []
+        picked_rk_ids = set()
+        got_by_b = {"short": 0, "mid": 0, "long": 0}
+        for bk in b_keys:
+            want_b = b_targets[bk]
+            got_b = _grpo_weighted_pick_no_replace(unused_by_b[bk], min(want_b, len(unused_by_b[bk])), rng_gr)
+            picked_rk.extend(got_b)
+            picked_rk_ids.update(r["id"] for r in got_b)
+            got_by_b[bk] += len(got_b)
+
+        deficit = n_reg - len(picked_rk)
+        if deficit > 0:
+            rem_unused = [r for r in unused_rk if r["id"] not in picked_rk_ids]
+            if rem_unused:
+                topup_u = _grpo_weighted_pick_no_replace(rem_unused, min(deficit, len(rem_unused)), rng_gr)
+                picked_rk.extend(topup_u)
+                picked_rk_ids.update(r["id"] for r in topup_u)
+                for r in topup_u:
+                    got_by_b[_grpo_len_bucket(len(unicode_word_tokens(r["answer"])))] += 1
+                deficit = n_reg - len(picked_rk)
+
+        if deficit > 0:
+            used_pool_rk = [r for r in reg_pool if r["id"] not in picked_rk_ids]
+            if used_pool_rk:
+                reused_cnt = 0
+                used_by_b = {"short": [], "mid": [], "long": []}
+                for r in used_pool_rk:
+                    used_by_b[_grpo_len_bucket(len(unicode_word_tokens(r["answer"])))].append(r)
+                for bk in b_keys:
+                    if deficit <= 0:
+                        break
+                    need_b = min(deficit, max(0, b_targets[bk] - got_by_b[bk]))
+                    if need_b > 0 and used_by_b[bk]:
+                        fb_b = _grpo_weighted_pick_no_replace(used_by_b[bk], min(need_b, len(used_by_b[bk])), rng_gr)
+                        picked_rk.extend(fb_b)
+                        picked_rk_ids.update(r["id"] for r in fb_b)
+                        reused_cnt += len(fb_b)
+                        deficit = n_reg - len(picked_rk)
+                if deficit > 0:
+                    rem_used = [r for r in used_pool_rk if r["id"] not in picked_rk_ids]
+                    if rem_used:
+                        fb_rem = _grpo_weighted_pick_no_replace(rem_used, min(deficit, len(rem_used)), rng_gr)
+                        picked_rk.extend(fb_rem)
+                        picked_rk_ids.update(r["id"] for r in fb_rem)
+                        reused_cnt += len(fb_rem)
+                if reused_cnt > 0:
+                    reused_by_reg[rk] = reused_cnt
+
+        used_gr_ids.update(r["id"] for r in picked_rk)
+        reg_counts[rk] = len(picked_rk)
+        for r in picked_rk:
+            bucket_counts[_grpo_len_bucket(len(unicode_word_tokens(r["answer"])))] += 1
+        st_pool.extend(picked_rk)
+
+    rng_gr.shuffle(st_pool)
+    print(
+        f"[M6 HC-Dr. GRPO Stage {stage_idx}/{n_stages}] Stratified disjoint sample n={len(st_pool)}/{prompts_per_st} | "
+        f"by_region={reg_counts} | by_len_bucket={bucket_counts} | fallback_reused={reused_by_reg or 0}",
+        flush=True,
+    )
+    return st_pool
+
+
+GRPO_PRECOMPUTED_DEV = None
+
+if CFG["TRAIN"] and CFG["TRAIN_STAGE"] == "hc_dr_grpo":
+    t_grpo0 = time.time()
+    rng_gr = random.Random(CFG["SEED"] + 2602)
+    seen_gr_ids = set()
+    by_lg_gr = defaultdict(list)
+    by_reg_gr = defaultdict(list)
+    for r in train_rows:
+        if r["id"] in seen_gr_ids:
+            continue
+        seen_gr_ids.add(r["id"])
+        nw = len(unicode_word_tokens(r["answer"]))
+        if script_ok(r["question"], r["lang"]) and (script_ok(r["answer"], r["lang"]) or r.get("category") == "names") and 5 <= nw <= 65:
+            by_lg_gr[r["lang"]].append(r)
+            by_reg_gr[f"{r['lang']}_{r['region']}"].append(r)
+
+    n_stages = 1 if CFG["RUN_MODE"] == "smoke" else int(CFG.get("GRPO_STAGES", 2))
+    prompts_per_st = 12 if CFG["RUN_MODE"] == "smoke" else int(CFG.get("GRPO_PROMPTS_PER_STAGE", 1400))
+    G_grp = 4 if CFG["RUN_MODE"] == "smoke" else int(CFG.get("GRPO_G", 8))
+    clip_eps = float(CFG.get("GRPO_CLIP_EPS", 0.20))
+    beta_kl = float(CFG.get("GRPO_KL_BETA", 0.04))
+    max_kl_stop = float(CFG.get("GRPO_MAX_KL", 0.18))
+    L_norm_const = float(CFG.get("GRPO_L_NORM", 64.0))
+
+    seq_bsz = max(2, min(8, CFG["MICRO_TOKENS"] // 1024))
+    grad_acc = max(1, (G_grp * 4) // seq_bsz)
+    est_steps_per_st = max(1, math.ceil((prompts_per_st * G_grp) / (seq_bsz * grad_acc)))
+    tot_grpo_steps = est_steps_per_st * n_stages
+    if CFG["RUN_MODE"] == "smoke":
+        tot_grpo_steps = min(tot_grpo_steps, CFG["SMOKE_MAX_STEPS"])
+
+    optimizer = torch.optim.AdamW(lora_params, lr=CFG["LEARNING_RATE"], weight_decay=CFG["WEIGHT_DECAY"])
+    warmup_g = max(1, int(tot_grpo_steps * 0.08))
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        optimizer,
+        lambda s: min(1.0, (s + 1) / warmup_g) * 0.5 * (1.0 + math.cos(math.pi * min(1.0, s / max(1, tot_grpo_steps)))),
+    )
+
+    global_g_step = 0
+    early_stopped_kl = False
+    used_gr_ids = set()
+
+    for st_i in range(1, n_stages + 1):
+        if early_stopped_kl or global_g_step >= tot_grpo_steps:
+            break
+        if CFG["RUN_MODE"] == "smoke":
+            st_pool = [r for lg in CFG["LANGS"] for r in by_lg_gr[lg][:3]]
+        else:
+            st_pool = _sample_hcdr_grpo_stage_prompts(
+                by_reg_gr, prompts_per_st, used_gr_ids, rng_gr, CFG, stage_idx=st_i, n_stages=n_stages
+            )
+
+        print(f"[M6 HC-Dr. GRPO Stage {st_i}/{n_stages}] Sampling G={G_grp} rollouts for {len(st_pool)} prompts...", flush=True)
+        model.eval()
+        _set_model_use_cache(model, True)
+        try:
+            model.gradient_checkpointing_disable()
+        except Exception:
+            pass
+        _gr_bak = temp_fold_lora_for_inference(model)
+        HAS_LORA_WEIGHTS = False
+        REPLICAS = None
+        torch.manual_seed(CFG["SEED"] + 2600 + st_i * 37)
+        gen_cfg_gr = {**CFG, "EOS_MIN_WORDS_BY_REGION": {}, "EOS_MIN_NEW_TOKENS_BY_REGION": {}, "SA_RETROBUST_PROB": 0.0}
+        raw_rollouts = generate_all(st_pool, gen_cfg_gr, n_samples=G_grp, temp_override=0.78, min_p_override=0.06)
+        restore_lora_after_inference(_gr_bak)
+        HAS_LORA_WEIGHTS = True
+        REPLICAS = None
+
+        clean_rollouts = [[clean_answer(t, r["lang"], row=r, cfg=CFG) for t in rl] for r, rl in zip(st_pool, raw_rollouts)]
+        adv_grid = [None] * len(st_pool)
+        for lg in sorted({r["lang"] for r in st_pool}):
+            idxs_l = [i for i, r in enumerate(st_pool) if r["lang"] == lg]
+            adv_l = _score_hcdr_grpo_groups_lang([st_pool[i] for i in idxs_l], [clean_rollouts[i] for i in idxs_l], lg, CFG)
+            for idx_orig, av in zip(idxs_l, adv_l):
+                adv_grid[idx_orig] = av
+
+        rollout_items = []
+        for r, cs, avs in zip(st_pool, clean_rollouts, adv_grid):
+            if not avs or all(abs(a) < 1e-6 for a in avs):
+                continue
+            p_ids = encode_prompt_ids(r, gen_cfg_gr, is_train=False)
+            for c_txt, adv_v in zip(cs, avs):
+                if abs(adv_v) < 1e-6:
+                    continue
+                t_ids = encode_target_ids(c_txt, CFG)
+                if len(t_ids) >= 2:
+                    rollout_items.append({"input_ids": p_ids + t_ids, "labels": [-100] * len(p_ids) + t_ids, "adv": float(adv_v)})
+
+        print(f"[M6 HC-Dr. GRPO Stage {st_i}] Active non-flat rollout sequences: {len(rollout_items)}", flush=True)
+        if not rollout_items:
+            continue
+
+        # Precompute exact pi_ref (via zero-VRAM bypass_lora=True -> W0=M5!) and pi_old token log-probs
+        model.eval()
+        _set_model_use_cache(model, False)
+        _lora_zero_now = all(float(m_l.lora_B.abs().max().item()) == 0.0 for m_l in model.modules() if isinstance(m_l, LoRALinear))
+        with torch.no_grad():
+            for c0 in range(0, len(rollout_items), seq_bsz):
+                ch = rollout_items[c0 : c0 + seq_bsz]
+                ids_c, lab_c, att_c = collate_on(ch, list(range(len(ch))), DEVICE)
+                set_lora_bypass(model, False)
+                lp_old_b, msk_b = token_logps_on(model, ids_c, lab_c, att_c)
+                if _lora_zero_now:
+                    lp_ref_b = lp_old_b
+                else:
+                    set_lora_bypass(model, True)
+                    lp_ref_b, _ = token_logps_on(model, ids_c, lab_c, att_c)
+                    set_lora_bypass(model, False)
+                for bi, item in enumerate(ch):
+                    n_valid = int(msk_b[bi].sum().item())
+                    item["lp_old"] = lp_old_b[bi, msk_b[bi]].detach().cpu()
+                    item["lp_ref"] = lp_ref_b[bi, msk_b[bi]].detach().cpu()
+                    item["n_tok"] = n_valid
+
+        rng_gr.shuffle(rollout_items)
+        model.train()
+        if CFG["GRADIENT_CHECKPOINTING"]:
+            try:
+                model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            except Exception:
+                pass
+
+        accum_g, st_loss_sum, st_kl_sum, st_batches = 0, 0.0, 0.0, 0
+        ema_kl_now, step_kl_acc, step_kl_n = None, 0.0, 0
+        optimizer.zero_grad(set_to_none=True)
+        for c0 in range(0, len(rollout_items), seq_bsz):
+            if global_g_step >= tot_grpo_steps:
+                break
+            ch = rollout_items[c0 : c0 + seq_bsz]
+            ids_c, lab_c, att_c = collate_on(ch, list(range(len(ch))), DEVICE)
+            lp_cur_b, msk_b = token_logps_on(model, ids_c, lab_c, att_c)
+            pg_terms, kl_terms, kl_tok_vals = [], [], []
+            for bi, item in enumerate(ch):
+                cur_v = lp_cur_b[bi, msk_b[bi]]
+                old_v = item["lp_old"].to(DEVICE)
+                ref_v = item["lp_ref"].to(DEVICE)
+                adv_t = float(item["adv"])
+                ratio = torch.exp((cur_v - old_v).clamp(-5.0, 5.0))
+                s1 = ratio * adv_t
+                s2 = torch.clamp(ratio, 1.0 - clip_eps, 1.0 + clip_eps) * adv_t
+                pg_i = -torch.minimum(s1, s2).sum() / L_norm_const
+                diff_ref = (ref_v - cur_v).clamp(-8.0, 8.0)
+                kl_vec = torch.exp(diff_ref) - diff_ref - 1.0
+                kl_i = kl_vec.sum() / L_norm_const
+                pg_terms.append(pg_i)
+                kl_terms.append(kl_i)
+                kl_tok_vals.append(float(kl_vec.detach().mean().item()) if kl_vec.numel() > 0 else 0.0)
+            loss_b = (torch.stack(pg_terms).mean() + beta_kl * torch.stack(kl_terms).mean()) / grad_acc
+            loss_b.backward()
+            mb_kl = sum(kl_tok_vals) / max(1, len(kl_tok_vals))
+            st_loss_sum += float(loss_b.detach().item()) * grad_acc
+            st_kl_sum += mb_kl
+            st_batches += 1
+            step_kl_acc += mb_kl
+            step_kl_n += 1
+            accum_g += 1
+            if accum_g >= grad_acc or (c0 + seq_bsz) >= len(rollout_items):
+                torch.nn.utils.clip_grad_norm_(lora_params, CFG["MAX_GRAD_NORM"])
+                optimizer.step()
+                sched.step()
+                optimizer.zero_grad(set_to_none=True)
+                cur_step_kl = step_kl_acc / max(1, step_kl_n)
+                ema_kl_now = cur_step_kl if ema_kl_now is None else (0.85 * ema_kl_now + 0.15 * cur_step_kl)
+                step_kl_acc, step_kl_n = 0.0, 0
+                accum_g = 0
+                global_g_step += 1
+                mean_kl_now = st_kl_sum / max(1, st_batches)
+                if global_g_step == 1 or global_g_step % 15 == 0 or global_g_step == tot_grpo_steps:
+                    print(
+                        f"GRPO_PROGRESS stage={st_i} step={global_g_step}/{tot_grpo_steps} "
+                        f"loss={st_loss_sum/max(1,st_batches):.4f} kl_mean={mean_kl_now:.4f} kl_ema={ema_kl_now:.4f} lr={sched.get_last_lr()[0]:.2e}",
+                        flush=True,
+                    )
+                if max(mean_kl_now, float(ema_kl_now or 0.0)) > max_kl_stop and global_g_step >= 4:
+                    print(f"[M6 Kill-Guard] Early stopping HC-Dr. GRPO: kl_mean={mean_kl_now:.4f}, kl_ema={ema_kl_now:.4f} > {max_kl_stop}", flush=True)
+                    early_stopped_kl = True
+                    break
+
+    model.eval()
+    _set_model_use_cache(model, True)
+    try:
+        model.gradient_checkpointing_disable()
+    except Exception:
+        pass
+    del optimizer
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    # In-Kernel Intra-Basin Alpha Interpolation Sweep against exact M5 control (alpha=0.0)
+    raw_alphas = [0.0, 1.0] if CFG["RUN_MODE"] == "smoke" else [float(a) for a in (CFG.get("GRPO_INTERP_ALPHAS") or [0.0, 0.5, 1.0])]
+    if 0.0 not in raw_alphas:
+        raw_alphas = [0.0] + raw_alphas
+    lora_mods_g = [m for m in model.modules() if isinstance(m, LoRALinear)]
+    orig_scales_g = [m.scale for m in lora_mods_g]
+    best_alpha_g = 0.0
+    best_alpha_f1 = -1.0
+    m5_words_ref = None
+    m5_scores_by_lang = None
+    grpo_sweep_logs = []
+    eval_g_cfg = {**CFG, "DECODE_MODE": "greedy"}
+
+    for alp_i in raw_alphas:
+        for m_l, sc0 in zip(lora_mods_g, orig_scales_g):
+            m_l.scale = sc0 * float(alp_i)
+        _sw_bak = temp_fold_lora_for_inference(model)
+        HAS_LORA_WEIGHTS = False
+        REPLICAS = None
+        _preds_a, _cands_a = predict_split(dev_rows, eval_g_cfg)
+        restore_lora_after_inference(_sw_bak)
+        HAS_LORA_WEIGHTS = True
+        REPLICAS = None
+        # Score per language + Stratified Paired Bootstrap 95% CI vs M5 control (alpha=0.0)
+        _by_l_f1, _by_l_p, _by_l_r, _cur_f1_vec = {}, {}, {}, {}
+        _words_a = float(np.mean([len(unicode_word_tokens(p)) for p in _preds_a]))
+        for _lg in sorted({r["lang"] for r in dev_rows}):
+            _lidxs = [ii for ii, r in enumerate(dev_rows) if r["lang"] == _lg]
+            _sfn = build_lang_bertscorer(_lg, batch_size=CFG["SCORER_BATCH_SIZE"])
+            _Pl, _Rl, _Fl = _sfn([_preds_a[ii] for ii in _lidxs], [dev_rows[ii]["answer"] for ii in _lidxs])
+            _f_arr = np.asarray(_Fl, dtype=np.float64) * 100.0
+            _cur_f1_vec[_lg] = _f_arr
+            _by_l_f1[_lg] = float(_f_arr.mean())
+            _by_l_p[_lg] = float(np.mean(_Pl)) * 100.0
+            _by_l_r[_lg] = float(np.mean(_Rl)) * 100.0
+            del _sfn
+            gc.collect()
+            torch.cuda.empty_cache()
+        _mac_a = float(np.mean(list(_by_l_f1.values())))
+        _mac_p = float(np.mean(list(_by_l_p.values())))
+        _mac_r = float(np.mean(list(_by_l_r.values())))
+        _ci_g = None
+        _gate2_ok = True
+        if alp_i == 0.0:
+            m5_words_ref = _words_a
+            m5_scores_by_lang = _cur_f1_vec
+        elif m5_scores_by_lang is not None:
+            _rng_bg = np.random.default_rng(42)
+            _boot_g = np.zeros(2000, dtype=np.float64)
+            for _lg_b, _ref_v in m5_scores_by_lang.items():
+                _d_v = _cur_f1_vec[_lg_b] - _ref_v
+                _b_idx = _rng_bg.integers(0, len(_d_v), size=(2000, len(_d_v)))
+                _boot_g += _d_v[_b_idx].mean(axis=1)
+            _boot_g /= max(1, len(m5_scores_by_lang))
+            _ci_lo, _ci_hi = float(np.percentile(_boot_g, 2.5)), float(np.percentile(_boot_g, 97.5))
+            _pval_g = float(np.mean(_boot_g <= 0.0))
+            _ci_g = {"ci95": [round(_ci_lo, 3), round(_ci_hi, 3)], "p_one_sided": round(_pval_g, 4)}
+            if CFG["RUN_MODE"] == "full":
+                _gate2_ok = bool(_ci_lo > 0.0)
+        len_ok = (m5_words_ref is None) or (_words_a <= 1.12 * max(10.0, m5_words_ref))
+        grpo_sweep_logs.append(
+            {
+                "alpha": alp_i,
+                "BS_F1": round(_mac_a, 4),
+                "BS_P": round(_mac_p, 4),
+                "BS_R": round(_mac_r, 4),
+                "pred_words_mean": round(_words_a, 2),
+                "len_guard_ok": len_ok,
+                "passes_gate2_vs_m5": _gate2_ok,
+                "bootstrap_vs_m5": _ci_g,
+                "by_lang": {k: round(v, 2) for k, v in _by_l_f1.items()},
+            }
+        )
+        print(
+            f"[M6 Intra-Basin Sweep] alpha={alp_i:.2f} -> Macro BS-F1={_mac_a:.2f} (P={_mac_p:.2f}/R={_mac_r:.2f}) | "
+            f"words={_words_a:.1f} (len_ok={len_ok}, gate2={_gate2_ok}, ci={_ci_g}) | {_by_l_f1}",
+            flush=True,
+        )
+        if len_ok and _gate2_ok and _mac_a > best_alpha_f1:
+            best_alpha_f1 = _mac_a
+            best_alpha_g = float(alp_i)
+            if CFG["DECODE_MODE"] == "greedy":
+                GRPO_PRECOMPUTED_DEV = (_preds_a, _cands_a)
+
+    with torch.no_grad():
+        for m_l, sc0 in zip(lora_mods_g, orig_scales_g):
+            m_l.scale = sc0
+            m_l.lora_B.mul_(best_alpha_g)
+    print(f"==> [M6 HC-Dr. GRPO] Selected intra-basin alpha*={best_alpha_g:.2f} (Dev Greedy BS-F1={best_alpha_f1:.2f})", flush=True)
+
+    TRAIN_SECONDS = time.time() - t_grpo0
+    training_log.append(
+        {
+            "epoch": n_stages,
+            "optimizer_steps": global_g_step,
+            "train_loss": None,
+            "seconds": TRAIN_SECONDS,
+            "grpo_selected_alpha": best_alpha_g,
+            "grpo_alpha_sweep": grpo_sweep_logs,
+        }
+    )
+    if CFG["SAVE_BEST_ADAPTER"] and CFG["RUN_MODE"] == "full":
+        from safetensors.torch import save_file
+        early_dir = Path(CFG["OUTPUT_ROOT"]) / "_trained_adapter"
+        early_dir.mkdir(parents=True, exist_ok=True)
+        save_file({n: p.detach().cpu().contiguous() for n, p in model.named_parameters() if "lora_" in n}, str(early_dir / "lora.safetensors"))
+        print("Saved scaled HC-Dr. GRPO LoRA adapter at", early_dir / "lora.safetensors")
+    unwrap_and_fold_lora(model)
+    HAS_LORA_WEIGHTS = False
+    REPLICAS = None
 """
     ),
     md("## 7. Đánh giá Toàn diện Tập `dev`, Lưu Adapter & Niêm phong `dev_test`"),
@@ -3981,6 +6084,16 @@ def _merge_spec_into_model(mdl, sp, base_cfg):
 
 
 if CFG["MERGE_SWEEP_SPECS"]:
+    grassmann_report = None
+    if CFG.get("AUDIT_GRASSMANN", False) and len(SWEEP_ADAPTER_CACHE) >= 2:
+        grassmann_report = compute_grassmann_overlap_matrix(SWEEP_ADAPTER_CACHE)
+        print(
+            f"[M5 Grassmann Subspace Audit] adapters={grassmann_report['adapters']} | "
+            f"max_offdiag={grassmann_report['max_offdiag']*100:.2f}% (limit={CFG.get('GRASSMANN_MAX_OVERLAP', 0.15)*100:.1f}%) | "
+            f"mean_matrix={grassmann_report['mean_overlap']}",
+            flush=True,
+        )
+        (RUN_DIR / "grassmann_audit.json").write_text(json.dumps(grassmann_report, ensure_ascii=False, indent=2), encoding="utf-8")
     sweep_records = []
     best_idx = 0
     best_tuple = None
@@ -3995,11 +6108,18 @@ if CFG["MERGE_SWEEP_SPECS"]:
         c_preds, c_cands = predict_split(dev_rows, sp_eval_cfg)
         c_sum, c_df, c_lang_df, c_reg_df, c_cat_df = score_predictions(dev_rows, c_preds, CFG["SCORER_BATCH_SIZE"])
         ci_info = None
+        gate2_sp = True
         if sp_i == 0:
             ref_df_0 = c_df
         elif ref_df_0 is not None:
             lo, hi, pval = _paired_macro_bootstrap(ref_df_0, c_df)
-            ci_info = {"vs": CFG["MERGE_SWEEP_SPECS"][0].get("name", "spec_0"), "ci95": [round(lo, 3), round(hi, 3)], "p_one_sided": round(pval, 4)}
+            gate2_sp = bool(lo > 0.0)
+            ci_info = {
+                "vs": CFG["MERGE_SWEEP_SPECS"][0].get("name", "spec_0"),
+                "ci95": [round(lo, 3), round(hi, 3)],
+                "p_one_sided": round(pval, 4),
+                "passes_gate2": gate2_sp,
+            }
         by_lg_short = {k: round(float(v["BS_F1"]), 2) for k, v in c_sum["by_lang"].items()}
         rec = {
             "index": sp_i,
@@ -4021,7 +6141,8 @@ if CFG["MERGE_SWEEP_SPECS"]:
             f"by_lang={by_lg_short} | CI={ci_info}",
             flush=True,
         )
-        if best_tuple is None or c_sum["BS_F1"] > best_tuple[0]["BS_F1"]:
+        allow_promote = True if (sp_i == 0 or CFG["RUN_MODE"] != "full") else gate2_sp
+        if best_tuple is None or (allow_promote and c_sum["BS_F1"] > best_tuple[0]["BS_F1"]):
             best_idx = sp_i
             best_tuple = (c_sum, c_df, c_lang_df, c_reg_df, c_cat_df)
             best_preds, best_cands = c_preds, c_cands
@@ -4036,6 +6157,8 @@ if CFG["MERGE_SWEEP_SPECS"]:
     dev_preds, dev_cand_lists = best_preds, best_cands
     dev_summary, dev_df, dev_lang_df, dev_reg_df, dev_cat_df = best_tuple
     dev_summary["merge_sweep_winner"] = winner_sp.get("name")
+    if grassmann_report is not None:
+        dev_summary["grassmann_max_offdiag"] = grassmann_report["max_offdiag"]
 
     if CFG["EVAL_DEV_TEST"] and dev_test_rows:
         if best_idx != len(CFG["MERGE_SWEEP_SPECS"]) - 1:
@@ -4062,8 +6185,48 @@ if CFG["MERGE_SWEEP_SPECS"]:
     gc.collect()
     torch.cuda.empty_cache()
 else:
-    dev_preds, dev_cand_lists = predict_split(dev_rows, CFG)
-    dev_test_preds = predict_split(dev_test_rows, CFG)[0] if (CFG["EVAL_DEV_TEST"] and dev_test_rows) else []
+    _dev_pred_meta = None
+    _pre_scored_dev = None
+    _dt_eval_cfg = CFG
+    if globals().get("GRPO_PRECOMPUTED_DEV") is not None and CFG["DECODE_MODE"] == "greedy":
+        dev_preds, dev_cand_lists = GRPO_PRECOMPUTED_DEV
+    else:
+        dev_preds, dev_cand_lists = predict_split(dev_rows, CFG)
+        _dev_pred_meta = dict(globals().get("LAST_PREDICT_META") or {})
+
+    if CFG.get("MBR_GEN_SYNTH", False) and _dev_pred_meta and _dev_pred_meta.get("chosen_mbr_v2") is not None:
+        _v2_preds = _dev_pred_meta["chosen_mbr_v2"]
+        _v2_sum, _v2_df, _v2_lang_df, _v2_reg_df, _v2_cat_df = score_predictions(dev_rows, _v2_preds, CFG["SCORER_BATCH_SIZE"])
+        _gm_sum, _gm_df, _gm_lang_df, _gm_reg_df, _gm_cat_df = score_predictions(dev_rows, dev_preds, CFG["SCORER_BATCH_SIZE"])
+        _gm_lo, _gm_hi, _gm_p = _paired_macro_bootstrap(_v2_df, _gm_df)
+        _n_el = max(1, int(_dev_pred_meta.get("n_elig", 0)))
+        _n_sw = int(_dev_pred_meta.get("n_syn_win", 0))
+        _win_rate_elig = _n_sw / float(_n_el)
+        _keep_genmbr = True if CFG["RUN_MODE"] != "full" else bool(_win_rate_elig >= 0.15 and _gm_lo > 0.0)
+        _genmbr_report = {
+            "mbr_v2_BS_F1": round(_v2_sum["BS_F1"], 4),
+            "genmbr_BS_F1": round(_gm_sum["BS_F1"], 4),
+            "delta_BS_F1": round(_gm_sum["BS_F1"] - _v2_sum["BS_F1"], 4),
+            "ci95": [round(_gm_lo, 3), round(_gm_hi, 3)],
+            "p_one_sided": round(_gm_p, 4),
+            "n_eligible": int(_dev_pred_meta.get("n_elig", 0)),
+            "n_syn_win": _n_sw,
+            "syn_win_rate_eligible": round(_win_rate_elig, 4),
+            "syn_win_rate_overall": round(_n_sw / float(max(1, len(dev_rows))), 4),
+            "kept_genmbr": _keep_genmbr,
+        }
+        (RUN_DIR / "genmbr_ablation.json").write_text(json.dumps(_genmbr_report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[M7 Gate-2 Paired Audit on Same K-Pool] {_genmbr_report}", flush=True)
+        if _keep_genmbr:
+            _pre_scored_dev = (_gm_sum, _gm_df, _gm_lang_df, _gm_reg_df, _gm_cat_df)
+        else:
+            print("[M7 Kill-Guard] GenMBR did not pass Gate-2 (win_rate>=15% & 95% CI>0); reverting to CULTURA-MBR v2 & skipping dev_test synthesis!", flush=True)
+            dev_preds = _v2_preds
+            _pre_scored_dev = (_v2_sum, _v2_df, _v2_lang_df, _v2_reg_df, _v2_cat_df)
+            _dt_eval_cfg = {**CFG, "MBR_GEN_SYNTH": False}
+        _pre_scored_dev[0]["genmbr_ablation"] = _genmbr_report
+
+    dev_test_preds = predict_split(dev_test_rows, _dt_eval_cfg)[0] if (CFG["EVAL_DEV_TEST"] and dev_test_rows) else []
 
     # Giải phóng VRAM của LLM trước khi nạp 3 encoder BERTScore chấm điểm
     del model
@@ -4074,18 +6237,31 @@ else:
     gc.collect()
     torch.cuda.empty_cache()
 
-    dev_summary, dev_df, dev_lang_df, dev_reg_df, dev_cat_df = score_predictions(dev_rows, dev_preds, CFG["SCORER_BATCH_SIZE"])
+    if _pre_scored_dev is not None:
+        dev_summary, dev_df, dev_lang_df, dev_reg_df, dev_cat_df = _pre_scored_dev
+    else:
+        dev_summary, dev_df, dev_lang_df, dev_reg_df, dev_cat_df = score_predictions(dev_rows, dev_preds, CFG["SCORER_BATCH_SIZE"])
 
 if CFG["DECODE_MODE"] == "mbr_bertscore" and CFG.get("SAVE_DEV_MBR_CANDS", True):
+    _cmeta = locals().get("_dev_pred_meta") or globals().get("LAST_PREDICT_META") or {}
+    _n_orig_list = _cmeta.get("n_orig_cands") or [len(_cl) for _cl in dev_cand_lists]
+    _short_list = _cmeta.get("short_intent") or [False] * len(dev_rows)
+    _v2_list = _cmeta.get("chosen_mbr_v2")
     with open(RUN_DIR / "dev_mbr_cands.jsonl", "w", encoding="utf-8") as _f_mbr:
-        for _r, _p, _cl in zip(dev_rows, dev_preds, dev_cand_lists):
-            _f_mbr.write(
-                json.dumps(
-                    {"id": _r["id"], "lang": _r["lang"], "region": _r["region"], "category": _r["category"], "chosen": _p, "candidates": _cl},
-                    ensure_ascii=False,
-                )
-                + "\n"
-            )
+        for _ri, (_r, _p, _cl) in enumerate(zip(dev_rows, dev_preds, dev_cand_lists)):
+            _rec_m = {
+                "id": _r["id"],
+                "lang": _r["lang"],
+                "region": _r["region"],
+                "category": _r["category"],
+                "n_orig_cands": int(_n_orig_list[_ri]) if _ri < len(_n_orig_list) else len(_cl),
+                "short_intent": bool(_short_list[_ri]) if _ri < len(_short_list) else False,
+                "chosen": _p,
+                "candidates": _cl,
+            }
+            if _v2_list is not None and _ri < len(_v2_list):
+                _rec_m["chosen_mbr_v2"] = _v2_list[_ri]
+            _f_mbr.write(json.dumps(_rec_m, ensure_ascii=False) + "\n")
     print("Saved MBR candidate pool at", RUN_DIR / "dev_mbr_cands.jsonl")
 epoch_num = CFG["NUM_EPOCHS"] if CFG["TRAIN"] else 0
 dev_summary.update(
@@ -4156,7 +6332,7 @@ def package_submission(rows, preds, out_folder, gold_check_file=None):
     with open(jpath, "w", encoding="utf-8") as f:
         for sr in sub_rows:
             f.write(json.dumps(sr, ensure_ascii=False) + "\n")
-    if CFG["RUN_MODE"] == "full" and gold_check_file and Path(gold_check_file).exists():
+    if CFG["RUN_MODE"] == "full" and not CFG.get("DISTILL_EXPORT_MODE", False) and gold_check_file and Path(gold_check_file).exists():
         try:
             from format_checker.task import check_format
             # Nếu chỉ chạy 1 ngôn ngữ của 2A thì vẫn hợp lệ theo format_checker của BTC!

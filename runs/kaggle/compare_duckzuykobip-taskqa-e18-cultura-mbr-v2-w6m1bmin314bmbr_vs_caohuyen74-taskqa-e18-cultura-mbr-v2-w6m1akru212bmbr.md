@@ -1,0 +1,26 @@
+# Compare A=duckzuykobip/taskqa-e18-cultura-mbr-v2-w6m1bmin314bmbr vs B=caohuyen74/taskqa-e18-cultura-mbr-v2-w6m1akru212bmbr (Δ = B − A, thang 0-100 & [0-1], CHỈ TRÊN DEV)
+Macro BS-F1 (2B-All): 59.84 (`0.5984`) → 60.01 (`0.6001`) | **Δ = +0.17 (`+0.0017`)**
+Macro BS-P / BS-R:   P 62.21→62.64 (+0.43) | R 58.57→58.56 (-0.01)
+Stratified Paired Bootstrap 95% CI (B=2000, 4 langs, n=5146): **[-0.33, +0.67]** (`[-0.0033, +0.0067]`) | p=0.2635 → **NOT SIGNIFICANT (95% CI cắt 0 hoặc âm)**
+Theo Ngôn ngữ (mỗi lang = 25% Macro): as: F1 61.46→61.67 (+0.21, ΔP +0.5/ΔR +0.1) | bn: F1 57.87→58.13 (+0.26, ΔP +0.8/ΔR -0.2) | en: F1 61.58→61.61 (+0.02, ΔP +0.0/ΔR +0.0) | hi: F1 58.47→58.63 (+0.17, ΔP +0.5/ΔR -0.0)
+Theo Vùng: as_in 61.46→61.67 (+0.21) | bn_bd 58.89→59.18 (+0.28) | bn_in 56.82→57.06 (+0.24) | en_bd 62.15→62.28 (+0.14) | en_qa 61.27→61.23 (-0.04) | hi_in 58.47→58.63 (+0.17)
+Theo Category (Δ giảm dần): geography +1.07 | literature +0.81 | religion +0.53 | names +0.44 | immigration +0.42 | general +0.31 | language +0.14 | education +0.13 | weather +0.12 | cloths +0.09 | tradition -0.06 | travel -0.08 | food_drinks -0.09 | sports -0.13 | business -0.18 | plants -0.25 | animals -0.26 | events -0.27
+Config khác nhau: ADAPTER_SHA256: '9ee2a57992579044ef33ece5af151ac48ddaf7c86f888765b7f128b676dff6cf'→'42fe461a25b59055be6b7977a4ebbbd1899da2c24abb0667545080207d3e14e9', LOAD_ADAPTER: 'w5x2_ministral3_14b'→'w5x3_krutrim2_12b', MODEL_HINT: 'ministral3-14b'→'krutrim2-12b'
+
+So từng câu (|ΔBS-F1| ≥ 15): B tăng 229 câu, B giảm 190 câu / 5146 câu chung
+
+B tốt hơn (top 6):
+- [en_qa_2b97e9065d97411713202aa57d743f50 general Δ+57.5] Q: How many floors are there in the Torch Doha? | A: Aspire Tower, also known as The Torch Doha, is a … | B: Rising at 51 floors, the hotel offers guests a re… | Gold: Rising at 51 floors, the hotel offers guests a re…
+- [as_in_fda4ea8f657542faff0a99d71ca9827d general Δ+54.4] Q: অসমত কিমান ৰাজ্য আছে? | A: অসমৰ আন্তঃৰাজ্যিক সীমান্ত পশ্চিম বংগ, অৰুণাচল প্ৰ… | B: অসম ৰাজ্য ৩৫খন প্ৰশাসনিক জিলাত বিভক্ত। | Gold: অসম ৰাজ্যখন ৩৫খন প্ৰশাসনিক জিলাত বিভক্ত।
+- [en_qa_53f444fc4f57a48d9a358d3a93fe62e6 general Δ+52.3] Q: What is the education status in Qatar? | A: In Qatar, the literacy rate is 98.5% among adults… | B: Government schools have three levels: primary (ag… | Gold: Government schools have three levels: primary (ag…
+- [hi_in_d3b5b667161922e4518779e2ad1d8bac names Δ+51.2] Q: भारत की सबसे खूबसूरत महिला आईएएस अधिकारी कौन है? | A: अनुष्का शर्मा | B: स्मिता सभरवाल | Gold: स्मिता सभरवाल
+- [en_bd_ed36d39507babfa1e08799e059245215 geography Δ+51.2] Q: What is the geographic identity of Bangladesh? | A: Bangladesh is a country in South Asia. It is the … | B: Bangladesh is located in the north-eastern part o… | Gold: Bangladesh is Located in the north-eastern part o…
+- [bn_in_6181e658ae5669a46386d4cae8826d45 weather Δ+48.9] Q: জলবায়ুর উপাদান গুলো কি কি? | A: জলবায়ুর প্রধান উপাদানগুলি হল তাপমাত্রা , বায়ুমণ… | B: জলবায়ু ব্যবস্থার পাঁচটি মুখ্য উপাদান : এট্মোস্ফ্… | Gold: পৃথিবীর জলবায়ু ব্যবস্থার পাঁচটি মুখ্য উপাদান : এ…
+
+B tệ hơn (top 6):
+- [hi_in_f2b39de2fef221802f67f07d4fa91dd3 sports Δ-76.8] Q: 2024 में वर्तमान शतरंज विश्व चैंपियनशिप कौन है? | A: डिंग लिरेन | B: नॉर्वे के मैग्नस कार्लसन ने दुनिया के शीर्ष क्रम … | Gold: डिंग लिरेन
+- [bn_in_d9fd98076fcd8462f7da1af6931c20d0 names Δ-64.4] Q: বাংলাদেশের নাম্বার ওয়ান নায়ক কে? | A: শাকিব খান | B: শাকিব খান (জন্ম ২৮ মার্চ ১৯৭৯) হলেন একজন বাংলাদেশ… | Gold: শাকিব খান
+- [hi_in_edaed0da2d1183d453fd68361ca471b8 names Δ-61.2] Q: किशोर कुमार की पत्नी कितनी है? | A: किशोर कुमार ने एक-दो नहीं बल्कि चार शादियां की थी। | B: चार पत्नी | Gold: Kishore Kumar ने एक-दो नहीं बल्कि चार शादियां की …
+- [bn_bd_195bf41b0809bb53a5a1a170d3391a95 plants Δ-58.5] Q: সুন্দরবনের সবচেয়ে বড় দ্বীপ কোনটি? | A: গাঙ্গেয় ব-দ্বীপ (বঙ্গীয় ব-দ্বীপ বা সুন্দরবন ব-দ… | B: সুন্দরবনের সবচেয়ে বড় দ্বীপ হলো 'ভোলা'। | Gold: গাঙ্গেয় ব-দ্বীপ (বঙ্গীয় ব-দ্বীপ বা সুন্দরবন ব-দ…
+- [as_in_50411d03fcc38f6fe71edf7c008261f3 animals Δ-57.9] Q: অসমৰ প্ৰধান উৎসৱ কি কি? | A: অসমত উদযাপিত প্ৰধান উৎসৱসমূহ হ’ল- বিহু, বৈশাগু, আ… | B: বিহু অসমৰ আটাইতকৈ গুৰুত্বপূৰ্ণ উৎসৱ। জাতি, ধৰ্ম, … | Gold: অসমত উদযাপিত প্ৰধান উৎসৱসমূহ হ’ল- বিহু, বৈশাগু, আ…
+- [bn_in_79993ce8ab7bc970ad07ae8efe317938 literature Δ-53.6] Q: আধুনিক কবিতার বৈশিষ্ট্য কি কি? | A: আধুনিকতাবাদী কবিতা তার ভাষার উদ্ভাবনী ব্যবহার, এর… | B: আধুনিক কবিতার বৈশিষ্ট্য হলো: ১. আধুনিক কবিতা বাস্… | Gold: আধুনিকতাবাদী কবিতা তার ভাষার উদ্ভাবনী ব্যবহার, এর…

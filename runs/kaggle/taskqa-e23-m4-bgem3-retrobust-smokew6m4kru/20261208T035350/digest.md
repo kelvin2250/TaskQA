@@ -1,0 +1,26 @@
+# Digest E23_m4_bgem3_retrobust/smokew6m4kru — 20261207T205202_E23_m4_bgem3_retrobust_573a41a0
+Giả thuyết: Wave 6S Smoke Gate (acc2, RTX PRO 6000): verify M4 Offline BGE-M3 Dense-Lexical RRF + BGE-Reranker-v2-m3 + Doha-Tower dedup + SA-RetRobust SFT on Krutrim-2-12B
+Overrides: {"RUN_MODE": "smoke", "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct", "MODEL_HINT": "krutrim2-12b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "LEARNING_RATE": 0.00016, "SEED": 4099} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 1 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 54.64** (`0.5464`) | BS-P 57.25 (`0.5725`) | BS-R 53.47 (`0.5347`) | R-1 28.37 (`0.2837`) | R-L 23.36 (`0.2336`) | METEOR 21.07 (`0.2107`) | BLEU 10.09 (`0.1009`) | Script 100.00% | Words pred/gold: 26.8/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+1 | 1.2704 | 54.64 | 57.25 | 53.47
+
+Theo Ngôn ngữ: as (n=12): F1 63.88 [P 66.7/R 62.0, scr 100.0%] | bn (n=12): F1 50.17 [P 56.9/R 45.5, scr 100.0%] | en (n=12): F1 54.66 [P 57.5/R 52.8, scr 100.0%] | hi (n=12): F1 49.84 [P 47.9/R 53.7, scr 100.0%]
+Theo Vùng (lang_region): as_in: 63.88 (w=23/29) | bn_bd: 50.17 (w=26/63) | en_bd: 54.66 (w=34/48) | hi_in: 49.84 (w=25/25)
+Theo Category (thấp -> cao): names: 46.3 | immigration: 52.5 | plants: 59.4 | literature: 68.4
+Theo độ dài Gold (từ): 1-10: 47.72 (n=6) | 11-25: 61.70 (n=8) | 26-45: 56.29 (n=17) | 46+: 52.10 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 25.0 (P 22/R 29)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: भारत में सबसे बड़ा रोजगार क्षेत्र कृषि है, जो 43.5% श्रमिकों को रोजगा… | Gold: चीनी उद्योग
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 35.0 (P 43/R 30)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: জার্মানিতে সবচেয়ে বেশি চাহিদা রয়েছে এমন 10টি চাকরির তালিকা এখানে দে… | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 36.2 (P 29/R 47)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसों की आवश्यकता होती है। | Gold: 30 दिन
+- [as_in_069603c8a26282077850bc0b613a46e5 | as_in | literature | F1 38.4 (P 51/R 31)] Q: অসম সাহিত্য সভাৰ প্ৰথম মহিলা সভাপতি কে নিৰ্বাচিত হৈছিল? | Pred: নলিনীবালা দেৱী | Gold: ১৯৫৭ চনত পদ্মশ্ৰী বঁটা আৰু ১৯৬৮ চনত সাহিত্য অকাডেমী বঁটা লাভ কৰে কবিত…
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 38.9 (P 40/R 38)] Q: What is the property inheritance law in Bangladesh? | Pred: The law of inheritance in Bangladesh is governed by the Muslim Person… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 40.0 (P 51/R 33)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: এক নামে পাসপোর্ট দিয়ে ইতালি যাওয়া যায় না। | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 41.5 (P 56/R 33)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকা যেতে সময় লাগবে 13 ঘন্টা 45 মিনিট। | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [as_in_62d357170dd24dd2bd24e9b98e3c8bd3 | as_in | names | F1 43.5 (P 44/R 43)] Q: বল শব্দৰ অৰ্থ কি? | Pred: এটা গোলাকাৰ বস্তু, বিশেষকৈ এটা কঠিন, ঘন, ৰবৰ বা প্লাষ্টিকৰ বস্তু যিটো… | Gold: বল হৈছে এটা ভেক্টৰ পৰিমাণ, অৰ্থাৎ ইয়াৰ মাত্ৰা আৰু দিশ দুয়োটা থাকে। …
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 43.9 (P 46/R 42)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: পাসপোর্ট আবেদন ফরম ডাউনলোড করতে, আপনি পাসপোর্ট অফিসের ওয়েবসাইটে যেতে… | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 44.5 (P 51/R 39)] Q: What happens if you overstay? | Pred: Overstaying your visa can lead to a fine, deportation or even a ban o… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…

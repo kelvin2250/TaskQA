@@ -69,7 +69,7 @@ def precompute_lang_embeddings(ns: dict, lang: str, texts: list[str], batch_size
         lens = enc["attention_mask"].sum(dim=-1).tolist()
         for b_i, s_txt in enumerate(chunk):
             lc = int(lens[b_i])
-            prep_embs[s_txt] = h9[b_i, 1 : lc - 1].to(torch.float16).cpu() if lc > 2 else None
+            prep_embs[s_txt] = h9[b_i, :lc].to(torch.float16).cpu() if lc > 2 else None
         del enc, h9
     del emdl
     torch.cuda.empty_cache()
@@ -107,6 +107,9 @@ def fast_select_and_score_lang(
             chosen_c = cands[0]
         else:
             K = len(cands)
+            n_orig = int(row.get("n_orig_cands", row.get("_n_orig_cands", K)) or K)
+            if n_orig <= 0 or n_orig > K:
+                n_orig = K
             embs = [emb_dict.get(c) for c in cands]
             valid = [e is not None for e in embs]
             if not any(valid):
@@ -116,11 +119,17 @@ def fast_select_and_score_lang(
                 word_lens = [len(tl) for tl in tok_lists]
                 rep3_vals = [_rep3(c) for c in cands]
                 soks = [script_ok(c, lang) for c in cands]
-                valid_ref = [ok_e and sok and (r3 < 0.32) and (c.strip() != fb_str) for ok_e, sok, r3, c in zip(valid, soks, rep3_vals, cands)]
+                valid_ref = [
+                    (b_idx < n_orig) and ok_e and sok and (r3 < 0.32) and (c.strip() != fb_str)
+                    for b_idx, (ok_e, sok, r3, c) in enumerate(zip(valid, soks, rep3_vals, cands))
+                ]
                 clean_lens = [word_lens[b] for b, ok_r in enumerate(valid_ref) if ok_r]
-                med_len = float(np.median(clean_lens if clean_lens else word_lens))
+                orig_lens = word_lens[:n_orig] if word_lens[:n_orig] else word_lens
+                med_len = float(np.median(clean_lens if clean_lens else orig_lens))
                 reg_key = f"{lang}_{row['region']}"
-                if med_len <= 16.0 or row.get("category") == "names":
+                if row.get("_short_intent", False):
+                    beta_row = float(cfg.get("MBR_DYNAMIC_SHORT_BETA", short_beta))
+                elif med_len <= 16.0 or row.get("category") == "names":
                     beta_row = short_beta
                 elif reg_key in reg_beta_map:
                     beta_row = float(reg_beta_map[reg_key])
@@ -133,15 +142,18 @@ def fast_select_and_score_lang(
                 L_max = max(e.size(0) for e in embs if e is not None)
                 d = next(e.size(1) for e in embs if e is not None)
                 pad_e = torch.zeros((K, L_max, d), device="cuda", dtype=torch.float16)
-                mask_e = torch.zeros((K, L_max), device="cuda", dtype=torch.bool)
+                valid_mask = torch.zeros((K, L_max), device="cuda", dtype=torch.bool)
+                content_mask = torch.zeros((K, L_max), device="cuda", dtype=torch.bool)
                 for a, e in enumerate(embs):
                     if e is not None:
-                        pad_e[a, : e.size(0)] = e.to("cuda")
-                        mask_e[a, : e.size(0)] = True
+                        la = e.size(0)
+                        pad_e[a, :la] = e.to("cuda")
+                        valid_mask[a, :la] = True
+                        content_mask[a, 1 : la - 1] = True
                 sim = torch.einsum("ald,bmd->ablm", pad_e, pad_e).float()
-                sim.masked_fill_(~mask_e.unsqueeze(0).unsqueeze(2), -1e9)
-                max_sim = sim.max(dim=-1).values * mask_e.unsqueeze(1)
-                P_mat = max_sim.sum(dim=-1) / mask_e.sum(dim=-1).clamp(min=1).unsqueeze(1)
+                sim.masked_fill_(~valid_mask.unsqueeze(0).unsqueeze(2), -1e9)
+                max_sim = sim.max(dim=-1).values * content_mask.unsqueeze(1)
+                P_mat = max_sim.sum(dim=-1) / content_mask.sum(dim=-1).clamp(min=1).unsqueeze(1)
                 v_mask = torch.tensor(valid, device="cuda")
                 P_mat = P_mat * (v_mask.unsqueeze(1) & v_mask.unsqueeze(0))
                 R_mat = P_mat.T
@@ -150,11 +162,26 @@ def fast_select_and_score_lang(
 
                 ref_weights = torch.ones(K, device="cuda")
                 ref_weights[0] = greedy_w
+                if n_orig < K:
+                    ref_weights[n_orig:] = 0.0
                 for b_i, ok_r in enumerate(valid_ref):
                     if not ok_r:
                         ref_weights[b_i] = 0.0
                 if float(ref_weights.sum().item()) <= 1e-6:
-                    ref_weights = torch.tensor([greedy_w if b_i == 0 else 1.0 for b_i in range(K)], device="cuda") * v_mask.float()
+                    orig_mask = torch.tensor([b_i < n_orig for b_i in range(K)], device="cuda", dtype=torch.float32)
+                    ref_weights = torch.tensor([greedy_w if b_i == 0 else 1.0 for b_i in range(K)], device="cuda") * v_mask.float() * orig_mask
+                if float(ref_weights.sum().item()) <= 1e-6:
+                    chosen_c = cands[0]
+                    vc = emb_dict.get(chosen_c)
+                    vr = emb_dict.get(row["answer"])
+                    if vc is None or vr is None:
+                        P_out.append(0.0); R_out.append(0.0); F_out.append(0.0)
+                    else:
+                        sim_gr = (vc.to("cuda").float() @ vr.to("cuda").float().T)
+                        p_v = float(sim_gr.max(dim=1).values.mean().item()) * 100.0
+                        r_v = float(sim_gr.max(dim=0).values.mean().item()) * 100.0
+                        P_out.append(p_v); R_out.append(r_v); F_out.append((2.0 * p_v * r_v / (p_v + r_v)) if (p_v + r_v) > 0 else 0.0)
+                    continue
 
                 if util_mode == "rank_centroid" and K >= 2:
                     f1_den = (P_mat + R_mat).clamp(min=1e-8)
@@ -215,7 +242,17 @@ def fast_select_and_score_lang(
                 else:
                     U_mat = U_bs.clamp(min=0.0).pow(rho) if rho != 1.0 else U_bs
 
-                exp_util = (U_mat * ref_weights.unsqueeze(0)).sum(dim=1) / ref_weights.sum()
+                if n_orig < K and K >= 3:
+                    eye_loo = torch.eye(K, device="cuda", dtype=torch.float32)
+                    w_row_mat = ref_weights.unsqueeze(0) * (1.0 - eye_loo)
+                    row_den = w_row_mat.sum(dim=1)
+                    exp_util = torch.where(
+                        row_den > 1e-6,
+                        (U_mat * w_row_mat).sum(dim=1) / row_den.clamp(min=1e-6),
+                        (U_mat * ref_weights.unsqueeze(0)).sum(dim=1) / ref_weights.sum(),
+                    )
+                else:
+                    exp_util = (U_mat * ref_weights.unsqueeze(0)).sum(dim=1) / ref_weights.sum()
                 if util_mode == "rank_centroid" and K >= 2 and c_bonus > 0.0 and cfg.get("_USE_CENTROID", True) and bool(vr_mask.any().item()):
                     c_vals = cent_j[v_mask]
                     if c_vals.numel() > 1:
@@ -232,6 +269,7 @@ def fast_select_and_score_lang(
                         or rep3_vals[a] >= 0.32
                         or (med_len >= 12.0 and word_lens[a] < 0.50 * med_len)
                         or (med_len <= 16.0 and word_lens[a] > max(26.0, 1.75 * med_len))
+                        or (a >= n_orig and word_lens[a] > max(26.0, 1.38 * med_len))
                     ):
                         exp_util[a] = -1.0
                 best_a = int(exp_util.argmax().item())
@@ -245,8 +283,8 @@ def fast_select_and_score_lang(
             F_out.append(0.0)
         else:
             sim_gr = (vc.to("cuda").float() @ vr.to("cuda").float().T)
-            p_v = float(sim_gr.max(dim=1).values.mean().item()) * 100.0
-            r_v = float(sim_gr.max(dim=0).values.mean().item()) * 100.0
+            p_v = float(sim_gr[1:-1, :].max(dim=1).values.mean().item()) * 100.0
+            r_v = float(sim_gr[:, 1:-1].max(dim=0).values.mean().item()) * 100.0
             f_v = (2.0 * p_v * r_v / (p_v + r_v)) if (p_v + r_v) > 0 else 0.0
             P_out.append(p_v)
             R_out.append(r_v)
@@ -261,10 +299,17 @@ def main() -> None:
 
     cpath = Path(args.cands_jsonl)
     ns = load_notebook_mbr_ns()
-    dev_rows = ns["dev_rows"]
+    dev_rows = [dict(r) for r in ns["dev_rows"]]
     cand_recs = [json.loads(ln) for ln in cpath.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    by_id = {r["id"]: r["candidates"] for r in cand_recs}
-    cand_lists = [by_id[r["id"]] for r in dev_rows]
+    rec_by_id = {r["id"]: r for r in cand_recs}
+    cand_lists = []
+    for r in dev_rows:
+        rec = rec_by_id[r["id"]]
+        if "n_orig_cands" in rec:
+            r["n_orig_cands"] = int(rec["n_orig_cands"])
+        if rec.get("short_intent"):
+            r["_short_intent"] = True
+        cand_lists.append(rec["candidates"])
 
     t0 = time.time()
     emb_by_lang = {}
