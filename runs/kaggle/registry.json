@@ -4476,7 +4476,18 @@
       "caohuyen74/stage-krutrim2-12b-p1",
       "caohuyen74/stage-krutrim2-12b-p2"
     ],
-    "model_sources": []
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo\\20261209T004331",
+    "dev": {
+      "BS_F1": 59.24,
+      "BS_P": 62.19,
+      "BS_R": 57.55,
+      "ROUGE_L": 28.31,
+      "Script": 99.93,
+      "epoch": 1,
+      "run_mode": "full",
+      "seconds": 16708.973495960236
+    }
   },
   {
     "kernel_id": "duckzuykobip/taskqa-e25-m6-hc-dr-grpo-w6bm6bkrutrackb",
@@ -4526,7 +4537,18 @@
       "duckzuykobip/stage-krutrim2-12b-p1",
       "duckzuykobip/stage-krutrim2-12b-p2"
     ],
-    "model_sources": []
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e25-m6-hc-dr-grpo-w6bm6bkrutrackb\\20261209T011140",
+    "dev": {
+      "BS_F1": 59.2,
+      "BS_P": 62.0,
+      "BS_R": 57.68,
+      "ROUGE_L": 28.2,
+      "Script": 99.93,
+      "epoch": 1,
+      "run_mode": "full",
+      "seconds": 18207.60379576683
+    }
   },
   {
     "kernel_id": "namhunhh/taskqa-e26-m7-pareto-genmbr-w6cm7s1337norgpo",
@@ -4576,7 +4598,18 @@
       "namhunhh/stage-bge-m3",
       "namhunhh/stage-bge-reranker-v2-m3"
     ],
-    "model_sources": []
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-w6cm7s1337norgpo\\20261209T003545",
+    "dev": {
+      "BS_F1": 60.38,
+      "BS_P": 63.02,
+      "BS_R": 58.87,
+      "ROUGE_L": 29.43,
+      "Script": 99.95,
+      "epoch": 0,
+      "run_mode": "full",
+      "seconds": 0.0
+    }
   },
   {
     "kernel_id": "nguyenmanh0404/taskqa-e26-m7-pareto-genmbr-w6cm7r160norgpo",
@@ -4643,7 +4676,18 @@
       "nguyenmanh0404/stage-bge-m3",
       "nguyenmanh0404/stage-bge-reranker-v2-m3"
     ],
-    "model_sources": []
+    "model_sources": [],
+    "fetched_to": "runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-w6cm7r160norgpo\\20261209T005753",
+    "dev": {
+      "BS_F1": 60.28,
+      "BS_P": 62.41,
+      "BS_R": 59.24,
+      "ROUGE_L": 29.11,
+      "Script": 99.96,
+      "epoch": 0,
+      "run_mode": "full",
+      "seconds": 0.0
+    }
   },
   {
     "kernel_id": "caotienminh1/taskqa-e26-m7-pareto-genmbr-w6cm7s1337ship",
@@ -4757,6 +4801,205 @@
       "hai1108/stage-krutrim2-12b-p2",
       "hai1108/stage-bge-m3",
       "hai1108/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": []
+  },
+  {
+    "kernel_id": "caohuyen74/taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka",
+    "account": "acc9",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "w6cm7akrutracka",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "INIT_MERGE_SPEC": {
+        "name": "s1337_control",
+        "adapters": [
+          "w5x3_krutrim2_12b"
+        ],
+        "method": "linear",
+        "weights": [
+          1.0
+        ],
+        "norm_preserve": false,
+        "lambda": 1.0
+      },
+      "LOAD_ADAPTER": "taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo",
+      "LOAD_ADAPTER_ALPHA": 32,
+      "LOAD_ADAPTER_RSLORA": true,
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68,
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 16,
+        "hi": 6,
+        "bn": 6,
+        "en": 5
+      },
+      "EVAL_DEV_TEST": false
+    },
+    "version": 1,
+    "pushed_at": "2026-12-09T00:45:14",
+    "status": "queued",
+    "why": "M7a Track A (Pure <=14.0B, Full dev+dev_test shippable task.zip on acc9 ~4.4h): s1337_control + M6a HC-Dr. GRPO (alpha*-scaled) + Engine v2.5.1 + BGE-M3 + View-4 RAG + Pareto-Safe GenMBR",
+    "dataset_sources": [
+      "caohuyen74/blp27-task2-data",
+      "caohuyen74/blp27-w6-kru12b-adapters",
+      "caohuyen74/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "caohuyen74/stage-blp27-scorers",
+      "caohuyen74/stage-krutrim2-12b-p1",
+      "caohuyen74/stage-krutrim2-12b-p2",
+      "caohuyen74/stage-bge-m3",
+      "caohuyen74/stage-bge-reranker-v2-m3",
+      "caohuyen74/taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo"
+    ],
+    "model_sources": []
+  },
+  {
+    "kernel_id": "nguyenmanh0404/taskqa-e26-m7-pareto-genmbr-w6cm7trbanch",
+    "account": "acc11",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "w6cm7trbanch",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68,
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 16,
+        "hi": 6,
+        "bn": 6,
+        "en": 5
+      },
+      "MBR_GEN_SYNTH": false,
+      "EVAL_DEV_TEST": false,
+      "LOAD_ADAPTER": "",
+      "MERGE_ADAPTERS": [
+        "w5x3_krutrim2_12b",
+        "w6m2a_kru_s2027",
+        "w6m3a_kru_s3407",
+        "w6m4a_kru_s4099",
+        "w6m3bs1_kru_s5150"
+      ],
+      "MERGE_WEIGHTS": [
+        0.52,
+        0.14,
+        0.06,
+        0.14,
+        0.14
+      ],
+      "MERGE_METHOD": "iso_c",
+      "NORM_PRESERVE": false,
+      "MERGE_LAMBDA": 1.0
+    },
+    "version": 1,
+    "pushed_at": "2026-12-09T01:14:32",
+    "status": "queued",
+    "why": "Track B s1337-Anchored Norm-Balanced 5-way Rank-160 Iso-C ([0.52,0.14,0.06,0.14,0.14] balancing LoRI 2.12x Frobenius norm) + Engine v2.5.1 + BGE-M3 + View-4 RAG + MBR v2 (no GenMBR, ~1.75h on acc11): combines s1337 as=62.61/hi=58.77 with r160 bn=58.27/en=62.49",
+    "dataset_sources": [
+      "nguyenmanh0404/blp27-task2-data",
+      "nguyenmanh0404/blp27-w6-kru12b-adapters",
+      "nguyenmanh0404/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "nguyenmanh0404/stage-blp27-scorers",
+      "nguyenmanh0404/stage-krutrim2-12b-p1",
+      "nguyenmanh0404/stage-krutrim2-12b-p2",
+      "nguyenmanh0404/stage-bge-m3",
+      "nguyenmanh0404/stage-bge-reranker-v2-m3"
+    ],
+    "model_sources": []
+  },
+  {
+    "kernel_id": "namhunhh/taskqa-e26-m7-pareto-genmbr-w6cm7hibeta",
+    "account": "acc13",
+    "experiment": "E26_m7_pareto_genmbr",
+    "name": "w6cm7hibeta",
+    "profile": "rtx",
+    "accelerator": "NvidiaRtxPro6000",
+    "overrides": {
+      "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+      "MODEL_HINT": "krutrim2-12b",
+      "CHAT_TEMPLATE_KWARGS": {
+        "enable_thinking": false
+      },
+      "EXEMPLAR_USE_BGE_M3": true,
+      "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+      "RAG_TOP_K": 1,
+      "RAG_MIN_SCORE": 16.0,
+      "RAG_DEDUP_TOPO": true,
+      "RAG_USE_BGE_RERANKER": true,
+      "RAG_RERANK_MIN_PROB": 0.68,
+      "GEN_MAX_BATCH": 96,
+      "GEN_TOKENS_PER_BATCH": 114688,
+      "SAMPLE_TOKENS_PER_BATCH": 81920,
+      "SAMPLE_N_BY_LANG": {
+        "as": 16,
+        "hi": 6,
+        "bn": 6,
+        "en": 5
+      },
+      "MBR_GEN_SYNTH": false,
+      "EVAL_DEV_TEST": false,
+      "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+      "MBR_BETA_BY_REGION": {
+        "as_in": 1.24,
+        "hi_in": 1.38,
+        "bn_bd": 1.18,
+        "bn_in": 1.04,
+        "en_bd": 1.15,
+        "en_qa": 1.15
+      },
+      "EOS_MIN_WORDS_BY_REGION": {
+        "as_in": 24,
+        "hi_in": 28,
+        "bn_bd": 22,
+        "en_qa": 0,
+        "bn_in": 0
+      }
+    },
+    "version": 1,
+    "pushed_at": "2026-12-09T01:15:11",
+    "status": "queued",
+    "why": "Targeted hi_in Recall-Lifted s1337_control (beta_hi=1.38, min_w_hi=28, beta_bn_bd=1.18, min_w_bn_bd=22) + Engine v2.5.1 + BGE-M3 + View-4 RAG + MBR v2 (no GenMBR, ~1.75h on acc13): attacks #1 residual hi_in Recall gap (-2.3 vs 30.7B) while preserving P=63.02",
+    "dataset_sources": [
+      "namhunhh/blp27-task2-data",
+      "namhunhh/blp27-w6-kru12b-adapters",
+      "namhunhh/blp27-wiki-cultural-4lang"
+    ],
+    "kernel_sources": [
+      "namhunhh/stage-blp27-scorers",
+      "namhunhh/stage-krutrim2-12b-p1",
+      "namhunhh/stage-krutrim2-12b-p2",
+      "namhunhh/stage-bge-m3",
+      "namhunhh/stage-bge-reranker-v2-m3"
     ],
     "model_sources": []
   }

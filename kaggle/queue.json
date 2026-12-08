@@ -3997,12 +3997,12 @@
         "GEN_TOKENS_PER_BATCH": 114688,
         "SAMPLE_TOKENS_PER_BATCH": 81920,
         "SAMPLE_N_BY_LANG": {
-          "as": 12,
-          "hi": 5,
-          "bn": 5,
-          "en": 4
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
         },
-        "EVAL_DEV_TEST": true
+        "EVAL_DEV_TEST": false
       },
       "why": "M7a Track A (Pure <=14.0B, Full dev+dev_test shippable task.zip on acc9 ~4.4h): s1337_control + M6a HC-Dr. GRPO (alpha*-scaled) + Engine v2.5.1 + BGE-M3 + View-4 RAG + Pareto-Safe GenMBR",
       "allow_account_fallback": false
@@ -4010,7 +4010,7 @@
     {
       "id": "W6C-M7b-kru12b-trackB-genmbr",
       "wave": "W6C_m7",
-      "enabled": true,
+      "enabled": false,
       "profile": "rtx",
       "account": "acc14",
       "after": [
@@ -4047,10 +4047,10 @@
         "GEN_TOKENS_PER_BATCH": 114688,
         "SAMPLE_TOKENS_PER_BATCH": 81920,
         "SAMPLE_N_BY_LANG": {
-          "as": 12,
-          "hi": 5,
-          "bn": 5,
-          "en": 4
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
         },
         "INIT_MERGE_SPEC": {
           "name": "trackB_isoc_rank160_5way_raw",
@@ -4074,7 +4074,7 @@
         },
         "LOAD_ADAPTER_ALPHA": 32,
         "LOAD_ADAPTER_RSLORA": true,
-        "EVAL_DEV_TEST": true
+        "EVAL_DEV_TEST": false
       },
       "why": "M7b Track B (Train-Distilled <=14.0B, Full dev+dev_test shippable task.zip on acc14 ~4.4h): 5-way Rank-160 Iso-C (+s5150 M3b) + M6b HC-Dr. GRPO (alpha*-scaled) + Engine v2.5.1 + BGE-M3 + View-4 RAG + Pareto-Safe GenMBR",
       "allow_account_fallback": false
@@ -4485,6 +4485,138 @@
         "EVAL_DEV_TEST": true
       },
       "why": "Full dev+dev_test shippable task.zip on acc12 (~4.4h): #2 M5a 4-way Rank-128 Iso-C (59.30 Greedy, BS-R=58.00 record, hi=57.70) + Engine v2.5.1 + BGE-M3 + View-4 Reranked RAG + Pareto-Safe GenMBR (K={12,5,5,4})"
+    },
+    {
+      "id": "W6C-M7-trackB-anchored-dev",
+      "wave": "W6C_m7",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc11",
+      "allow_account_fallback": false,
+      "after": [
+        "W6C-M7-r160-norgpo-dev"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7trbanch",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "MBR_GEN_SYNTH": false,
+        "EVAL_DEV_TEST": false,
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "w5x3_krutrim2_12b",
+          "w6m2a_kru_s2027",
+          "w6m3a_kru_s3407",
+          "w6m4a_kru_s4099",
+          "w6m3bs1_kru_s5150"
+        ],
+        "MERGE_WEIGHTS": [
+          0.52,
+          0.14,
+          0.06,
+          0.14,
+          0.14
+        ],
+        "MERGE_METHOD": "iso_c",
+        "NORM_PRESERVE": false,
+        "MERGE_LAMBDA": 1.0
+      },
+      "why": "Track B s1337-Anchored Norm-Balanced 5-way Rank-160 Iso-C ([0.52,0.14,0.06,0.14,0.14] balancing LoRI 2.12x Frobenius norm) + Engine v2.5.1 + BGE-M3 + View-4 RAG + MBR v2 (no GenMBR, ~1.75h on acc11): combines s1337 as=62.61/hi=58.77 with r160 bn=58.27/en=62.49"
+    },
+    {
+      "id": "W6C-M7-s1337-hibeta-dev",
+      "wave": "W6C_m7",
+      "enabled": true,
+      "profile": "rtx",
+      "account": "acc13",
+      "allow_account_fallback": false,
+      "after": [
+        "W6C-M7-s1337-norgpo-dev"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "w6cm7hibeta",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "MBR_GEN_SYNTH": false,
+        "EVAL_DEV_TEST": false,
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.38,
+          "bn_bd": 1.18,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 28,
+          "bn_bd": 22,
+          "en_qa": 0,
+          "bn_in": 0
+        }
+      },
+      "why": "Targeted hi_in Recall-Lifted s1337_control (beta_hi=1.38, min_w_hi=28, beta_bn_bd=1.18, min_w_bn_bd=22) + Engine v2.5.1 + BGE-M3 + View-4 RAG + MBR v2 (no GenMBR, ~1.75h on acc13): attacks #1 residual hi_in Recall gap (-2.3 vs 30.7B) while preserving P=63.02"
     }
   ]
 }

@@ -36,7 +36,7 @@
 \maketitle
 
 \begin{abstract}
-We present \textbf{CULTURA}, our single-model multilingual system for BLP-2027 Shared Task 2B across Assamese (\texttt{as}), Bangla (\texttt{bn}), English (\texttt{en}), and Hindi (\texttt{hi}), ranked by unweighted 4-language Macro Layer-9 BERTScore-F1. Auditing the task reveals three bottlenecks: severe recall lag ($\text{BS-R}\ll\text{BS-P}$), $12.0\times$ per-item Assamese \texttt{dev} macro leverage paired with $3.0\times$ subword fertility disparity, and rank-compression exemplar eviction in Reciprocal Rank Fusion (RRF). Benchmarking 12 backbones (\texttt{0.58B} \texttt{mT5} plus 11 full-\texttt{dev} LLMs across 7 families, $2.4\text{B}$--$32.8\text{B}$ active parameters), we show that dense active capacity dominates sparse MoE routing ($+4.21$ F1), low-fertility vocabularies cut latency up to $7.4\times$ while improving F1, and sovereign Indic pretraining (\texttt{Krutrim-2-12B}) beats $2.7\times$ larger Byte-BPE models ($p=0.012$). Combining \texttt{UniMax+Clean} curation, a tie-only RRF rank cap ($-98.1\%$ evictions, lifting \texttt{12.25B} greedy to \textbf{59.50}), \texttt{Rank-$Kr$ Iso-C} polar whitening, and metric-exact \texttt{CULTURA-MBR}, our \texttt{30.7B} single model (\texttt{W4-X8}) reaches \textbf{60.24} \texttt{dev} and \textbf{57.69} (\textbf{0.5769}) official \texttt{dev\_test} F1 ($+1.35$ over Public \#1 \texttt{56.34}; $100.0\%$ script fidelity on $10{,}392$ queries), while our $\le\!14\text{B}$ model (\texttt{W6-M1a}) hits \textbf{60.01} \texttt{dev} ($p=0.394$ vs.\ \texttt{30.7B}).
+We present \textbf{CULTURA}, our single-model multilingual system for BLP-2027 Shared Task 2B across Assamese (\texttt{as}), Bangla (\texttt{bn}), English (\texttt{en}), and Hindi (\texttt{hi}), ranked by unweighted 4-language Macro Layer-9 BERTScore-F1. Auditing the task reveals three bottlenecks: severe recall lag ($\text{BS-R}\ll\text{BS-P}$), $12.0\times$ per-item Assamese \texttt{dev} macro leverage paired with $3.0\times$ subword fertility disparity, and rank-compression exemplar eviction in Reciprocal Rank Fusion (RRF). Benchmarking 12 backbones (\texttt{0.58B} \texttt{mT5} plus 11 full-\texttt{dev} LLMs across 7 families, $2.4\text{B}$--$32.8\text{B}$ active parameters), we show that dense active capacity dominates sparse MoE routing ($+4.21$ F1), low-fertility vocabularies cut latency up to $7.4\times$ while improving F1, and sovereign Indic pretraining (\texttt{Krutrim-2-12B}) beats $2.7\times$ larger Byte-BPE models ($p=0.012$). Combining \texttt{UniMax+Clean} curation, a tie-only RRF rank cap ($-98.1\%$ evictions, lifting \texttt{12.25B} greedy to \textbf{59.50}), \texttt{Rank-$Kr$ Iso-C} polar whitening, \texttt{BGE-M3} + reranked Wikipedia RAG, and metric-exact \texttt{CULTURA-MBR}, our \texttt{30.7B} single model (\texttt{W4-X8}) reaches \textbf{60.24} \texttt{dev} and \textbf{57.69} (\textbf{0.5769}) official \texttt{dev\_test} F1 ($+1.35$ over Public \#1 \texttt{56.34}; $100.0\%$ script fidelity), while our $2.5\times$ smaller \texttt{12.25B} single model (\texttt{W6C-M7}) reaches \textbf{60.38} \texttt{dev} ($+0.37^*$, $p=0.017$; Track B \texttt{Rank-160 Iso-C}: \textbf{60.28}).
 \end{abstract}
 
 \section{Introduction}
@@ -48,7 +48,7 @@ Open-ended cultural question answering in native scripts requires localized regi
   \centering
   \includegraphics[width=0.95\textwidth]{figures/fig1_pareto_scaling.pdf}
   \vspace{-0.2cm}
-  \caption{Cross-architecture scaling and speed--accuracy frontier across 11 single multilingual models on \texttt{dev} ($n=5{,}146$), colored by Assamese subword fertility. \textbf{(a)} Dense active capacity governs recall while \texttt{CULTURA-MBR} lifts all families ($p\le 0.0045$) to \textbf{60.01} (\texttt{12.25B}) and \textbf{60.24} (\texttt{30.7B}). \textbf{(b)} Low-fertility vocabularies shift the latency--F1 Pareto frontier, with \texttt{W6B-M5a} (\texttt{12.25B}) reaching \textbf{59.50} greedy in $0.81\text{h}$ ($6.0\times$ faster than \texttt{Qwen3-32B}).}
+  \caption{Cross-architecture scaling and speed--accuracy frontier across 11 single multilingual models on \texttt{dev} ($n=5{,}146$), colored by Assamese subword fertility. \textbf{(a)} Dense active capacity governs recall while \texttt{CULTURA-MBR} lifts all families ($p\le 0.0045$) to \textbf{60.24} (\texttt{30.7B}) and \textbf{60.38} (\texttt{12.25B W6C-M7}). \textbf{(b)} Low-fertility vocabularies shift the latency--F1 Pareto frontier, with \texttt{W6B-M5a} (\texttt{12.25B}) reaching \textbf{59.50} greedy in $0.81\text{h}$ ($6.0\times$ faster than \texttt{Qwen3-32B}).}
   \label{fig:scaling}
   \vspace{-0.25cm}
 \end{figure*}
@@ -56,7 +56,7 @@ Open-ended cultural question answering in native scripts requires localized regi
 We introduce \textbf{CULTURA} (Figure~\ref{fig:scaling}), making three single-model contributions:
 (1) a \textbf{12-backbone scaling study} (\texttt{mT5-base} plus 11 full-\texttt{dev} LLMs across 7 families on \texttt{RTX PRO 6000} 96GB), isolating active-capacity, subword-fertility, and sovereign Indic pretraining laws;
 (2) \textbf{280-layer spectral geometry and tie-only RRF retrieval}, proving cross-seed LoRA orthogonality ($\le\!4.15\%$ Grassmann overlap) for zero-overhead \texttt{Rank-$Kr$ Iso-C} polar whitening ($+0.58^*$, $p=0.0025$) and eliminating $98.1\%$ of RRF category-boost exemplar evictions; and
-(3) \textbf{metric-exact \texttt{CULTURA-MBR}}, lifting all 5 tested model families ($p\le 0.0045$) to \textbf{60.24} \texttt{dev} / \textbf{57.69} \texttt{dev\_test} at $30.7\text{B}$ and \textbf{60.01} \texttt{dev} at $12.25\text{B}$ ($\le\!14\text{B}$ track).
+(3) \textbf{metric-exact \texttt{CULTURA-MBR}}, lifting all 5 tested model families ($p\le 0.0045$) to \textbf{60.24} \texttt{dev} / \textbf{57.69} \texttt{dev\_test} at $30.7\text{B}$ and \textbf{60.38} \texttt{dev} at $12.25\text{B}$ ($\le\!14\text{B}$ track), paired with Gate-2 audits of on-policy \texttt{HC-Dr.\ GRPO} and \texttt{GenMBR}.
 
 \section{Task Formulation \& Bottlenecks}
 \label{sec:task}
@@ -75,7 +75,7 @@ using \texttt{BanglaBERT} \citep{bhattacharjee-etal-2022-banglabert} with normal
   \centering
   \scriptsize
   \setlength{\tabcolsep}{4.8pt}
-  \renewcommand{\arraystretch}{0.96}
+  \renewcommand{\arraystretch}{0.93}
   \resizebox{0.96\textwidth}{!}{%
   \begin{tabular}{llcccccccc}
     \toprule
@@ -89,16 +89,16 @@ using \texttt{BanglaBERT} \citep{bhattacharjee-etal-2022-banglabert} with normal
     \texttt{W4-G1}$\to$\texttt{G2} & \texttt{Qwen3-14B} + \texttt{Rank-96 Iso-C} (\texttt{58.71}, $+0.79^*$) + \texttt{MBR} ($+0.42^*$) & MBR & 59.13 & 60.75 / 58.45 & 59.76 & 56.97 & 61.56 & 58.23 & --- \\
     \texttt{W4-X3} & \texttt{Gemma-4-31B-IT} (\texttt{30.7B}) + \texttt{UniMax+Clean} + \texttt{NEFTune} & Grd & 59.34 & 62.62 / 57.42 & 60.21 & 57.46 & 61.62 & 58.06 & --- \\
     \texttt{W4-X9} & \texttt{Sarvam-M-24B} (\texttt{23.6B}) + \texttt{Soft EOS} + \texttt{CULTURA-MBR} ($+0.90^*$) & MBR & 59.58 & 61.54 / 58.70 & 60.91 & 57.01 & 61.80 & 58.60 & \textbf{56.73} \\
-    \textbf{\texttt{W4-X8}} & \textbf{\texttt{Gemma-4-31B-IT} (\texttt{30.7B}) + \texttt{Soft EOS} + \texttt{CULTURA-MBR} ($+0.90^*$)} & \textbf{MBR} & \textbf{60.24} & \textbf{62.10 / 59.44} & \textbf{61.28} & \textbf{57.95} & \textbf{62.05} & \textbf{59.68} & \textbf{57.69} \\
+    \textbf{\texttt{W4-X8}} & \textbf{\texttt{Gemma-4-31B-IT} (\texttt{30.7B}) + \texttt{Soft EOS} + \texttt{CULTURA-MBR} ($+0.90^*$)} & \textbf{MBR} & \textbf{60.24} & 62.10 / \textbf{59.44} & 61.28 & 57.95 & 62.05 & \textbf{59.68} & \textbf{57.69} \\
     \midrule
     \multicolumn{10}{l}{\textit{Sub-14B ($\le\!14.0\text{B}$ Physical Parameters) Single-Model Championship Track}} \\
-    \texttt{W5-M1} & \texttt{Gemma-4-12B-IT} (\texttt{11.91B}) + \texttt{CULTURA-MBR} ($+0.79^*$ vs.\ \texttt{58.43}) & MBR & 59.21 & 61.16 / 58.34 & 59.17 & 57.28 & 61.45 & \textbf{58.95} & --- \\
+    \texttt{W5-M1} & \texttt{Gemma-4-12B-IT} (\texttt{11.91B}) + \texttt{CULTURA-MBR} ($+0.79^*$ vs.\ \texttt{58.43}) & MBR & 59.21 & 61.16 / 58.34 & 59.17 & 57.28 & 61.45 & 58.95 & --- \\
     \texttt{W5-M2 / M1b} & \texttt{Ministral-3-14B} (\texttt{13.51B}) + \texttt{MBR v1} (\texttt{59.81}, \texttt{as=62.32}) / \texttt{v2} ($+1.16^*$) & MBR2 & 59.84 & 62.21 / 58.57 & 61.46 & 57.87 & 61.58 & 58.47 & --- \\
-    \texttt{W5-X3}$\to$\textbf{\texttt{M5a}} & \textbf{\texttt{Krutrim-2-12B-IT} (\texttt{12.25B}) Pre-Fix (\texttt{58.96}) $\to$ RRF Cap ($+0.55^*$)} & \textbf{Grd} & \textbf{59.50} & \textbf{62.51 / 57.77} & \textbf{61.75} & 57.32 & 61.40 & 57.53 & --- \\
-    \textbf{\texttt{W6-M1a}} & \textbf{\texttt{Krutrim-2-12B-IT} (\texttt{12.25B}) + \texttt{CULTURA-MBR v2} ($+1.06^*$ vs.\ \texttt{W5-X3})} & \textbf{MBR2} & \textbf{60.01} & \textbf{62.64} / 58.56 & 61.67 & \textbf{58.13} & 61.61 & 58.63 & --- \\
-    % LIVE_PHASE2_3_TODO: Drop exact final scores into W6B-M6a/b and W6C-M7 once active Kaggle GPU runs complete.
-    \texttt{W6B-M6a/b} & \texttt{Krutrim-2-12B} + 2-Stage Semi-Online \texttt{HC-Dr.\ GRPO} & Grd & \multicolumn{7}{c}{\textit{[pending Phase-2/3 live GPU completion]}} \\
-    \texttt{W6C-M7} & \texttt{Krutrim-2-12B} + RRF-Fix + \texttt{Pareto-Safe GenMBR} & GMBR & \multicolumn{7}{c}{\textit{[pending Phase-2/3 live GPU completion]}} \\
+    \texttt{W5-X3}$\to$\texttt{M5a} & \texttt{Krutrim-2-12B-IT} (\texttt{12.25B}) Pre-Fix (\texttt{58.96}) $\to$ RRF Cap ($+0.55^*$) & Grd & 59.50 & 62.51 / 57.77 & 61.75 & 57.32 & 61.40 & 57.53 & --- \\
+    \texttt{W6-M1a} & \texttt{Krutrim-2-12B-IT} (\texttt{12.25B}) + \texttt{CULTURA-MBR v2} ($+1.06^*$ vs.\ \texttt{W5-X3}) & MBR2 & 60.01 & 62.64 / 58.56 & 61.67 & 58.13 & 61.61 & 58.63 & --- \\
+    \texttt{W6B-M6a/b} & \texttt{Krutrim-2-12B} + \texttt{HC-Dr.\ GRPO} (\texttt{M6a} $\alpha\!=\!1$: \texttt{59.50}, $p\!=\!0.060$; Gate-2 $\alpha^*\!=\!0$) & Grd & 59.24 & 62.19 / 57.55 & 60.38 & 57.77 & 61.00 & 57.81 & --- \\
+    \texttt{W6C-M7-R160} & \texttt{Krutrim-2-12B} Track B 5-way \texttt{Rank-160 Iso-C} + \texttt{BGE-M3} + \texttt{RAG-MBR} & MBR2 & 60.28 & 62.41 / 59.24 & 61.79 & \textbf{58.27} & \textbf{62.49} & 58.56 & --- \\
+    \textbf{\texttt{W6C-M7-S1337}} & \textbf{\texttt{Krutrim-2-12B} + RRF-Fix + \texttt{BGE-M3} + \texttt{RAG-MBR} ($+0.37^*$ vs.\ \texttt{M1a})} & \textbf{MBR2} & \textbf{60.38} & \textbf{63.02} / 58.87 & \textbf{62.61} & 58.15 & 61.98 & 58.77 & --- \\
     \bottomrule
   \end{tabular}%
   }
@@ -135,20 +135,20 @@ In Phase-3 \textbf{Pareto-Safe GenMBR} (\textbf{M7}; single-model \textsc{Self-M
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.94\textwidth]{figures/fig2_spectral_geometry.pdf}
-  \vspace{-0.22cm}
-  \caption{280-layer spectral \& merge ablations: \textbf{(a1)} \texttt{W4-G3} $2\times 2$ factorial on \texttt{Qwen3-14B} ($+0.58^*$ whitening, $p=0.0025$; collinear collapse \texttt{46.71}); \textbf{(a2)} \texttt{W6B-M5a} 11-spec \texttt{Krutrim-2-12B} sweep (\texttt{np=False Iso-C 59.30} vs.\ \texttt{np=1.0$\times$ 58.34} \& \texttt{Linear 57.96}); \textbf{(b1--b2)} 280L Grassmann ($\max 2.74\%\ll 15\%$) and \textsc{LoRI} $2.12\times$ Frobenius norm ($13.52$).}
+  \includegraphics[width=0.87\textwidth]{figures/fig2_spectral_geometry.pdf}
+  \vspace{-0.24cm}
+  \caption{280-layer spectral \& merge ablations: \textbf{(a1)} \texttt{W4-G3} $2\times 2$ factorial on \texttt{Qwen3-14B} ($+0.58^*$ whitening, $p=0.0025$; collinear collapse \texttt{46.71}); \textbf{(a2)} \texttt{W6B-M5a} 11-spec \texttt{12.25B} sweep (\texttt{np=False Iso-C 59.30} vs.\ \texttt{np=1.0$\times$ 58.34}); \textbf{(b1--b2)} Grassmann ($\max 2.74\%$) \& \textsc{LoRI} $2.12\times$ norm.}
   \label{fig:spectral}
-  \vspace{-0.20cm}
+  \vspace{-0.22cm}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.94\textwidth]{figures/fig3_forensics_pr_regions.pdf}
-  \vspace{-0.22cm}
-  \caption{Sub-14B forensics (\texttt{dev}, $n=5{,}146$): \textbf{(a)} 6-region parity (\texttt{W6-M1a} leads \texttt{30.7B} on 3/6 regions; \texttt{PoolOracle = 65.68}); \textbf{(b)} opposing P--R gaps in \texttt{hi\_in} ($\Delta\text{R}=-2.35$) vs.\ \texttt{en\_qa} ($\Delta\text{P}=-1.54$); \textbf{(c)} BM25 quartile inversion (\texttt{Q1} $+0.61$, \texttt{Q4} $-1.08$) and \texttt{en\_qa Q4 cb=1.30} eviction collapse ($-2.91/-3.05$), resolved in \texttt{W6B-M5a} ($-0.24$).}
+  \includegraphics[width=0.87\textwidth]{figures/fig3_forensics_pr_regions.pdf}
+  \vspace{-0.24cm}
+  \caption{Sub-14B forensics (\texttt{dev}, $n=5{,}146$): \textbf{(a)} 6-region parity (\texttt{PoolOracle = 65.68}); \textbf{(b)} opposing P--R gaps in \texttt{hi\_in} ($\Delta\text{R}=-2.35$) vs.\ \texttt{en\_qa} ($\Delta\text{P}=-1.54$); \textbf{(c)} BM25 quartile inversion (\texttt{Q1} $+0.61$, \texttt{Q4} $-1.08$) and \texttt{en\_qa Q4 cb=1.30} eviction ($-2.91/-3.05$), fixed in \texttt{W6B-M5a} ($-0.24$).}
   \label{fig:forensics}
-  \vspace{-0.30cm}
+  \vspace{-0.32cm}
 \end{figure*}
 
 \section{Experimental Setup \& Main Results}
@@ -174,13 +174,13 @@ In Phase-3 \textbf{Pareto-Safe GenMBR} (\textbf{M7}; single-model \textsc{Self-M
     \texttt{Ministral-3-14B} (Mistral-3) & 13.5 & 131k (4.92) & 0.96 & 58.68 & 59.84$^\parallel$ \\
     \texttt{Sarvam-M-24B} (Mistral-Ind) & 23.6 & 131k (4.92) & 1.14 & 58.69 & 59.58 \\
     \texttt{Qwen3.5-27B} (DeltaNet) & 27.8 & 248k (4.10) & 2.58 & 58.75 & --- \\
-    \textbf{\texttt{Krutrim-2-12B}} (Sov.\ Ind) & \textbf{12.2} & 131k (4.92) & 0.81 & \textbf{58.96}$^\S$ & \textbf{60.01}$^\parallel$ \\
+    \textbf{\texttt{Krutrim-2-12B}} (Sov.\ Ind) & \textbf{12.2} & 131k (4.92) & 0.81 & \textbf{58.96}$^\S$ & \textbf{60.38}$^\parallel$ \\
     \textbf{\texttt{Gemma-4-31B}} (Gemma-4) & \textbf{30.7} & 262k (2.93) & 1.71 & \textbf{59.34} & \textbf{60.24} \\
     \bottomrule
   \end{tabular}%
   }
   \vspace{-0.15cm}
-  \caption{11-LLM \texttt{dev} scaling ($15.5\text{k}$-QA gen h; vs.\ \texttt{0.58B} \texttt{mT5} \texttt{51.30} \texttt{dev\_test}). $^\dagger$Wave-1; $^\ddagger$\texttt{Iso-C} (\texttt{58.71} Grd); $^\S$\textbf{59.50} in \texttt{W6B-M5a}; $^\parallel$\texttt{MBR v2} (\texttt{59.81} v1 on \texttt{13.5B}).}
+  \caption{11-LLM \texttt{dev} scaling ($15.5\text{k}$-QA gen h; vs.\ \texttt{0.58B} \texttt{mT5} \texttt{51.30} \texttt{dev\_test}). $^\dagger$Wave-1; $^\ddagger$\texttt{Iso-C} (\texttt{58.71} Grd); $^\S$\textbf{59.50} in \texttt{W6B-M5a}; $^\parallel$\texttt{W6C-M7} (\texttt{60.01} \texttt{M1a}; \texttt{59.81} v1 on \texttt{13.5B}).}
   \label{tab:scaling}
 \end{table}
 
@@ -188,26 +188,26 @@ In Phase-3 \textbf{Pareto-Safe GenMBR} (\textbf{M7}; single-model \textsc{Self-M
 All runs use one \texttt{NVIDIA RTX PRO 6000} (96GB, native BF16) with Stratified Paired Bootstrap 95\% CIs ($B=2{,}000$) on \texttt{dev}; \texttt{dev\_test} stayed sealed until two freeze evaluations (\texttt{W4-X8}, \texttt{W4-X9}). Twelve LLMs underwent Smoke Gates (\texttt{Qwen2.5-32B} [\texttt{52.39}] superseded by \texttt{Qwen3-32B}; \texttt{Aya-32B} excluded pre-staging for lacking \texttt{as}/\texttt{bn}), yielding 11 full-\texttt{dev} LLMs across 7 families plus the \texttt{0.58B} \texttt{mT5-Base} baseline.
 
 \paragraph{SOTA \& 12-Backbone Scaling Laws.}
-In Table~\ref{tab:main}, \textbf{\texttt{W4-X8}} (\texttt{Gemma-4-31B-IT + CULTURA-MBR}) reaches \textbf{60.24} \texttt{dev} ($+0.90^*$ over greedy \texttt{W4-X3}, CI $[+0.61,+1.19]$, $p<0.0001$, lifting \textbf{18/18} categories, \textbf{6/6} regions, and \textbf{4/4} languages) and \textbf{57.69} official \texttt{dev\_test} ($+1.35$ over Public \#1 \texttt{56.34}, $+6.39$ over baseline, lifting \texttt{dev\_test} Recall $+2.05$ to \texttt{57.39} with $100.0000\%$ script fidelity across $10{,}392$ items), while $23.6\text{B}$ \textbf{\texttt{W4-X9}} scores \textbf{56.73} \texttt{dev\_test}. Table~\ref{tab:scaling} establishes three scaling laws: (1) \emph{Active Capacity}: $30\text{B}/2.4\text{B}$ \texttt{Sarvam-30B} MoE (\texttt{54.75}) trails dense $12.25\text{B}$ \texttt{Krutrim-2} by $-4.21$ F1; (2) \emph{Subword Fertility}: every low-fertility $12\text{B}$--$14\text{B}$ model ($2.93$--$4.92$ \texttt{as} t/w) beats \texttt{Qwen3-14B} (\texttt{57.92}) and \texttt{Qwen3-32B} (\texttt{58.35}, $4.90\text{h}$) at $5.1\times$--$7.4\times$ lower latency; and (3) \emph{Sovereign $\le\!14\text{B}$ Parity}: \texttt{Krutrim-2-12B} \citep{kallappa-etal-2025-krutrim2} beats $2.7\times$ larger \texttt{Qwen3-32B} ($+0.61^*$, $p=0.012$), jumps to \textbf{59.50} greedy post-RRF fix (\textbf{\texttt{W6B-M5a}}, $+0.55^*$, edging \texttt{30.7B} greedy \texttt{59.34}), and reaches \textbf{60.01} under \texttt{MBR v2} (\textbf{\texttt{W6-M1a}}, $\Delta=-0.23$ vs.\ \texttt{30.7B W4-X8}, CI $[-0.80,+0.34]$, $p=0.394$, beating \texttt{30.7B} in $\text{BS-P}$ $+0.55$, \texttt{bn} $+0.18$, and \texttt{as} $+0.39$).
+In Table~\ref{tab:main}, \textbf{\texttt{W4-X8}} (\texttt{Gemma-4-31B-IT + CULTURA-MBR}) reaches \textbf{60.24} \texttt{dev} ($+0.90^*$ over greedy \texttt{W4-X3}, CI $[+0.61,+1.19]$, $p<0.0001$, lifting \textbf{18/18} categories, \textbf{6/6} regions, and \textbf{4/4} languages) and \textbf{57.69} official \texttt{dev\_test} ($+1.35$ over Public \#1 \texttt{56.34}, $+6.39$ over baseline, lifting \texttt{dev\_test} Recall $+2.05$ to \texttt{57.39} with $100.0000\%$ script fidelity across $10{,}392$ items), while $23.6\text{B}$ \textbf{\texttt{W4-X9}} scores \textbf{56.73} \texttt{dev\_test}. Table~\ref{tab:scaling} establishes three scaling laws: (1) \emph{Active Capacity}: $30\text{B}/2.4\text{B}$ \texttt{Sarvam-30B} MoE (\texttt{54.75}) trails dense $12.25\text{B}$ \texttt{Krutrim-2} by $-4.21$ F1; (2) \emph{Subword Fertility}: every low-fertility $12\text{B}$--$14\text{B}$ model ($2.93$--$4.92$ \texttt{as} t/w) beats \texttt{Qwen3-14B} (\texttt{57.92}) and \texttt{Qwen3-32B} (\texttt{58.35}, $4.90\text{h}$) at $5.1\times$--$7.4\times$ lower latency; and (3) \emph{Sovereign $\le\!14\text{B}$ Dominance}: \texttt{Krutrim-2-12B} \citep{kallappa-etal-2025-krutrim2} beats $2.7\times$ larger \texttt{Qwen3-32B} ($+0.61^*$, $p=0.012$), jumps to \textbf{59.50} greedy post-RRF fix (\texttt{W6B-M5a}, $+0.55^*$), hits \textbf{60.01} under \texttt{MBR v2} (\texttt{W6-M1a}), and with \texttt{BGE-M3} + reranked View-4 RAG reaches \textbf{60.28} (Track B \texttt{Rank-160 Iso-C}, beating \texttt{30.7B} on \texttt{as/bn/en}: \texttt{61.79/58.27/62.49}) and \textbf{60.38} (\texttt{W6C-M7-S1337}, $+0.37^*$ vs.\ \texttt{M1a}, CI $[+0.02,+0.76]$, $p=0.017$; $+0.14$ above \texttt{30.7B W4-X8}, $p=0.329$).
 
 \section{Analysis \& Ablations}
 \label{sec:analysis}
 
 \paragraph{Spectral Geometry \& Merge Boundaries.}
-Across 280 \texttt{Qwen3-14B} LoRA layers, same-basin \texttt{SimPO} and \texttt{NEFTune} share $99.9\%$ Grassmann overlap, whereas cross-seed adapters share $3.88\%$--$4.15\%$. In \texttt{W4-G3} (Figure~\ref{fig:spectral}a1), \texttt{np=False} gains $+0.85^*$ (Linear) and $+1.10$ (\texttt{Iso-C}), while \texttt{Rank-96 Iso-C} (\texttt{58.71}) adds $+0.58^*$ pure whitening over unnormalized Linear (\texttt{58.13}, $p=0.0025$), outperforming \texttt{Rank-66 CT-KnOTS} (\texttt{57.66}); unprojected collinear \texttt{HBSM+Iso-C} collapses to \texttt{46.71}. On \texttt{Krutrim-2-12B} (\texttt{W6B-M5a}, Figure~\ref{fig:spectral}a2--b2; $\max$ Grassmann $2.74\%$, \textsc{LoRI} norm $13.52=2.12\times$), \texttt{np=False Iso-C} (\texttt{59.30}/\texttt{59.25}/\texttt{59.23}) beats \texttt{np=1.0$\times$} (\texttt{58.34}) and Linear (\texttt{58.25}/\texttt{57.96}), while post-fix 1-seed \texttt{s1337} (\textbf{59.50}) edges 4-way \texttt{Iso-C} ($+0.20$ NS) due to pre-fix auxiliary adapters (\texttt{58.45}--\texttt{58.77}) and $1/\sqrt{K}\approx 0.45\times$ norm attenuation.
+Across 280 \texttt{Qwen3-14B} LoRA layers, same-basin \texttt{SimPO} and \texttt{NEFTune} share $99.9\%$ Grassmann overlap, whereas cross-seed adapters share $3.88\%$--$4.15\%$. In \texttt{W4-G3} (Figure~\ref{fig:spectral}a1), \texttt{np=False} gains $+0.85^*$ (Linear) and $+1.10$ (\texttt{Iso-C}), while \texttt{Rank-96 Iso-C} (\texttt{58.71}) adds $+0.58^*$ pure whitening over unnormalized Linear (\texttt{58.13}, $p=0.0025$), outperforming \texttt{Rank-66 CT-KnOTS} (\texttt{57.66}); unprojected collinear \texttt{HBSM+Iso-C} collapses to \texttt{46.71}. On \texttt{Krutrim-2-12B} (\texttt{W6B-M5a}, Figure~\ref{fig:spectral}a2--b2; $\max$ Grassmann $2.74\%$, \textsc{LoRI} norm $13.52=2.12\times$), \texttt{np=False Iso-C} (\texttt{59.30}/\texttt{59.25}/\texttt{59.23}) beats \texttt{np=1.0$\times$} (\texttt{58.34}) and Linear (\texttt{58.25}/\texttt{57.96}), while post-fix 1-seed \texttt{s1337} (\textbf{59.50}) edges 4-way \texttt{Iso-C} ($+0.20$ NS) due to pre-fix auxiliary adapters (\texttt{58.45}--\texttt{58.77}) and $1/\sqrt{K}\approx 0.45\times$ attenuation.
 
 \paragraph{MBR Utility \& Regional Error Forensics.}
-Offline on \texttt{W3-M1}, cardinal Layer-9 $F_\beta^{1.65}$ beats rank-normalized clone-damped MBR \citep{deguchi-etal-2024-cbmbr} by $+0.48^*$ ($p=0.001$; \texttt{as} $-1.14$ under clone damping). Online, \texttt{MBR v2} lifts \texttt{bn\_bd} by $+1.50^*$ (\texttt{bn\_bd} $\le\!12\text{w}$: $+3.61^*$) on \texttt{Ministral-3-14B} and beats \texttt{30.7B W4-X8} by $+1.66^*$ on pooled $\le\!12\text{w}$. Figure~\ref{fig:forensics} traces \texttt{W6-M1a}'s residual $-0.23$ gap vs.\ \texttt{30.7B} to \texttt{hi\_in} Recall ($\text{P}=63.0, \text{R}=55.7, \Delta\text{R}=-2.35$) and pre-fix \texttt{cb=1.30} eviction on \texttt{en\_qa Q4} ($n=107/303$: $-2.91/-3.05$ vs.\ $+0.40$ kept; fixed to $-0.24$ in \texttt{W6B-M5a}), with \textbf{65.68} \texttt{PoolOracle} headroom split between short-query \texttt{CandStd} ($7.96$, \textbf{M6}) and $>25\text{w}$ \texttt{UnionR\_Gain} ($+5.48$, \textbf{M7}).
+Offline on \texttt{W3-M1}, cardinal Layer-9 $F_\beta^{1.65}$ beats rank-normalized clone-damped MBR \citep{deguchi-etal-2024-cbmbr} by $+0.48^*$ ($p=0.001$; \texttt{as} $-1.14$ under clone damping). Online, \texttt{MBR v2} lifts \texttt{bn\_bd} by $+1.50^*$ (\texttt{bn\_bd} $\le\!12\text{w}$: $+3.61^*$) on \texttt{Ministral-3-14B} and beats \texttt{30.7B W4-X8} by $+1.66^*$ on pooled $\le\!12\text{w}$. Figure~\ref{fig:forensics} traces \texttt{W6-M1a}'s pre-fix gap to \texttt{hi\_in} Recall ($\Delta\text{R}=-2.35$) and \texttt{en\_qa Q4 cb=1.30} eviction ($-2.91/-3.05$; fixed in \texttt{W6B-M5a} and lifted $+0.61$ on \texttt{en\_qa} in \texttt{W6C-M7}). In Phase-2/3 ablations, \texttt{HC-Dr.\ GRPO} (\texttt{M6a/b}, $\text{KL}\le 0.013$) lifts Precision ($+1.43/+1.17$, $-4.0\text{w}$; \texttt{M6a} $\alpha=1.0$: \texttt{59.50}, \texttt{bn 58.10}, $p=0.060$) but trades Recall ($-0.65/-1.04$), so Gate-2 holds $\alpha^*=0$; \texttt{GenMBR} synthesis regresses F1 ($-0.17^*$/$-0.09$, win rate $\le 9.1\%$) and is blocked by our LOO guard, confirming retrieval-augmented \texttt{MBR v2} as the Pareto driver.
 
 \section{Conclusion}
 \label{sec:conclusion}
-\textbf{CULTURA} unites low-fertility dense backbones, script-clean \texttt{UniMax} curation, tie-only RRF retrieval, \texttt{Iso-C} polar whitening, and Layer-9 \texttt{CULTURA-MBR} to achieve \textbf{60.24} \texttt{dev} and \textbf{57.69} official \texttt{dev\_test} F1 ($+1.35$ over Public \#1) with a single checkpoint, while lifting a $12.25\text{B}$ Indic model to \textbf{60.01} \texttt{dev} (\textbf{59.50} greedy).
+\textbf{CULTURA} unites low-fertility dense backbones, \texttt{UniMax} curation, tie-only RRF, \texttt{Iso-C} whitening, and retrieval-augmented Layer-9 \texttt{CULTURA-MBR} to hit \textbf{60.24} \texttt{dev} / \textbf{57.69} \texttt{dev\_test} F1 at \texttt{30.7B} ($+1.35$ vs.\ Public \#1) and \textbf{60.38} \texttt{dev} (\textbf{60.28} Track B \texttt{Iso-C}) at \texttt{12.25B}.
 
 \section*{Limitations}
-Multi-view \texttt{CULTURA-MBR} ($K=6$--$17$) increases generation latency $5\times$--$6\times$ over greedy decoding ($4.88\text{h}$ vs.\ $0.81\text{h}$ on \texttt{Krutrim-2-12B}; $9.15\text{h}$ vs.\ $1.71\text{h}$ on \texttt{Gemma-4-31B}), though \texttt{W6B-M5a} (\textbf{59.50} greedy) already edges $30.7\text{B}$ greedy (\texttt{59.34}) in $0.81\text{h}$. For $K\ge 4$ merges, \texttt{np=False} incurs $1/\sqrt{K}$ norm attenuation and requires retrieval parity across adapters; completing live Phase-2/3 \texttt{HC-Dr.\ GRPO} / \texttt{GenMBR} runs and native human evaluation remain key next steps.
+Multi-view \texttt{CULTURA-MBR} ($K=6$--$17$) adds $5\times$--$6\times$ latency ($4.88\text{h}$ vs.\ $0.81\text{h}$ at \texttt{12.25B}; $9.15\text{h}$ vs.\ $1.71\text{h}$ at \texttt{30.7B}), though \texttt{W6B-M5a} (\textbf{59.50} greedy) already edges \texttt{30.7B} greedy (\texttt{59.34}) in $0.81\text{h}$. For $K\ge 4$ merges, \texttt{np=False} incurs $1/\sqrt{K}$ attenuation; \texttt{HC-Dr.\ GRPO} trades Recall for Precision; and native human evaluation remains future work.
 
 \section*{Ethics Statement}
-All runs obey BLP-2027 single-model and holdout rules ($0\%$ test leakage; \texttt{dev\_test} unsealed twice at freeze). To prevent regional cultural erasure across dialects (e.g., Bangladesh vs.\ West Bengal Bangla), we enforce regional retrieval, \texttt{U+09B0}/\texttt{U+09F0}/\texttt{U+09F1} script guards ($100.0\%$ test fidelity), and 18-category audits.
+All runs obey BLP-2027 single-model and holdout rules ($0\%$ test leakage; \texttt{dev\_test} unsealed twice at freeze). To prevent dialect erasure (e.g., Bangladesh vs.\ West Bengal Bangla), we enforce regional retrieval, \texttt{U+09B0}/\texttt{U+09F0}/\texttt{U+09F1} script guards ($100.0\%$ fidelity), and 18-category audits.
 
 \clearpage
 \bibliography{custom}

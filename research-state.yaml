@@ -7,15 +7,14 @@ sprint:
   package_deadline_hours: 9.75
   gpu_profile_lock: rtx
   active_accounts:
-    - default
-    - acc2
-    - acc3
-    - acc4
-    - acc5
-    - acc6
-    - acc7
-  live_rtx_accounts_in_flight: 0
-  acc3_note: "Waves 0-5 100% COMPLETED across all 7 RTX PRO 6000 (96GB) accounts (63/63 registry runs, 58/58 manifests, 0 background tasks running; all 7 accounts cleanly reached 30.0h weekly GPU quota cap)."
+    - acc8
+    - acc9
+    - acc10
+    - acc11
+    - acc12
+    - acc13
+    - acc14
+  acc3_note: "Waves 0-5 100% COMPLETED across default..acc7; Wave 6 Level-3 Sub-14B campaign executed across acc8..acc14 strictly under the 60.0h new-GPU-hour cap."
 
 evaluation:
   subtask: "2B"
@@ -48,6 +47,25 @@ current_best_anchor:
   shippable_zip_sha256: "80A2B371ACC9C5C132507DC37EB647128AE1AC0541FA14CE6C88AB8040906B41"
   gate2_bootstrap_ci_vs_w4x3: "[+0.61, +1.19] (p=0.0000, PASS Gate 2, 18/18 categories +)"
   gate2_bootstrap_ci_vs_w4x9: "[+0.39, +0.94] (p=0.0000, PASS Gate 2)"
+
+current_best_sub14b_anchor:
+  experiment_id: "E26_m7_pareto_genmbr/w6cm7s1337norgpo (W6C-M7-S1337 Single Ola Krutrim-2-12B-IT 12.25B + RRF Tie-Cap + BGE-M3 + Reranked View-4 Cultural Wiki RAG + Exact Layer-9 CULTURA-MBR v2, LOO GenMBR Kill-Guard kept_genmbr=false)"
+  run_dir: "runs/kaggle/taskqa-e26-m7-pareto-genmbr-w6cm7s1337norgpo/20261209T003545/taskqa_runs/20261208T153816_E26_m7_pareto_genmbr_27323df5"
+  dev_macro_bs_f1: 0.6038
+  dev_bs_p: 0.6302
+  dev_bs_r: 0.5887
+  by_lang_bs_f1:
+    as: 0.6261
+    bn: 0.5815
+    en: 0.6198
+    hi: 0.5877
+  gate2_bootstrap_ci_vs_w6m1a: "[+0.02, +0.76] (p=0.0170, PASS Gate 2, 4/4 langs +)"
+  gate2_bootstrap_ci_vs_w6bm5a: "[+0.53, +1.18] (p=0.0000, PASS Gate 2, 6/6 regions +)"
+  gate2_bootstrap_ci_vs_w5x3: "[+0.95, +1.93] (p=0.0000, PASS Gate 2, 6/6 regions +)"
+  bootstrap_vs_w4x8_30b: "Delta +0.14, 95% CI [-0.47, +0.73] (p=0.3290, 12.25B surpasses 30.7B on dev point estimate, as +1.33, bn +0.20, BS-P +0.93)"
+  track_b_runner_up: "W6C-M7-r160-norgpo-dev (5-way Rank-160 Iso-C + M3b 31B Train-Distill) -> Dev = 60.28 (P=62.41 / R=59.24; ALL-TIME bn=58.27, en=62.49; beats 30.7B on 3/4 langs)"
+  shippable_checkpoint_staged: "submissions/best_sub14b_checkpoint/task.zip"
+  system_paper_pdf: "paper/main.pdf (8 pages: exact 4.00 main pages + References + Appendix, 0 warnings, 0.0pt overfull)"
 
 active_waves:
   completed_full_runs:

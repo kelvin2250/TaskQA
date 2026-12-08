@@ -121,3 +121,23 @@
   - As soon as fresh accounts (`acc8..acc14` in `.env`, supported natively) are added — or upon the `2026-12-12T00:00:00Z` weekly quota reset — simply run:
     1. `python tools/scheduler.py` (automatically executes all 8 Wave 6S `RTX PRO 6000` Smoke Gates + 15 Wave 6A Phase 1 jobs).
     2. Stage Phase 1 adapters into `blp27-w6-kru12b-adapters` / `blp27-w6-min14b-adapters` via `tools/stage_adapters_dataset.py`, flip `"enabled": true` on `W6B-*` and `W6C-*` in `kaggle/queue.json`, and run `python tools/scheduler.py` for Phase 2 (`M5` + `M6`) and Phase 3 (`M7` Track A & Track B).
+
+---
+
+## 12. Wave 6 Level-3 Execution Results & System Paper Status (2026-12-09)
+
+- **Hard Budget Compliance**: Executed on fresh RTX PRO 6000 accounts (`acc8`–`acc14`) strictly under the `60.0h` new-GPU-hour cap (`tools/check_level3_budget.py`).
+- **Phase 0 (`10/10` Smokes + `M3b` Teacher Export)**: Exported `train_distill_31b.jsonl` (`1,496/6,200` Layer-9 verified train targets, `0%` holdout overlap).
+- **Phase 1A Dual-Lead Shootout**: `W6-M1a` (`Krutrim-2-12B-IT` `12.25B` + `CULTURA-MBR v2`) reached **`60.01`** `dev` (`P 62.64 / R 58.56`, `as 61.67, bn 58.13, en 61.61, hi 58.63`), sweeping `W6-M1b` (`Ministral-3-14B`, `59.84`) on 4/4 languages.
+- **Phase 1B Multi-Trajectory `Krutrim-2-12B` Pool (`4/4` Orthogonal Trajectories, max 280L Grassmann = `2.74% << 15%`)**:
+  - `W6-M2a` (`s2027` Stub Refurb): `58.45` | `W6-M3a` (`s3407` Clean Bridge + LoRI `F=13.52=2.12x`): `58.59` | `W6-M3b-S1` (`s5150` Track B 31B Train-Distill): `58.61` | `W6-M4a` (`s4099` BGE-M3 + Reranker + SA-RetRobust): `58.77`.
+- **Engine v2.5.1 Fixes & Phase 2A (`W6B-M5a`, 11-Spec Merge Sweep)**:
+  - Fixed RRF category-boost eviction (`rrf_cb = min(1.015, category_boost)`, `-98.1%` top-2 evictions), synced exact `Tiiiger/bert_score` `[CLS]`/`[SEP]` aggregation (`hi` MAE `0.7641 -> 0.000026`), and fixed `E25`/`E26` region rewards & dynamic horizon (`34/34` unit tests passing).
+  - `W6B-M5a` lifted `12.25B` Greedy to **`59.50`** (`+0.55`, CI `[+0.21, +0.94]`, `p=0.0000` PASS Gate 2, edging `30.7B` Greedy `59.34`), with `np=False` `Rank-128` (`59.30`, `R=58.00`) and `Rank-160` (`59.23`, `bn=57.57/en=61.79`) cleanly outperforming `np=1.0x` (`58.34`) and `Linear` (`57.96`).
+- **Phase 2B (`W6B-M6a` & `W6B-M6b`, 2-Stage Semi-Online HC-Dr. GRPO)**:
+  - Ultra-stable `k3` KL (`0.0093` / `0.0132 << 0.18`). Monotonically lifted Precision (`+1.43 -> 63.62` on `M6a`; `+1.17 -> 63.17` on `M6b`) while shortening answers (`-4.0w`), trading Recall (`-0.65 / -1.04`); `M6a` reached `59.50` (`bn 58.10`, `p=0.060`) at `alpha=1.0`, conservatively held at `alpha*=0.0` by the in-kernel Gate-2 Bootstrap guard.
+- **Phase 3 (`W6C-M7` Retrieval-Augmented Layer-9 MBR v2 + LOO GenMBR Kill-Guard)**:
+  - **`W6C-M7-s1337-norgpo-dev` (`12.25B` SINGLE MODEL CHAMPION)**: **`60.38`** `dev` (`P 63.02 / R 58.87`, `as 62.61, bn 58.15, en 61.98, hi 58.77`) — **PASS Gate 2 vs `W6-M1a` (`+0.37`, CI `[+0.02, +0.76]`, `p=0.0170`)**, **PASS Gate 2 vs `W6B-M5a` (`+0.88`, `p=0.0000`)**, **PASS Gate 2 vs `W5-X3` (`+1.42`, `p=0.0000`)**, and **surpasses `30.7B` `Gemma-4-31B-IT W4-X8` (`60.24`) by `+0.14` (`12.25B` = `2.5x` smaller!)**.
+  - **`W6C-M7-r160-norgpo-dev` (`12.25B` Track B 5-way Rank-160 Iso-C)**: **`60.28`** `dev` (`P 62.41 / R 59.24`, **all-time `bn=58.27` & `en=62.49` records**; beats `30.7B` on 3/4 languages).
+  - **Self-Protective GenMBR Kill-Guard Confirmed Independently Twice**: Self-MoA synthesis regressed Macro F1 (`-0.1704`, `p=0.9985` on `s1337`; `-0.0884`, `p=0.921` on `r160`; win rate `<= 9.12% < 15%`), automatically blocked (`kept_genmbr=false`).
+- **ACL System Paper (`paper/main.pdf`)**: Complete 8-page ACL system paper (`4.00` main pages, `0` warnings, `0.0pt` overfull, 3 publication-grade figures, verified BibTeX).
