@@ -4,24 +4,28 @@ Workspace nghiên cứu tự trị và mã nguồn thực nghiệm cho cuộc th
 
 ---
 
-## Kết Quả Chính Thức & Các Cột Mốc Đột Phá (`Waves 0–5`, `63` Runs trên `RTX PRO 6000`)
+## Kết Quả Chính Thức & Các Cột Mốc Đột Phá (`Waves 0–6`, `91` Runs trên `RTX PRO 6000`)
 
 | Hạng | Mã Run | Mô hình Đa ngôn ngữ Duy nhất & Phương pháp | Tham số | `dev` Macro BS-F1 (`5,146` QA) | `dev_test` Chính thức (`10,392` QA) | Ghi chú Khoa học & Kiểm định |
 |---:|---|---|---:|---:|---:|---|
-| — | Baseline BTC | Official Organizer Baseline | — | `51.30` | `51.30` (`0.5130`) | `BS-P = 56.35 / BS-R = 48.02` |
+| — | Baseline BTC | Official Organizer `mT5-Base` Baseline | `0.58B` | — | `51.30` (`0.5130`) | `BS-P = 56.35 / BS-R = 48.02` |
 | — | `LinguaMind AI` | EvalAI Public Leaderboard #2 | — | — | `53.55` (`0.5355`) | `BS-P = 57.01 / BS-R = 51.59` |
 | — | **`Learners ((mix_v7))`** | **EvalAI Public Leaderboard #1** | — | — | **`56.34` (`0.5634`)** | `BS-P = 58.67 / BS-R = 55.34` |
-| **`#1`** | **`W4-X8`** | **`Google Gemma-4-31B-IT` + `Soft EOS` + `CULTURA-MBR`** | `30.7B` | **`60.24`** (`62.10 / 59.44`) | **`57.69` (`0.5769`)** | **`+1.35` pts vượt Public #1**, `18/18` nhóm văn hóa `+`, `100.00%` Script ([`best_checkpoint/task.zip`](submissions/best_checkpoint/task.zip)) |
-| **`#2`** | **`W5-M2`** | **`Ministral-3-14B-2512` + `Soft EOS` + `CULTURA-MBR`** | **`14.0B`** | **`59.81`** (`61.81 / 58.86`) | *(Giữ kín niêm phong)* | **Á quân toàn chiến dịch ở `14B`**, kỷ lục **`as = 62.32`**, `18/18` nhóm văn hóa `+` (`p = 0.0000`) |
-| **`#3`** | **`W4-X9`** | **`Sarvam-M-24B` + `Soft EOS` + `CULTURA-MBR`** | `23.6B` | **`59.58`** (`61.54 / 58.70`) | **`56.73` (`0.5673`)** | Vượt Public #1 độc lập trên họ Mistral Indic, `18/18` nhóm văn hóa `+`, `100.00%` Script |
-| `#4` | `W4-X3` | `Google Gemma-4-31B-IT` + `E13 UniMax` + `NEFTune` (Greedy) | `30.7B` | `59.34` (`62.62 / 57.42`) | *(Giữ kín)* | `+0.99` vượt `Qwen3-32B` (`p = 0.0000`), sinh `15.5k` câu trong `1.71h` |
-| `#5` | `W5-M1` | `Google Gemma-4-12B-IT` + `Soft EOS` + `CULTURA-MBR` | `12.0B` | `59.21` (`61.16 / 58.34`) | *(Giữ kín)* | `+0.79` vượt Greedy (`p = 0.0000`), `17/18` nhóm văn hóa `+`, tổng MBR `2.96h` |
-| `#6` | `W4-G2` | `Qwen3-14B Rank-96 Iso-C` + `Soft EOS` + `CULTURA-MBR` | `14.8B` | `59.13` (`60.75 / 58.45`) | *(Giữ kín)* | Hợp nhất làm trắng cực 3 quỹ đạo trực giao (`58.71` Greedy → `59.13` MBR) |
-| `#7` | `W5-X3` | `Ola Krutrim-2-12B-Instruct` + `E13 UniMax` + `NEFTune` (Greedy) | `12.2B` | `58.96` (`61.87 / 57.32`) | *(Giữ kín)* | `as = 60.23`, thắng có ý nghĩa thống kê `Qwen3-32B` (`58.35`, `p = 0.0120`) ở `12.2B` |
+| **`#1`** | **`W6C-M7a`** | **`Krutrim-2-12B-IT` + RRF Tie-Cap + `BGE-M3` + View-4 RAG + `CULTURA-MBR v2`** | **`12.25B`** | **`60.55`** (`62.97 / 59.26`) | *(Giữ kín niêm phong)* | **Kỷ lục mới toàn chiến dịch ở `<= 14B` (`+0.31` trên `30.7B`)**, **`as = 62.76`**, `+0.54*` vs `W6-M1a` (`p = 0.0000`), `18/18` nhóm `+` vs `W5-X3` |
+| **`#2`** | **`W6C-M7-Ship`** | **`Krutrim-2-12B-IT` + RRF Tie-Cap + `BGE-M3` + View-4 RAG (`K={12,5,5,4}`)** | **`12.25B`** | **`60.49`** (`62.89 / 59.22`) | *(Đã đóng gói nộp)* | **`+0.48*` vs `W6-M1a` (`p = 0.0040`)**, `100.0%` Script ([`best_sub14b_checkpoint/task.zip`](submissions/best_sub14b_checkpoint/task.zip)) |
+| **`#3`** | **`W6C-M7-TrB`** | **`Krutrim-2-12B-IT` Track B Anchored `5-way Rank-160 Iso-C` + View-4 RAG** | **`12.25B`** | **`60.35`** (`62.50 / 59.31`) | *(Giữ kín)* | Kỷ lục **`bn = 58.59`** toàn dự án & **`hi = 58.89`** nhóm `<= 14B` (`60.30` trên `4-way Rank-128`, **`en = 62.55`**) |
+| **`#4`** | **`W4-X8`** | **`Google Gemma-4-31B-IT` + `Soft EOS` + `CULTURA-MBR`** | `30.7B` | **`60.24`** (`62.10 / 59.44`) | **`57.69` (`0.5769`)** | **`+1.35` pts vượt Public #1**, `18/18` nhóm văn hóa `+`, `100.00%` Script ([`best_checkpoint/task.zip`](submissions/best_checkpoint/task.zip)) |
+| `#5` | `W6-M1a` | `Krutrim-2-12B-IT` + `CULTURA-MBR v2` (`+1.06*` vs `W5-X3`) | `12.25B` | `60.01` (`62.64 / 58.56`) | *(Đã lưu backup)* | Vượt `Ministral-3-14B` (`W6-M1b = 59.84`, `W5-M2 = 59.81`) trên cả `4/4` ngôn ngữ |
+| `#6` | `W4-X9` | `Sarvam-M-24B` + `Soft EOS` + `CULTURA-MBR` | `23.6B` | `59.58` (`61.54 / 58.70`) | **`56.73` (`0.5673`)** | Vượt Public #1 độc lập trên họ Mistral Indic, `18/18` nhóm văn hóa `+`, `100.00%` Script |
+| `#7` | **`W6B-M5a`** | **`Krutrim-2-12B-IT` + RRF Tie-Cap Fix (Greedy, `0.81h`)** | **`12.25B`** | **`59.50`** (`62.51 / 57.77`) | *(Giữ kín)* | **`+0.55*` vs `W5-X3` (`58.96`, `p = 0.0000`)**, vượt `30.7B` Greedy (`W4-X3 = 59.34`) nhanh gấp `2.1×` |
+| `#8` | `W5-M1` / `W4-G2` | `Gemma-4-12B-IT` (`11.91B`) / `Qwen3-14B Rank-96 Iso-C` (`14.8B`) + `MBR` | `11.9–14.8B` | `59.21` / `59.13` | *(Giữ kín)* | `CULTURA-MBR` nâng có ý nghĩa thống kê cả 5/5 họ kiến trúc (`p <= 0.0045`) |
 
 ---
 
-## Báo Cáo Nghiên Cứu, Thiết Kế Bài Báo & Kiểm Toán Độc Lập
+## Bài Báo Hệ Thống ACL (`paper/main.pdf`), Báo Cáo Nghiên Cứu & Kiểm Toán Độc Lập
+
+- **[`paper/main.pdf`](paper/main.pdf)** ([`paper/main.tex`](paper/main.tex), [`paper/custom.bib`](paper/custom.bib), [`paper/generate_figures.py`](paper/generate_figures.py)): **Bài báo hệ thống BLP-2027 Shared Task 2B chuẩn ACL (8 trang: đúng 4.00 trang nội dung chính + References + Appendix, `0` lỗi/cảnh báo biên dịch, 3 hình 300-DPI sinh trực tiếp từ dữ liệu thực nghiệm)**.
+- **[`docs/exp_plan_sub14b.md`](docs/exp_plan_sub14b.md)** & **[`docs/sub14b_error_forensics.md`](docs/sub14b_error_forensics.md)**: Kế hoạch & phân tích lỗi chuyên sâu chiến dịch Level-3 `<= 14.0B` (Wave 6, khóa ngân sách `56.70h / 60.00h` GPU, bóc tách RRF rank-cap eviction `-98.1%`, `HC-Dr. GRPO`, `LOO GenMBR` kill-guard `5/5` runs).
 
 - **[`runs/FINAL_SPRINT_REPORT.md`](runs/FINAL_SPRINT_REPORT.md)**: Báo cáo tổng kết toàn diện chiến dịch tự trị (Đợt 0 → Đợt 5), bảng tiến trình phương pháp, quy luật mở rộng trên **11 mô hình thuộc 7 họ kiến trúc (`7B → 32.8B`)** và ma trận `CULTURA-MBR` trên 5 mô hình.
 - **[`docs/paper_blueprint_and_sota_eval.md`](docs/paper_blueprint_and_sota_eval.md)**: Đánh giá SOTA có kiểm chứng và đề cương bộ đôi bài báo khoa học (**Paper 1**: *BLP-2027 System Paper @ NAACL 2027*; **Paper 2**: *ACL/EMNLP Main Track qua ARR*).
@@ -36,24 +40,28 @@ Workspace nghiên cứu tự trị và mã nguồn thực nghiệm cho cuộc th
 ```text
 TaskQA/
 ├── external/blp27_task2/        # Git submodule repo chính thức BTC (data/, scorer/, format_checker/)
+├── paper/                       # Bài báo hệ thống chuẩn ACL (main.pdf 8 trang, main.tex, custom.bib, generate_figures.py, figures/)
 ├── kaggle/
 │   ├── kaggle_run.json          # Cấu hình profiles GPU: rtx (NvidiaRtxPro6000 96GB), l4x4 (NvidiaL4), t4
-│   └── queue.json               # Hàng đợi thực nghiệm tự động theo đợt (Wave W0 -> W5)
+│   └── queue.json               # Hàng đợi thực nghiệm tự động theo đợt (Wave W0 -> W6C)
 ├── tools/
-│   ├── make_llm_notebook.py     # Trình sinh tự động taskqa_llm.ipynb (Engine v2.5: đa kiến trúc, Iso-C Merge, CULTURA-MBR)
+│   ├── make_llm_notebook.py     # Trình sinh tự động taskqa_llm.ipynb (Engine v2.5.1: đa kiến trúc, RRF Tie-Cap, Iso-C, HC-Dr. GRPO, CULTURA-MBR v2)
 │   ├── kaggle_run.py            # CLI chính: accounts, quota, setup, push, runs, wait, fetch, report, compare
 │   ├── setup_accounts.py        # Khởi tạo đồng loạt tài khoản Kaggle (dataset + offline Layer-9 BERTScore scorers)
-│   ├── stage_llm_kaggle.py      # Stage offline 11+ LLM đa kiến trúc từ HuggingFace thẳng lên Kaggle Cloud
-│   ├── scheduler.py             # Điều phối chạy song song hàng đợi thí nghiệm kèm kiểm tra sẵn sàng stage-*
+│   ├── stage_llm_kaggle.py      # Stage offline 12+ LLM & BGE-M3 / Reranker-v2-M3 lên Kaggle Cloud
+│   ├── prepare_w6_phase2_adapters.py # Kiểm định phổ Grassmann 5x5 (280 tầng) & đóng gói adapter Phase 2-3 đa tài khoản
+│   ├── check_level3_budget.py   # Chốt chặn kiểm toán ngân sách GPU Wave 6 (56.70h / 60.00h hard cap)
+│   ├── scheduler.py             # Điều phối chạy song song hàng đợi thí nghiệm kèm hot-reload & auto-chain
 │   ├── paper_tables_and_spectral_stats.py # Phân tích phổ SVD/Grassmann 280 tầng LoRA & xuất bảng bài báo
 │   └── unseal_dev_test.py       # Mở niêm phong điểm dev_test có ghi nhật ký kiểm toán (tối đa 2 lần)
 ├── taskqa_llm.ipynb             # Notebook thực nghiệm chuẩn hóa (sinh tự động 100% từ tools/make_llm_notebook.py)
 ├── data_rag/                    # Kho tri thức Wikipedia văn hóa 4 ngôn ngữ không rò rỉ (77,333 đoạn)
 ├── submissions/
-│   ├── best_checkpoint/         # Gói nộp Quán quân W4-X8 (60.24 dev / 0.5769 dev_test, format_checker PASSED)
-│   └── *_backup/                # 15 gói nộp dự phòng đơn mô hình đã kiểm định (W5-M2 59.81, W4-X9 56.73, ...)
-├── docs/ & literature/          # Thiết kế bài báo, bảng phân tích phổ, giao thức chống rò rỉ & tổng quan tài liệu
-├── src/, scripts/ & tests/      # Module Python lõi, script phụ trợ & bộ kiểm thử tương thích đa kiến trúc
+│   ├── best_sub14b_checkpoint/  # Gói nộp Quán quân <=14B W6C-M7-Ship (12.25B, 60.49 dev, SHA-256 2F6704B3...)
+│   ├── best_checkpoint/         # Gói nộp Quán quân 30.7B W4-X8 (60.24 dev / 0.5769 dev_test, SHA-256 80A2B371...)
+│   └── *_backup/                # 19 gói nộp dự phòng đơn mô hình đã kiểm định (W6C-M7-R128 60.30, W6-M1a 60.01, ...)
+├── docs/ & literature/          # Thiết kế bài báo, phân tích lỗi Sub-14B, bảng phân tích phổ & tổng quan tài liệu
+├── src/, scripts/ & tests/      # Module Python lõi, script phụ trợ & 34 unit tests (Engine v2.3–v2.5.1, đa kiến trúc)
 └── runs/                        # Báo cáo tổng kết, kiểm toán độc lập, EDA, registry.json, manifest & compare CI
 ```
 
@@ -70,9 +78,9 @@ $PY = "C:\Users\phatt\AppData\Local\Programs\Python\Python313\python.exe"
 # 1. Sao chép .env.example -> .env, điền KAGGLE_USERNAME / KAGGLE_API_TOKEN và kiểm tra hạn ngạch:
 & $PY tools\setup_accounts.py --check-only
 
-# 2. Tái sinh notebook chuẩn hóa Engine v2.5 và chạy bộ kiểm thử tương thích đa kiến trúc:
+# 2. Tái sinh notebook chuẩn hóa Engine v2.5.1 và chạy trọn bộ 34 unit tests:
 & $PY tools\make_llm_notebook.py
-& $PY -m pytest tests\test_multi_arch_compatibility.py tests\test_engine_v24.py
+& $PY -m pytest tests\ -v
 
 # 3. Chạy cổng kiểm tra Smoke Gate (2–5 phút) trên NVIDIA RTX PRO 6000 (--profile rtx):
 & $PY tools\kaggle_run.py push --experiment E13_unimax_clean_v1 --name smoke `
