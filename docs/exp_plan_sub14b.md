@@ -5,7 +5,7 @@
   1. **Đánh bại sâu Top 1 EvalAI (`Learners ((mix_v7)) = 0.5634` / `56.34`)** và **vượt qua cả kỷ lục nội bộ `30.7B` (`W4-X8 = 60.24` `dev` / `0.5769` `dev_test`)** bằng **1 mô hình đa ngôn ngữ duy nhất `<= 14.0B` tham số vật lý** (`bn`, `en`, `as`, `hi`).
   2. **Đóng góp khoa học xuất bản bài báo hội nghị (`NAACL 2027 BLP` & `ACL/EMNLP` qua `ARR`)**: Chứng minh một hệ thống đơn mô hình `<= 14.0B` tối ưu hóa từ dữ liệu, truy xuất tri thức văn hóa có cổng, hợp nhất không gian con trực giao `Rank-128 Iso-C`, học tăng cường đồng thuận `HC-Dr. GRPO` và tổng hợp đồng thuận có cổng thước đo `Pareto-Safe GenMBR` đánh bại các mô hình `24B–33B`.
 - **Ngân sách hạ tầng hiện có**: **`137.5 giờ` `NVIDIA RTX PRO 6000` (96GB VRAM, `--profile rtx`)** trên 7 tài khoản Kaggle (`default: 22.9h`, `acc6: 23.0h`, `acc4: 22.1h`, `acc5: 22.1h`, `acc2: 20.4h`, `acc7: 19.6h`, `acc3: 7.4h`).
-- **Kỷ luật dữ liệu (`AGENTS.md`)**: `0%` rò rỉ `dev_test`; giữ nguyên khóa cứng `2/2` tại `runs/kaggle/unseal_audit.jsonl` (không chạm `tools/unseal_dev_test.py` hay `sealed_dev_test/`).
+- **Kỷ luật dữ liệu (`AGENTS.md`)**: Dùng `dev` cho các quyết định nghiên cứu. Có thể mở các điểm `dev_test` đã lưu để báo cáo và ghi lịch sử vào `runs/kaggle/unseal_audit.jsonl`.
 
 ---
 

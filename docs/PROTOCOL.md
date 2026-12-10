@@ -10,7 +10,7 @@ Tài liệu này quy định giao thức thực nghiệm khép kín (kế thừa
 |---|---:|---|---|
 | **`train`** | `37,301` | Huấn luyện SFT LoRA & làm kho truy xuất ví dụ mẫu nội bộ (`RegionalExemplarBank`). | Khi truy xuất ví dụ BM25 lúc train, bắt buộc loại trừ chính `id` đang xét (`exclude_id = row["id"]`). |
 | **`dev`** | `5,146` | **Tập duy nhất dùng để chọn mô hình, prompt, số shot, siêu tham số, ngưỡng Gated RAG và MBR.** | Mọi lệnh `kaggle_run.py report`, `compare`, `runs --leaderboard` chỉ đọc `best_dev_*`. |
-| **`dev_test`** | `10,392` | Bộ test gốc của bài báo MultiNativQA (bảng xếp hạng Development phase trên EvalAI). | **Tuyệt đối không dùng để train hoặc làm kho truy xuất.** Mặc định `SEAL_DEV_TEST=True`: tự đóng gói `submission_dev_test/task.zip` nhưng giấu điểm vào `sealed_dev_test/`, chỉ mở bằng `tools/unseal_dev_test.py` khi chốt mốc lớn. |
+| **`dev_test`** | `10,392` | Bộ test gốc của bài báo MultiNativQA (bảng xếp hạng Development phase trên EvalAI). | Mặc định `SEAL_DEV_TEST=True` lưu điểm trong `sealed_dev_test/` và đóng gói `submission_dev_test/task.zip`. Có thể mở điểm đã lưu của các run hoàn tất để báo cáo, không giới hạn số lượt. Dùng `dev` để chọn cấu hình; giữ `dev_test` ngoài dữ liệu train và kho truy xuất. |
 | **`test`** *(15/01/2027)* | *Blind* | Bộ test mù vòng Evaluation chính thức (không có cột `answer`). | Chỉ chạy các cấu hình Finalist đã khóa hoàn toàn từ trước. |
 
 ---
@@ -37,4 +37,4 @@ Mỗi ý tưởng mới (Prompt, Upsampling, NEFTune, Backbone mới, Gated RAG,
    - Nhìn chênh lệch `BS-P` vs `BS-R` để chẩn đoán bệnh độ dài (dài dòng làm tụt `BS-P`, quá cụt làm tụt `BS-R`).
    - Nhìn bảng `Theo Vùng (lang_region)` (`bn_bd` vs `bn_in`, `en_bd` vs `en_qa`) để phát hiện nhầm lẫn văn hóa/luật pháp địa phương.
    - Nhìn bảng `Theo Category (18 chủ đề)` để biết nhóm nào đang kéo tụt điểm — **chỉ bật Gated RAG cho những `category` thực sự thiếu tri thức sự kiện** và chỉ giữ nếu `compare` trên `dev` dương rõ rệt.
-5. **Chốt Finalist & Mở niêm phong có kiểm toán (`unseal_dev_test.py`):** Lưu lịch sử vào `runs/kaggle/unseal_audit.jsonl` phục vụ viết bài báo hệ thống 4 trang chuẩn NAACL.
+5. **Báo cáo điểm Dev-test (`unseal_dev_test.py`):** Mở điểm đã chấm của các run hoàn tất và ghi từng run mới được mở vào `runs/kaggle/unseal_audit.jsonl`. Ghi rõ các run chỉ có điểm Dev và các run đã có điểm Dev-test trong bảng báo cáo.

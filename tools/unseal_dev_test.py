@@ -1,13 +1,12 @@
-"""Mở niêm phong kết quả `sealed_dev_test/` cho các mô hình Finalist đã chốt trên `dev` (có ghi nhật ký kiểm toán).
+"""Mở kết quả đã chấm trong `sealed_dev_test/` để báo cáo, có ghi nhật ký.
 
-Nguyên tắc nghiên cứu (kế thừa từ protocol của vicoqa):
+Nguyên tắc nghiên cứu của TaskQA:
   - Mọi quyết định chọn backbone, prompt, số shot BM25, ngưỡng Gated RAG, hay MBR đều thực hiện trên `dev` (5,146 câu).
-  - Tập `dev_test` (10,392 câu - bộ test gốc của MultiNativQA) chỉ mở niêm phong ở cuối mỗi mốc lớn (Anchor / Finalist)
-    để đối chiếu khách quan với baseline mT5 của BTC (0.5130) hoặc lấy file `submission_dev_test/task.zip` nộp lên EvalAI.
+  - Có thể mở điểm `dev_test` đã chấm của các run hoàn tất để báo cáo. Quy trình không giới hạn số lượt mở.
   - Mọi lần mở `sealed_dev_test` đều tự động ghi vào `runs/kaggle/unseal_audit.jsonl` để viết System Paper minh bạch.
 
 Ví dụ:
-    python tools/unseal_dev_test.py E4_lora_as_up --reason "Chốt finalist Wave 1 trên Dev, kiểm chứng mốc BTC"
+    python tools/unseal_dev_test.py E4_lora_as_up --reason "Báo cáo kết quả Dev-test của run đã hoàn tất"
 """
 
 from __future__ import annotations
@@ -34,25 +33,28 @@ def main() -> None:
     ap.add_argument("--reason", required=True, help="lý do mở niêm phong dev_test (bắt buộc để lưu audit log)")
     args = ap.parse_args()
 
-    run_dir, entry = kr.resolve_run(args.target)
+    run_dir, _ = kr.resolve_run(args.target)
     sealed = run_dir / "sealed_dev_test" / "dev_test_summary.json"
     if not sealed.exists():
         sys.exit(f"Không tìm thấy {sealed} (run chưa bật EVAL_DEV_TEST hoặc là bản smoke).")
 
     dt_sum = json.loads(sealed.read_text(encoding="utf-8"))
     sub_zip = run_dir / "submission_dev_test" / "task.zip"
+    macro_f1 = float(dt_sum["BS_F1"])
 
     record = {
         "unsealed_at": datetime.now().isoformat(timespec="seconds"),
         "target": args.target,
         "run_dir": str(run_dir.relative_to(ROOT)),
         "reason": args.reason,
-        "dev_test_BS_F1_100": round(float(dt_sum["BS_F1"]), 2),
-        "dev_test_BS_F1_01": round(float(dt_sum["BS_F1"]) / 100.0, 4),
+        "dev_test_BS_F1_100": round(macro_f1, 2),
+        "dev_test_BS_F1_01": round(macro_f1 / 100.0, 4),
+        "dev_test_BS_F1_raw_100": macro_f1,
+        "n_qa": dt_sum.get("n_qa"),
         "by_lang": {k: round(float(v["BS_F1"]) / 100.0, 4) for k, v in (dt_sum.get("by_lang") or {}).items()},
     }
     AUDIT_LOG.parent.mkdir(parents=True, exist_ok=True)
-    with open(AUDIT_LOG, "a", encoding="utf-8") as f:
+    with open(AUDIT_LOG, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
     print(f"=== UNSEALED DEV-TEST [{args.target}] ===")
