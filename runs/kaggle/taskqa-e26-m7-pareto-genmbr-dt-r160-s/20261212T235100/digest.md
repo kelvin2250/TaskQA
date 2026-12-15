@@ -1,0 +1,26 @@
+# Digest E26_m7_pareto_genmbr/dt-r160-s — 20261212T164209_E26_m7_pareto_genmbr_45fc7dcc
+Giả thuyết: Frozen-run Dev-test reporting. Stop on failed smoke, artifact mismatch, or incomplete four-language predictions.
+Overrides: {"MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct", "MODEL_HINT": "krutrim2-12b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "EXEMPLAR_USE_BGE_M3": true, "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl", "RAG_TOP_K": 1, "RAG_MIN_SCORE": 16.0, "RAG_DEDUP_TOPO": true, "RAG_USE_BGE_RERANKER": true, "RAG_RERANK_MIN_PROB": 0.68, "GEN_MAX_BATCH": 96, "GEN_TOKENS_PER_BATCH": 114688, "SAMPLE_TOKENS_PER_BATCH": 81920, "SAMPLE_N_BY_LANG": {"as": 16, "hi": 6, "bn": 6, "en": 5}, "EVAL_DEV_TEST": true, "LOAD_ADAPTER": "", "MERGE_ADAPTERS": ["w5x3_krutrim2_12b", "w6m2a_kru_s2027", "w6m3a_kru_s3407", "w6m4a_kru_s4099", "w6m3bs1_kru_s5150"], "MERGE_WEIGHTS": [0.23, 0.2, 0.19, 0.19, 0.19], "MERGE_METHOD": "iso_c", "NORM_PRESERVE": false, "MERGE_LAMBDA": 1.0, "RUN_MODE": "smoke", "SEAL_DEV_TEST": true} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 58.80** (`0.5880`) | BS-P 60.75 (`0.6075`) | BS-R 57.93 (`0.5793`) | R-1 34.55 (`0.3455`) | R-L 29.21 (`0.2921`) | METEOR 26.71 (`0.2671`) | BLEU 14.47 (`0.1447`) | Script 100.00% | Words pred/gold: 31.1/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 58.80 | 60.75 | 57.93
+
+Theo Ngôn ngữ: as (n=12): F1 70.10 [P 72.9/R 68.3, scr 100.0%] | bn (n=12): F1 49.92 [P 55.9/R 45.5, scr 100.0%] | en (n=12): F1 63.38 [P 64.0/R 63.2, scr 100.0%] | hi (n=12): F1 51.81 [P 50.1/R 54.8, scr 100.0%]
+Theo Vùng (lang_region): as_in: 70.10 (w=25/29) | bn_bd: 49.92 (w=29/63) | en_bd: 63.38 (w=39/48) | hi_in: 51.81 (w=32/25)
+Theo Category (thấp -> cao): names: 52.6 | immigration: 55.9 | plants: 61.4 | literature: 77.2
+Theo độ dài Gold (từ): 1-10: 50.89 (n=6) | 11-25: 64.24 (n=8) | 26-45: 64.80 (n=17) | 46+: 53.04 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 34.8 (P 32/R 38)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र भारत में सबसे बड़ा रोजगार क्षेत्र है। | Gold: चीनी उद्योग
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 36.2 (P 29/R 47)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसों की आवश्यकता होती है। | Gold: 30 दिन
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 36.5 (P 37/R 36)] Q: What is the property inheritance law in Bangladesh? | Pred: Inheritance laws in Bangladesh are governed by the Muslim Personal La… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 37.5 (P 49/R 30)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: ইতালিতে এক নামে পাসপোর্ট নিয়ে যাওয়া সম্ভব। | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 40.5 (P 38/R 44)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Bangladesh Visa on Arrival Only for the purpose of official duty, bus… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 42.8 (P 44/R 42)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: পাসপোর্ট আবেদন ফরম ডাউনলোড করতে, আপনি পাসপোর্ট ডিরেক্টরেটের অফিসিয়াল… | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 43.5 (P 51/R 38)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: জার্মানিতে সবচেয়ে বেশি চাহিদা রয়েছে এমন কিছু পেশার মধ্যে রয়েছে আইট… | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 44.1 (P 58/R 36)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকা যেতে বিমান ভ্রমণে কমপক্ষে 15 ঘন্টা সময় লাগে। | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [en_bd_b0af926add85125f24af47ad83af4ee0 | en_bd | immigration | F1 44.5 (P 44/R 45)] Q: Can a tourist visa be extended in Bangladesh? | Pred: Tourist visa can be extended for a maximum period of 2 months at a ti… | Gold: According to Visa Rules-2006 If any foreigner wants to extend his/her…
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 45.7 (P 51/R 42)] Q: What happens if you overstay? | Pred: Staying beyond the period of time authorized, by the Department of Ho… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…

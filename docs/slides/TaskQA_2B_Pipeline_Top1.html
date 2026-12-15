@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>TaskQA 2B – Pipeline Overview</title>
+<style>
+  @page {
+    size: 13.3333in 7.5in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Arial", sans-serif;
+    color: #0F172A;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    padding: 40px 52px 34px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    position: relative;
+  }
+
+  .top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #0F766E 0%, #14B8A6 60%, #0284C7 100%);
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1.5px solid #DCE7EB;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0F766E;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0F172A;
+    line-height: 1.1;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    background: #F0FAF8;
+    border: 1.5px solid #99DDD3;
+    border-radius: 12px;
+    padding: 12px 22px;
+  }
+
+  .hero-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .top-pill {
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .hero-num {
+    font-size: 34px;
+    font-weight: 800;
+    color: #0F766E;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .hero-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .hero-sub strong {
+    color: #0F766E;
+  }
+
+  /* BACKBONE BANNER (Pillar 5: Different LLM -> Indic LLM) */
+  .backbone-bar {
+    margin-top: 20px;
+    background: #F5FBF9;
+    border: 1.5px solid #BCE5DF;
+    border-left: 5px solid #0F766E;
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .backbone-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .bb-tag {
+    background: #0F766E;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .bb-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 2px;
+  }
+
+  .bb-desc {
+    font-size: 13.5px;
+    color: #475569;
+  }
+  .bb-desc strong {
+    color: #0F172A;
+    font-weight: 700;
+  }
+
+  .bb-chips {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .bb-chip {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    background: #FFFFFF;
+    border: 1px solid #D5E2E8;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .bb-chip.selected {
+    color: #0F766E;
+    background: #E6F7F4;
+    border: 1.5px solid #0F766E;
+    font-weight: 800;
+  }
+
+  /* 4-STEP PIPELINE */
+  .pipeline {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 30px 1fr 30px 1fr 30px 1fr;
+    align-items: stretch;
+    flex: 1;
+  }
+
+  .arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 1.5px solid #DCE7EB;
+    border-radius: 14px;
+    padding: 22px 20px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+  }
+
+  .card-accent {
+    width: 34px;
+    height: 4px;
+    border-radius: 99px;
+    background: #0F766E;
+    margin-bottom: 14px;
+  }
+  .card.blue .card-accent {
+    background: #0284C7;
+  }
+
+  .step-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0F766E;
+    margin-bottom: 5px;
+  }
+  .card.blue .step-label {
+    color: #0369A1;
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .method-pill {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0F766E;
+    background: #E8F7F4;
+    border: 1px solid #B5E4DC;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+  }
+  .card.blue .method-pill {
+    color: #0369A1;
+    background: #EAF4FD;
+    border-color: #B9DEF9;
+  }
+
+  .bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .bullets li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 14.2px;
+    line-height: 1.48;
+    color: #334155;
+  }
+
+  .bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #14B8A6;
+  }
+  .card.blue .bullets li::before {
+    background: #0284C7;
+  }
+
+  .bullets li strong {
+    color: #0F172A;
+    font-weight: 700;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1.5px solid #DCE7EB;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14.5px;
+    color: #1E293B;
+    font-weight: 600;
+  }
+
+  .single-pill {
+    background: #0F172A;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .footer-left strong {
+    color: #0F172A;
+    font-weight: 800;
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .score-chip {
+    background: #F4F8FA;
+    border: 1px solid #D5E2E8;
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-size: 13px;
+    color: #475569;
+    font-weight: 600;
+  }
+  .score-chip strong {
+    color: #0F172A;
+    font-weight: 800;
+    margin-left: 4px;
+  }
+  .score-chip.teal {
+    background: #E8F7F4;
+    border-color: #A7E3D9;
+    color: #0F766E;
+  }
+  .score-chip.teal strong {
+    color: #0F766E;
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+    <div class="top-bar"></div>
+
+    <!-- HEADER -->
+    <div class="header">
+      <div>
+        <div class="eyebrow">BLP-2027 Task 2B · Multilingual Cultural QA</div>
+        <h1>Pipeline TaskQA — Top 1</h1>
+      </div>
+
+      <div class="hero">
+        <div class="hero-row">
+          <span class="top-pill">Top 1 EvalAI</span>
+          <span class="hero-num">0,581211</span>
+        </div>
+        <div class="hero-sub">
+          Macro BERTScore F1 (Dev-test, 14/12/2026) · <strong>+1,78</strong> vs Top 1 cũ
+        </div>
+      </div>
+    </div>
+
+    <!-- PILLAR 5: BACKBONE LLM SELECTION -->
+    <div class="backbone-bar">
+      <div class="backbone-left">
+        <span class="bb-tag">Chọn Backbone LLM</span>
+        <div>
+          <div class="bb-title">Hướng đến LLM chuyên ngôn ngữ Ấn Độ</div>
+          <div class="bb-desc">So sánh nhiều họ LLM → chọn <strong>Krutrim-2-12B</strong> tối ưu tiếng Ấn Độ</div>
+        </div>
+      </div>
+      <div class="bb-chips">
+        <span class="bb-chip">Qwen3</span>
+        <span class="bb-chip">Gemma-4</span>
+        <span class="bb-chip">Ministral-3</span>
+        <span class="bb-chip">Sarvam</span>
+        <span class="bb-chip selected">✓ Krutrim-2-12B</span>
+      </div>
+    </div>
+
+    <!-- 4 PIPELINE STEPS -->
+    <div class="pipeline">
+      <!-- STEP 1 -->
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="step-label">Bước 01</div>
+        <div class="card-title">Training trên QA</div>
+        <div class="method-pill">rsLoRA / LoRI</div>
+        <ul class="bullets">
+          <li>Tinh chỉnh <strong>LoRA</strong> trên tập QA train đã làm sạch và cân bằng 4 ngôn ngữ.</li>
+        </ul>
+      </div>
+
+      <div class="arrow-col">
+        <svg width="22" height="30" viewBox="0 0 22 30" fill="none">
+          <path d="M6 5L16 15L6 25" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="card blue">
+        <div class="card-accent"></div>
+        <div class="step-label">Bước 02</div>
+        <div class="card-title">RAG trên QA Train</div>
+        <div class="method-pill">BM25 + BGE-M3 + RRF</div>
+        <ul class="bullets">
+          <li>Truy xuất <strong>QA mẫu</strong> từ tập train, ưu tiên đúng <strong>ngôn ngữ &amp; vùng</strong>.</li>
+          <li>Kết hợp từ khóa (<strong>BM25</strong>) và ngữ nghĩa (<strong>BGE-M3</strong>) qua <strong>RRF</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="arrow-col">
+        <svg width="22" height="30" viewBox="0 0 22 30" fill="none">
+          <path d="M6 5L16 15L6 25" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="card blue">
+        <div class="card-accent"></div>
+        <div class="step-label">Bước 03</div>
+        <div class="card-title">RAG Wikipedia</div>
+        <div class="method-pill">External Data + Reranker</div>
+        <ul class="bullets">
+          <li>Bổ sung đoạn <strong>Wikipedia</strong> cùng ngôn ngữ khi thiếu mẫu train sát.</li>
+          <li>Chấm lại bằng <strong>BGE-Reranker</strong>, chỉ giữ tối đa <strong>1 đoạn</strong> đạt ngưỡng.</li>
+        </ul>
+      </div>
+
+      <div class="arrow-col">
+        <svg width="22" height="30" viewBox="0 0 22 30" fill="none">
+          <path d="M6 5L16 15L6 25" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="step-label">Bước 04</div>
+        <div class="card-title">Giải mã MBR</div>
+        <div class="method-pill">CULTURA-MBR v2</div>
+        <ul class="bullets">
+          <li>Sinh nhiều bản nháp đa góc nhìn từ cùng một <strong>Krutrim-2-12B</strong>.</li>
+          <li>Chọn <strong>1 đáp án</strong> tối ưu <strong>Layer-9 BERTScore</strong> và chuẩn hệ chữ.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-left">
+        <span class="single-pill">Single Model</span>
+        <span><strong>Một Krutrim-2-12B</strong> duy nhất cho Bangla, English, Assamese và Hindi</span>
+      </div>
+      <div class="footer-right">
+        <div class="score-chip">as<strong>58,24</strong></div>
+        <div class="score-chip">bn<strong>58,40</strong></div>
+        <div class="score-chip">en<strong>63,76</strong></div>
+        <div class="score-chip">hi<strong>52,08</strong></div>
+        <div class="score-chip teal">Script<strong>100%</strong></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

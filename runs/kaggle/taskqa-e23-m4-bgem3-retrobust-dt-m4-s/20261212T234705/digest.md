@@ -1,0 +1,26 @@
+# Digest E23_m4_bgem3_retrobust/dt-m4-s — 20261212T164409_E23_m4_bgem3_retrobust_39e3d0bf
+Giả thuyết: Frozen-run Dev-test reporting. Stop on failed smoke, artifact mismatch, or incomplete four-language predictions.
+Overrides: {"MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct", "MODEL_HINT": "krutrim2-12b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "LEARNING_RATE": 0.00016, "SEED": 4099, "EVAL_DEV_TEST": true, "RUN_MODE": "smoke", "SEAL_DEV_TEST": true} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 1 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 54.23** (`0.5423`) | BS-P 56.98 (`0.5698`) | BS-R 53.02 (`0.5302`) | R-1 28.26 (`0.2826`) | R-L 23.58 (`0.2358`) | METEOR 21.09 (`0.2109`) | BLEU 10.65 (`0.1065`) | Script 100.00% | Words pred/gold: 27.5/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+1 | 1.2359 | 54.23 | 56.98 | 53.02
+
+Theo Ngôn ngữ: as (n=12): F1 64.47 [P 65.6/R 63.8, scr 100.0%] | bn (n=12): F1 50.64 [P 58.7/R 44.9, scr 100.0%] | en (n=12): F1 52.54 [P 55.2/R 51.4, scr 100.0%] | hi (n=12): F1 49.26 [P 48.4/R 52.0, scr 100.0%]
+Theo Vùng (lang_region): as_in: 64.47 (w=28/29) | bn_bd: 50.64 (w=21/63) | en_bd: 52.54 (w=38/48) | hi_in: 49.26 (w=24/25)
+Theo Category (thấp -> cao): plants: 51.3 | immigration: 51.7 | names: 53.9 | literature: 71.1
+Theo độ dài Gold (từ): 1-10: 47.58 (n=6) | 11-25: 62.29 (n=8) | 26-45: 54.53 (n=17) | 46+: 52.48 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 24.9 (P 22/R 28)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: भारत में सबसे बड़ा रोजगार क्षेत्र कृषि है, जो 43.96% श्रमिकों को रोजग… | Gold: चीनी उद्योग
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 34.4 (P 28/R 45)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: अधिकांश वीजा आवेदनों को संसाधित होने में 3 से 5 सप्ताह का समय लगता है। | Gold: 30 दिन
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 38.1 (P 42/R 34)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: জার্মানিতে সবচেয়ে বেশি চাহিদা রয়েছে এমন কিছু চাকরির মধ্যে রয়েছেঃ স… | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 40.0 (P 51/R 33)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: এক নামে পাসপোর্ট দিয়ে ইতালি যাওয়া যায় না। | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 41.5 (P 56/R 33)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকা যেতে সময় লাগবে 13 ঘন্টা 45 মিনিট। | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 41.7 (P 38/R 46)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Visa on arrival facility is available for the citizens of USA, Canada… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [as_in_e36c42002b79b6e08f101264fe5ec6e3 | as_in | plants | F1 42.9 (P 43/R 43)] Q: বৰ্তমান অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি কি? | Pred: বৰ্তমান তিনিটা (৩) স্থান ক্ৰমে মাজুলী বি এইচ এছ, বৰজুলি বন্য চাউল বি … | Gold: প্ৰাণীজগতৰ বৈচিত্ৰ্যৰ ক্ষেত্ৰত অসমত ১০ প্ৰজাতিৰ প্ৰাইমেট, ৮২০ৰো অধিক …
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 43.2 (P 47/R 40)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: পাসপোর্ট আবেদন ফরম ডাউনলোড করতে, আপনি পাসপোর্ট অফিসের ওয়েবসাইটে যেতে… | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 43.6 (P 53/R 37)] Q: What happens if you overstay? | Pred: Overstaying a visa is a serious offense. If you overstay your visa, y… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [hi_in_d87ac9438cd8db0555b5ea626845ad9f | hi_in | immigration | F1 45.1 (P 54/R 39)] Q: कनाडा जाने के लिए क्या क्या डॉक्यूमेंट चाहिए? | Pred: एक वैध पासपोर्ट। एक वैध वीजा। एक वैध यात्रा दस्तावेज़. | Gold: वैध पासपोर्ट के बिना, आप भारत या किसी अन्य भारत से कनाडा में प्रवास न…

@@ -1,0 +1,88 @@
+{
+  "mode": "smoke",
+  "split": "dev",
+  "checkpoint": "20261208T184345_E26_m7_pareto_genmbr_43045fbe",
+  "model": "krutrim-2-instruct-e26_m7_pareto_genmbr-2b",
+  "candidate_pool": "First n_orig_cands entries from the recorded candidate cache.",
+  "variants": [
+    "mbr",
+    "vote",
+    "frequency",
+    "grounded",
+    "placebo"
+  ],
+  "recorded_baseline_matches": 5146,
+  "prediction_count": 32,
+  "language_counts": {
+    "bn": 8,
+    "en": 8,
+    "as": 8,
+    "hi": 8
+  },
+  "seed": 42,
+  "smoke_per_language": 8,
+  "top_k": 3,
+  "numeric_disagreements": 13,
+  "train_provenance": {
+    "kind": "train_qa",
+    "path": "D:\\TaskQA\\external\\blp27_task2\\data\\train\\all.jsonl",
+    "sha256": "5b7de8415e1042355f0ca954657b5bd391cf730cfea6f0ff2dff0d853af3b369",
+    "rows": 37301
+  },
+  "wikipedia_provenance": null,
+  "different_from_mbr": {
+    "mbr": 0,
+    "vote": 1,
+    "frequency": 5,
+    "grounded": 0,
+    "placebo": 0
+  },
+  "retrieval_latency": {
+    "train_evidence": {
+      "calls": 13,
+      "total_ms": 178.29809995600954,
+      "median_ms": 12.153199990279973,
+      "p95_ms": 27.58319998974912
+    },
+    "train_placebo": {
+      "calls": 13,
+      "total_ms": 5.293599999276921,
+      "median_ms": 0.3865000035148114,
+      "p95_ms": 0.6550000107381493
+    },
+    "source": {
+      "calls": 0,
+      "total_ms": 0.0
+    },
+    "explicit": {
+      "calls": 0,
+      "total_ms": 0.0
+    },
+    "fallback": {
+      "calls": 0,
+      "total_ms": 0.0
+    },
+    "placebo": {
+      "calls": 0,
+      "total_ms": 0.0
+    }
+  },
+  "script_check_failures": {
+    "mbr": 0,
+    "vote": 0,
+    "frequency": 0,
+    "grounded": 0,
+    "placebo": 0
+  },
+  "inputs_sha256": {
+    "D:\\TaskQA\\runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka\\20261209T034340\\taskqa_runs\\20261208T184345_E26_m7_pareto_genmbr_43045fbe\\dev_mbr_cands.jsonl": "e1dc019c2514600ffa76117c48c21fbe91765bd3ceff02111c3d8ce52b69aa88",
+    "D:\\TaskQA\\runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka\\20261209T034340\\taskqa_runs\\20261208T184345_E26_m7_pareto_genmbr_43045fbe\\submission_dev\\task.jsonl": "a14f41228cf4551b2abd8162ed3027a9e76d133029a527f2d2ee3cd1c3e1eef2",
+    "D:\\TaskQA\\runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka\\20261209T034340\\taskqa_runs\\20261208T184345_E26_m7_pareto_genmbr_43045fbe\\manifest.json": "8e5e7c5a0c38e6ea1682dce762527d0df5c7f546f1d9ecde2b4372f1b7a1d82b",
+    "D:\\TaskQA\\external\\blp27_task2\\data\\dev\\all.jsonl": "6611a962e1a5ce85228036e31b2c8422c565de3c16db713444b0ce23d30351a2",
+    "D:\\TaskQA\\external\\blp27_task2\\data\\train\\all.jsonl": "5b7de8415e1042355f0ca954657b5bd391cf730cfea6f0ff2dff0d853af3b369",
+    "D:\\TaskQA\\tools\\replay_research_agenda.py": "18f5174a8b5d3184b7a51eaffc34168dc04ef0ad48355d7501e787a078014566",
+    "D:\\TaskQA\\src\\inference\\numeric_replay.py": "62faf85d5f253433daea11d1da8ec662410365758ba10e601e5649a25112dd31",
+    "D:\\TaskQA\\src\\retrieval\\evidence_replay.py": "ba40230a57d777e58be300b1a9426d08d61a1477627de73b7a24b77a1649ff7e"
+  },
+  "predictions_sha256": "d2c203fae9b0d92988fb7abe7f3f19cabcf76ea04354d07cf268b459ce5e1330"
+}

@@ -1,0 +1,26 @@
+# Digest E14_cultura_mbr_fbeta/w3m1c4mbrdev-dtsmoke — 20261212T163051_E14_cultura_mbr_fbeta_4431b8d7
+Giả thuyết: Frozen-run Dev-test reporting. Stop on failed smoke, artifact mismatch, or incomplete four-language predictions.
+Overrides: {"MODEL_NAME": "Qwen/Qwen3-14B", "MODEL_HINT": "14b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "LOAD_ADAPTER": "c4_s1337_neft", "EVAL_DEV_TEST": true, "SAMPLE_N_BY_LANG": {"as": 16, "hi": 6, "bn": 6, "en": 6}, "RUN_MODE": "smoke", "SEAL_DEV_TEST": true} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 57.79** (`0.5779`) | BS-P 59.62 (`0.5962`) | BS-R 56.76 (`0.5676`) | R-1 33.15 (`0.3315`) | R-L 27.02 (`0.2702`) | METEOR 24.75 (`0.2475`) | BLEU 13.61 (`0.1361`) | Script 100.00% | Words pred/gold: 30.6/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 57.79 | 59.62 | 56.76
+
+Theo Ngôn ngữ: as (n=12): F1 65.49 [P 66.5/R 64.7, scr 100.0%] | bn (n=12): F1 51.17 [P 56.3/R 47.6, scr 100.0%] | en (n=12): F1 61.08 [P 63.5/R 59.1, scr 100.0%] | hi (n=12): F1 53.42 [P 52.2/R 55.6, scr 100.0%]
+Theo Vùng (lang_region): as_in: 65.49 (w=27/29) | bn_bd: 51.17 (w=33/63) | en_bd: 61.08 (w=36/48) | hi_in: 53.42 (w=26/25)
+Theo Category (thấp -> cao): names: 49.9 | immigration: 56.3 | plants: 59.5 | literature: 68.5
+Theo độ dài Gold (từ): 1-10: 50.15 (n=6) | 11-25: 64.37 (n=8) | 26-45: 60.40 (n=17) | 46+: 54.78 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 34.1 (P 30/R 40)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र भारत में सबसे बड़ा रोजगार प्रदायक है। | Gold: चीनी उद्योग
+- [bn_bd_286d3c701158b2d994b1f104da8fb8cc | bn_bd | immigration | F1 36.1 (P 34/R 38)] Q: অন অ্যারাইভাল ভিসা কি? | Pred: আগমনের ভিসা (VOA) এবং ট্রানজিট ভিসা যুক্তরাজ্য এবং ইউরোপ, মার্কিন যুক… | Gold: অন অ্যারাভাল ভিসা হচ্ছে, এমন কিছু দেশে পৌছে ভিসা নেয়া, যে সব দেশে যে…
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 39.3 (P 38/R 40)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: আপনি যদি এখনও পাসপোর্ট পেয়ে না থাকেন তবে আপনি অফিশিয়াল ওয়েবসাইটে গ… | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 40.5 (P 44/R 38)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: ইতালি পাসপোর্টের নাম একটি বিশেষ ধরনের পাসপোর্ট যা ইতালির নাগরিকদের দে… | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 42.6 (P 44/R 41)] Q: What is the property inheritance law in Bangladesh? | Pred: The law on property succession in Bangladesh is governed by the Musli… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 42.6 (P 36/R 52)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने में 15 से 20 दिन लगते हैं। | Gold: 30 दिन
+- [bn_bd_8c29ea179b65926d62d925befdd254f8 | bn_bd | immigration | F1 42.9 (P 56/R 35)] Q: জার্মানি ভিসা লাগবে কি? | Pred: জার্মানি ভিসা প্রয়োজন হবে যদি আপনার দেশের নাগরিকদের জন্য জার্মানির প… | Gold: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জা…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 44.5 (P 61/R 35)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকা যেতে প্রায় ১২ ঘন্টা সময় লাগে। | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 44.7 (P 41/R 49)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Visa on arrival is available only at Hazrat Shahjalal International A… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 46.5 (P 53/R 41)] Q: What happens if you overstay? | Pred: If you overstay your visa, you may be subject to penalties such as fi… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…

@@ -1,0 +1,26 @@
+# Digest E22_m3b_distill_sft/w6m3bs1krus5150-dtsmoke — 20261212T163058_E22_m3b_distill_sft_99292812
+Giả thuyết: Frozen-run Dev-test reporting. Stop on failed smoke, artifact mismatch, or incomplete four-language predictions.
+Overrides: {"MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct", "MODEL_HINT": "krutrim2-12b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "DISTILL_TRAIN_FILE": "train_distill_31b.jsonl", "LEARNING_RATE": 0.00016, "SEED": 5150, "EVAL_DEV_TEST": true, "RUN_MODE": "smoke", "SEAL_DEV_TEST": true} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 1 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 53.49** (`0.5349`) | BS-P 57.63 (`0.5763`) | BS-R 51.23 (`0.5123`) | R-1 27.45 (`0.2745`) | R-L 23.40 (`0.2340`) | METEOR 19.83 (`0.1983`) | BLEU 8.11 (`0.0811`) | Script 100.00% | Words pred/gold: 20.6/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+1 | 1.3000 | 53.49 | 57.63 | 51.23
+
+Theo Ngôn ngữ: as (n=12): F1 61.67 [P 66.5/R 58.3, scr 100.0%] | bn (n=12): F1 49.59 [P 57.3/R 44.2, scr 100.0%] | en (n=12): F1 53.74 [P 58.1/R 50.7, scr 100.0%] | hi (n=12): F1 48.97 [P 48.7/R 51.8, scr 100.0%]
+Theo Vùng (lang_region): as_in: 61.67 (w=14/29) | bn_bd: 49.59 (w=22/63) | en_bd: 53.74 (w=27/48) | hi_in: 48.97 (w=19/25)
+Theo Category (thấp -> cao): names: 46.5 | immigration: 51.7 | plants: 53.8 | literature: 66.7
+Theo độ dài Gold (từ): 1-10: 48.80 (n=6) | 11-25: 59.31 (n=8) | 26-45: 54.99 (n=17) | 46+: 50.91 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 33.3 (P 28/R 41)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र में 50% से अधिक श्रमिकों को रोजगार मिलता है। | Gold: चीनी उद्योग
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 33.9 (P 37/R 31)] Q: What is the property inheritance law in Bangladesh? | Pred: The law of inheritance in Bangladesh is governed by the Muslim Person… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 36.2 (P 29/R 47)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसों की आवश्यकता होती है। | Gold: 30 दिन
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 36.8 (P 46/R 31)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: জার্মানিতে সবচেয়ে বেশি চাকরির সুযোগ রয়েছে এমন কিছু ক্ষেত্র হল: | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [as_in_069603c8a26282077850bc0b613a46e5 | as_in | literature | F1 38.4 (P 51/R 31)] Q: অসম সাহিত্য সভাৰ প্ৰথম মহিলা সভাপতি কে নিৰ্বাচিত হৈছিল? | Pred: নলিনীবালা দেৱী | Gold: ১৯৫৭ চনত পদ্মশ্ৰী বঁটা আৰু ১৯৬৮ চনত সাহিত্য অকাডেমী বঁটা লাভ কৰে কবিত…
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 40.0 (P 51/R 33)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: এক নামে পাসপোর্ট দিয়ে ইতালি যাওয়া যায় না। | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [as_in_e36c42002b79b6e08f101264fe5ec6e3 | as_in | plants | F1 40.0 (P 47/R 35)] Q: বৰ্তমান অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি কি? | Pred: অসমৰ জৈৱ বৈচিত্ৰ্যৰ স্থিতি বৰ্তমান ভাল। | Gold: প্ৰাণীজগতৰ বৈচিত্ৰ্যৰ ক্ষেত্ৰত অসমত ১০ প্ৰজাতিৰ প্ৰাইমেট, ৮২০ৰো অধিক …
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 41.5 (P 56/R 33)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকা যেতে সময় লাগবে 13 ঘন্টা 45 মিনিট। | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 43.5 (P 51/R 38)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: পাসপোর্ট আবেদন ফরম ডাউনলোড করতে এখানে ক্লিক করুন। | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [bn_bd_8c29ea179b65926d62d925befdd254f8 | bn_bd | immigration | F1 43.8 (P 56/R 36)] Q: জার্মানি ভিসা লাগবে কি? | Pred: জার্মানিতে ভিসা-মুক্ত প্রবেশের অধিকারী নয় এমন বিদেশীদের অবশ্যই আগে থ… | Gold: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জা…

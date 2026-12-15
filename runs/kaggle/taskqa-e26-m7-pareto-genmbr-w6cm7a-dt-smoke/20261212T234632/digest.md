@@ -1,0 +1,26 @@
+# Digest E26_m7_pareto_genmbr/w6cm7a-dt-smoke — 20261212T163807_E26_m7_pareto_genmbr_ca7b031f
+Giả thuyết: Dev-test reporting of a frozen Dev run; stop if the exact staged checkpoint cannot load, smoke fails, or four-language coverage fails.
+Overrides: {"MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct", "MODEL_HINT": "krutrim2-12b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "INIT_MERGE_SPEC": {"name": "s1337_control", "adapters": ["w5x3_krutrim2_12b"], "method": "linear", "weights": [1.0], "norm_preserve": false, "lambda": 1.0}, "LOAD_ADAPTER": "taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo", "LOAD_ADAPTER_ALPHA": 32, "LOAD_ADAPTER_RSLORA": true, "EXEMPLAR_USE_BGE_M3": true, "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl", "RAG_TOP_K": 1, "RAG_MIN_SCORE": 16.0, "RAG_DEDUP_TOPO": true, "RAG_USE_BGE_RERANKER": true, "RAG_RERANK_MIN_PROB": 0.68, "GEN_MAX_BATCH": 96, "GEN_TOKENS_PER_BATCH": 114688, "SAMPLE_TOKENS_PER_BATCH": 81920, "SAMPLE_N_BY_LANG": {"as": 16, "hi": 6, "bn": 6, "en": 5}, "EVAL_DEV_TEST": true, "RUN_MODE": "smoke", "SEAL_DEV_TEST": true} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 57.33** (`0.5733`) | BS-P 59.61 (`0.5961`) | BS-R 55.88 (`0.5588`) | R-1 31.63 (`0.3163`) | R-L 26.04 (`0.2604`) | METEOR 23.55 (`0.2355`) | BLEU 12.36 (`0.1236`) | Script 100.00% | Words pred/gold: 28.6/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 57.33 | 59.61 | 55.88
+
+Theo Ngôn ngữ: as (n=12): F1 68.94 [P 70.4/R 67.8, scr 100.0%] | bn (n=12): F1 49.62 [P 55.7/R 45.2, scr 100.0%] | en (n=12): F1 57.99 [P 59.7/R 56.7, scr 100.0%] | hi (n=12): F1 52.78 [P 52.6/R 53.8, scr 100.0%]
+Theo Vùng (lang_region): as_in: 68.94 (w=28/29) | bn_bd: 49.62 (w=28/63) | en_bd: 57.99 (w=36/48) | hi_in: 52.78 (w=23/25)
+Theo Category (thấp -> cao): names: 51.2 | immigration: 54.4 | plants: 61.0 | literature: 75.6
+Theo độ dài Gold (từ): 1-10: 53.33 (n=6) | 11-25: 60.41 (n=8) | 26-45: 62.15 (n=17) | 46+: 52.47 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 34.4 (P 28/R 46)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: अमेरिकी वीज़ा आवेदन को संसाधित होने में 3 से 5 सप्ताह का समय लगता है। | Gold: 30 दिन
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 34.8 (P 32/R 38)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र भारत में सबसे बड़ा रोजगार क्षेत्र है। | Gold: चीनी उद्योग
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 39.3 (P 52/R 32)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: এক নামে পাসপোর্ট দিয়ে ইতালি যাওয়া যায়। | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 41.9 (P 56/R 33)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকা যেতে 13 ঘন্টা 45 মিনিট সময় লাগে। | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 42.6 (P 46/R 40)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: আপনি বাংলাদেশ পাসপোর্ট অফিসের সরকারি ওয়েবসাইট থেকে পিডিএফ ফাইল হিসাব… | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [bn_bd_9a08d485c8278c3eebc35d08aedf2e80 | bn_bd | immigration | F1 44.6 (P 49/R 41)] Q: বাংলাদেশে পাসপোর্ট স্ট্যাটাস চেক? | Pred: এসএমএসের মাধ্যমে পাসপোর্ট হয়েছে কিনা চেক করতে মোবাইলের মেসেজ অপশনে গ… | Gold: আপনি www.dip.gov.bd-এ ক্লিক করে স্থিতি পরীক্ষা করতে পারেন , আপনাকে সে…
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 45.6 (P 45/R 46)] Q: What is the property inheritance law in Bangladesh? | Pred: The Hindu Succession Act, 1925 (HSA) is the applicable law for Hindus… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 45.6 (P 56/R 38)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: জার্মানিতে সবচেয়ে বেশি চাকরির সুযোগ রয়েছে আইটি, সফটওয়্যার ডেভেলপমে… | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [bn_bd_8c29ea179b65926d62d925befdd254f8 | bn_bd | immigration | F1 46.4 (P 52/R 42)] Q: জার্মানি ভিসা লাগবে কি? | Pred: জার্মানিতে প্রবেশের জন্য আপনার একটি ভিসা লাগবে না যদি: আপনি শেনজেন এল… | Gold: একটি ইইউ দেশের নাগরিক হিসাবে, আপনি চলাফেরার স্বাধীনতার অধিকারী এবং জা…
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 47.4 (P 53/R 43)] Q: What happens if you overstay? | Pred: Overstaying a visa may result in hefty fines, deportation, and a ban … | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…

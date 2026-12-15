@@ -1,0 +1,103 @@
+{
+  "mode": "smoke",
+  "split": "dev",
+  "checkpoint": "20261208T184345_E26_m7_pareto_genmbr_43045fbe",
+  "model": "krutrim-2-instruct-e26_m7_pareto_genmbr-2b",
+  "candidate_pool": "First n_orig_cands entries from the recorded candidate cache.",
+  "variants": [
+    "mbr",
+    "vote",
+    "frequency",
+    "grounded",
+    "placebo",
+    "wiki_grounded",
+    "wiki_placebo"
+  ],
+  "recorded_baseline_matches": 5146,
+  "prediction_count": 32,
+  "language_counts": {
+    "bn": 8,
+    "en": 8,
+    "as": 8,
+    "hi": 8
+  },
+  "seed": 42,
+  "smoke_per_language": 8,
+  "top_k": 3,
+  "numeric_disagreements": 13,
+  "train_provenance": {
+    "kind": "train_qa",
+    "path": "D:\\TaskQA\\external\\blp27_task2\\data\\train\\all.jsonl",
+    "sha256": "5b7de8415e1042355f0ca954657b5bd391cf730cfea6f0ff2dff0d853af3b369",
+    "rows": 37301
+  },
+  "wikipedia_provenance": {
+    "kind": "wikipedia",
+    "path": "data_rag\\wiki_cultural_4lang.jsonl",
+    "manifest": "data_rag\\BUILD_MANIFEST.json",
+    "sha256": "41a2ef548df472f726a2b5f6a7e8e61326c6114d91387d0bde030e6e7e2bbc23",
+    "rows": 77333,
+    "snapshot": "wikimedia/wikipedia (20231101.as, 20231101.bn, 20231101.hi, 20231101.simple, 20231101.en shards 0-2)",
+    "vocabulary_filter_sha256": "5b7de8415e1042355f0ca954657b5bd391cf730cfea6f0ff2dff0d853af3b369"
+  },
+  "different_from_mbr": {
+    "mbr": 0,
+    "vote": 1,
+    "frequency": 5,
+    "grounded": 0,
+    "placebo": 0,
+    "wiki_grounded": 0,
+    "wiki_placebo": 0
+  },
+  "retrieval_latency": {
+    "train_evidence": {
+      "calls": 13,
+      "total_ms": 192.6091999921482,
+      "median_ms": 18.29340000404045,
+      "p95_ms": 24.696099979337305
+    },
+    "train_placebo": {
+      "calls": 13,
+      "total_ms": 6.844200019259006,
+      "median_ms": 0.5036000220570713,
+      "p95_ms": 0.8016999927349389
+    },
+    "source": {
+      "calls": 32,
+      "total_ms": 427.50379993231036,
+      "median_ms": 9.948049992090091,
+      "p95_ms": 31.045999989146367
+    },
+    "explicit": {
+      "calls": 32,
+      "total_ms": 616.7459000134841,
+      "median_ms": 10.093150005559437,
+      "p95_ms": 70.96770001226105
+    },
+    "fallback": {
+      "calls": 32,
+      "total_ms": 428.40689994045533,
+      "median_ms": 9.79640000150539,
+      "p95_ms": 35.12329998193309
+    },
+    "placebo": {
+      "calls": 32,
+      "total_ms": 464.0548999304883,
+      "median_ms": 0.19145000260323286,
+      "p95_ms": 54.90540000027977
+    }
+  },
+  "inputs_sha256": {
+    "D:\\TaskQA\\runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka\\20261209T034340\\taskqa_runs\\20261208T184345_E26_m7_pareto_genmbr_43045fbe\\dev_mbr_cands.jsonl": "e1dc019c2514600ffa76117c48c21fbe91765bd3ceff02111c3d8ce52b69aa88",
+    "D:\\TaskQA\\runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka\\20261209T034340\\taskqa_runs\\20261208T184345_E26_m7_pareto_genmbr_43045fbe\\submission_dev\\task.jsonl": "a14f41228cf4551b2abd8162ed3027a9e76d133029a527f2d2ee3cd1c3e1eef2",
+    "D:\\TaskQA\\runs\\kaggle\\taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka\\20261209T034340\\taskqa_runs\\20261208T184345_E26_m7_pareto_genmbr_43045fbe\\manifest.json": "8e5e7c5a0c38e6ea1682dce762527d0df5c7f546f1d9ecde2b4372f1b7a1d82b",
+    "D:\\TaskQA\\external\\blp27_task2\\data\\dev\\all.jsonl": "6611a962e1a5ce85228036e31b2c8422c565de3c16db713444b0ce23d30351a2",
+    "D:\\TaskQA\\external\\blp27_task2\\data\\train\\all.jsonl": "5b7de8415e1042355f0ca954657b5bd391cf730cfea6f0ff2dff0d853af3b369",
+    "D:\\TaskQA\\tools\\replay_research_agenda.py": "18f5174a8b5d3184b7a51eaffc34168dc04ef0ad48355d7501e787a078014566",
+    "D:\\TaskQA\\src\\inference\\numeric_replay.py": "62faf85d5f253433daea11d1da8ec662410365758ba10e601e5649a25112dd31",
+    "D:\\TaskQA\\src\\retrieval\\evidence_replay.py": "ba40230a57d777e58be300b1a9426d08d61a1477627de73b7a24b77a1649ff7e",
+    "D:\\TaskQA\\data_rag\\wiki_cultural_4lang.jsonl": "41a2ef548df472f726a2b5f6a7e8e61326c6114d91387d0bde030e6e7e2bbc23",
+    "D:\\TaskQA\\data_rag\\BUILD_MANIFEST.json": "2ddab9e8e3a94c9160fe341410252fa2ed67a85fed3fe7e0048571383a82f3c8"
+  },
+  "predictions_sha256": "7e4db13ed843d11715bb5c9f18c6807663179ce64fd62f691afaee146e9401ad"
+}

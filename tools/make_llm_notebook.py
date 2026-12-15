@@ -77,6 +77,8 @@ OVERRIDES = {}
 
 BASE_CFG = {
     "RUN_MODE": "full",                 # "smoke" (kiểm tra nhanh 2-3 phút) | "full"
+    "REQUIRE_L4X4": False,              # chặn run nếu Kaggle cấp khác 4 GPU NVIDIA L4
+    "REQUIRE_RETRIEVAL_MODELS": False,  # chặn fallback khi thiếu encoder/reranker đã bật
     "SUBTASK": "2B",                    # "2B" (1 model đa ngôn ngữ) | "2A" (1 model đơn ngữ theo LANGS)
     "LANGS": ["bn", "en", "as", "hi"],  # với 2A truyền 1 ngôn ngữ, vd. ["bn"]
     "EVAL_DEV_TEST": True,              # sinh dự đoán + đóng gói task.zip cho tập dev_test
@@ -549,6 +551,10 @@ VRAM_GB = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
 BF16_OK = torch.cuda.is_bf16_supported()
 DTYPE = torch.bfloat16 if BF16_OK else torch.float16
 print(f"GPU: {GPU_NAME} | CUDA devices: {N_CUDA} | VRAM/GPU: {VRAM_GB:.1f} GB | dtype: {DTYPE}")
+if CFG["REQUIRE_L4X4"]:
+    assert N_CUDA == 4 and all("NVIDIA L4" in torch.cuda.get_device_name(i) for i in range(N_CUDA)), (
+        f"Expected 4 NVIDIA L4 GPUs, got {[torch.cuda.get_device_name(i) for i in range(N_CUDA)]}"
+    )
 
 if CFG["AUTO_HARDWARE"]:
     if VRAM_GB >= 70.0:
@@ -1152,6 +1158,7 @@ if CFG.get("EXEMPLAR_USE_BGE_M3", False) and CFG["EXEMPLAR_K"] > 0:
         torch.cuda.empty_cache()
         print(f"[M4 BGE-M3] Encoded {len(_BGE_DENSE_Q_VECS)} questions into normalized FP16 vectors in {time.time()-_t_bge0:.1f}s (0 MB GPU retained)")
     else:
+        assert not CFG["REQUIRE_RETRIEVAL_MODELS"], "Missing staged BGE-M3 exemplar encoder"
         print("[M4 BGE-M3] stage-bge-m3 not found in /kaggle/input; falling back to Hybrid Word+Char4gram RRF")
 
 
@@ -1342,6 +1349,7 @@ if CFG.get("RAG_USE_BGE_RERANKER", False) and WIKI_RAG_BANK is not None:
             f"in {time.time()-_t_rr0:.1f}s | prob>={CFG.get('RAG_RERANK_MIN_PROB', 0.68)}: {_pass_cnt} (0 MB GPU retained)"
         )
     else:
+        assert not CFG["REQUIRE_RETRIEVAL_MODELS"], "Missing staged BGE-Reranker-v2-M3 Wikipedia reranker"
         print("[M4 BGE-Reranker-v2-M3] stage-bge-reranker-v2-m3 not found in /kaggle/input; falling back to deduped StaticCorpusBM25")
 """
     ),

@@ -1,0 +1,26 @@
+# Digest E26_m7_pareto_genmbr/w6cm7hibeta-dtsmoke — 20261212T163631_E26_m7_pareto_genmbr_22747c74
+Giả thuyết: Frozen-run Dev-test reporting. Stop on failed smoke, artifact mismatch, or incomplete four-language predictions.
+Overrides: {"MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct", "MODEL_HINT": "krutrim2-12b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "EXEMPLAR_USE_BGE_M3": true, "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl", "RAG_TOP_K": 1, "RAG_MIN_SCORE": 16.0, "RAG_DEDUP_TOPO": true, "RAG_USE_BGE_RERANKER": true, "RAG_RERANK_MIN_PROB": 0.68, "GEN_MAX_BATCH": 96, "GEN_TOKENS_PER_BATCH": 114688, "SAMPLE_TOKENS_PER_BATCH": 81920, "SAMPLE_N_BY_LANG": {"as": 16, "hi": 6, "bn": 6, "en": 5}, "MBR_GEN_SYNTH": false, "EVAL_DEV_TEST": true, "LOAD_ADAPTER": "w5x3_krutrim2_12b", "MBR_BETA_BY_REGION": {"as_in": 1.24, "hi_in": 1.38, "bn_bd": 1.18, "bn_in": 1.04, "en_bd": 1.15, "en_qa": 1.15}, "EOS_MIN_WORDS_BY_REGION": {"as_in": 24, "hi_in": 28, "bn_bd": 22, "en_qa": 0, "bn_in": 0}, "RUN_MODE": "smoke", "SEAL_DEV_TEST": true} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 59.03** (`0.5903`) | BS-P 61.04 (`0.6104`) | BS-R 58.42 (`0.5842`) | R-1 34.12 (`0.3412`) | R-L 28.93 (`0.2893`) | METEOR 27.74 (`0.2774`) | BLEU 15.43 (`0.1543`) | Script 100.00% | Words pred/gold: 32.0/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 59.03 | 61.04 | 58.42
+
+Theo Ngôn ngữ: as (n=12): F1 68.60 [P 71.8/R 66.5, scr 100.0%] | bn (n=12): F1 50.97 [P 57.0/R 47.3, scr 100.0%] | en (n=12): F1 63.52 [P 64.3/R 63.1, scr 100.0%] | hi (n=12): F1 53.02 [P 51.0/R 56.8, scr 100.0%]
+Theo Vùng (lang_region): as_in: 68.60 (w=27/29) | bn_bd: 50.97 (w=30/63) | en_bd: 63.52 (w=38/48) | hi_in: 53.02 (w=33/25)
+Theo Category (thấp -> cao): names: 53.6 | immigration: 56.7 | plants: 63.7 | literature: 72.7
+Theo độ dài Gold (từ): 1-10: 53.44 (n=6) | 11-25: 63.75 (n=8) | 26-45: 63.64 (n=17) | 46+: 54.17 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 34.8 (P 32/R 38)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र भारत में सबसे बड़ा रोजगार क्षेत्र है। | Gold: चीनी उद्योग
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 36.2 (P 29/R 47)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसों की आवश्यकता होती है। | Gold: 30 दिन
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 39.3 (P 52/R 32)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: এক নামে পাসপোর্ট দিয়ে ইতালি যাওয়া যায়। | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 42.6 (P 41/R 44)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Bangladesh visa on arrival is available for all the citizens of the E… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 44.2 (P 50/R 40)] Q: What happens if you overstay? | Pred: Overstaying a visa in the U.S. can result in serious consequences for… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 44.9 (P 46/R 44)] Q: What is the property inheritance law in Bangladesh? | Pred: Inheritance laws in Bangladesh are governed by the Muslim Personal La… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [bn_bd_d0303d7c8dd1c36123276f1837e2bbcb | bn_bd | immigration | F1 45.0 (P 47/R 43)] Q: ই পাসপোর্ট দিয়ে কি করা যায়? | Pred: ই-পাসপোর্ট হলো বাংলাদেশের নাগরিকদের জন্য একটি আন্তর্জাতিকভাবে স্বীকৃত… | Gold: ই-পাসপোর্টের সবচেয়ে বড় সুবিধা হচ্ছে এর মাধ্যমে ই-গেট ব্যবহার করে খু…
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 45.5 (P 56/R 38)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: জার্মানিতে সবচেয়ে বেশি চাকরির সুযোগ রয়েছে আইটি, মেডিসিন এবং ফিন্যান… | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 45.5 (P 62/R 36)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: আপনার বাংলাদেশ থেকে আমেরিকা যেতে প্রায় 15 ঘন্টা সময় লাগবে। | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [bn_bd_9a08d485c8278c3eebc35d08aedf2e80 | bn_bd | immigration | F1 46.7 (P 49/R 45)] Q: বাংলাদেশে পাসপোর্ট স্ট্যাটাস চেক? | Pred: আপনার ই পাসপোর্ট আবেদন প্রদত্ত হলে সেটি মোবাইলে এসএমএসের মাধ্যমে জানত… | Gold: আপনি www.dip.gov.bd-এ ক্লিক করে স্থিতি পরীক্ষা করতে পারেন , আপনাকে সে…

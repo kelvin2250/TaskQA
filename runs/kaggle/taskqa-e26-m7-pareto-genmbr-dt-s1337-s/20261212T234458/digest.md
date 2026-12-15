@@ -1,0 +1,26 @@
+# Digest E26_m7_pareto_genmbr/dt-s1337-s — 20261212T163631_E26_m7_pareto_genmbr_0468e7a7
+Giả thuyết: Frozen-run Dev-test reporting. Stop on failed smoke, artifact mismatch, or incomplete four-language predictions.
+Overrides: {"MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct", "MODEL_HINT": "krutrim2-12b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "LOAD_ADAPTER": "w5x3_krutrim2_12b", "EXEMPLAR_USE_BGE_M3": true, "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl", "RAG_TOP_K": 1, "RAG_MIN_SCORE": 16.0, "RAG_DEDUP_TOPO": true, "RAG_USE_BGE_RERANKER": true, "RAG_RERANK_MIN_PROB": 0.68, "GEN_MAX_BATCH": 96, "GEN_TOKENS_PER_BATCH": 114688, "SAMPLE_TOKENS_PER_BATCH": 81920, "SAMPLE_N_BY_LANG": {"as": 16, "hi": 6, "bn": 6, "en": 5}, "EVAL_DEV_TEST": true, "RUN_MODE": "smoke", "SEAL_DEV_TEST": true} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 58.30** (`0.5830`) | BS-P 60.82 (`0.6082`) | BS-R 57.06 (`0.5706`) | R-1 33.34 (`0.3334`) | R-L 28.55 (`0.2855`) | METEOR 26.04 (`0.2604`) | BLEU 14.09 (`0.1409`) | Script 100.00% | Words pred/gold: 29.2/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 58.30 | 60.82 | 57.06
+
+Theo Ngôn ngữ: as (n=12): F1 68.29 [P 71.2/R 66.5, scr 100.0%] | bn (n=12): F1 51.24 [P 57.7/R 46.9, scr 100.0%] | en (n=12): F1 62.32 [P 63.9/R 61.4, scr 100.0%] | hi (n=12): F1 51.35 [P 50.4/R 53.5, scr 100.0%]
+Theo Vùng (lang_region): as_in: 68.29 (w=28/29) | bn_bd: 51.24 (w=27/63) | en_bd: 62.32 (w=33/48) | hi_in: 51.35 (w=29/25)
+Theo Category (thấp -> cao): names: 53.6 | immigration: 55.9 | plants: 63.0 | literature: 72.5
+Theo độ dài Gold (từ): 1-10: 51.84 (n=6) | 11-25: 64.24 (n=8) | 26-45: 62.59 (n=17) | 46+: 53.50 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 34.8 (P 32/R 38)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र भारत में सबसे बड़ा रोजगार क्षेत्र है। | Gold: चीनी उद्योग
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 36.2 (P 29/R 47)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: वीज़ा जारी करने के लिए न्यूनतम तीन कार्य दिवसों की आवश्यकता होती है। | Gold: 30 दिन
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 36.9 (P 48/R 30)] Q: What happens if you overstay? | Pred: Overstaying a visa can result in serious consequences, including fine… | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 39.3 (P 52/R 32)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: এক নামে পাসপোর্ট দিয়ে ইতালি যাওয়া যায়। | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [en_bd_db597eeca24517c304c77437f00d656b | en_bd | immigration | F1 42.6 (P 41/R 44)] Q: Can I get a visa on arrival in Bangladesh? | Pred: Bangladesh visa on arrival is available for all the citizens of the E… | Gold: You may be able to apply for a visa on arrival at Dhaka airport. You …
+- [bn_bd_931249fa0474869e68782e3929aad872 | bn_bd | immigration | F1 43.7 (P 48/R 40)] Q: আমেরিকার ভিসার জন্য কিভাবে আবেদন করব? | Pred: আপনি যদি মার্কিন যুক্তরাষ্ট্রে ভ্রমণ করতে চান, তাহলে আপনার একটি বৈধ প… | Gold: অনলাইন ভিসা আবেদন সম্পূর্ণ করুন অনলাইন অ-অভিবাসী ভিসা আবেদন, ফর্ম DS-…
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 44.9 (P 46/R 44)] Q: What is the property inheritance law in Bangladesh? | Pred: Inheritance laws in Bangladesh are governed by the Muslim Personal La… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [bn_bd_d0303d7c8dd1c36123276f1837e2bbcb | bn_bd | immigration | F1 45.0 (P 47/R 43)] Q: ই পাসপোর্ট দিয়ে কি করা যায়? | Pred: ই-পাসপোর্ট হলো বাংলাদেশের নাগরিকদের জন্য একটি আন্তর্জাতিকভাবে স্বীকৃত… | Gold: ই-পাসপোর্টের সবচেয়ে বড় সুবিধা হচ্ছে এর মাধ্যমে ই-গেট ব্যবহার করে খু…
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 45.5 (P 56/R 38)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: জার্মানিতে সবচেয়ে বেশি চাকরির সুযোগ রয়েছে আইটি, মেডিসিন এবং ফিন্যান… | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 45.5 (P 62/R 36)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: আপনার বাংলাদেশ থেকে আমেরিকা যেতে প্রায় 15 ঘন্টা সময় লাগবে। | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …

@@ -65,6 +65,13 @@ def save_state(state: dict) -> None:
     RUNS.mkdir(parents=True, exist_ok=True)
     tmp = STATE.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    for delay in (0.05, 0.1, 0.2, 0.4, 0.8):
+        try:
+            tmp.replace(STATE)
+            return
+        except PermissionError:
+            # A concurrent Windows reader can briefly deny replacement.
+            time.sleep(delay)
     tmp.replace(STATE)
 
 
@@ -212,6 +219,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--hold-profile", action="append", default=[],
+                        help="Poll existing runs without dispatching jobs on this profile")
     parser.add_argument("--interval", type=int, default=45)
     args = parser.parse_args()
 
@@ -278,6 +287,8 @@ def main() -> None:
                 for a in accounts
             }
             for job_id, job in enabled_jobs.items():
+                if (job.get("profile") or default_profile) in args.hold_profile:
+                    continue
                 entry = state["jobs"][job_id]
                 if entry["status"] != "pending":
                     continue

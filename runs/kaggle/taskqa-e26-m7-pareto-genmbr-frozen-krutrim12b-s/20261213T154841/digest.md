@@ -1,0 +1,26 @@
+# Digest E26_m7_pareto_genmbr/frozen-krutrim12b-s — 20261213T081846_E26_m7_pareto_genmbr_bc308243
+Giả thuyết: Frozen s1337 MBR v2 backbone comparison. Smoke gate: verify exact model and adapter, RTX PRO 6000, four-language coverage, both BGE components and Wikipedia index.
+Overrides: {"MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct", "MODEL_HINT": "krutrim2-12b", "CHAT_TEMPLATE_KWARGS": {"enable_thinking": false}, "LOAD_ADAPTER": "w5x3_krutrim2_12b", "EXEMPLAR_USE_BGE_M3": true, "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl", "RAG_TOP_K": 1, "RAG_MIN_SCORE": 16.0, "RAG_DEDUP_TOPO": true, "RAG_USE_BGE_RERANKER": true, "RAG_RERANK_MIN_PROB": 0.68, "GEN_MAX_BATCH": 96, "GEN_TOKENS_PER_BATCH": 114688, "SAMPLE_TOKENS_PER_BATCH": 81920, "SAMPLE_N_BY_LANG": {"as": 12, "hi": 5, "bn": 5, "en": 4}, "EVAL_DEV_TEST": false, "TRAIN": false, "MBR_GEN_SYNTH": false, "RUN_MODE": "smoke"} | GPU: NvidiaRtxPro6000 | mode: smoke | subtask: 2B | epoch 0 | 0.00h
+**SMOKE: subset nhỏ để kiểm tra pipeline/GPU, KHÔNG dùng để kết luận phương pháp.**
+
+**Dev 2B-All (Macro 4-lang): BS-F1 57.42** (`0.5742`) | BS-P 59.37 (`0.5937`) | BS-R 56.48 (`0.5648`) | R-1 32.49 (`0.3249`) | R-L 26.26 (`0.2626`) | METEOR 24.61 (`0.2461`) | BLEU 13.43 (`0.1343`) | Script 100.00% | Words pred/gold: 30.8/41.3 (n=48)
+
+Epoch | train_loss | Dev BS-F1 | BS-P | BS-R
+0 |    -   | 57.42 | 59.37 | 56.48
+
+Theo Ngôn ngữ: as (n=12): F1 70.04 [P 70.7/R 69.6, scr 100.0%] | bn (n=12): F1 50.46 [P 57.3/R 45.8, scr 100.0%] | en (n=12): F1 57.84 [P 58.7/R 57.1, scr 100.0%] | hi (n=12): F1 51.33 [P 50.8/R 53.3, scr 100.0%]
+Theo Vùng (lang_region): as_in: 70.04 (w=30/29) | bn_bd: 50.46 (w=31/63) | en_bd: 57.84 (w=39/48) | hi_in: 51.33 (w=24/25)
+Theo Category (thấp -> cao): names: 51.2 | immigration: 54.2 | plants: 60.4 | literature: 78.1
+Theo độ dài Gold (từ): 1-10: 52.67 (n=6) | 11-25: 59.67 (n=8) | 26-45: 61.66 (n=17) | 46+: 53.80 (n=17)
+
+10 câu Dev BS-F1 thấp nhất:
+- [hi_in_1c7a67d1ed2ff36925bad5e92ed134ea | hi_in | immigration | F1 34.4 (P 28/R 46)] Q: वीजा मिलने में कितने दिन लगते हैं? | Pred: अमेरिकी वीज़ा आवेदन को संसाधित होने में 3 से 5 सप्ताह का समय लगता है। | Gold: 30 दिन
+- [hi_in_df4922dc5cdf12899cbd8931063250ca | hi_in | immigration | F1 34.8 (P 32/R 38)] Q: भारत में कौन सा उद्योग सबसे ज्यादा रोजगार देता है? | Pred: कृषि क्षेत्र भारत में सबसे बड़ा रोजगार क्षेत्र है। | Gold: चीनी उद्योग
+- [bn_bd_8532f33a42e0fa7e406f1094387335e1 | bn_bd | immigration | F1 39.3 (P 52/R 32)] Q: এক নামে পাসপোর্ট কি ইতালি যাওয়া যায়? | Pred: এক নামে পাসপোর্ট দিয়ে ইতালি যাওয়া যায়। | Gold: ইতালি যেতে আপনার পাসপোর্টে উল্লেখিত নাম আপনার ভ্রমণের নামের সাথে মিল …
+- [bn_bd_220a120360cb132477aa9916c2a79ca6 | bn_bd | immigration | F1 40.9 (P 42/R 40)] Q: বাংলাদেশে পাসপোর্ট আবেদন ফরম কিভাবে ডাউনলোড করব? | Pred: আবেদন ফরম ডাউনলোড করতে এখানে ক্লিক করুন। বাংলাদেশের পাসপোর্টের আবেদন … | Gold: নিম্নলিখিত লিঙ্কটি ব্যবহার করুন http://www.passport.gov.bd [মুদ্রণযোগ…
+- [bn_bd_4382322253b0ca96f40fccf7d44a928a | bn_bd | immigration | F1 43.5 (P 58/R 35)] Q: বাংলাদেশ থেকে আমেরিকা যেতে কত সময় লাগে? | Pred: বাংলাদেশ থেকে আমেরিকার ফ্লাইটের গড় সময় 14 ঘন্টা 30 মিনিট । | Gold: বাংলাদেশ থেকে মার্কিন যুক্তরাষ্ট্রে সমুদ্রের মালবাহী মালামাল যাইহোক, …
+- [en_bd_0d4db27e633f3ed104496e419fdb388b | en_bd | immigration | F1 45.6 (P 45/R 46)] Q: What is the property inheritance law in Bangladesh? | Pred: The Hindu Succession Act, 1925 (HSA) is the applicable law for Hindus… | Gold: If the intestate's father is dead, but the intestate's mother is livi…
+- [bn_bd_af947a4bcbcc91f8baa4b7f75e2a9814 | bn_bd | immigration | F1 45.6 (P 56/R 38)] Q: জার্মানিতে কোন কাজের সুযোগ বেশি? | Pred: জার্মানিতে সবচেয়ে বেশি চাকরির সুযোগ রয়েছে আইটি, সফটওয়্যার ডেভেলপমে… | Gold: জার্মানিতে আইটি এবং সফটওয়্যারের চাকরি আইটি সেক্টরে চাকরি পেতে, একজনে…
+- [en_bd_5c02ec6f0dd2369bcdbdb18c6c647564 | en_bd | immigration | F1 47.1 (P 49/R 46)] Q: How do I extend an expired visa? | Pred: The extension period shall be equal to the duration of the basic visa… | Gold: A request for an extension of stay (EOS) is generally filed on a Peti…
+- [en_bd_eb4e853d1561da62b736fad283f2633d | en_bd | immigration | F1 47.4 (P 53/R 43)] Q: What happens if you overstay? | Pred: Overstaying a visa may result in hefty fines, deportation, and a ban … | Gold: If an alien is determined to be "unlawfully present" under I.N.A. 212…
+- [bn_bd_ec2085b75d80e8051456c1ec4ec27d71 | bn_bd | immigration | F1 47.7 (P 55/R 42)] Q: পাসপোর্ট ডেলিভারি ট্র্যাকিং? | Pred: পাসপোর্ট ডেলিভারি ট্র্যাকিং সিস্টেম (PDTS) হল একটি অনলাইন সিস্টেম যা … | Gold: আপনি যদি আপনার পাসপোর্টের জন্য ব্যক্তিগতভাবে বা ডাকযোগে আবেদন করেন, আ…

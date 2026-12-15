@@ -1,15 +1,21 @@
 {
   "accounts": [
+    "acc2",
+    "acc3",
+    "acc5",
+    "acc6",
+    "acc7",
     "acc8",
     "acc9",
     "acc10",
     "acc11",
     "acc12",
     "acc13",
-    "acc14"
+    "acc14",
+    "default"
   ],
   "default_profile": "rtx",
-  "max_per_account": 1,
+  "max_per_account": 2,
   "budget_hours": 240,
   "halt_if_bs_f1_below": 25.0,
   "halt_after_failures": 12,
@@ -4617,6 +4623,3248 @@
         }
       },
       "why": "Targeted hi_in Recall-Lifted s1337_control (beta_hi=1.38, min_w_hi=28, beta_bn_bd=1.18, min_w_bn_bd=22) + Engine v2.5.1 + BGE-M3 + View-4 RAG + MBR v2 (no GenMBR, ~1.75h on acc13): attacks #1 residual hi_in Recall gap (-2.3 vs 30.7B) while preserving P=63.02"
+    },
+    {
+      "id": "DT-smoke-w6cm7akrutracka",
+      "wave": "DT_smoke",
+      "name": "w6cm7a-dt-smoke",
+      "profile": "rtx",
+      "account": "acc9",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "caohuyen74/blp27-task2-data",
+        "caohuyen74/blp27-w6-kru12b-adapters",
+        "caohuyen74/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "caohuyen74/stage-blp27-scorers",
+        "caohuyen74/stage-krutrim2-12b-p1",
+        "caohuyen74/stage-krutrim2-12b-p2",
+        "caohuyen74/stage-bge-m3",
+        "caohuyen74/stage-bge-reranker-v2-m3",
+        "caohuyen74/taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "s1337_control",
+          "adapters": [
+            "w5x3_krutrim2_12b"
+          ],
+          "method": "linear",
+          "weights": [
+            1.0
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "LOAD_ADAPTER": "taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo",
+        "LOAD_ADAPTER_ALPHA": 32,
+        "LOAD_ADAPTER_RSLORA": true,
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka Dev 60.5498; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "caohuyen74/taskqa-e26-m7-pareto-genmbr-w6cm7a-dt-smoke"
+    },
+    {
+      "id": "DT-smoke-w6cm7hibeta",
+      "wave": "DT_smoke",
+      "name": "w6cm7hibeta-dtsmoke",
+      "profile": "rtx",
+      "account": "acc13",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "namhunhh/blp27-task2-data",
+        "namhunhh/blp27-w6-kru12b-adapters",
+        "namhunhh/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "namhunhh/stage-blp27-scorers",
+        "namhunhh/stage-krutrim2-12b-p1",
+        "namhunhh/stage-krutrim2-12b-p2",
+        "namhunhh/stage-bge-m3",
+        "namhunhh/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "MBR_GEN_SYNTH": false,
+        "EVAL_DEV_TEST": true,
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.38,
+          "bn_bd": 1.18,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 28,
+          "bn_bd": 22,
+          "en_qa": 0,
+          "bn_in": 0
+        },
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e26-m7-pareto-genmbr-w6cm7hibeta Dev 60.3921; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "namhunhh/taskqa-e26-m7-pareto-genmbr-w6cm7hibeta-dtsmoke"
+    },
+    {
+      "id": "DT-smoke-w6cm7s1337norgpo",
+      "wave": "DT_smoke",
+      "name": "dt-s1337-s",
+      "profile": "rtx",
+      "account": "acc13",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "namhunhh/blp27-task2-data",
+        "namhunhh/blp27-w6-kru12b-adapters",
+        "namhunhh/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "namhunhh/stage-blp27-scorers",
+        "namhunhh/stage-krutrim2-12b-p1",
+        "namhunhh/stage-krutrim2-12b-p2",
+        "namhunhh/stage-bge-m3",
+        "namhunhh/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e26-m7-pareto-genmbr-w6cm7s1337norgpo Dev 60.3762; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "namhunhh/taskqa-e26-m7-pareto-genmbr-dt-s1337-s"
+    },
+    {
+      "id": "DT-smoke-w6cm7trbanch",
+      "wave": "DT_smoke",
+      "name": "w6cm7trbanch-dtsmoke",
+      "profile": "rtx",
+      "account": "acc11",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "nguyenmanh0404/blp27-task2-data",
+        "nguyenmanh0404/blp27-w6-kru12b-adapters",
+        "nguyenmanh0404/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "nguyenmanh0404/stage-blp27-scorers",
+        "nguyenmanh0404/stage-krutrim2-12b-p1",
+        "nguyenmanh0404/stage-krutrim2-12b-p2",
+        "nguyenmanh0404/stage-bge-m3",
+        "nguyenmanh0404/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "MBR_GEN_SYNTH": false,
+        "EVAL_DEV_TEST": true,
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "w5x3_krutrim2_12b",
+          "w6m2a_kru_s2027",
+          "w6m3a_kru_s3407",
+          "w6m4a_kru_s4099",
+          "w6m3bs1_kru_s5150"
+        ],
+        "MERGE_WEIGHTS": [
+          0.52,
+          0.14,
+          0.06,
+          0.14,
+          0.14
+        ],
+        "MERGE_METHOD": "iso_c",
+        "NORM_PRESERVE": false,
+        "MERGE_LAMBDA": 1.0,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e26-m7-pareto-genmbr-w6cm7trbanch Dev 60.3538; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "nguyenmanh0404/taskqa-e26-m7-pareto-genmbr-w6cm7trbanch-dtsmoke"
+    },
+    {
+      "id": "DT-smoke-w6cm7r160norgpo",
+      "wave": "DT_smoke",
+      "name": "dt-r160-s",
+      "profile": "rtx",
+      "account": "acc11",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "nguyenmanh0404/blp27-task2-data",
+        "nguyenmanh0404/blp27-w6-kru12b-adapters",
+        "nguyenmanh0404/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "nguyenmanh0404/stage-blp27-scorers",
+        "nguyenmanh0404/stage-krutrim2-12b-p1",
+        "nguyenmanh0404/stage-krutrim2-12b-p2",
+        "nguyenmanh0404/stage-bge-m3",
+        "nguyenmanh0404/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "EVAL_DEV_TEST": true,
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "w5x3_krutrim2_12b",
+          "w6m2a_kru_s2027",
+          "w6m3a_kru_s3407",
+          "w6m4a_kru_s4099",
+          "w6m3bs1_kru_s5150"
+        ],
+        "MERGE_WEIGHTS": [
+          0.23,
+          0.2,
+          0.19,
+          0.19,
+          0.19
+        ],
+        "MERGE_METHOD": "iso_c",
+        "NORM_PRESERVE": false,
+        "MERGE_LAMBDA": 1.0,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e26-m7-pareto-genmbr-w6cm7r160norgpo Dev 60.2805; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "nguyenmanh0404/taskqa-e26-m7-pareto-genmbr-dt-r160-s"
+    },
+    {
+      "id": "DT-smoke-w6bm5akruisoc",
+      "wave": "DT_smoke",
+      "name": "dt-m5-s",
+      "profile": "rtx",
+      "account": "acc10",
+      "experiment": "E24_m5_isoc_rank128_sweep",
+      "allow_account_fallback": false,
+      "datasets": [
+        "caotienminh1/blp27-task2-data",
+        "caotienminh1/blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "caotienminh1/stage-blp27-scorers",
+        "caotienminh1/stage-krutrim2-12b-p1",
+        "caotienminh1/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "AUDIT_GRASSMANN": true,
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "s1337_control",
+            "adapters": [
+              "w5x3_krutrim2_12b"
+            ],
+            "method": "linear",
+            "weights": [
+              1.0
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackA_isoc_rank64_2way_m2",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.52,
+              0.48
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackA_isoc_rank96_3way_no_lori",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.34,
+              0.32,
+              0.34
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackA_linear_4way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "linear",
+            "weights": [
+              0.3,
+              0.28,
+              0.13,
+              0.29
+            ],
+            "norm_preserve": true,
+            "lambda": 0.85
+          },
+          {
+            "name": "trackA_isoc_rank128_4way_raw",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.28,
+              0.24,
+              0.24,
+              0.24
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackA_isoc_rank128_4way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.3,
+              0.28,
+              0.13,
+              0.29
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackB_isoc_rank128_4way_no_lori",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackB_linear_5way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "linear",
+            "weights": [
+              0.22,
+              0.22,
+              0.11,
+              0.23,
+              0.22
+            ],
+            "norm_preserve": true,
+            "lambda": 0.85
+          },
+          {
+            "name": "trackB_isoc_rank160_5way_raw",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.23,
+              0.2,
+              0.19,
+              0.19,
+              0.19
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackB_isoc_rank160_5way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.22,
+              0.22,
+              0.11,
+              0.23,
+              0.22
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackB_isoc_rank160_5way_np10",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.22,
+              0.22,
+              0.11,
+              0.23,
+              0.22
+            ],
+            "norm_preserve": true,
+            "lambda": 1.0
+          }
+        ],
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e24-m5-isoc-rank128-sweep-w6bm5akruisoc Dev 59.5007; stop on failed pipeline or missing four-language coverage."
+    },
+    {
+      "id": "DT-smoke-w6bm6akrugrpo",
+      "wave": "DT_smoke",
+      "name": "w6bm6akrugrpo-dtsmoke",
+      "profile": "rtx",
+      "account": "acc9",
+      "experiment": "E25_m6_hc_dr_grpo",
+      "allow_account_fallback": false,
+      "datasets": [
+        "caohuyen74/blp27-task2-data",
+        "caohuyen74/blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "caohuyen74/stage-blp27-scorers",
+        "caohuyen74/stage-krutrim2-12b-p1",
+        "caohuyen74/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "s1337_control",
+          "adapters": [
+            "w5x3_krutrim2_12b"
+          ],
+          "method": "linear",
+          "weights": [
+            1.0
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo Dev 59.2379; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "caohuyen74/taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo-dtsmoke"
+    },
+    {
+      "id": "DT-smoke-w6bm6bkrutrackb",
+      "wave": "DT_smoke",
+      "name": "w6bm6bkrutrackb-dtsmoke",
+      "profile": "rtx",
+      "account": "acc14",
+      "experiment": "E25_m6_hc_dr_grpo",
+      "allow_account_fallback": false,
+      "datasets": [
+        "duckzuykobip/blp27-task2-data",
+        "duckzuykobip/blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "duckzuykobip/stage-blp27-scorers",
+        "duckzuykobip/stage-krutrim2-12b-p1",
+        "duckzuykobip/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "trackB_isoc_rank160_5way_raw",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099",
+            "w6m3bs1_kru_s5150"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.23,
+            0.2,
+            0.19,
+            0.19,
+            0.19
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e25-m6-hc-dr-grpo-w6bm6bkrutrackb Dev 59.2029; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "duckzuykobip/taskqa-e25-m6-hc-dr-grpo-w6bm6bkrutrackb-dtsmoke"
+    },
+    {
+      "id": "DT-smoke-w3m1c4mbrdev",
+      "wave": "DT_smoke",
+      "name": "w3m1c4mbrdev-dtsmoke",
+      "profile": "rtx",
+      "account": "acc6",
+      "experiment": "E14_cultura_mbr_fbeta",
+      "allow_account_fallback": false,
+      "datasets": [
+        "hieuho669/blp27-task2-data",
+        "hieuho669/blp27-qwen3-14b-adapters"
+      ],
+      "kernels": [
+        "hieuho669/stage-blp27-scorers"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "c4_s1337_neft",
+        "EVAL_DEV_TEST": true,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 6
+        },
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e14-cultura-mbr-fbeta-w3m1c4mbrdev Dev 59.1198; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "hieuho669/taskqa-e14-cultura-mbr-fbeta-w3m1c4mbrdev-dtsmoke"
+    },
+    {
+      "id": "DT-smoke-w6m4akrus4099",
+      "wave": "DT_smoke",
+      "name": "dt-m4-s",
+      "profile": "rtx",
+      "account": "acc8",
+      "experiment": "E23_m4_bgem3_retrobust",
+      "allow_account_fallback": false,
+      "datasets": [
+        "bichthuy93/blp27-task2-data",
+        "bichthuy93/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "bichthuy93/stage-blp27-scorers",
+        "bichthuy93/stage-krutrim2-12b-p1",
+        "bichthuy93/stage-krutrim2-12b-p2",
+        "bichthuy93/stage-bge-m3",
+        "bichthuy93/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00016,
+        "SEED": 4099,
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e23-m4-bgem3-retrobust-w6m4akrus4099 Dev 58.7737; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "bichthuy93/taskqa-e23-m4-bgem3-retrobust-dt-m4-s"
+    },
+    {
+      "id": "DT-smoke-w6m3bs1krus5150",
+      "wave": "DT_smoke",
+      "name": "w6m3bs1krus5150-dtsmoke",
+      "profile": "rtx",
+      "account": "acc8",
+      "experiment": "E22_m3b_distill_sft",
+      "allow_account_fallback": false,
+      "datasets": [
+        "bichthuy93/blp27-task2-data"
+      ],
+      "kernels": [
+        "bichthuy93/stage-blp27-scorers",
+        "bichthuy93/stage-krutrim2-12b-p1",
+        "bichthuy93/stage-krutrim2-12b-p2",
+        "bichthuy93/taskqa-e21-m3b-distill-export-w6m3bg431b"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DISTILL_TRAIN_FILE": "train_distill_31b.jsonl",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 5150,
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e22-m3b-distill-sft-w6m3bs1krus5150 Dev 58.6095; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "bichthuy93/taskqa-e22-m3b-distill-sft-w6m3bs1krus5150-dtsmoke"
+    },
+    {
+      "id": "DT-smoke-w6m3akrus3407",
+      "wave": "DT_smoke",
+      "name": "dt-m3-s",
+      "profile": "rtx",
+      "account": "acc14",
+      "experiment": "E20_m3_clean_bridge_lori",
+      "allow_account_fallback": false,
+      "datasets": [
+        "duckzuykobip/blp27-task2-data",
+        "duckzuykobip/blp27-w5-adapters"
+      ],
+      "kernels": [
+        "duckzuykobip/stage-blp27-scorers",
+        "duckzuykobip/stage-krutrim2-12b-p1",
+        "duckzuykobip/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00022,
+        "SEED": 3407,
+        "EVAL_DEV_TEST": true,
+        "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b",
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e20-m3-clean-bridge-lori-w6m3akrus3407 Dev 58.5924; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "duckzuykobip/taskqa-e20-m3-clean-bridge-lori-dt-m3-s"
+    },
+    {
+      "id": "DT-smoke-w6m2akrus2027",
+      "wave": "DT_smoke",
+      "name": "dt-m2-s",
+      "profile": "rtx",
+      "account": "acc12",
+      "experiment": "E19_m2_stub_refurb_sft",
+      "allow_account_fallback": false,
+      "datasets": [
+        "hai1108/blp27-task2-data",
+        "hai1108/blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "hai1108/stage-blp27-scorers",
+        "hai1108/stage-krutrim2-12b-p1",
+        "hai1108/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 2027,
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e19-m2-stub-refurb-sft-w6m2akrus2027 Dev 58.4518; stop on failed pipeline or missing four-language coverage."
+    },
+    {
+      "id": "DT-smoke-p0",
+      "wave": "DT_smoke",
+      "name": "dt-p0-s",
+      "profile": "rtx",
+      "account": "acc7",
+      "experiment": "E17_synth_as_bridge",
+      "allow_account_fallback": false,
+      "datasets": [
+        "huuhien95/blp27-task2-data",
+        "huuhien95/blp27-qwen3-14b-adapters"
+      ],
+      "kernels": [
+        "huuhien95/stage-blp27-scorers"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "c4_s1337_neft",
+        "SYNTH_MAX_ITEMS": 1650,
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Smoke gate for frozen taskqa-e17-synth-as-bridge-p0 Dev 57.9234; stop on failed pipeline or missing four-language coverage.",
+      "adopt": "huuhien95/taskqa-e17-synth-as-bridge-dt-p0-s"
+    },
+    {
+      "id": "DT-full-w6cm7akrutracka",
+      "wave": "DT_reporting",
+      "name": "dt01-w6cm7akr",
+      "profile": "rtx",
+      "account": "acc9",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "caohuyen74/blp27-task2-data",
+        "caohuyen74/blp27-w6-kru12b-adapters",
+        "caohuyen74/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "caohuyen74/stage-blp27-scorers",
+        "caohuyen74/stage-krutrim2-12b-p1",
+        "caohuyen74/stage-krutrim2-12b-p2",
+        "caohuyen74/stage-bge-m3",
+        "caohuyen74/stage-bge-reranker-v2-m3",
+        "caohuyen74/taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6cm7akrutracka"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "s1337_control",
+          "adapters": [
+            "w5x3_krutrim2_12b"
+          ],
+          "method": "linear",
+          "weights": [
+            1.0
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "LOAD_ADAPTER": "taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo",
+        "LOAD_ADAPTER_ALPHA": 32,
+        "LOAD_ADAPTER_RSLORA": true,
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e26-m7-pareto-genmbr-w6cm7akrutracka Dev 60.5498; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6cm7hibeta",
+      "wave": "DT_reporting",
+      "name": "dt02-w6cm7hib",
+      "profile": "rtx",
+      "account": "acc13",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "namhunhh/blp27-task2-data",
+        "namhunhh/blp27-w6-kru12b-adapters",
+        "namhunhh/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "namhunhh/stage-blp27-scorers",
+        "namhunhh/stage-krutrim2-12b-p1",
+        "namhunhh/stage-krutrim2-12b-p2",
+        "namhunhh/stage-bge-m3",
+        "namhunhh/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6cm7hibeta"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "MBR_GEN_SYNTH": false,
+        "EVAL_DEV_TEST": true,
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "MBR_BETA_BY_REGION": {
+          "as_in": 1.24,
+          "hi_in": 1.38,
+          "bn_bd": 1.18,
+          "bn_in": 1.04,
+          "en_bd": 1.15,
+          "en_qa": 1.15
+        },
+        "EOS_MIN_WORDS_BY_REGION": {
+          "as_in": 24,
+          "hi_in": 28,
+          "bn_bd": 22,
+          "en_qa": 0,
+          "bn_in": 0
+        },
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e26-m7-pareto-genmbr-w6cm7hibeta Dev 60.3921; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6cm7s1337norgpo",
+      "wave": "DT_reporting",
+      "name": "dt03-w6cm7s13",
+      "profile": "rtx",
+      "account": "acc13",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "namhunhh/blp27-task2-data",
+        "namhunhh/blp27-w6-kru12b-adapters",
+        "namhunhh/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "namhunhh/stage-blp27-scorers",
+        "namhunhh/stage-krutrim2-12b-p1",
+        "namhunhh/stage-krutrim2-12b-p2",
+        "namhunhh/stage-bge-m3",
+        "namhunhh/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6cm7s1337norgpo"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e26-m7-pareto-genmbr-w6cm7s1337norgpo Dev 60.3762; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6cm7trbanch",
+      "wave": "DT_reporting",
+      "name": "dt04-w6cm7trb",
+      "profile": "rtx",
+      "account": "acc11",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "nguyenmanh0404/blp27-task2-data",
+        "nguyenmanh0404/blp27-w6-kru12b-adapters",
+        "nguyenmanh0404/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "nguyenmanh0404/stage-blp27-scorers",
+        "nguyenmanh0404/stage-krutrim2-12b-p1",
+        "nguyenmanh0404/stage-krutrim2-12b-p2",
+        "nguyenmanh0404/stage-bge-m3",
+        "nguyenmanh0404/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6cm7trbanch"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "MBR_GEN_SYNTH": false,
+        "EVAL_DEV_TEST": true,
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "w5x3_krutrim2_12b",
+          "w6m2a_kru_s2027",
+          "w6m3a_kru_s3407",
+          "w6m4a_kru_s4099",
+          "w6m3bs1_kru_s5150"
+        ],
+        "MERGE_WEIGHTS": [
+          0.52,
+          0.14,
+          0.06,
+          0.14,
+          0.14
+        ],
+        "MERGE_METHOD": "iso_c",
+        "NORM_PRESERVE": false,
+        "MERGE_LAMBDA": 1.0,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e26-m7-pareto-genmbr-w6cm7trbanch Dev 60.3538; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6cm7r160norgpo",
+      "wave": "DT_reporting",
+      "name": "dt05-w6cm7r16",
+      "profile": "rtx",
+      "account": "acc11",
+      "experiment": "E26_m7_pareto_genmbr",
+      "allow_account_fallback": false,
+      "datasets": [
+        "nguyenmanh0404/blp27-task2-data",
+        "nguyenmanh0404/blp27-w6-kru12b-adapters",
+        "nguyenmanh0404/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "nguyenmanh0404/stage-blp27-scorers",
+        "nguyenmanh0404/stage-krutrim2-12b-p1",
+        "nguyenmanh0404/stage-krutrim2-12b-p2",
+        "nguyenmanh0404/stage-bge-m3",
+        "nguyenmanh0404/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6cm7r160norgpo"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 5
+        },
+        "EVAL_DEV_TEST": true,
+        "LOAD_ADAPTER": "",
+        "MERGE_ADAPTERS": [
+          "w5x3_krutrim2_12b",
+          "w6m2a_kru_s2027",
+          "w6m3a_kru_s3407",
+          "w6m4a_kru_s4099",
+          "w6m3bs1_kru_s5150"
+        ],
+        "MERGE_WEIGHTS": [
+          0.23,
+          0.2,
+          0.19,
+          0.19,
+          0.19
+        ],
+        "MERGE_METHOD": "iso_c",
+        "NORM_PRESERVE": false,
+        "MERGE_LAMBDA": 1.0,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e26-m7-pareto-genmbr-w6cm7r160norgpo Dev 60.2805; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6bm5akruisoc",
+      "wave": "DT_reporting",
+      "name": "dt06-w6bm5akr",
+      "profile": "rtx",
+      "account": "acc10",
+      "experiment": "E24_m5_isoc_rank128_sweep",
+      "allow_account_fallback": false,
+      "datasets": [
+        "caotienminh1/blp27-task2-data",
+        "caotienminh1/blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "caotienminh1/stage-blp27-scorers",
+        "caotienminh1/stage-krutrim2-12b-p1",
+        "caotienminh1/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6bm5akruisoc"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "AUDIT_GRASSMANN": true,
+        "MERGE_SWEEP_SPECS": [
+          {
+            "name": "s1337_control",
+            "adapters": [
+              "w5x3_krutrim2_12b"
+            ],
+            "method": "linear",
+            "weights": [
+              1.0
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackA_isoc_rank64_2way_m2",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.52,
+              0.48
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackA_isoc_rank96_3way_no_lori",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.34,
+              0.32,
+              0.34
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackA_linear_4way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "linear",
+            "weights": [
+              0.3,
+              0.28,
+              0.13,
+              0.29
+            ],
+            "norm_preserve": true,
+            "lambda": 0.85
+          },
+          {
+            "name": "trackA_isoc_rank128_4way_raw",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.28,
+              0.24,
+              0.24,
+              0.24
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackA_isoc_rank128_4way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.3,
+              0.28,
+              0.13,
+              0.29
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackB_isoc_rank128_4way_no_lori",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.25,
+              0.25,
+              0.25,
+              0.25
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackB_linear_5way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "linear",
+            "weights": [
+              0.22,
+              0.22,
+              0.11,
+              0.23,
+              0.22
+            ],
+            "norm_preserve": true,
+            "lambda": 0.85
+          },
+          {
+            "name": "trackB_isoc_rank160_5way_raw",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.23,
+              0.2,
+              0.19,
+              0.19,
+              0.19
+            ],
+            "norm_preserve": false,
+            "lambda": 1.0
+          },
+          {
+            "name": "trackB_isoc_rank160_5way_normbal",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.22,
+              0.22,
+              0.11,
+              0.23,
+              0.22
+            ],
+            "norm_preserve": true,
+            "lambda": 0.8
+          },
+          {
+            "name": "trackB_isoc_rank160_5way_np10",
+            "adapters": [
+              "w5x3_krutrim2_12b",
+              "w6m2a_kru_s2027",
+              "w6m3a_kru_s3407",
+              "w6m4a_kru_s4099",
+              "w6m3bs1_kru_s5150"
+            ],
+            "method": "iso_c",
+            "weights": [
+              0.22,
+              0.22,
+              0.11,
+              0.23,
+              0.22
+            ],
+            "norm_preserve": true,
+            "lambda": 1.0
+          }
+        ],
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e24-m5-isoc-rank128-sweep-w6bm5akruisoc Dev 59.5007; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6bm6akrugrpo",
+      "wave": "DT_reporting",
+      "name": "dt07-w6bm6akr",
+      "profile": "rtx",
+      "account": "acc9",
+      "experiment": "E25_m6_hc_dr_grpo",
+      "allow_account_fallback": false,
+      "datasets": [
+        "caohuyen74/blp27-task2-data",
+        "caohuyen74/blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "caohuyen74/stage-blp27-scorers",
+        "caohuyen74/stage-krutrim2-12b-p1",
+        "caohuyen74/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6bm6akrugrpo"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "s1337_control",
+          "adapters": [
+            "w5x3_krutrim2_12b"
+          ],
+          "method": "linear",
+          "weights": [
+            1.0
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e25-m6-hc-dr-grpo-w6bm6akrugrpo Dev 59.2379; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6bm6bkrutrackb",
+      "wave": "DT_reporting",
+      "name": "dt08-w6bm6bkr",
+      "profile": "rtx",
+      "account": "acc14",
+      "experiment": "E25_m6_hc_dr_grpo",
+      "allow_account_fallback": false,
+      "datasets": [
+        "duckzuykobip/blp27-task2-data",
+        "duckzuykobip/blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "duckzuykobip/stage-blp27-scorers",
+        "duckzuykobip/stage-krutrim2-12b-p1",
+        "duckzuykobip/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6bm6bkrutrackb"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "INIT_MERGE_SPEC": {
+          "name": "trackB_isoc_rank160_5way_raw",
+          "adapters": [
+            "w5x3_krutrim2_12b",
+            "w6m2a_kru_s2027",
+            "w6m3a_kru_s3407",
+            "w6m4a_kru_s4099",
+            "w6m3bs1_kru_s5150"
+          ],
+          "method": "iso_c",
+          "weights": [
+            0.23,
+            0.2,
+            0.19,
+            0.19,
+            0.19
+          ],
+          "norm_preserve": false,
+          "lambda": 1.0
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e25-m6-hc-dr-grpo-w6bm6bkrutrackb Dev 59.2029; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w3m1c4mbrdev",
+      "wave": "DT_reporting",
+      "name": "dt09-w3m1c4mb",
+      "profile": "rtx",
+      "account": "acc6",
+      "experiment": "E14_cultura_mbr_fbeta",
+      "allow_account_fallback": false,
+      "datasets": [
+        "hieuho669/blp27-task2-data",
+        "hieuho669/blp27-qwen3-14b-adapters"
+      ],
+      "kernels": [
+        "hieuho669/stage-blp27-scorers"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "after": [
+        "DT-smoke-w3m1c4mbrdev"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "c4_s1337_neft",
+        "EVAL_DEV_TEST": true,
+        "SAMPLE_N_BY_LANG": {
+          "as": 16,
+          "hi": 6,
+          "bn": 6,
+          "en": 6
+        },
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e14-cultura-mbr-fbeta-w3m1c4mbrdev Dev 59.1198; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6m4akrus4099",
+      "wave": "DT_reporting",
+      "name": "dt10-w6m4akru",
+      "profile": "rtx",
+      "account": "acc8",
+      "experiment": "E23_m4_bgem3_retrobust",
+      "allow_account_fallback": false,
+      "datasets": [
+        "bichthuy93/blp27-task2-data",
+        "bichthuy93/blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "bichthuy93/stage-blp27-scorers",
+        "bichthuy93/stage-krutrim2-12b-p1",
+        "bichthuy93/stage-krutrim2-12b-p2",
+        "bichthuy93/stage-bge-m3",
+        "bichthuy93/stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6m4akrus4099"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00016,
+        "SEED": 4099,
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e23-m4-bgem3-retrobust-w6m4akrus4099 Dev 58.7737; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6m3bs1krus5150",
+      "wave": "DT_reporting",
+      "name": "dt11-w6m3bs1k",
+      "profile": "rtx",
+      "account": "acc8",
+      "experiment": "E22_m3b_distill_sft",
+      "allow_account_fallback": false,
+      "datasets": [
+        "bichthuy93/blp27-task2-data"
+      ],
+      "kernels": [
+        "bichthuy93/stage-blp27-scorers",
+        "bichthuy93/stage-krutrim2-12b-p1",
+        "bichthuy93/stage-krutrim2-12b-p2",
+        "bichthuy93/taskqa-e21-m3b-distill-export-w6m3bg431b"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6m3bs1krus5150"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "DISTILL_TRAIN_FILE": "train_distill_31b.jsonl",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 5150,
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e22-m3b-distill-sft-w6m3bs1krus5150 Dev 58.6095; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6m3akrus3407",
+      "wave": "DT_reporting",
+      "name": "dt12-w6m3akru",
+      "profile": "rtx",
+      "account": "acc14",
+      "experiment": "E20_m3_clean_bridge_lori",
+      "allow_account_fallback": false,
+      "datasets": [
+        "duckzuykobip/blp27-task2-data",
+        "duckzuykobip/blp27-w5-adapters"
+      ],
+      "kernels": [
+        "duckzuykobip/stage-blp27-scorers",
+        "duckzuykobip/stage-krutrim2-12b-p1",
+        "duckzuykobip/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6m3akrus3407"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LEARNING_RATE": 0.00022,
+        "SEED": 3407,
+        "EVAL_DEV_TEST": true,
+        "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b",
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e20-m3-clean-bridge-lori-w6m3akrus3407 Dev 58.5924; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-w6m2akrus2027",
+      "wave": "DT_reporting",
+      "name": "dt13-w6m2akru",
+      "profile": "rtx",
+      "account": "acc12",
+      "experiment": "E19_m2_stub_refurb_sft",
+      "allow_account_fallback": false,
+      "datasets": [
+        "hai1108/blp27-task2-data",
+        "hai1108/blp27-w6-kru12b-adapters"
+      ],
+      "kernels": [
+        "hai1108/stage-blp27-scorers",
+        "hai1108/stage-krutrim2-12b-p1",
+        "hai1108/stage-krutrim2-12b-p2"
+      ],
+      "models": [],
+      "after": [
+        "DT-smoke-w6m2akrus2027"
+      ],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "REFURB_TEACHER_ADAPTER": "w5x3_krutrim2_12b",
+        "LEARNING_RATE": 0.00016,
+        "SEED": 2027,
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e19-m2-stub-refurb-sft-w6m2akrus2027 Dev 58.4518; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "DT-full-p0",
+      "wave": "DT_reporting",
+      "name": "dt14-p0",
+      "profile": "rtx",
+      "account": "acc7",
+      "experiment": "E17_synth_as_bridge",
+      "allow_account_fallback": false,
+      "datasets": [
+        "huuhien95/blp27-task2-data",
+        "huuhien95/blp27-qwen3-14b-adapters"
+      ],
+      "kernels": [
+        "huuhien95/stage-blp27-scorers"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/14b/1"
+      ],
+      "after": [
+        "DT-smoke-p0"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-14B",
+        "MODEL_HINT": "14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "c4_s1337_neft",
+        "SYNTH_MAX_ITEMS": 1650,
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Dev-test reporting for frozen taskqa-e17-synth-as-bridge-p0 Dev 57.9234; reject as a reproduction if Dev output or checkpoint differs, or if the 10392-item 2B package fails validation."
+    },
+    {
+      "id": "Frozen-backbone-krutrim12b-smoke",
+      "wave": "Frozen_backbone_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc10",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "frozen-krutrim12b-s",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Frozen s1337 MBR v2 backbone comparison. Smoke gate: verify exact model and adapter, RTX PRO 6000, four-language coverage, both BGE components and Wikipedia index."
+    },
+    {
+      "id": "Frozen-backbone-krutrim12b-dev",
+      "wave": "Frozen_backbone_dev",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc10",
+      "allow_account_fallback": false,
+      "after": [
+        "Frozen-backbone-krutrim12b-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "frozen-krutrim12b",
+      "datasets": [
+        "blp27-w6-kru12b-adapters",
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-krutrim2-12b-p1",
+        "stage-krutrim2-12b-p2",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "krutrim-ai-labs/Krutrim-2-instruct",
+        "MODEL_HINT": "krutrim2-12b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "w5x3_krutrim2_12b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "RUN_MODE": "full"
+      },
+      "why": "Compare the existing multilingual checkpoint against Krutrim on the same full Dev and frozen inference. Stop after this run if the inputs, four-language coverage or retrieval validation differ, or if paired bootstrap lower bound against the control is nonpositive."
+    },
+    {
+      "id": "Frozen-backbone-ministral14b-smoke",
+      "wave": "Frozen_backbone_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc7",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "frozen-ministral14b-s",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2",
+        "taskqa-e13-unimax-clean-v1-w5x2min314b",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w5x2min314b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Frozen s1337 MBR v2 backbone comparison. Smoke gate: verify exact model and adapter, RTX PRO 6000, four-language coverage, both BGE components and Wikipedia index."
+    },
+    {
+      "id": "Frozen-backbone-ministral14b-dev",
+      "wave": "Frozen_backbone_dev",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc7",
+      "allow_account_fallback": false,
+      "after": [
+        "Frozen-backbone-ministral14b-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "frozen-ministral14b",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "stage-ministral3-14b-p1",
+        "stage-ministral3-14b-p2",
+        "taskqa-e13-unimax-clean-v1-w5x2min314b",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+        "MODEL_HINT": "ministral3-14b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w5x2min314b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "RUN_MODE": "full"
+      },
+      "why": "Compare the existing multilingual checkpoint against Krutrim on the same full Dev and frozen inference. Stop after this run if the inputs, four-language coverage or retrieval validation differ, or if paired bootstrap lower bound against the control is nonpositive."
+    },
+    {
+      "id": "Frozen-backbone-gemma12b-smoke",
+      "wave": "Frozen_backbone_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "default",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "frozen-gemma12b-s",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w5x1g412b",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "models": [
+        "google/gemma-4/transformers/gemma-4-12b-it/2"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-12B-it",
+        "MODEL_HINT": "gemma-4-12b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w5x1g412b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Frozen s1337 MBR v2 backbone comparison. Smoke gate: verify exact model and adapter, RTX PRO 6000, four-language coverage, both BGE components and Wikipedia index."
+    },
+    {
+      "id": "Frozen-backbone-gemma12b-dev",
+      "wave": "Frozen_backbone_dev",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "default",
+      "allow_account_fallback": false,
+      "after": [
+        "Frozen-backbone-gemma12b-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "frozen-gemma12b",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w5x1g412b",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "models": [
+        "google/gemma-4/transformers/gemma-4-12b-it/2"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-12B-it",
+        "MODEL_HINT": "gemma-4-12b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w5x1g412b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "RUN_MODE": "full"
+      },
+      "why": "Compare the existing multilingual checkpoint against Krutrim on the same full Dev and frozen inference. Stop after this run if the inputs, four-language coverage or retrieval validation differ, or if paired bootstrap lower bound against the control is nonpositive."
+    },
+    {
+      "id": "Frozen-backbone-gemma31b-smoke",
+      "wave": "Frozen_backbone_smoke",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc7",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "frozen-gemma31b-s",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w4x3g431b",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "models": [
+        "google/gemma-4/transformers/gemma-4-31b-it/1"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-31B-it",
+        "MODEL_HINT": "gemma-4-31b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w4x3g431b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 64,
+        "GEN_TOKENS_PER_BATCH": 65536,
+        "SAMPLE_TOKENS_PER_BATCH": 40960,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Frozen s1337 MBR v2 backbone comparison. Smoke gate: verify exact model and adapter, RTX PRO 6000, four-language coverage, both BGE components and Wikipedia index."
+    },
+    {
+      "id": "Frozen-backbone-gemma31b-dev",
+      "wave": "Frozen_backbone_dev",
+      "enabled": false,
+      "profile": "rtx",
+      "account": "acc7",
+      "allow_account_fallback": false,
+      "after": [
+        "Frozen-backbone-gemma31b-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "frozen-gemma31b",
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-w4x3g431b",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "models": [
+        "google/gemma-4/transformers/gemma-4-31b-it/1"
+      ],
+      "set": {
+        "MODEL_NAME": "google/gemma-4-31B-it",
+        "MODEL_HINT": "gemma-4-31b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-w4x3g431b",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 64,
+        "GEN_TOKENS_PER_BATCH": 65536,
+        "SAMPLE_TOKENS_PER_BATCH": 40960,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "SEAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "RUN_MODE": "full"
+      },
+      "why": "Compare the existing multilingual checkpoint against Krutrim on the same full Dev and frozen inference. Stop after this run if the inputs, four-language coverage or retrieval validation differ, or if paired bootstrap lower bound against the control is nonpositive."
+    },
+    {
+      "id": "L4-backbone-llama31-8b-train-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc8",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-llama31-8b-sft-s",
+      "kernels": [],
+      "datasets": [],
+      "models": [
+        "metaresearch/llama-3.1/transformers/8b-instruct/2"
+      ],
+      "set": {
+        "MODEL_NAME": "meta-llama/Llama-3.1-8B-Instruct",
+        "MODEL_HINT": "8b-instruct",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "smoke",
+        "EVAL_DEV_TEST": false
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-llama31-8b-train-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc8",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-llama31-8b-train-smoke"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-llama31-8b-sft",
+      "kernels": [],
+      "datasets": [],
+      "models": [
+        "metaresearch/llama-3.1/transformers/8b-instruct/2"
+      ],
+      "set": {
+        "MODEL_NAME": "meta-llama/Llama-3.1-8B-Instruct",
+        "MODEL_HINT": "8b-instruct",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "full",
+        "EVAL_DEV_TEST": true
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-llama31-8b-eval-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc8",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-llama31-8b-train-full"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-llama31-8b-mbr-s",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-l4-llama31-8b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "metaresearch/llama-3.1/transformers/8b-instruct/2"
+      ],
+      "set": {
+        "MODEL_NAME": "meta-llama/Llama-3.1-8B-Instruct",
+        "MODEL_HINT": "8b-instruct",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-llama31-8b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-llama31-8b-eval-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc8",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-llama31-8b-eval-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-llama31-8b-mbr",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-l4-llama31-8b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "metaresearch/llama-3.1/transformers/8b-instruct/2"
+      ],
+      "set": {
+        "MODEL_NAME": "meta-llama/Llama-3.1-8B-Instruct",
+        "MODEL_HINT": "8b-instruct",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-llama31-8b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-qwen25-7b-train-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc10",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-qwen25-7b-sft-s",
+      "kernels": [
+        "stage-qwen25-7b-instruct"
+      ],
+      "datasets": [],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "smoke",
+        "EVAL_DEV_TEST": false
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-qwen25-7b-train-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc10",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-qwen25-7b-train-smoke"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-qwen25-7b-sft",
+      "kernels": [
+        "stage-qwen25-7b-instruct"
+      ],
+      "datasets": [],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "full",
+        "EVAL_DEV_TEST": true
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-qwen25-7b-eval-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc10",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-qwen25-7b-train-full"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-qwen25-7b-mbr-s",
+      "kernels": [
+        "stage-qwen25-7b-instruct",
+        "taskqa-e13-unimax-clean-v1-l4-qwen25-7b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-qwen25-7b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-qwen25-7b-eval-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc10",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-qwen25-7b-eval-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-qwen25-7b-mbr",
+      "kernels": [
+        "stage-qwen25-7b-instruct",
+        "taskqa-e13-unimax-clean-v1-l4-qwen25-7b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen2.5-7B-Instruct",
+        "MODEL_HINT": "qwen25-7b-instruct",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-qwen25-7b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-gemma3-4b-train-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "default",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-gemma3-4b-sft-s",
+      "kernels": [
+        "stage-gemma-3-4b-it"
+      ],
+      "datasets": [],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "google/gemma-3-4b-it",
+        "MODEL_HINT": "gemma-3-4b-it",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "smoke",
+        "EVAL_DEV_TEST": false
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-gemma3-4b-train-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "default",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-gemma3-4b-train-smoke"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-gemma3-4b-sft",
+      "kernels": [
+        "stage-gemma-3-4b-it"
+      ],
+      "datasets": [],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "google/gemma-3-4b-it",
+        "MODEL_HINT": "gemma-3-4b-it",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "full",
+        "EVAL_DEV_TEST": true
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-gemma3-4b-eval-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "default",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-gemma3-4b-train-full"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-gemma3-4b-mbr-s",
+      "kernels": [
+        "stage-gemma-3-4b-it",
+        "taskqa-e13-unimax-clean-v1-l4-gemma3-4b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "google/gemma-3-4b-it",
+        "MODEL_HINT": "gemma-3-4b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-gemma3-4b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-gemma3-4b-eval-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "default",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-gemma3-4b-eval-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-gemma3-4b-mbr",
+      "kernels": [
+        "stage-gemma-3-4b-it",
+        "taskqa-e13-unimax-clean-v1-l4-gemma3-4b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [],
+      "set": {
+        "MODEL_NAME": "google/gemma-3-4b-it",
+        "MODEL_HINT": "gemma-3-4b-it",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-gemma3-4b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI."
+    },
+    {
+      "id": "L4-backbone-tinyaya-fire-train-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc2",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-tinyaya-fire-sft-s",
+      "kernels": [],
+      "datasets": [],
+      "models": [
+        "cohere-labs/tiny-aya/transformers/fire/1"
+      ],
+      "set": {
+        "MODEL_NAME": "CohereLabs/tiny-aya-fire",
+        "MODEL_HINT": "tiny-aya",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "smoke",
+        "EVAL_DEV_TEST": false
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests a 3.35B South Asian multilingual checkpoint. https://arxiv.org/html/2603.11510v1"
+    },
+    {
+      "id": "L4-backbone-tinyaya-fire-train-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc2",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-tinyaya-fire-train-smoke"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-tinyaya-fire-sft",
+      "kernels": [],
+      "datasets": [],
+      "models": [
+        "cohere-labs/tiny-aya/transformers/fire/1"
+      ],
+      "set": {
+        "MODEL_NAME": "CohereLabs/tiny-aya-fire",
+        "MODEL_HINT": "tiny-aya",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "full",
+        "EVAL_DEV_TEST": true
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests a 3.35B South Asian multilingual checkpoint. https://arxiv.org/html/2603.11510v1"
+    },
+    {
+      "id": "L4-backbone-tinyaya-fire-eval-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc2",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-tinyaya-fire-train-full"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-tinyaya-fire-mbr-s",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-l4-tinyaya-fire-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "cohere-labs/tiny-aya/transformers/fire/1"
+      ],
+      "set": {
+        "MODEL_NAME": "CohereLabs/tiny-aya-fire",
+        "MODEL_HINT": "tiny-aya",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-tinyaya-fire-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests a 3.35B South Asian multilingual checkpoint. https://arxiv.org/html/2603.11510v1"
+    },
+    {
+      "id": "L4-backbone-tinyaya-fire-eval-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc2",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-tinyaya-fire-eval-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-tinyaya-fire-mbr",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-l4-tinyaya-fire-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "cohere-labs/tiny-aya/transformers/fire/1"
+      ],
+      "set": {
+        "MODEL_NAME": "CohereLabs/tiny-aya-fire",
+        "MODEL_HINT": "tiny-aya",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-tinyaya-fire-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests a 3.35B South Asian multilingual checkpoint. https://arxiv.org/html/2603.11510v1"
+    },
+    {
+      "id": "L4-backbone-qwen3-4b-train-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc3",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-qwen3-4b-sft-s",
+      "kernels": [],
+      "datasets": [],
+      "models": [
+        "qwen-lm/qwen-3/transformers/4b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-4B",
+        "MODEL_HINT": "qwen-3/transformers/4b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "smoke",
+        "EVAL_DEV_TEST": false
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests 4B dense Qwen3 against Qwen2.5-7B, using its supported non-thinking chat mode for short answers. https://arxiv.org/html/2505.09388v1"
+    },
+    {
+      "id": "L4-backbone-qwen3-4b-train-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc3",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-qwen3-4b-train-smoke"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-qwen3-4b-sft",
+      "kernels": [],
+      "datasets": [],
+      "models": [
+        "qwen-lm/qwen-3/transformers/4b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-4B",
+        "MODEL_HINT": "qwen-3/transformers/4b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "full",
+        "EVAL_DEV_TEST": true
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests 4B dense Qwen3 against Qwen2.5-7B, using its supported non-thinking chat mode for short answers. https://arxiv.org/html/2505.09388v1"
+    },
+    {
+      "id": "L4-backbone-qwen3-4b-eval-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc3",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-qwen3-4b-train-full"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-qwen3-4b-mbr-s",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-l4-qwen3-4b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/4b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-4B",
+        "MODEL_HINT": "qwen-3/transformers/4b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-qwen3-4b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests 4B dense Qwen3 against Qwen2.5-7B, using its supported non-thinking chat mode for short answers. https://arxiv.org/html/2505.09388v1"
+    },
+    {
+      "id": "L4-backbone-qwen3-4b-eval-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc3",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-qwen3-4b-eval-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-qwen3-4b-mbr",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-l4-qwen3-4b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "qwen-lm/qwen-3/transformers/4b/1"
+      ],
+      "set": {
+        "MODEL_NAME": "Qwen/Qwen3-4B",
+        "MODEL_HINT": "qwen-3/transformers/4b",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-qwen3-4b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests 4B dense Qwen3 against Qwen2.5-7B, using its supported non-thinking chat mode for short answers. https://arxiv.org/html/2505.09388v1"
+    },
+    {
+      "id": "L4-backbone-mistral-7b-train-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc5",
+      "allow_account_fallback": false,
+      "after": [],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-mistral-7b-sft-s",
+      "kernels": [],
+      "datasets": [],
+      "models": [
+        "aisuko/mistral-7b-instruct-v0.3/transformers/default/1"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Mistral-7B-Instruct-v0.3",
+        "MODEL_HINT": "mistral-7b-instruct-v0.3",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "smoke",
+        "EVAL_DEV_TEST": false
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests a separate 7B instruct architecture family. https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3"
+    },
+    {
+      "id": "L4-backbone-mistral-7b-train-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc5",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-mistral-7b-train-smoke"
+      ],
+      "experiment": "E13_unimax_clean_v1",
+      "name": "l4-mistral-7b-sft",
+      "kernels": [],
+      "datasets": [],
+      "models": [
+        "aisuko/mistral-7b-instruct-v0.3/transformers/default/1"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Mistral-7B-Instruct-v0.3",
+        "MODEL_HINT": "mistral-7b-instruct-v0.3",
+        "TRAIN": true,
+        "TRAIN_STAGE": "sft",
+        "METHOD": "neftune",
+        "NEFT_ALPHA": 5.0,
+        "SEED": 1337,
+        "LEARNING_RATE": 0.00016,
+        "NUM_EPOCHS": 1,
+        "REQUIRE_L4X4": true,
+        "SAVE_BEST_ADAPTER": true,
+        "SEAL_DEV_TEST": true,
+        "EVAL_MULTI_GPU": true,
+        "RUN_MODE": "full",
+        "EVAL_DEV_TEST": true
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests a separate 7B instruct architecture family. https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3"
+    },
+    {
+      "id": "L4-backbone-mistral-7b-eval-smoke",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc5",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-mistral-7b-train-full"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-mistral-7b-mbr-s",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-l4-mistral-7b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "aisuko/mistral-7b-instruct-v0.3/transformers/default/1"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Mistral-7B-Instruct-v0.3",
+        "MODEL_HINT": "mistral-7b-instruct-v0.3",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-mistral-7b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": false,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "smoke"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests a separate 7B instruct architecture family. https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3"
+    },
+    {
+      "id": "L4-backbone-mistral-7b-eval-full",
+      "wave": "L4_backbone",
+      "enabled": true,
+      "profile": "l4x4",
+      "account": "acc5",
+      "allow_account_fallback": false,
+      "after": [
+        "L4-backbone-mistral-7b-eval-smoke"
+      ],
+      "experiment": "E26_m7_pareto_genmbr",
+      "name": "l4-mistral-7b-mbr",
+      "kernels": [
+        "taskqa-e13-unimax-clean-v1-l4-mistral-7b-sft",
+        "stage-bge-m3",
+        "stage-bge-reranker-v2-m3"
+      ],
+      "datasets": [
+        "blp27-wiki-cultural-4lang"
+      ],
+      "models": [
+        "aisuko/mistral-7b-instruct-v0.3/transformers/default/1"
+      ],
+      "set": {
+        "MODEL_NAME": "mistralai/Mistral-7B-Instruct-v0.3",
+        "MODEL_HINT": "mistral-7b-instruct-v0.3",
+        "CHAT_TEMPLATE_KWARGS": {
+          "enable_thinking": false
+        },
+        "LOAD_ADAPTER": "taskqa-e13-unimax-clean-v1-l4-mistral-7b-sft",
+        "EXEMPLAR_USE_BGE_M3": true,
+        "RAG_PASSAGES_FILE": "wiki_cultural_4lang.jsonl",
+        "RAG_TOP_K": 1,
+        "RAG_MIN_SCORE": 16.0,
+        "RAG_DEDUP_TOPO": true,
+        "RAG_USE_BGE_RERANKER": true,
+        "RAG_RERANK_MIN_PROB": 0.68,
+        "GEN_MAX_BATCH": 96,
+        "GEN_TOKENS_PER_BATCH": 114688,
+        "SAMPLE_TOKENS_PER_BATCH": 81920,
+        "SAMPLE_N_BY_LANG": {
+          "as": 12,
+          "hi": 5,
+          "bn": 5,
+          "en": 4
+        },
+        "EVAL_DEV_TEST": true,
+        "TRAIN": false,
+        "MBR_GEN_SYNTH": false,
+        "SEAL_DEV_TEST": true,
+        "REQUIRE_L4X4": true,
+        "REQUIRE_RETRIEVAL_MODELS": true,
+        "RUN_MODE": "full"
+      },
+      "why": "Check four L4 GPUs and a single four-language checkpoint, then test whether the fixed MBR and gated Wikipedia inference improves upon greedy on paired Dev. Stop the branch if smoke fails GPU shape, multilingual coverage or pipeline checks. Do not promote on a nonpositive paired Dev CI. Tests a separate 7B instruct architecture family. https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3"
     }
   ]
 }
